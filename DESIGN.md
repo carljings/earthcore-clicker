@@ -108,7 +108,7 @@ components:
 
 **Creative North Star: "The Community Workbench"**
 
-This interface reads like a well-used garden workbench enlarged into a playable tiled dig yard. Warm loam, moss cloth, enamel labels, and painted wood do the branding work; the game never slips into a polished dashboard or a sci-fi control room. The canvas is the stage, not decoration. Owned tools sit on square ground tiles, the player and the crew use the same physical set, and every purchase changes what the field looks like before it changes a number.
+This interface reads like a well-used garden workbench enlarged into a playable dig yard. Warm loam, moss cloth, enamel labels, and painted wood do the branding work; the game never slips into a polished dashboard or a sci-fi control room. The canvas is the stage, not decoration. Owned tools begin on an unbroken lawn; a square-edged excavation opens from the center later. The player and the crew use the same physical tool set, and every purchase changes what the field looks like before it changes a number.
 
 The composition stays direct and legible. The field owns most of the screen, the tool shed stays narrow, and the left-side HUD floats as a compact overlay instead of becoming a second layout. On mobile, the layout stacks but keeps the same character: the field still arrives first, the dock still feels like a shop, and the controls stay touchable. The typography pairing keeps the tone grounded and handmade rather than generic or corporate.
 
@@ -188,7 +188,7 @@ The system uses shallow ambient shadows rather than a floating glass stack. The 
 
 ## Shapes
 
-The form language is compact, tactile, and furniture-like. Most surfaces use rounded rectangles with small radii; larger shells sit around 12-13px, while chips, buttons, and tiny controls stay at 4-9px so they feel built rather than pill-shaped. The canvas terrain itself is the exception: it is deliberately organic, with broad blobby soil masses and hand-drawn outlines that make the field feel dug rather than boxed.
+The form language is compact, tactile, and furniture-like. Most surfaces use rounded rectangles with small radii; larger shells sit around 12-13px, while chips, buttons, and tiny controls stay at 4-9px so they feel built rather than pill-shaped. The canvas terrain is the exception: broad tonal lawn patches stay organic, while the later excavation grows with restrained square edges and hairline seams rather than a full-field grid.
 
 Tool silhouettes, badges, and small icons stay outline-heavy and slightly rotated. That tilt matters: it keeps the world playful and handmade, and it stops the interface from reading like a sterile admin tool.
 
@@ -229,7 +229,7 @@ The store tabs are a four-up navigation bar that reads like a tool shelf index. 
 
 ### Canvas Stage
 
-The playfield is the signature component. It fills most of the viewport and uses a square-tile progression: surface grass turns into dirt one cell at a time, middle layers stay earthy, and late layers reveal brick cells. Tools, helpers, treasure bursts, and dirt feedback remain in the same physical space. Owned tools are literal objects on the ground, and only clicking, holding, or sweeping across those tools can dig; empty tiles never generate dirt. Entering a tool triggers one cooldown-protected dig, launches a high-amplitude flip, and sends square dirt fragments plus the earned value along an arc into the upper-left dirt counter. Reduced-motion mode collapses the travel into a counter color response.
+The playfield is the signature component. It fills most of the viewport and starts as one continuous lawn with large soft tonal patches and sparse grass marks—there is no opening grid. As campaign progress grows, a contiguous square-edged dirt excavation opens from the center and expands outward. Late in the run, its inner cells convert to varied brick and stone while a green perimeter remains visible. Seams stay hairline and earth-colored so the result reads as a dig site rather than a checkerboard. Tools, helpers, treasure bursts, and dirt feedback remain in the same physical space. Owned tools are literal objects on the ground, and only clicking, holding, or sweeping across those tools can dig; empty ground never generates dirt. Entering a tool triggers one cooldown-protected dig, launches a high-amplitude flip, and sends square dirt fragments plus the earned value along an arc into the upper-left dirt counter. Reduced-motion mode collapses the travel into a counter color response.
 
 ### Crew Performances
 

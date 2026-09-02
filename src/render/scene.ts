@@ -136,56 +136,80 @@ export class DrillScene {
 
 type GroundMaterial = "grass" | "dirt" | "brick";
 
-export function groundTileMaterial(layerIndex: number, layerProgress: number, tileIndex: number, tileCount: number): GroundMaterial {
-  const threshold = (tileIndex + 1) / Math.max(1, tileCount);
-  if (layerIndex === 0) return layerProgress >= threshold ? "dirt" : "grass";
-  if (layerIndex < 4) return "dirt";
-  const brickProgress = Math.min(1, (layerIndex - 4 + layerProgress) / 2);
-  return brickProgress >= threshold ? "brick" : "dirt";
+interface GroundTile { index: number; column: number; row: number; order: number; }
+
+export function groundTileMaterial(campaignProgress: number, tileOrder: number, tileCount: number): GroundMaterial {
+  const threshold = (tileOrder + 1) / Math.max(1, tileCount), dirtProgress = smoothstep(.08, .78, campaignProgress);
+  if (dirtProgress < threshold) return "grass";
+  return smoothstep(.48, .98, campaignProgress) >= threshold ? "brick" : "dirt";
 }
 
 function drawGround(ctx: CanvasRenderingContext2D, field: Rect, palette: typeof LAYER_PALETTES[number], state: GameState, time: number, reduced: boolean): void {
   const layer = LAYERS[Math.min(state.layerIndex, LAYERS.length - 1)], maxHealth = blockHealth(layer, state.blockIndex), blockProgress = 1 - Math.min(1, state.blockHealth / Math.max(1, maxHealth));
-  const layerProgress = state.awaitingDescent ? 1 : Math.min(1, (state.blockIndex + blockProgress) / layer.blocks);
-  const cell = Math.max(44, Math.min(66, Math.round(field.w / 12))), columns = Math.ceil(field.w / cell), rows = Math.ceil(field.h / cell), tileCount = columns * rows;
-  ctx.fillStyle = state.layerIndex === 0 ? "#405438" : state.layerIndex >= 4 ? "#332924" : palette.dark; ctx.fillRect(0, 0, field.w, field.h);
-  for (let row = 0; row < rows; row += 1) {
-    for (let column = 0; column < columns; column += 1) {
-      const index = row * columns + column, x = column * cell, y = row * cell, material = groundTileMaterial(state.layerIndex, layerProgress, index, tileCount);
-      drawGroundTile(ctx, x, y, cell, material, palette, index, time, reduced);
-    }
+  const layerProgress = state.awaitingDescent ? 1 : Math.min(1, (state.blockIndex + blockProgress) / layer.blocks), campaignProgress = state.layerIndex >= LAYERS.length ? 1 : (state.layerIndex + layerProgress) / LAYERS.length;
+  drawGrassBackdrop(ctx, field, time, reduced);
+
+  const cell = Math.max(44, Math.min(64, Math.round(field.w / 14))), columns = Math.max(5, Math.floor((field.w - 32) / cell)), rows = Math.max(5, Math.floor((field.h - 36) / cell));
+  const gridWidth = columns * cell, gridHeight = rows * cell, startX = (field.w - gridWidth) / 2, startY = (field.h - gridHeight) / 2, centerX = (columns - 1) / 2, centerY = (rows - 1) / 2;
+  const tiles: GroundTile[] = Array.from({ length: columns * rows }, (_, index) => {
+    const column = index % columns, row = Math.floor(index / columns), radius = Math.max(Math.abs(column - centerX) / Math.max(1, centerX), Math.abs(row - centerY) / Math.max(1, centerY));
+    return { index, column, row, order: radius + tileNoise(index, columns * 17 + rows) * .17 };
+  }).sort((a, b) => a.order - b.order || a.index - b.index).map((tile, order) => ({ ...tile, order }));
+  const dirtCount = Math.floor(smoothstep(.08, .78, campaignProgress) * tiles.length), brickCount = Math.floor(smoothstep(.48, .98, campaignProgress) * tiles.length);
+  for (const tile of tiles) {
+    const material = groundTileMaterial(campaignProgress, tile.order, tiles.length); if (material === "grass") continue;
+    const active = tile.order === dirtCount - 1 || tile.order === brickCount - 1;
+    drawGroundTile(ctx, startX + tile.column * cell, startY + tile.row * cell, cell, material, palette, state.layerIndex, tile.index, active, time, reduced);
   }
-  ctx.strokeStyle = "rgba(38,30,23,.72)"; ctx.lineWidth = 8; ctx.strokeRect(4, 4, field.w - 8, field.h - 8);
-  ctx.strokeStyle = "rgba(255,239,191,.22)"; ctx.lineWidth = 2; ctx.strokeRect(9, 9, field.w - 18, field.h - 18);
+  ctx.strokeStyle = "rgba(40,33,25,.46)"; ctx.lineWidth = 6; ctx.strokeRect(3, 3, field.w - 6, field.h - 6);
+  ctx.strokeStyle = "rgba(255,242,200,.16)"; ctx.lineWidth = 1.5; ctx.strokeRect(8, 8, field.w - 16, field.h - 16);
 }
 
-function drawGroundTile(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, material: GroundMaterial, palette: typeof LAYER_PALETTES[number], seed: number, time: number, reduced: boolean): void {
-  const gap = 2, px = x + gap, py = y + gap, side = size - gap * 2, shade = seed % 3 * 5;
-  ctx.save(); ctx.beginPath(); ctx.rect(px, py, side, side); ctx.clip();
-  if (material === "grass") {
-    ctx.fillStyle = lighten(palette.grass, 15 - shade); ctx.fillRect(px, py, side, side);
-    ctx.fillStyle = "rgba(244,230,149,.12)"; ctx.fillRect(px, py, side, 5);
-    ctx.fillStyle = "rgba(37,65,35,.22)"; ctx.fillRect(px, py + side - 6, side, 6);
-    const sway = reduced ? 0 : Math.sin(time * 1.8 + seed) * 1.4;
-    ctx.strokeStyle = "rgba(38,77,39,.7)"; ctx.lineWidth = 1.6;
-    for (let tuft = 0; tuft < 3; tuft += 1) { const tx = px + 12 + fract(seed * .37 + tuft * .31) * Math.max(8, side - 24), ty = py + 15 + fract(seed * .19 + tuft * .47) * Math.max(8, side - 25); ctx.beginPath(); ctx.moveTo(tx - 4, ty + 5); ctx.quadraticCurveTo(tx - 2 + sway, ty - 3, tx, ty + 3); ctx.quadraticCurveTo(tx + 2 + sway, ty - 4, tx + 5, ty + 4); ctx.stroke(); }
-    if (seed % 11 === 0) { ctx.fillStyle = "#f3d677"; ctx.beginPath(); ctx.arc(px + side * .68, py + side * .35, 2.4, 0, Math.PI * 2); ctx.fill(); }
-  } else if (material === "dirt") {
-    ctx.fillStyle = shade ? palette.soil : lighten(palette.soil, 7); ctx.fillRect(px, py, side, side);
-    ctx.fillStyle = "rgba(255,227,170,.11)"; ctx.fillRect(px, py, side, 5);
-    ctx.fillStyle = "rgba(55,37,25,.18)"; ctx.fillRect(px, py + side - 6, side, 6);
-    ctx.fillStyle = seed % 4 === 0 ? palette.light : palette.dark; ctx.globalAlpha = .34;
-    for (let pebble = 0; pebble < 3; pebble += 1) { const tx = px + 9 + fract(seed * .51 + pebble * .28) * Math.max(8, side - 18), ty = py + 11 + fract(seed * .23 + pebble * .41) * Math.max(8, side - 20); ctx.beginPath(); ctx.ellipse(tx, ty, 2 + pebble % 2, 1.5, seed, 0, Math.PI * 2); ctx.fill(); }
-    ctx.globalAlpha = 1; ctx.strokeStyle = "rgba(78,48,31,.42)"; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(px + side * .22, py + side * .68); ctx.quadraticCurveTo(px + side * .45, py + side * .58, px + side * .7, py + side * .72); ctx.stroke();
-  } else {
-    const brick = seed % 3 === 0 ? "#895444" : seed % 3 === 1 ? "#765044" : "#69504b";
-    ctx.fillStyle = "#423630"; ctx.fillRect(px, py, side, side);
-    const brickHeight = side / 3;
-    for (let brickRow = 0; brickRow < 3; brickRow += 1) { const offset = brickRow % 2 ? -side * .25 : 0; for (let brickColumn = -1; brickColumn < 3; brickColumn += 1) { const bx = px + offset + brickColumn * side * .5 + 2, by = py + brickRow * brickHeight + 2; ctx.fillStyle = brick; ctx.fillRect(bx, by, side * .5 - 3, brickHeight - 3); ctx.fillStyle = "rgba(255,210,160,.1)"; ctx.fillRect(bx, by, side * .5 - 3, 3); } }
-    ctx.strokeStyle = "rgba(38,29,27,.5)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(px + side * .62, py + side * .18); ctx.lineTo(px + side * .52, py + side * .42); ctx.lineTo(px + side * .67, py + side * .61); ctx.stroke();
+function drawGrassBackdrop(ctx: CanvasRenderingContext2D, field: Rect, time: number, reduced: boolean): void {
+  ctx.fillStyle = "#78aa62"; ctx.fillRect(0, 0, field.w, field.h);
+  drawOrganicPatch(ctx, field.w * .06, field.h * .05, field.w * .58, field.h * .48, "rgba(91,145,78,.34)", 3);
+  drawOrganicPatch(ctx, field.w * .42, field.h * .34, field.w * .56, field.h * .54, "rgba(139,183,104,.25)", 11);
+  drawOrganicPatch(ctx, field.w * .12, field.h * .62, field.w * .42, field.h * .32, "rgba(80,132,72,.22)", 19);
+  const sway = reduced ? 0 : Math.sin(time * 1.7) * 1.1;
+  ctx.strokeStyle = "rgba(47,99,48,.46)"; ctx.lineWidth = 1.25;
+  for (let index = 0; index < 84; index += 1) {
+    const x = fract((index + 1) * .61803398875) * field.w, y = fract((index + 1) * .41421356237) * field.h;
+    ctx.beginPath(); ctx.moveTo(x - 4, y + 3); ctx.quadraticCurveTo(x - 1 + sway, y - 4, x, y + 2); ctx.moveTo(x, y + 2); ctx.quadraticCurveTo(x + 2 + sway, y - 5, x + 5, y + 3); ctx.stroke();
   }
+  ctx.fillStyle = "rgba(255,238,153,.58)";
+  for (let index = 0; index < 12; index += 1) { const x = fract((index + 4) * .754877666) * field.w, y = fract((index + 2) * .569840291) * field.h; ctx.beginPath(); ctx.arc(x, y, 1.5 + index % 2, 0, Math.PI * 2); ctx.fill(); }
+}
+
+function drawOrganicPatch(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, color: string, seed: number): void {
+  const points: DrillPoint[] = [];
+  for (let index = 0; index < 18; index += 1) { const angle = index / 18 * Math.PI * 2, wobble = .88 + Math.sin(angle * 3 + seed) * .08 + Math.cos(angle * 5 + seed * .4) * .05; points.push({ x: x + width / 2 + Math.cos(angle) * width / 2 * wobble, y: y + height / 2 + Math.sin(angle) * height / 2 * wobble }); }
+  const first = points[0], last = points.at(-1)!; ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo((last.x + first.x) / 2, (last.y + first.y) / 2);
+  for (let index = 0; index < points.length; index += 1) { const point = points[index], next = points[(index + 1) % points.length]; ctx.quadraticCurveTo(point.x, point.y, (point.x + next.x) / 2, (point.y + next.y) / 2); } ctx.closePath(); ctx.fill();
+}
+
+function drawGroundTile(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, material: Exclude<GroundMaterial, "grass">, palette: typeof LAYER_PALETTES[number], layerIndex: number, seed: number, active: boolean, time: number, reduced: boolean): void {
+  const px = x, py = y, side = size, variation = tileNoise(seed, layerIndex + 3);
+  ctx.save(); ctx.beginPath(); ctx.rect(px, py, side, side); ctx.clip();
+  if (material === "dirt") {
+    ctx.fillStyle = variation > .72 ? lighten(palette.soil, 7) : variation < .18 ? lighten(palette.soil, -5) : palette.soil; ctx.fillRect(px, py, side, side);
+    ctx.fillStyle = "rgba(255,229,174,.09)"; ctx.fillRect(px, py, side, 3);
+    ctx.fillStyle = seed % 3 === 0 ? palette.light : palette.dark; ctx.globalAlpha = .3;
+    for (let pebble = 0; pebble < 3; pebble += 1) { const tx = px + 8 + fract(seed * .51 + pebble * .28) * Math.max(8, side - 16), ty = py + 9 + fract(seed * .23 + pebble * .41) * Math.max(8, side - 18); ctx.beginPath(); ctx.ellipse(tx, ty, 2 + pebble % 2, 1.4, seed, 0, Math.PI * 2); ctx.fill(); }
+    ctx.globalAlpha = 1; ctx.strokeStyle = "rgba(77,48,32,.32)"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(px + side * .18, py + side * .7); ctx.quadraticCurveTo(px + side * .45, py + side * .58, px + side * .74, py + side * .72); ctx.stroke();
+  } else {
+    const swatches = ["#c1814c", "#d09b58", "#a86146", "#786474", "#747b73", "#9a6d4e"], brick = swatches[Math.floor(tileNoise(seed, layerIndex * 19 + 11) * swatches.length)];
+    ctx.fillStyle = lighten(brick, -11); ctx.fillRect(px, py, side, side);
+    if (variation < .78) {
+      const brickHeight = side / 3;
+      for (let row = 0; row < 3; row += 1) { const offset = row % 2 ? -side * .25 : 0; for (let column = -1; column < 3; column += 1) { const bx = px + offset + column * side * .5 + 1, by = py + row * brickHeight + 1; ctx.fillStyle = brick; ctx.fillRect(bx, by, side * .5 - 2, brickHeight - 2); ctx.fillStyle = "rgba(255,232,185,.1)"; ctx.fillRect(bx, by, side * .5 - 2, 2); } }
+    } else {
+      ctx.fillStyle = brick; ctx.fillRect(px + 2, py + 2, side * .58 - 3, side * .46 - 3); ctx.fillRect(px + side * .6, py + 2, side * .4 - 2, side * .46 - 3); ctx.fillRect(px + 2, py + side * .49, side * .38 - 3, side * .51 - 2); ctx.fillRect(px + side * .42, py + side * .49, side * .58 - 2, side * .51 - 2);
+    }
+    if (seed % 3 === 0) { ctx.strokeStyle = "rgba(50,37,32,.42)"; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(px + side * .62, py + side * .14); ctx.lineTo(px + side * .52, py + side * .42); ctx.lineTo(px + side * .68, py + side * .63); ctx.stroke(); }
+  }
+  if (active) { ctx.fillStyle = `rgba(255,226,133,${reduced ? .08 : .1 + (Math.sin(time * 6) + 1) * .05})`; ctx.fillRect(px, py, side, side); }
   ctx.restore();
-  ctx.strokeStyle = "rgba(35,29,23,.42)"; ctx.lineWidth = 1; ctx.strokeRect(px + .5, py + .5, side - 1, side - 1);
+  ctx.strokeStyle = "rgba(58,40,29,.18)"; ctx.lineWidth = .75; ctx.strokeRect(px + .5, py + .5, side - 1, side - 1);
 }
 
 function drawTool(ctx: CanvasRenderingContext2D, field: Rect, tool: YardTool, state: { hovered: boolean; flip: number; drop: number; reduced: boolean }): void {
@@ -366,4 +390,5 @@ function drawPointer(ctx: CanvasRenderingContext2D, field: Rect, point: DrillPoi
 
 function smoothstep(edge0: number, edge1: number, value: number): number { const x = Math.max(0, Math.min(1, (value - edge0) / (edge1 - edge0))); return x * x * (3 - 2 * x); }
 function fract(value: number): number { return value - Math.floor(value); }
+function tileNoise(value: number, salt = 0): number { return fract(Math.sin((value + 1) * 12.9898 + salt * 78.233) * 43758.5453); }
 function lighten(hex: string, amount: number): string { const value = Number.parseInt(hex.slice(1), 16), r = Math.min(255, (value >> 16) + amount), g = Math.min(255, ((value >> 8) & 255) + amount), b = Math.min(255, (value & 255) + amount); return `rgb(${r} ${g} ${b})`; }
