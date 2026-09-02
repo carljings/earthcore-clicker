@@ -1,30 +1,68 @@
-import { DEVICES, RESEARCH, UPGRADES } from "./content";
-import { costAtLevel } from "./math";
+import { CONTRACTS, RESEARCH, SKILLS, TOOLS, WORKERS } from "./content";
+import { costAtLevel, researchCost } from "./math";
 import { prestige } from "./simulation";
-import type { DeviceId, GameState, ResearchId, UpgradeId } from "./types";
+import type { ContractId, GameState, PurchaseId, ResearchId, SkillId, ToolId, TreasureId, WorkerId } from "./types";
 
-export function purchaseUpgrade(state: GameState, id: UpgradeId | DeviceId): boolean {
-  const definition = [...UPGRADES, ...DEVICES].find((entry) => entry.id === id);
-  if (!definition) return false;
-  const level = id in state.upgrades ? state.upgrades[id as UpgradeId] : state.devices[id as DeviceId];
-  const cost = costAtLevel(definition.baseCost, definition.scale, level);
-  if (definition.currency === "dirt" && state.dirt < cost) return false;
-  if (definition.currency === "crystals" && state.crystals < cost) return false;
-  if (definition.currency === "dirt") state.dirt -= cost;
-  else state.crystals -= cost;
-  if (id in state.upgrades) state.upgrades[id as UpgradeId] += 1;
-  else state.devices[id as DeviceId] += 1;
-  return true;
+export function getPurchaseLevel(state: GameState, id: PurchaseId): number {
+  if (id in state.tools) return state.tools[id as ToolId];
+  if (id in state.workers) return state.workers[id as WorkerId];
+  return state.skills[id as SkillId];
+}
+
+export function canPurchase(state: GameState, id: PurchaseId): boolean {
+  const definition = [...TOOLS, ...WORKERS, ...SKILLS].find((entry) => entry.id === id); if (!definition) return false;
+  const level = getPurchaseLevel(state, id); if (definition.maxLevel !== undefined && level >= definition.maxLevel) return false;
+  if (definition.requires && state.skills[definition.requires.id] < definition.requires.level) return false;
+  return state.dirt >= costAtLevel(definition.baseCost, definition.scale, level);
+}
+
+export function purchase(state: GameState, id: PurchaseId): boolean {
+  const definition = [...TOOLS, ...WORKERS, ...SKILLS].find((entry) => entry.id === id); if (!definition || !canPurchase(state, id)) return false;
+  const level = getPurchaseLevel(state, id); state.dirt -= costAtLevel(definition.baseCost, definition.scale, level);
+  if (id in state.tools) state.tools[id as ToolId] += 1; else if (id in state.workers) state.workers[id as WorkerId] += 1; else state.skills[id as SkillId] += 1;
+  state.runStats.purchases += 1; return true;
 }
 
 export function purchaseResearch(state: GameState, id: ResearchId): boolean {
-  const definition = RESEARCH.find((entry) => entry.id === id);
-  if (!definition || state.research[id] > 0 || state.coreData < definition.cost) return false;
-  state.coreData -= definition.cost;
-  state.research[id] = 1;
+  if (!RESEARCH.some((entry) => entry.id === id)) return false;
+  const cost = researchCost(id, state.research[id]); if (state.coreData < cost) return false;
+  state.coreData -= cost; state.research[id] += 1; return true;
+}
+
+export function isContractReady(state: GameState, id: ContractId): boolean {
+  if (state.claimedContracts.includes(id)) return false;
+  if (id === "firstSale") return state.runStats.itemsSold >= 5;
+  if (id === "crewReady") return Object.values(state.workers).reduce((sum, level) => sum + level, 0) >= 3;
+  if (id === "collector") return state.discoveries.length >= 8;
+  if (id === "deepDiver") return state.runStats.layersCleared >= 3;
+  return state.runStats.cachesOpened >= 3;
+}
+
+export function contractProgress(state: GameState, id: ContractId): { current: number; target: number } {
+  if (id === "firstSale") return { current: Math.min(5, state.runStats.itemsSold), target: 5 };
+  if (id === "crewReady") return { current: Math.min(3, Object.values(state.workers).reduce((sum, level) => sum + level, 0)), target: 3 };
+  if (id === "collector") return { current: Math.min(8, state.discoveries.length), target: 8 };
+  if (id === "deepDiver") return { current: Math.min(3, state.runStats.layersCleared), target: 3 };
+  return { current: Math.min(3, state.runStats.cachesOpened), target: 3 };
+}
+
+export function claimContract(state: GameState, id: ContractId): boolean {
+  if (!CONTRACTS.some((entry) => entry.id === id) || !isContractReady(state, id)) return false;
+  state.claimedContracts.push(id);
+  if (id === "firstSale") state.dirt += 350;
+  else if (id === "crewReady") state.sealedCaches += 1;
+  else if (id === "collector") state.dirt += 1200;
+  else if (id === "deepDiver") state.sealedCaches += 2;
+  else state.dirt += 4000;
   return true;
 }
 
-export function performPrestige(state: GameState, now = Date.now()): GameState | null {
-  return prestige(state, now);
+export function toggleEquippedTreasure(state: GameState, id: TreasureId): boolean {
+  if (!state.discoveries.includes(id)) return false;
+  const index = state.equipped.indexOf(id);
+  if (index >= 0) state.equipped.splice(index, 1);
+  else { if (state.equipped.length >= 3) state.equipped.shift(); state.equipped.push(id); }
+  return true;
 }
+
+export const performPrestige = (state: GameState, now = Date.now()) => prestige(state, now);

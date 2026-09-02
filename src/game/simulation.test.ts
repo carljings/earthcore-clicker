@@ -1,39 +1,151 @@
 import { describe, expect, it } from "vitest";
 import { LAYERS } from "./content";
-import { purchaseUpgrade } from "./actions";
+import { claimContract, purchase, purchaseResearch } from "./actions";
 import { getStats } from "./math";
-import { dealDamage, manualDrill, prestige } from "./simulation";
+import { calibrateCache, dealDamage, decodeEvent, descend, manualDrill, openCache, prestige, resolveEvent, sellAll } from "./simulation";
 import { createInitialState } from "./state";
 
-describe("simulation", () => {
-  it("breaks a rock and pays resources", () => {
+describe("expanded gameplay loop", () => {
+  it("breaks a rock, pays dirt and can find a sellable treasure", () => {
     const state = createInitialState();
-    dealDamage(state, state.blockHealth);
-    expect(state.blockIndex).toBe(1);
+    dealDamage(state, state.blockHealth, true, () => 0);
+    expect(state.dirt).toBeGreaterThan(0);
+    expect(getStats(state).inventoryCount).toBe(1);
+    const before = state.dirt;
+    expect(sellAll(state)).toBeGreaterThan(0);
+    expect(state.dirt).toBeGreaterThan(before);
+    expect(getStats(state).inventoryCount).toBe(0);
+  });
+
+  it("uses dirt to buy visible tools and hired crews", () => {
+    const state = createInitialState();
+    state.dirt = 10_000;
+    const before = getStats(state);
+    expect(purchase(state, "striker")).toBe(true);
+    expect(purchase(state, "crawler")).toBe(true);
+    expect(getStats(state).clickDamage).toBeGreaterThan(before.clickDamage);
+    expect(getStats(state).autoDamage).toBeGreaterThan(before.autoDamage);
+  });
+
+  it("lets the player farm a cleared layer before choosing to descend", () => {
+    const state = createInitialState();
+    dealDamage(state, 1_000_000, false, () => 1);
+    expect(state.layerIndex).toBe(0);
+    expect(state.awaitingDescent).toBe(true);
+    expect(getStats(state).inventoryCount).toBeGreaterThanOrEqual(2);
+    expect(state.sealedCaches).toBeGreaterThanOrEqual(1);
+    const before = state.dirt;
+    dealDamage(state, state.blockHealth, false, () => 1);
+    expect(state.dirt).toBeGreaterThan(before);
+    expect(descend(state)).toBe(true);
+    expect(state.layerIndex).toBe(1);
+  });
+
+  it("gives the underground void a real damage bonus", () => {
+    const state = createInitialState();
+    const base = getStats(state).clickDamage;
+    state.activeEvent = "地下空洞";
+    expect(getStats(state).clickDamage).toBeGreaterThan(base);
+  });
+
+  it("supports repeatable prestige research", () => {
+    const state = createInitialState();
+    state.layerIndex = LAYERS.length;
+    state.discoveries = ["amber", "fossil", "quartz"];
+    const result = prestige(state);
+    expect(result?.earned).toBe(3);
+    const next = result!.state;
+    expect(purchaseResearch(next, "drive")).toBe(true);
+    expect(next.research.drive).toBe(1);
+    next.coreData = 100;
+    expect(purchaseResearch(next, "drive")).toBe(true);
+    expect(next.research.drive).toBe(2);
+  });
+
+  it("enforces real skill-tree prerequisites", () => {
+    const state = createInitialState();
+    state.dirt = 100_000;
+    expect(purchase(state, "combo")).toBe(false);
+    expect(purchase(state, "force")).toBe(true);
+    expect(purchase(state, "force")).toBe(true);
+    expect(purchase(state, "combo")).toBe(true);
+  });
+
+  it("opens caches with three distinct player choices", () => {
+    const power = createInitialState(); power.sealedCaches = 1;
+    expect(openCache(power, "power", () => 0)).toContain("伤害 ×2");
+    expect(power.boosts.damage).toBe(60);
+    const wealth = createInitialState(); wealth.sealedCaches = 1;
+    expect(openCache(wealth, "wealth", () => 0)).toContain("泥土");
+    expect(wealth.dirt).toBeGreaterThan(0);
+    expect(wealth.boosts.yield).toBe(45);
+    const survey = createInitialState(); survey.sealedCaches = 1;
+    expect(openCache(survey, "survey", () => 0)).toContain("获得");
+    expect(getStats(survey).inventoryCount).toBe(1);
+  });
+
+  it("grades the timing calibration minigame into different rewards", () => {
+    const perfect = createInitialState(); perfect.sealedCaches = 1;
+    expect(calibrateCache(perfect, .95, () => 0)).toContain("完美校准");
+    expect(getStats(perfect).inventoryCount).toBe(2);
+    expect(perfect.boosts.damage).toBe(90);
+    const miss = createInitialState(); miss.sealedCaches = 1;
+    expect(calibrateCache(miss, .1, () => .99)).toContain("校准偏移");
+    expect(miss.dirt).toBeGreaterThan(0);
+  });
+
+  it("makes contracts claimable only after their goals", () => {
+    const state = createInitialState();
+    expect(claimContract(state, "firstSale")).toBe(false);
+    state.runStats.itemsSold = 5;
+    expect(claimContract(state, "firstSale")).toBe(true);
+    expect(state.dirt).toBe(350);
+    expect(claimContract(state, "firstSale")).toBe(false);
+  });
+
+  it("turns timed events into a real secure-or-push decision", () => {
+    const secure = createInitialState(); secure.activeEvent = "化石富集"; secure.eventSeconds = 10;
+    expect(resolveEvent(secure, "secure", () => 0)).toContain("已封存");
+    expect(getStats(secure).inventoryCount).toBe(1);
+    const push = createInitialState(); push.activeEvent = "地下空洞"; push.eventSeconds = 10;
+    expect(resolveEvent(push, "push", () => 0)).toContain("超限成功");
+    expect(push.sealedCaches).toBe(1);
+    expect(push.boosts.damage).toBe(30);
+    const failed = createInitialState(); failed.activeEvent = "磁暴前兆"; failed.eventSeconds = 10;
+    resolveEvent(failed, "push", () => .99);
+    expect(failed.blockHealth).toBeLessThanOrEqual(getStats(failed).blockMaxHealth);
+  });
+
+  it("rewards a correctly repeated geological spectrum", () => {
+    const state = createInitialState(); state.activeEvent = "磁暴前兆"; state.eventSeconds = 10;
+    expect(decodeEvent(state, true, () => 0)).toContain("解码成功");
+    expect(state.sealedCaches).toBe(2);
+    expect(getStats(state).inventoryCount).toBe(1);
+  });
+
+  it("rewards spatially precise drilling with extra damage", () => {
+    const normal = createInitialState(), aimed = createInitialState();
+    const normalDamage = manualDrill(normal, () => .99, 1);
+    const aimedDamage = manualDrill(aimed, () => .99, 1.75);
+    expect(aimedDamage).toBeGreaterThan(normalDamage);
+  });
+
+  it("adds visible dirt currency on every manual dig", () => {
+    const state = createInitialState();
+    manualDrill(state, () => .99);
     expect(state.dirt).toBeGreaterThan(0);
   });
 
-  it("makes manual drilling stronger as impact upgrades are purchased", () => {
+  it("makes a stronger physical tool produce visibly more dirt", () => {
     const state = createInitialState();
-    state.dirt = 999;
-    const before = getStats(state).clickDamage;
-    expect(purchaseUpgrade(state, "impact")).toBe(true);
-    manualDrill(state);
-    expect(getStats(state).clickDamage).toBeGreaterThan(before);
+    manualDrill(state, () => .99, 1.55);
+    expect(state.dirt).toBe(2);
   });
 
-  it("reaches a next layer after its finite rocks", () => {
-    const state = createInitialState();
-    dealDamage(state, 100_000);
-    expect(state.layerIndex).toBeGreaterThan(0);
-  });
-
-  it("allows prestige only after the core", () => {
-    const state = createInitialState();
-    expect(prestige(state)).toBeNull();
-    state.layerIndex = LAYERS.length;
-    const next = prestige(state);
-    expect(next?.coresReached).toBe(1);
-    expect(next?.coreData).toBeGreaterThan(0);
+  it("starts later expeditions with rotating geological conditions", () => {
+    const state = createInitialState(); state.layerIndex = LAYERS.length;
+    const next = prestige(state)!.state;
+    expect(next.runModifier).toBe("abundant");
+    expect(getStats(next).findChance).toBeGreaterThan(getStats(createInitialState()).findChance);
   });
 });

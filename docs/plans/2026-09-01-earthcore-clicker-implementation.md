@@ -1,77 +1,40 @@
-# Earthcore Clicker Implementation Plan
+# Earthcore Clicker V8 实施与验证记录
 
-> **For Claude:** REQUIRED SUB-SKILL: Use executing-plans to implement this plan task-by-task.
+## 已实现
 
-**Goal:** Build a polished, playable browser incremental game that drills from the surface to Earth’s core and completes one Prestige loop.
+1. 存档模型升级至 V3，兼容 V1/V2 的核心进度。
+2. 28 种四档宝物、6 类工具、5 类雇员和 12 节点技能树。
+3. 技能前置条件、等级上限、暴击、超载与多队协同。
+4. 异常容器三选一和五项可领取合同。
+5. 五种有实际效果的地层事件。
+6. Canvas 增加更多雇员与装备外观反馈。
+7. 首轮约 1 小时的数值曲线。
+8. 岩层侵蚀网格、程序化音效和声音开关。
+9. 28 种永久收藏被动、事件二选一和三种后续周目井况。
+10. 渐进商店、合同实时进度、失焦停钻和旧版收藏迁移。
+11. Canvas 自由瞄准、三处动态矿脉、精准破岩和点击位置坑洞。
+12. 异常容器时机校准小游戏及三档奖励。
+13. 分层命中音色、事件氛围叠层和移动端触觉反馈。
+14. 三槽地质陈列架与装配效果翻倍。
+15. 三段频谱记忆小游戏和成功/失败奖励。
+16. 七个断层核心 Boss、五处矿脉、专属视觉和额外掉落。
+17. 俯视泥土地块主场、勺子/铲子/地质镐铺场动画。
+18. 搬运工走向工具自动挖土、推车工搬运和其他助手现场动画。
+19. 每次手动点击立即增加泥土，顶部资源栏同步刷新。
+20. 工具、助手、技能树、背包档案四标签侧边商店。
+21. 鼠标跟随勺子、点击翻土、泥点粒子和浮动产量数字。
+22. 连续有机泥土地表、工具与助手材质、落地阴影和宝物浮光。
+23. 专业色彩变量、字体分工、软深度、浏览器原生表面和完整按钮状态。
+24. 桌面与 390×844 移动端布局专项优化。
 
-**Architecture:** Vite + TypeScript with a pure simulation core, DOM-based HUD and upgrades, and a Canvas-based drilling scene. State changes flow through explicit game actions; rendering reads snapshots, while persistence serializes a versioned save object to `localStorage`.
+## 验证证据
 
-**Tech Stack:** Vite, TypeScript, Canvas 2D, CSS, Vitest, localStorage
-
----
-
-### Task 1: Scaffold and contracts
-
-**Files:**
-- Create: `package.json`
-- Create: `src/game/types.ts`
-- Create: `src/game/content.ts`
-- Create: `src/game/math.ts`
-- Test: `src/game/math.test.ts`
-
-**Verification:** `npm test` passes deterministic cost, damage and layer-progression tests.
-
-### Task 2: Pure simulation store
-
-**Files:**
-- Create: `src/game/state.ts`
-- Create: `src/game/actions.ts`
-- Create: `src/game/simulation.ts`
-- Test: `src/game/simulation.test.ts`
-
-**Verification:** click damage, auto DPS, rewards, purchases and layer transitions pass unit tests without DOM APIs.
-
-### Task 3: Persistence and offline earnings
-
-**Files:**
-- Create: `src/game/save.ts`
-- Test: `src/game/save.test.ts`
-
-**Verification:** versioned saves round-trip; corrupt saves fall back safely; offline time is capped at eight hours.
-
-### Task 4: Playable interface
-
-**Files:**
-- Create: `index.html`
-- Create: `src/main.ts`
-- Create: `src/ui/game-view.ts`
-- Create: `src/ui/hud.ts`
-- Create: `src/ui/upgrades.ts`
-- Create: `src/style.css`
-
-**Verification:** player can click/hold to drill, purchase upgrades, see depth/resources/DPS, and resize to mobile width.
-
-### Task 5: Canvas feedback and discoveries
-
-**Files:**
-- Create: `src/render/scene.ts`
-- Create: `src/render/particles.ts`
-- Create: `src/game/discoveries.ts`
-
-**Verification:** layer palette changes, particles remain bounded, discovery events do not pause progress indefinitely.
-
-### Task 6: Prestige and accessibility
-
-**Files:**
-- Modify: `src/game/actions.ts`
-- Modify: `src/ui/hud.ts`
-- Modify: `src/style.css`
-
-**Verification:** reaching the core enables reset, permanent data survives, reduced-motion and keyboard controls work.
-
-### Task 7: Release verification
-
-**Files:**
-- Create: `README.md`
-
-**Verification:** `npm test`, `npm run build`, local browser smoke test and screenshot review all pass.
+- `npm test`：28 个测试通过。
+- `npm run build`：TypeScript 和 Vite 生产构建通过。
+- 20 组普通节奏模拟：中位 59.5 分钟、平均 61.9 分钟到达地核。
+- 四条优化路线中位数为 42.8～47.3 分钟。
+- 浏览器实玩：雇员合同解锁与领取、异常容器勘探协议、稀有宝物、临时寻宝增益和技能前置解锁均通过。
+- 桌面与 390×844 移动视口检查通过。
+- 浏览器控制台无 error 或 warning。
+- 桌面与移动端确认岩层侵蚀、渐进解锁、收藏被动、事件选择和声音开关。
+- 浏览器确认矿脉目标、自由点击坑洞、校准指针和分级奖励正常工作。

@@ -1,64 +1,75 @@
 import { describe, expect, it } from "vitest";
-import { SAVE_KEY, loadGame, saveGame } from "./save";
-import { createInitialState } from "./state";
+import { ENVELOPE_KEY, SAVE_KEY, exportPortableSave, importPortableSave, loadGame, readLocalEnvelope, saveGame } from "./save";
+import { createInitialState, SAVE_VERSION } from "./state";
 
 function storage(): Storage {
   const map = new Map<string, string>();
-  return {
-    get length() { return map.size; },
-    clear: () => map.clear(),
-    getItem: (key) => map.get(key) ?? null,
-    key: (index) => [...map.keys()][index] ?? null,
-    removeItem: (key) => void map.delete(key),
-    setItem: (key, value) => void map.set(key, value)
-  };
+  return { get length() { return map.size; }, clear: () => map.clear(), getItem: (key) => map.get(key) ?? null, key: (index) => [...map.keys()][index] ?? null, removeItem: (key) => void map.delete(key), setItem: (key, value) => void map.set(key, value) };
 }
 
-describe("saves", () => {
-  it("round trips a versioned state", () => {
-    const store = storage();
-    const game = createInitialState(1_000);
-    game.dirt = 42;
+describe("saves and migration", () => {
+  it("round trips inventory and hired crews", () => {
+    const store = storage(), game = createInitialState(1_000);
+    game.inventory.amber = 3; game.discoveries.push("amber"); game.equipped.push("amber"); game.workers.crawler = 2; game.sealedCaches = 4; game.runStats.itemsSold = 9;
     saveGame(game, store, 2_000);
-    expect(loadGame(store, 2_000).state.dirt).toBe(42);
+    const loaded = loadGame(store, 2_000).state;
+    expect(loaded.inventory.amber).toBe(3);
+    expect(loaded.workers.crawler).toBe(2);
+    expect(loaded.sealedCaches).toBe(4);
+    expect(loaded.runStats.itemsSold).toBe(9);
+    expect(loaded.equipped).toEqual(["amber"]);
+    expect(readLocalEnvelope(store, 2_000)?.revision).toBe(1);
+    saveGame(loaded, store, 3_000);
+    expect(readLocalEnvelope(store, 3_000)?.revision).toBe(2);
   });
 
   it("safely ignores corrupt saves", () => {
-    const store = storage();
-    store.setItem(SAVE_KEY, "nope");
+    const store = storage(); store.setItem(SAVE_KEY, "nope");
     expect(loadGame(store, 2_000).state.dirt).toBe(0);
   });
 
-  it("caps offline time at eight hours", () => {
+  it("migrates the previous save model without losing its main progress", () => {
     const store = storage();
-    const game = createInitialState(0);
-    game.devices.drone = 1;
-    saveGame(game, store, 0);
+    store.setItem(SAVE_KEY, JSON.stringify({ version: 1, dirt: 99, upgrades: { impact: 2, resonance: 1 }, devices: { drone: 3 }, research: { calibration: 1 }, layerIndex: 0, blockIndex: 0, blockHealth: 5 }));
+    const loaded = loadGame(store, 2_000).state;
+    expect(loaded.version).toBe(SAVE_VERSION);
+    expect(loaded.dirt).toBe(99);
+    expect(loaded.tools.striker).toBe(2);
+    expect(loaded.workers.crawler).toBe(3);
+    expect(loaded.research.drive).toBe(1);
+  });
+
+  it("caps offline time at eight hours", () => {
+    const store = storage(), game = createInitialState(0);
+    game.workers.crawler = 1; saveGame(game, store, 0);
     expect(loadGame(store, 99 * 60 * 60 * 1000).offlineSeconds).toBe(8 * 60 * 60);
   });
 
-  it("rejects valid JSON with non-finite game coordinates", () => {
+  it("sanitizes unknown inventory and discovery entries", () => {
     const store = storage();
-    store.setItem(SAVE_KEY, JSON.stringify({ version: 1, layerIndex: "broken", dirt: 99 }));
-    const loaded = loadGame(store, 2_000).state;
-    expect(loaded.layerIndex).toBe(0);
-    expect(loaded.dirt).toBe(0);
-    expect(Number.isFinite(loaded.blockHealth)).toBe(true);
+    store.setItem(SAVE_KEY, JSON.stringify({ version: 2, inventory: { amber: 2, malicious: 999 }, discoveries: ["amber", "<script>"] }));
+    const loaded = loadGame(store, 0).state;
+    expect(loaded.inventory.amber).toBe(2);
+    expect(loaded.discoveries).toEqual(["amber"]);
   });
 
-  it("sanitizes nested levels and ignores unknown discoveries", () => {
+  it("maps legacy Chinese discoveries onto V3 treasure ids", () => {
     const store = storage();
-    store.setItem(SAVE_KEY, JSON.stringify({
-      version: 1,
-      upgrades: { impact: "huge" },
-      devices: { drone: -10 },
-      research: { thermal: 99 },
-      discoveries: ["琥珀根脉", "<img src=x onerror=alert(1)>"]
-    }));
-    const loaded = loadGame(store, 2_000).state;
-    expect(loaded.upgrades.impact).toBe(0);
-    expect(loaded.devices.drone).toBe(0);
-    expect(loaded.research.thermal).toBe(1);
-    expect(loaded.discoveries).toEqual(["琥珀根脉"]);
+    store.setItem(SAVE_KEY, JSON.stringify({ version: 1, discoveries: ["琥珀根脉", "螺旋化石", "磁性涡环"] }));
+    expect(loadGame(store, 0).state.discoveries).toEqual(["amber", "fossil", "magneticInk"]);
+  });
+
+  it("reports an unavailable storage backend without throwing", () => {
+    const broken = storage(); broken.setItem = () => { throw new Error("quota"); };
+    expect(saveGame(createInitialState(), broken)).toBe(false);
+  });
+
+  it("exports and imports a portable cross-browser code", () => {
+    const source = storage(), target = storage(), state = createInitialState(1000); state.dirt = 7654;
+    saveGame(state, source, 2000);
+    const code = exportPortableSave(source, 2000);
+    expect(code?.startsWith("EC1.")).toBe(true);
+    expect(importPortableSave(code!, target, 2000)?.dirt).toBe(7654);
+    expect(target.getItem(ENVELOPE_KEY)).not.toBeNull();
   });
 });

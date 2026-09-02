@@ -1,67 +1,86 @@
 import { createHud, renderHud, type HudRefs } from "./hud";
-import { createUpgradePanel, renderUpgrades, type UpgradeRefs } from "./upgrades";
-import type { DeviceId, GameState, ResearchId, UpgradeId } from "../game/types";
+import { createStore, renderStore, type StoreRefs } from "./upgrades";
+import { formatNumber, getStats } from "../game/math";
+import { GAME_SPEEDS, type GameSpeed } from "../game/speed";
+import { layoutYardTools, toolName } from "../render/tool-yard";
+import type { CacheChoice, ContractId, DrillPoint, EventChoice, GameState, PurchaseId, ResearchId, TreasureId } from "../game/types";
 
 export interface GameViewActions {
-  onDrillStart: () => void;
-  onDrillEnd: () => void;
-  onPurchase: (id: UpgradeId | DeviceId) => void;
-  onResearch: (id: ResearchId) => void;
-  onPrestige: () => void;
-  onReducedMotion: (enabled: boolean) => void;
-  onClearSave: () => void;
+  onDrillStart: (point?: DrillPoint) => void; onDrillEnd: () => void; onPurchase: (id: PurchaseId) => void; onResearch: (id: ResearchId) => void;
+  onSell: () => void; onOpenCache: (choice: CacheChoice) => void; onContract: (id: ContractId) => void; onDescend: () => void; onPrestige: () => void; onReducedMotion: (enabled: boolean) => void; onClearSave: () => void;
+  onSound: (enabled: boolean) => void;
+  initialGameSpeed: GameSpeed;
+  onGameSpeedChange: (speed: GameSpeed) => void;
+  onResolveEvent: (choice: EventChoice) => void;
+  onCalibrate: (score: number) => void;
+  onEquip: (id: TreasureId) => void;
+  onDecodeEvent: (success: boolean) => void;
+  onBeginDecode: () => void;
+  onAim: (point?: DrillPoint) => void;
+  cloudConfigured: boolean;
+  devLoginEnabled: boolean;
+  initialCloudUser: string | null;
+  onMemberLogin: (mobile: string, password: string) => Promise<string>;
+  onDevLogin: (nickname: string) => Promise<string>;
+  onMemberLogout: () => Promise<void>;
+  onExportSave: () => string | null;
+  onImportSave: (code: string) => { ok: boolean; message: string };
+  onCloudSync: () => Promise<string>;
+  onCloudDownload: () => Promise<string>;
+  onCloudUpload: () => Promise<string>;
 }
 
-export interface GameView {
-  canvas: HTMLCanvasElement;
-  render(state: GameState): void;
-  toast(message: string): void;
-}
+export interface GameView { canvas: HTMLCanvasElement; render(state: GameState): void; toast(message: string): void; }
 
 export function createGameView(root: HTMLElement, actions: GameViewActions): GameView {
-  root.innerHTML = "";
-  const shell = document.createElement("main");
-  shell.className = "station-shell";
-  shell.innerHTML = `<header class="masthead"><div><div class="eyebrow">NORTH HORIZON GEOLOGICAL SURVEY · 1974</div><h1>地心勘探站</h1></div><div class="header-controls"><label><input type="checkbox" id="reduced-motion" /> 减少动画</label><button type="button" class="clear-button">清除存档</button></div></header><section class="game-grid"><div class="left-column"></div><section class="drill-bay"><div class="bay-rivets"></div><div class="scene-label">深井 #07 / 纵剖面实时采样</div><canvas class="drill-canvas" aria-label="纵向地球剖面钻探区" tabindex="0"></canvas><button type="button" class="drill-instruction">点击 / 按住钻头持续冲击 <kbd>SPACE</kbd></button></section><div class="right-column"></div></section><footer class="station-footer"><span>所有读数均为模拟勘探数据</span><span class="toast" aria-live="polite"></span><span>V1 · LOCAL ARCHIVE ENABLED</span></footer>`;
+  root.innerHTML = ""; const shell = document.createElement("main"); shell.className = "station-shell";
+  shell.innerHTML = `<header class="masthead"><div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><h1>挖土作业场</h1><p>点工具翻土，工人会接手空闲工具</p></div></div><div class="header-controls"><label class="sound-toggle" title="开关游戏声音"><input type="checkbox" id="sound-enabled" checked /><span>声音</span></label><label class="motion-toggle" title="降低位移和粒子效果"><input type="checkbox" id="reduced-motion" /><span>减少动画</span></label><div class="speed-control" role="group" aria-label="作业速度"><span>速度</span>${GAME_SPEEDS.map((speed) => `<button type="button" data-game-speed="${speed}" aria-pressed="false">×${speed}</button>`).join("")}</div><button type="button" class="save-button">登录/存档</button><button type="button" class="clear-button">重开</button></div></header><section class="save-drawer" hidden><div class="save-heading"><b>存档与会员</b><span class="save-status" aria-live="polite"></span></div><p>游戏始终保存在当前浏览器。登录会员账号后，可以在不同浏览器之间同步同一份进度。</p><section class="cloud-account"><div class="account-head"><b data-account-label>未登录</b><button type="button" data-member-logout hidden>退出登录</button></div><form class="member-login-form"><input type="tel" class="login-mobile" inputmode="numeric" autocomplete="username" maxlength="11" pattern="1[3-9][0-9]{9}" placeholder="会员手机号" required /><input type="password" class="login-password" autocomplete="current-password" minlength="4" maxlength="16" placeholder="密码" required /><button type="submit" data-member-login>会员登录</button></form><div class="dev-login-row" hidden><input type="text" class="dev-nickname" maxlength="30" autocomplete="off" placeholder="本地测试昵称或会员 ID" /><button type="button" data-dev-login>测试登录</button></div><div class="cloud-actions" hidden><button type="button" data-cloud-sync>智能同步</button><button type="button" data-cloud-download>下载云端</button><button type="button" data-cloud-upload>上传本地</button></div><small class="cloud-note"></small></section><details class="migration-tools"><summary>手动迁移码</summary><textarea class="save-code" rows="3" spellcheck="false" placeholder="导出迁移码，或粘贴另一浏览器的迁移码"></textarea><div class="save-actions"><button type="button" data-save-export>导出迁移码</button><button type="button" data-save-import>导入迁移码</button></div></details></section><section class="game-grid"><section class="drill-bay"><canvas class="drill-canvas" aria-label="可点击工具的俯视挖土场；按 Tab 可选择每一把工具" tabindex="0"></canvas><div class="left-column"></div><div class="scene-label"><i></i> 直接点击场上的工具</div><div class="tool-access-list" aria-label="场上工具快捷操作"></div><div class="mobile-quick"><span>泥土 <b data-quick-dirt>0</b></span><span>背包 <b data-quick-cargo>0</b></span><span>破岩 <b data-quick-auto>0力/s</b></span></div><button type="button" class="drill-instruction">按住土地连续翻土 <kbd>SPACE</kbd></button><button type="button" class="descend-button">这层已经挖通 · 前往下一层 <small>留下还能继续寻找物品</small></button></section><div class="right-column"></div></section><dialog class="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message"><form method="dialog"><h2 id="confirm-title"></h2><p id="confirm-message"></p><menu><button type="submit" value="cancel" data-confirm-cancel>取消</button><button type="submit" value="confirm" data-confirm-accept>确认</button></menu></form></dialog><footer class="station-footer"><span>所有画面与角色均为原创</span><span class="toast" aria-live="polite"></span><span>自动保存已开启</span></footer>`;
   root.append(shell);
-  const left = mustFind(shell, ".left-column");
-  const right = mustFind(shell, ".right-column");
-  const { element: hud, refs: hudRefs } = createHud();
-  const upgradeRefs = createUpgradePanel(actions.onPurchase, actions.onResearch, actions.onPrestige);
-  left.append(hud);
-  right.append(upgradeRefs.element);
-  const canvas = mustFind<HTMLCanvasElement>(shell, ".drill-canvas");
-  const instruction = mustFind<HTMLButtonElement>(shell, ".drill-instruction");
-  const start = (event?: Event) => { event?.preventDefault(); actions.onDrillStart(); };
-  canvas.addEventListener("pointerdown", start);
-  instruction.addEventListener("pointerdown", start);
-  for (const target of [canvas, instruction]) {
-    target.addEventListener("pointerup", actions.onDrillEnd);
-    target.addEventListener("pointercancel", actions.onDrillEnd);
-    target.addEventListener("pointerleave", actions.onDrillEnd);
-  }
+  const { element: hud, refs: hudRefs } = createHud(actions.onSell, actions.onOpenCache, actions.onCalibrate, actions.onResolveEvent, actions.onBeginDecode, actions.onDecodeEvent); const storeRefs = createStore(actions.onPurchase, actions.onResearch, actions.onContract, actions.onEquip, actions.onPrestige);
+  mustFind(shell, ".left-column").append(hud); mustFind(shell, ".right-column").append(storeRefs.element);
+  const drillBay = mustFind(shell, ".drill-bay"), stageActions = document.createElement("div"); stageActions.className = "stage-actions"; stageActions.append(hudRefs.cacheConsole, hudRefs.eventLine); drillBay.append(stageActions);
+  const canvas = mustFind<HTMLCanvasElement>(shell, ".drill-canvas"), instruction = mustFind<HTMLButtonElement>(shell, ".drill-instruction"), descend = mustFind<HTMLButtonElement>(shell, ".descend-button"), toolAccess = mustFind<HTMLElement>(shell, ".tool-access-list");
+  const start = (event?: Event) => { event?.preventDefault(); if (event instanceof PointerEvent && event.currentTarget === canvas) { if (event.pointerType === "touch") navigator.vibrate?.(8); const rect = canvas.getBoundingClientRect(); actions.onDrillStart({ x: Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)), y: Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height)) }); } else actions.onDrillStart(); };
+  canvas.addEventListener("pointermove", (event) => { const rect = canvas.getBoundingClientRect(); actions.onAim({ x: Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)), y: Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height)) }); });
+  canvas.addEventListener("pointerleave", () => actions.onAim());
+  canvas.addEventListener("pointerdown", start); instruction.addEventListener("pointerdown", start);
+  for (const target of [canvas, instruction]) { target.addEventListener("pointerup", actions.onDrillEnd); target.addEventListener("pointercancel", actions.onDrillEnd); target.addEventListener("pointerleave", actions.onDrillEnd); }
+  instruction.addEventListener("click", (event) => { if (event.detail === 0) { actions.onDrillStart(); actions.onDrillEnd(); } });
   window.addEventListener("pointerup", actions.onDrillEnd);
-  window.addEventListener("keydown", (event) => {
-    if (event.code === "Space" && !event.repeat && document.activeElement?.tagName !== "BUTTON") start(event);
-  });
+  window.addEventListener("keydown", (event) => { const active = document.activeElement; if (event.code !== "Space" || event.repeat || active === instruction || active instanceof HTMLInputElement || active instanceof HTMLButtonElement) return; start(event); });
   window.addEventListener("keyup", (event) => { if (event.code === "Space") actions.onDrillEnd(); });
-  mustFind<HTMLInputElement>(shell, "#reduced-motion").addEventListener("change", (event) => actions.onReducedMotion((event.target as HTMLInputElement).checked));
-  mustFind<HTMLButtonElement>(shell, ".clear-button").addEventListener("click", actions.onClearSave);
-  const toast = mustFind(shell, ".toast");
-  return { canvas, render: (state) => renderAll(hudRefs, upgradeRefs, state), toast: (message) => {
-    toast.textContent = message;
-    toast.classList.add("visible");
-    window.setTimeout(() => toast.classList.remove("visible"), 4500);
-  } };
+  descend.addEventListener("click", actions.onDescend);
+  const reducedMotion = mustFind<HTMLInputElement>(shell, "#reduced-motion"); reducedMotion.checked = matchMedia("(prefers-reduced-motion: reduce)").matches; shell.classList.toggle("reduced-motion", reducedMotion.checked);
+  reducedMotion.addEventListener("change", (event) => { const enabled = (event.target as HTMLInputElement).checked; shell.classList.toggle("reduced-motion", enabled); actions.onReducedMotion(enabled); });
+  mustFind<HTMLInputElement>(shell, "#sound-enabled").addEventListener("change", (event) => actions.onSound((event.target as HTMLInputElement).checked));
+  let selectedSpeed = actions.initialGameSpeed; const speedButtons = [...shell.querySelectorAll<HTMLButtonElement>("[data-game-speed]")];
+  const selectSpeed = (speed: GameSpeed, notify: boolean) => { selectedSpeed = speed; shell.dataset.gameSpeed = String(speed); for (const button of speedButtons) { const active = Number(button.dataset.gameSpeed) === speed; button.classList.toggle("active", active); button.setAttribute("aria-pressed", String(active)); } if (notify) actions.onGameSpeedChange(speed); };
+  for (const button of speedButtons) button.addEventListener("click", () => selectSpeed(Number(button.dataset.gameSpeed) as GameSpeed, true)); selectSpeed(selectedSpeed, false);
+  const confirmDialog = mustFind<HTMLDialogElement>(shell, ".confirm-dialog"), confirmTitle = mustFind<HTMLElement>(confirmDialog, "#confirm-title"), confirmMessage = mustFind<HTMLElement>(confirmDialog, "#confirm-message"), confirmCancel = mustFind<HTMLButtonElement>(confirmDialog, "[data-confirm-cancel]"), confirmAccept = mustFind<HTMLButtonElement>(confirmDialog, "[data-confirm-accept]");
+  const askConfirmation = (title: string, message: string, acceptLabel: string, danger = false) => new Promise<boolean>((resolve) => {
+    if (confirmDialog.open) { resolve(false); return; }
+    confirmTitle.textContent = title; confirmMessage.textContent = message; confirmAccept.textContent = acceptLabel; confirmAccept.classList.toggle("danger", danger); confirmDialog.returnValue = "";
+    confirmDialog.addEventListener("close", () => resolve(confirmDialog.returnValue === "confirm"), { once: true });
+    confirmDialog.showModal(); confirmCancel.focus();
+  });
+  mustFind<HTMLButtonElement>(shell, ".clear-button").addEventListener("click", () => { void (async () => { if (await askConfirmation("重开勘探？", "当前浏览器里的本地进度会被清除，云端存档不会受到影响。", "确认重开", true)) actions.onClearSave(); })(); });
+  const saveDrawer = mustFind<HTMLElement>(shell, ".save-drawer"), saveToggle = mustFind<HTMLButtonElement>(shell, ".save-button"), saveStatus = mustFind<HTMLElement>(shell, ".save-status"), saveCode = mustFind<HTMLTextAreaElement>(shell, ".save-code"), cloudNote = mustFind<HTMLElement>(shell, ".cloud-note"), accountLabel = mustFind<HTMLElement>(shell, "[data-account-label]"), loginForm = mustFind<HTMLFormElement>(shell, ".member-login-form"), mobileInput = mustFind<HTMLInputElement>(shell, ".login-mobile"), passwordInput = mustFind<HTMLInputElement>(shell, ".login-password"), memberLogin = mustFind<HTMLButtonElement>(shell, "[data-member-login]"), memberLogout = mustFind<HTMLButtonElement>(shell, "[data-member-logout]"), devLoginRow = mustFind<HTMLElement>(shell, ".dev-login-row"), devNickname = mustFind<HTMLInputElement>(shell, ".dev-nickname"), devLogin = mustFind<HTMLButtonElement>(shell, "[data-dev-login]"), cloudActions = mustFind<HTMLElement>(shell, ".cloud-actions"), cloudSync = mustFind<HTMLButtonElement>(shell, "[data-cloud-sync]"), cloudDownload = mustFind<HTMLButtonElement>(shell, "[data-cloud-download]"), cloudUpload = mustFind<HTMLButtonElement>(shell, "[data-cloud-upload]");
+  const accountButtons = [memberLogin, memberLogout, devLogin, cloudSync, cloudDownload, cloudUpload]; let cloudUser = actions.initialCloudUser;
+  const renderAccount = () => { const loggedIn = Boolean(cloudUser); accountLabel.textContent = loggedIn ? `已登录 · ${cloudUser}` : "未登录 · 仅保存到当前浏览器"; accountLabel.title = accountLabel.textContent; loginForm.hidden = loggedIn; memberLogout.hidden = !loggedIn; memberLogout.disabled = !loggedIn; devLoginRow.hidden = loggedIn || !actions.devLoginEnabled; cloudActions.hidden = !loggedIn; saveToggle.classList.toggle("cloud-authenticated", loggedIn); memberLogin.disabled = !actions.cloudConfigured; devLogin.disabled = !actions.cloudConfigured; for (const button of [cloudSync, cloudDownload, cloudUpload]) button.disabled = !actions.cloudConfigured || !loggedIn; };
+  const runAccountAction = async (button: HTMLButtonElement, task: () => Promise<string>) => { for (const item of accountButtons) item.disabled = true; button.setAttribute("aria-busy", "true"); saveStatus.textContent = "处理中…"; try { saveStatus.textContent = await task(); } catch (error) { saveStatus.textContent = error instanceof Error ? error.message : "操作失败，请稍后重试"; } finally { button.removeAttribute("aria-busy"); renderAccount(); } };
+  saveStatus.textContent = "本地自动保存已启用"; cloudNote.textContent = actions.cloudConfigured ? "会员身份由芋道登录令牌确认；用户名只用于显示。" : "尚未配置芋道 App API，当前只能使用本地存档和迁移码。"; renderAccount();
+  saveToggle.addEventListener("click", () => { saveDrawer.hidden = !saveDrawer.hidden; if (!saveDrawer.hidden) { if (!cloudUser && actions.cloudConfigured) mobileInput.focus(); else saveCode.focus(); } });
+  loginForm.addEventListener("submit", (event) => { event.preventDefault(); if (!loginForm.reportValidity()) return; void runAccountAction(memberLogin, async () => { cloudUser = await actions.onMemberLogin(mobileInput.value, passwordInput.value); passwordInput.value = ""; return `登录成功 · ${cloudUser}`; }); });
+  devLogin.addEventListener("click", () => { if (!devNickname.value.trim()) { saveStatus.textContent = "请输入本地测试昵称"; devNickname.focus(); return; } void runAccountAction(devLogin, async () => { cloudUser = await actions.onDevLogin(devNickname.value.trim()); return `测试登录成功 · ${cloudUser}`; }); });
+  memberLogout.addEventListener("click", () => { void runAccountAction(memberLogout, async () => { await actions.onMemberLogout(); cloudUser = null; return "已退出会员账号，本地存档仍然保留"; }); });
+  cloudSync.addEventListener("click", () => { void runAccountAction(cloudSync, actions.onCloudSync); });
+  cloudDownload.addEventListener("click", () => { void (async () => { if (await askConfirmation("下载云端进度？", "云端进度会覆盖当前浏览器里的本地存档。", "下载并覆盖")) await runAccountAction(cloudDownload, actions.onCloudDownload); })(); });
+  cloudUpload.addEventListener("click", () => { void (async () => { if (await askConfirmation("上传本地进度？", "当前本地进度会覆盖这个会员账号的云端存档。", "上传并覆盖")) await runAccountAction(cloudUpload, actions.onCloudUpload); })(); });
+  mustFind<HTMLButtonElement>(shell, "[data-save-export]").addEventListener("click", () => { const code = actions.onExportSave(); saveCode.value = code ?? ""; saveStatus.textContent = code ? "迁移码已生成，请妥善保存" : "暂时无法导出存档"; saveCode.select(); });
+  mustFind<HTMLButtonElement>(shell, "[data-save-import]").addEventListener("click", () => { void (async () => { if (!saveCode.value.trim() || !await askConfirmation("导入迁移码？", "迁移码里的进度会覆盖当前浏览器存档。", "导入并覆盖")) return; const result = actions.onImportSave(saveCode.value); saveStatus.textContent = result.message; })(); });
+  const toast = mustFind(shell, ".toast"), quickDirt = mustFind(shell, "[data-quick-dirt]"), quickCargo = mustFind(shell, "[data-quick-cargo]"), quickAuto = mustFind(shell, "[data-quick-auto]");
+  const renderToolAccess = (state: GameState) => { const tools = layoutYardTools(state.tools), signature = tools.map((tool) => tool.id).join("|"); if (toolAccess.dataset.signature === signature) return; toolAccess.dataset.signature = signature; toolAccess.replaceChildren(); for (const tool of tools) { const button = document.createElement("button"); button.type = "button"; button.textContent = `${toolName(tool.kind)} ${tool.index + 1}`; button.addEventListener("click", () => { actions.onDrillStart({ x: tool.x, y: tool.y }); actions.onDrillEnd(); }); toolAccess.append(button); } };
+  return { canvas, render: (state) => { renderHud(hudRefs as HudRefs, state, selectedSpeed); renderStore(storeRefs as StoreRefs, state); renderToolAccess(state); const stats = getStats(state); descend.hidden = !state.awaitingDescent; quickDirt.textContent = formatNumber(state.dirt); quickCargo.textContent = String(stats.inventoryCount); quickAuto.textContent = `${(stats.autoDamage * selectedSpeed).toFixed(1)}力/s`; }, toast: (message) => { toast.textContent = message; toast.classList.add("visible"); window.setTimeout(() => toast.classList.remove("visible"), 3500); } };
 }
 
-function renderAll(hudRefs: HudRefs, upgradeRefs: UpgradeRefs, state: GameState): void {
-  renderHud(hudRefs, state);
-  renderUpgrades(upgradeRefs, state);
-}
-
-function mustFind<T extends HTMLElement = HTMLElement>(element: ParentNode, selector: string): T {
-  const found = element.querySelector<T>(selector);
-  if (!found) throw new Error(`View element missing: ${selector}`);
-  return found;
-}
+function mustFind<T extends HTMLElement = HTMLElement>(element: ParentNode, selector: string): T { const found = element.querySelector<T>(selector); if (!found) throw new Error(`View element missing: ${selector}`); return found; }

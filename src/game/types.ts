@@ -1,35 +1,49 @@
-export type UpgradeId = "impact" | "resonance" | "rig" | "conveyor";
-export type DeviceId = "drone" | "belt" | "cooling";
-export type ResearchId = "seismic" | "thermal" | "calibration";
+export type ToolId = "striker" | "resonator" | "scanner" | "breaker" | "capacitor" | "extractor";
+export type WorkerId = "crawler" | "hauler" | "surveyor" | "engineer" | "archivist";
+export type SkillId = "force" | "combo" | "critical" | "overdrive" | "crew" | "logistics" | "coordination" | "maintenance" | "fortune" | "appraisal" | "archaeology" | "market";
+export type ResearchId = "drive" | "automation" | "geology";
+export type PurchaseId = ToolId | WorkerId | SkillId;
+export type ContractId = "firstSale" | "crewReady" | "collector" | "deepDiver" | "cacheRunner";
+export type CacheChoice = "power" | "wealth" | "survey";
+export type EventChoice = "secure" | "push";
+export type RunModifier = "standard" | "abundant" | "fractured" | "volatile";
+export interface DrillPoint { x: number; y: number; }
+export type TreasureRarity = "普通" | "精良" | "稀有" | "奇珍";
+export type CollectionEffect = "click" | "auto" | "dirt" | "find" | "sale" | "crit" | "cache" | "event";
+export type TreasureId =
+  | "amber" | "rootIdol" | "copperButton" | "surveyToken"
+  | "fossil" | "pyriteRose" | "shellPlate" | "chalkMap"
+  | "quartz" | "olivineEgg" | "basaltLens" | "thermalCoil"
+  | "spinel" | "pressurePearl" | "garnetGear" | "phaseSlate"
+  | "mantleGlass" | "magmaThread" | "deepCoral" | "seismicBone"
+  | "ironPearl" | "magneticInk" | "nickelCrown" | "voidCompass"
+  | "coreSeed" | "sunMetal" | "gravityEye" | "earthHeart";
 
-export interface Layer {
-  name: string;
-  shortName: string;
-  startKm: number;
-  endKm: number;
-  blocks: number;
-  baseHp: number;
-  dirt: number;
-  crystals: number;
-  color: string;
-  accent: string;
-  material: string;
-}
+export interface Layer { name: string; shortName: string; startKm: number; endKm: number; blocks: number; baseHp: number; dirt: number; color: string; accent: string; material: string; }
+export interface RunStats { blocksBroken: number; itemsSold: number; purchases: number; cachesOpened: number; layersCleared: number; }
+export interface Boosts { damage: number; yield: number; find: number; }
 
 export interface GameState {
   version: number;
   dirt: number;
-  crystals: number;
-  samples: number;
   coreData: number;
   layerIndex: number;
   blockIndex: number;
   blockHealth: number;
+  awaitingDescent: boolean;
   combo: number;
-  upgrades: Record<UpgradeId, number>;
-  devices: Record<DeviceId, number>;
+  tools: Record<ToolId, number>;
+  workers: Record<WorkerId, number>;
+  skills: Record<SkillId, number>;
   research: Record<ResearchId, number>;
-  discoveries: string[];
+  inventory: Record<TreasureId, number>;
+  discoveries: TreasureId[];
+  equipped: TreasureId[];
+  sealedCaches: number;
+  boosts: Boosts;
+  runStats: RunStats;
+  claimedContracts: ContractId[];
+  runModifier: RunModifier;
   activeEvent: string | null;
   eventSeconds: number;
   coresReached: number;
@@ -38,27 +52,30 @@ export interface GameState {
 
 export interface GameStats {
   depthKm: number;
-  maxDepthKm: number;
   blockMaxHealth: number;
   clickDamage: number;
   autoDamage: number;
-  collectionMultiplier: number;
+  dirtMultiplier: number;
+  findChance: number;
+  cacheChance: number;
+  critChance: number;
+  saleMultiplier: number;
+  inventoryCount: number;
+  inventoryValue: number;
   atCore: boolean;
 }
 
 export interface PurchaseDefinition {
-  id: UpgradeId | DeviceId;
+  id: PurchaseId;
   name: string;
   tag: string;
   description: string;
-  currency: "dirt" | "crystals";
   baseCost: number;
   scale: number;
+  maxLevel?: number;
+  requires?: { id: SkillId; level: number };
 }
 
-export interface ResearchDefinition {
-  id: ResearchId;
-  name: string;
-  description: string;
-  cost: number;
-}
+export interface ResearchDefinition { id: ResearchId; name: string; description: string; baseCost: number; scale: number; }
+export interface TreasureDefinition { id: TreasureId; name: string; value: number; minLayer: number; rarity: TreasureRarity; color: string; effect: CollectionEffect; effectValue: number; effectText: string; }
+export interface ContractDefinition { id: ContractId; name: string; description: string; reward: string; }
