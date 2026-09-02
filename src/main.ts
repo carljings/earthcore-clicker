@@ -85,9 +85,9 @@ function startGame(root: HTMLElement, control: TabControl): void {
   });
   const scene = new DrillScene(view.canvas, state); scene.setReducedMotion(reducedMotion);
 
-  function hitRock(): void { const blocks = state.runStats.blocksBroken, items = state.discoveries.length, dirt = state.dirt, impact = scene.hit(lastTarget); manualDrill(state, Math.random, impact.multiplier * (impact.precision ? 1.45 : 1)); view.animateDirtGain(impact.point, Math.max(0, Math.round(state.dirt - dirt))); audio.hit(state.layerIndex, impact.precision); if (state.runStats.blocksBroken > blocks) audio.block(); if (state.discoveries.length > items) audio.treasure(); }
-  function drillOnce(point?: DrillPoint): void { lastTarget = point; hitRock(); lastTarget = undefined; refresh(); }
-  function drill(point?: DrillPoint): void { lastTarget = point; hitRock(); if (holdTimer === null) holdTimer = window.setInterval(hitRock, HOLD_INTERVAL_MS); refresh(); }
+  function hitRock(): void { if (!lastTarget) return; const blocks = state.runStats.blocksBroken, items = state.discoveries.length, dirt = state.dirt, impact = scene.hit(lastTarget); manualDrill(state, Math.random, impact.multiplier * (impact.precision ? 1.45 : 1)); view.animateDirtGain(impact.point, Math.max(0, Math.round(state.dirt - dirt))); audio.hit(state.layerIndex, impact.precision); if (state.runStats.blocksBroken > blocks) audio.block(); if (state.discoveries.length > items) audio.treasure(); }
+  function drillOnce(point?: DrillPoint): void { const target = scene.resolveDigTarget(point); if (!target) return; lastTarget = target; hitRock(); lastTarget = undefined; refresh(); }
+  function drill(point?: DrillPoint): void { const target = scene.resolveDigTarget(point); if (!target) return; lastTarget = target; hitRock(); if (holdTimer === null) holdTimer = window.setInterval(hitRock, HOLD_INTERVAL_MS); refresh(); }
   function stopDrilling(): void { if (holdTimer !== null) { clearInterval(holdTimer); holdTimer = null; } lastTarget = undefined; }
   function refresh(): void { settleProgress(); scene.setState(state); view.render(state); saveGame(state); }
   function settleProgress(): boolean {

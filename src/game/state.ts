@@ -2,7 +2,7 @@ import { BADGES, CONTRACTS, EVENTS, LAYERS, RELIC_FRAGMENTS, TREASURES } from ".
 import { blockHealth } from "./math";
 import type { BadgeId, ContractId, GameState, RelicFragmentId, ResearchId, RunModifier, SkillId, ToolId, TreasureId, WorkerId } from "./types";
 
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 const MAX_LEVEL = 10_000;
 const zeroRecord = <T extends string>(keys: readonly T[]): Record<T, number> => Object.fromEntries(keys.map((key) => [key, 0])) as Record<T, number>;
 const numberLevel = (value: unknown, max = MAX_LEVEL) => typeof value === "number" && Number.isFinite(value) ? Math.max(0, Math.min(max, Math.floor(value))) : 0;
@@ -14,7 +14,7 @@ export function createInitialState(now = Date.now()): GameState {
   return {
     version: SAVE_VERSION, dirt: 0, coreData: 0, layerIndex: 0, blockIndex: 0, blockHealth: blockHealth(LAYERS[0], 0), awaitingDescent: false, combo: 0,
     tools: zeroRecord<ToolId>(["striker", "resonator", "scanner", "breaker", "capacitor", "extractor"]),
-    workers: zeroRecord<WorkerId>(["crawler", "hauler", "surveyor", "engineer", "archivist"]),
+    workers: zeroRecord<WorkerId>(["crawler", "badger", "hauler", "surveyor", "engineer", "archivist"]),
     skills: zeroRecord<SkillId>(["force", "combo", "critical", "overdrive", "crew", "logistics", "coordination", "maintenance", "fortune", "appraisal", "archaeology", "market"]),
     research: zeroRecord<ResearchId>(["drive", "automation", "geology"]),
     inventory: zeroRecord<TreasureId>(TREASURES.map((entry) => entry.id)), discoveries: [], equipped: [], sealedCaches: 0,
@@ -33,7 +33,7 @@ export function normalizeState(candidate: Partial<GameState> & UnknownRecord, no
     layerIndex: numberLevel(candidate.layerIndex, LAYERS.length), blockIndex: numberLevel(candidate.blockIndex), blockHealth: typeof candidate.blockHealth === "number" ? candidate.blockHealth : initial.blockHealth,
     awaitingDescent: candidate.awaitingDescent === true, combo: typeof candidate.combo === "number" ? candidate.combo : 0,
     tools: { striker: numberLevel(incomingTools.striker ?? oldUpgrades.impact), resonator: numberLevel(incomingTools.resonator ?? oldUpgrades.resonance), scanner: numberLevel(incomingTools.scanner ?? oldUpgrades.conveyor), breaker: numberLevel(incomingTools.breaker), capacitor: numberLevel(incomingTools.capacitor), extractor: numberLevel(incomingTools.extractor) },
-    workers: { crawler: numberLevel(incomingWorkers.crawler ?? oldDevices.drone), hauler: numberLevel(incomingWorkers.hauler ?? oldDevices.belt), surveyor: numberLevel(incomingWorkers.surveyor ?? oldDevices.cooling), engineer: numberLevel(incomingWorkers.engineer), archivist: numberLevel(incomingWorkers.archivist) },
+    workers: { crawler: numberLevel(incomingWorkers.crawler ?? oldDevices.drone), badger: numberLevel(incomingWorkers.badger), hauler: numberLevel(incomingWorkers.hauler ?? oldDevices.belt), surveyor: numberLevel(incomingWorkers.surveyor ?? oldDevices.cooling), engineer: numberLevel(incomingWorkers.engineer), archivist: numberLevel(incomingWorkers.archivist) },
     skills: { force: numberLevel(incomingSkills.force), combo: numberLevel(incomingSkills.combo), critical: numberLevel(incomingSkills.critical), overdrive: numberLevel(incomingSkills.overdrive), crew: numberLevel(incomingSkills.crew), logistics: numberLevel(incomingSkills.logistics), coordination: numberLevel(incomingSkills.coordination), maintenance: numberLevel(incomingSkills.maintenance), fortune: numberLevel(incomingSkills.fortune), appraisal: numberLevel(incomingSkills.appraisal), archaeology: numberLevel(incomingSkills.archaeology), market: numberLevel(incomingSkills.market) },
     research: { drive: numberLevel(oldResearch.drive ?? oldResearch.calibration, 100), automation: numberLevel(oldResearch.automation ?? oldResearch.thermal, 100), geology: numberLevel(oldResearch.geology ?? oldResearch.seismic, 100) },
     inventory: zeroRecord<TreasureId>(TREASURES.map((entry) => entry.id)),

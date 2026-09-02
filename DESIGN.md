@@ -108,7 +108,7 @@ components:
 
 **Creative North Star: "The Community Workbench"**
 
-This interface reads like a well-used garden workbench enlarged into a playable soil yard. Warm loam, moss cloth, enamel labels, and painted wood do the branding work; the game never slips into a polished dashboard or a sci-fi control room. The canvas is the stage, not decoration. Owned tools sit in the dirt, the player and the crew use the same physical set, and every purchase changes what the field looks like before it changes a number.
+This interface reads like a well-used garden workbench enlarged into a playable tiled dig yard. Warm loam, moss cloth, enamel labels, and painted wood do the branding work; the game never slips into a polished dashboard or a sci-fi control room. The canvas is the stage, not decoration. Owned tools sit on square ground tiles, the player and the crew use the same physical set, and every purchase changes what the field looks like before it changes a number.
 
 The composition stays direct and legible. The field owns most of the screen, the tool shed stays narrow, and the left-side HUD floats as a compact overlay instead of becoming a second layout. On mobile, the layout stacks but keeps the same character: the field still arrives first, the dock still feels like a shop, and the controls stay touchable. The typography pairing keeps the tone grounded and handmade rather than generic or corporate.
 
@@ -229,11 +229,11 @@ The store tabs are a four-up navigation bar that reads like a tool shelf index. 
 
 ### Canvas Stage
 
-The playfield is the signature component. It fills most of the viewport, draws the soil by layer, and keeps tools, workers, treasure bursts, and dirt feedback in the same physical space. This is where the game becomes legible: owned tools are literal objects on the ground, and the crew works around the same objects the player can click or sweep across with the mouse. Entering a tool triggers one cooldown-protected dig, launches a high-amplitude flip, and sends square dirt fragments plus the earned value along an arc into the upper-left dirt counter. Reduced-motion mode collapses the travel into a counter color response.
+The playfield is the signature component. It fills most of the viewport and uses a square-tile progression: surface grass turns into dirt one cell at a time, middle layers stay earthy, and late layers reveal brick cells. Tools, helpers, treasure bursts, and dirt feedback remain in the same physical space. Owned tools are literal objects on the ground, and only clicking, holding, or sweeping across those tools can dig; empty tiles never generate dirt. Entering a tool triggers one cooldown-protected dig, launches a high-amplitude flip, and sends square dirt fragments plus the earned value along an arc into the upper-left dirt counter. Reduced-motion mode collapses the travel into a counter color response.
 
 ### Crew Performances
 
-Each worker type must be readable without opening a stat sheet. Crawlers travel to shared tools and strike them; haulers push loaded carts along the field edge; surveyors sweep a detector beside planted flags; foremen carry clipboards and point across the site; archivists stack sample crates near the exit. Their ledger repeats those roles in plain language and reports the exact derived contribution. Reduced motion holds the same poses while removing travel bob and scanning pulses.
+Each helper type must be readable without opening a stat sheet. Crawlers travel to shared tools and strike them; the original rock badger runs to free tools, wears a work hat, and visibly paws a small implement; haulers push loaded carts along the field edge; surveyors sweep a detector beside planted flags; foremen carry clipboards and point across the site; archivists stack sample crates near the exit. Their ledger repeats those roles in plain language and reports the exact derived contribution. Reduced motion holds the same poses while removing travel bob and scanning pulses.
 
 ### Connected Skill Tree and Field Commands
 

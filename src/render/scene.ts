@@ -1,8 +1,8 @@
 import { LAYERS, TREASURES } from "../game/content";
-import { getStats } from "../game/math";
+import { blockHealth, getStats } from "../game/math";
 import type { DrillPoint, GameState, ToolId } from "../game/types";
 import { ParticleField } from "./particles";
-import { hitTestYardTool, layoutYardTools, shouldTriggerHoverDig, toolName, type YardTool } from "./tool-yard";
+import { hitTestYardTool, layoutYardTools, resolveDigTarget as resolveYardDigTarget, shouldTriggerHoverDig, toolName, type YardTool } from "./tool-yard";
 
 /**
  * DIRECTION CONTRACT — seed 15571856
@@ -54,6 +54,10 @@ export class DrillScene {
   setState(state: GameState): void { this.state = state; }
   setReducedMotion(enabled: boolean): void { this.reducedMotion = enabled; }
 
+  resolveDigTarget(point?: DrillPoint): DrillPoint | undefined {
+    return resolveYardDigTarget(layoutYardTools(this.state.tools), point, this.canvasAspect());
+  }
+
   setAim(point?: DrillPoint, now = performance.now()): DrillPoint | undefined {
     this.aimPoint = point;
     if (!point) { this.hoveredToolId = undefined; return; }
@@ -64,7 +68,7 @@ export class DrillScene {
     this.hoverTriggeredAt.set(tool!.id, now); return { x: tool!.x, y: tool!.y };
   }
 
-  hit(point: DrillPoint = { x: .5, y: .5 }): { precision: boolean; multiplier: number; point: DrillPoint; tool?: ToolId } {
+  hit(point: DrillPoint): { precision: boolean; multiplier: number; point: DrillPoint; tool?: ToolId } {
     const layer = LAYERS[Math.min(this.state.layerIndex, LAYERS.length - 1)], key = `${this.state.layerIndex}:${this.state.blockIndex}`;
     if (key !== this.faceKey) { this.faceKey = key; this.impactMarks = []; }
     const tools = layoutYardTools(this.state.tools), tool = hitTestYardTool(tools, point, this.canvasAspect());
@@ -87,22 +91,22 @@ export class DrillScene {
     this.time += delta;
     this.updateTransient(delta);
     ctx.clearRect(0, 0, w, h);
-    drawGround(ctx, field, palette, this.state.layerIndex, this.state.blockIndex, this.time, this.reducedMotion);
+    drawGround(ctx, field, palette, this.state, this.time, this.reducedMotion);
     drawEventAtmosphere(ctx, field, this.state.activeEvent, this.time, this.reducedMotion);
     drawImpactMarks(ctx, field, this.impactMarks);
     drawVeins(ctx, field, this.state, this.time, this.reducedMotion);
 
     const tools = layoutYardTools(this.state.tools);
     this.registerNewTools(tools);
-    const workerPoses = getWorkerPoses(this.state, tools, this.time, this.reducedMotion), workerStrikes = new Map<string, number>();
-    for (const pose of workerPoses) if (pose.striking > 0) workerStrikes.set(pose.target.id, Math.max(workerStrikes.get(pose.target.id) ?? 0, pose.striking));
+    const workerPoses = getWorkerPoses(this.state, tools, this.time, this.reducedMotion), badgerPoses = getBadgerPoses(this.state, tools, this.time, this.reducedMotion), workerStrikes = new Map<string, number>();
+    for (const pose of [...workerPoses, ...badgerPoses]) if (pose.striking > 0) workerStrikes.set(pose.target.id, Math.max(workerStrikes.get(pose.target.id) ?? 0, pose.striking));
     for (const tool of [...tools].sort((a, b) => a.y - b.y)) drawTool(ctx, field, tool, {
       hovered: tool.id === this.hoveredToolId,
       flip: Math.max(this.toolFlips.get(tool.id) ?? 0, workerStrikes.get(tool.id) ?? 0),
       drop: this.toolDrops.get(tool.id) ?? 0,
       reduced: this.reducedMotion
     });
-    drawCrew(ctx, field, this.state, workerPoses, this.time, this.reducedMotion);
+    drawCrew(ctx, field, this.state, workerPoses, badgerPoses, this.time, this.reducedMotion);
     drawCache(ctx, field, this.state.sealedCaches, this.time, this.reducedMotion);
     drawTreasureDrops(ctx, field, this.state, this.time);
     drawFloatingText(ctx, field, this.floatingText);
@@ -130,46 +134,58 @@ export class DrillScene {
   }
 }
 
-function drawGround(ctx: CanvasRenderingContext2D, field: Rect, palette: typeof LAYER_PALETTES[number], layerIndex: number, blockIndex: number, time: number, reduced: boolean): void {
-  const grass = ctx.createLinearGradient(0, 0, 0, field.h);
-  grass.addColorStop(0, lighten(palette.grass, 24)); grass.addColorStop(.62, lighten(palette.grass, 8)); grass.addColorStop(1, palette.grass);
-  ctx.fillStyle = grass; ctx.fillRect(0, 0, field.w, field.h);
-  ctx.fillStyle = palette.soil;
-  organicPatch(ctx, field.w * .035, field.h * .065, field.w * .91, field.h * .86, layerIndex * 11 + blockIndex);
-  ctx.strokeStyle = palette.dark; ctx.globalAlpha = .48; ctx.lineWidth = 4; ctx.stroke();
-  ctx.strokeStyle = palette.light; ctx.globalAlpha = .34; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = palette.light; ctx.globalAlpha = .11;
-  organicPatch(ctx, field.w * .1, field.h * .12, field.w * .34, field.h * .24, layerIndex * 17 + 3);
-  ctx.fillStyle = palette.dark; ctx.globalAlpha = .1;
-  organicPatch(ctx, field.w * .56, field.h * .53, field.w * .3, field.h * .24, layerIndex * 23 + 7);
-  ctx.globalAlpha = 1;
-  const sway = reduced ? 0 : Math.sin(time * 1.3) * 1.2;
-  for (let index = 0; index < 104; index += 1) {
-    const x = ((index * 83 + layerIndex * 37) % 997) / 997 * field.w, y = ((index * 47 + blockIndex * 71) % 991) / 991 * field.h, nx = x / field.w, ny = y / field.h;
-    const inSoil = Math.pow((nx - .49) / .455, 2) + Math.pow((ny - .5) / .415, 2) < 1;
-    if (inSoil) {
-      ctx.fillStyle = index % 5 === 0 ? palette.light : palette.dark; ctx.globalAlpha = index % 5 === 0 ? .3 : .22;
-      ctx.beginPath(); ctx.arc(x, y, 1.2 + index % 3, 0, Math.PI * 2); ctx.fill();
-      if (index % 9 === 0) { ctx.strokeStyle = palette.dark; ctx.globalAlpha = .3; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(x - 4, y); ctx.quadraticCurveTo(x, y + 5, x + 5, y - 1); ctx.stroke(); }
-    } else {
-      ctx.strokeStyle = "rgba(48,78,42,.42)"; ctx.globalAlpha = .75; ctx.lineWidth = 1.35; ctx.beginPath(); ctx.moveTo(x - 4, y + 4); ctx.quadraticCurveTo(x - 1 + sway, y - 5, x, y + 2); ctx.moveTo(x, y + 2); ctx.quadraticCurveTo(x + 2 + sway, y - 4, x + 5, y + 3); ctx.stroke();
-    }
-  }
-  ctx.globalAlpha = 1;
-  ctx.strokeStyle = "rgba(47,38,25,.38)"; ctx.lineWidth = 8; ctx.strokeRect(4, 4, field.w - 8, field.h - 8);
-  ctx.strokeStyle = "rgba(255,239,191,.18)"; ctx.lineWidth = 2; ctx.strokeRect(9, 9, field.w - 18, field.h - 18);
+type GroundMaterial = "grass" | "dirt" | "brick";
+
+export function groundTileMaterial(layerIndex: number, layerProgress: number, tileIndex: number, tileCount: number): GroundMaterial {
+  const threshold = (tileIndex + 1) / Math.max(1, tileCount);
+  if (layerIndex === 0) return layerProgress >= threshold ? "dirt" : "grass";
+  if (layerIndex < 4) return "dirt";
+  const brickProgress = Math.min(1, (layerIndex - 4 + layerProgress) / 2);
+  return brickProgress >= threshold ? "brick" : "dirt";
 }
 
-function organicPatch(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, seed: number): void {
-  const points: DrillPoint[] = [];
-  for (let index = 0; index < 18; index += 1) {
-    const angle = index / 18 * Math.PI * 2, wobble = .88 + Math.sin(angle * 3 + seed) * .08 + Math.cos(angle * 5 + seed * .4) * .05;
-    const px = x + width / 2 + Math.cos(angle) * width / 2 * wobble, py = y + height / 2 + Math.sin(angle) * height / 2 * wobble;
-    points.push({ x: px, y: py });
+function drawGround(ctx: CanvasRenderingContext2D, field: Rect, palette: typeof LAYER_PALETTES[number], state: GameState, time: number, reduced: boolean): void {
+  const layer = LAYERS[Math.min(state.layerIndex, LAYERS.length - 1)], maxHealth = blockHealth(layer, state.blockIndex), blockProgress = 1 - Math.min(1, state.blockHealth / Math.max(1, maxHealth));
+  const layerProgress = state.awaitingDescent ? 1 : Math.min(1, (state.blockIndex + blockProgress) / layer.blocks);
+  const cell = Math.max(44, Math.min(66, Math.round(field.w / 12))), columns = Math.ceil(field.w / cell), rows = Math.ceil(field.h / cell), tileCount = columns * rows;
+  ctx.fillStyle = state.layerIndex === 0 ? "#405438" : state.layerIndex >= 4 ? "#332924" : palette.dark; ctx.fillRect(0, 0, field.w, field.h);
+  for (let row = 0; row < rows; row += 1) {
+    for (let column = 0; column < columns; column += 1) {
+      const index = row * columns + column, x = column * cell, y = row * cell, material = groundTileMaterial(state.layerIndex, layerProgress, index, tileCount);
+      drawGroundTile(ctx, x, y, cell, material, palette, index, time, reduced);
+    }
   }
-  const first = points[0], last = points.at(-1)!; ctx.beginPath(); ctx.moveTo((last.x + first.x) / 2, (last.y + first.y) / 2);
-  for (let index = 0; index < points.length; index += 1) { const point = points[index], next = points[(index + 1) % points.length]; ctx.quadraticCurveTo(point.x, point.y, (point.x + next.x) / 2, (point.y + next.y) / 2); }
-  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = "rgba(38,30,23,.72)"; ctx.lineWidth = 8; ctx.strokeRect(4, 4, field.w - 8, field.h - 8);
+  ctx.strokeStyle = "rgba(255,239,191,.22)"; ctx.lineWidth = 2; ctx.strokeRect(9, 9, field.w - 18, field.h - 18);
+}
+
+function drawGroundTile(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, material: GroundMaterial, palette: typeof LAYER_PALETTES[number], seed: number, time: number, reduced: boolean): void {
+  const gap = 2, px = x + gap, py = y + gap, side = size - gap * 2, shade = seed % 3 * 5;
+  ctx.save(); ctx.beginPath(); ctx.rect(px, py, side, side); ctx.clip();
+  if (material === "grass") {
+    ctx.fillStyle = lighten(palette.grass, 15 - shade); ctx.fillRect(px, py, side, side);
+    ctx.fillStyle = "rgba(244,230,149,.12)"; ctx.fillRect(px, py, side, 5);
+    ctx.fillStyle = "rgba(37,65,35,.22)"; ctx.fillRect(px, py + side - 6, side, 6);
+    const sway = reduced ? 0 : Math.sin(time * 1.8 + seed) * 1.4;
+    ctx.strokeStyle = "rgba(38,77,39,.7)"; ctx.lineWidth = 1.6;
+    for (let tuft = 0; tuft < 3; tuft += 1) { const tx = px + 12 + fract(seed * .37 + tuft * .31) * Math.max(8, side - 24), ty = py + 15 + fract(seed * .19 + tuft * .47) * Math.max(8, side - 25); ctx.beginPath(); ctx.moveTo(tx - 4, ty + 5); ctx.quadraticCurveTo(tx - 2 + sway, ty - 3, tx, ty + 3); ctx.quadraticCurveTo(tx + 2 + sway, ty - 4, tx + 5, ty + 4); ctx.stroke(); }
+    if (seed % 11 === 0) { ctx.fillStyle = "#f3d677"; ctx.beginPath(); ctx.arc(px + side * .68, py + side * .35, 2.4, 0, Math.PI * 2); ctx.fill(); }
+  } else if (material === "dirt") {
+    ctx.fillStyle = shade ? palette.soil : lighten(palette.soil, 7); ctx.fillRect(px, py, side, side);
+    ctx.fillStyle = "rgba(255,227,170,.11)"; ctx.fillRect(px, py, side, 5);
+    ctx.fillStyle = "rgba(55,37,25,.18)"; ctx.fillRect(px, py + side - 6, side, 6);
+    ctx.fillStyle = seed % 4 === 0 ? palette.light : palette.dark; ctx.globalAlpha = .34;
+    for (let pebble = 0; pebble < 3; pebble += 1) { const tx = px + 9 + fract(seed * .51 + pebble * .28) * Math.max(8, side - 18), ty = py + 11 + fract(seed * .23 + pebble * .41) * Math.max(8, side - 20); ctx.beginPath(); ctx.ellipse(tx, ty, 2 + pebble % 2, 1.5, seed, 0, Math.PI * 2); ctx.fill(); }
+    ctx.globalAlpha = 1; ctx.strokeStyle = "rgba(78,48,31,.42)"; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(px + side * .22, py + side * .68); ctx.quadraticCurveTo(px + side * .45, py + side * .58, px + side * .7, py + side * .72); ctx.stroke();
+  } else {
+    const brick = seed % 3 === 0 ? "#895444" : seed % 3 === 1 ? "#765044" : "#69504b";
+    ctx.fillStyle = "#423630"; ctx.fillRect(px, py, side, side);
+    const brickHeight = side / 3;
+    for (let brickRow = 0; brickRow < 3; brickRow += 1) { const offset = brickRow % 2 ? -side * .25 : 0; for (let brickColumn = -1; brickColumn < 3; brickColumn += 1) { const bx = px + offset + brickColumn * side * .5 + 2, by = py + brickRow * brickHeight + 2; ctx.fillStyle = brick; ctx.fillRect(bx, by, side * .5 - 3, brickHeight - 3); ctx.fillStyle = "rgba(255,210,160,.1)"; ctx.fillRect(bx, by, side * .5 - 3, 3); } }
+    ctx.strokeStyle = "rgba(38,29,27,.5)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(px + side * .62, py + side * .18); ctx.lineTo(px + side * .52, py + side * .42); ctx.lineTo(px + side * .67, py + side * .61); ctx.stroke();
+  }
+  ctx.restore();
+  ctx.strokeStyle = "rgba(35,29,23,.42)"; ctx.lineWidth = 1; ctx.strokeRect(px + .5, py + .5, side - 1, side - 1);
 }
 
 function drawTool(ctx: CanvasRenderingContext2D, field: Rect, tool: YardTool, state: { hovered: boolean; flip: number; drop: number; reduced: boolean }): void {
@@ -219,8 +235,21 @@ function getWorkerPoses(state: GameState, tools: YardTool[], time: number, reduc
   return workers;
 }
 
-function drawCrew(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, workers: WorkerPose[], time: number, reduced: boolean): void {
+function getBadgerPoses(state: GameState, tools: YardTool[], time: number, reduced: boolean): WorkerPose[] {
+  if (tools.length === 0) return [];
+  const badgers: WorkerPose[] = [], count = Math.min(6, state.workers.badger), cycle = Math.max(1.05, 2.15 - state.skills.crew * .055 - state.workers.engineer * .018);
+  for (let index = 0; index < count; index += 1) {
+    const absolute = time / cycle + index * .43, turn = Math.floor(absolute), progress = fract(absolute), target = tools[(turn * 5 + index * 7 + 1) % tools.length];
+    const home = { x: index % 2 === 0 ? .035 : .965, y: .18 + fract(index * .37) * .64 }, arriving = smoothstep(.05, .48, progress), leaving = smoothstep(.82, .98, progress), travel = arriving * (1 - leaving);
+    const x = home.x + (target.x - home.x) * travel, y = home.y + (target.y - home.y) * travel, striking = progress >= .48 && progress < .82 ? (reduced ? .2 : Math.sin((progress - .48) / .34 * Math.PI * 2) * .5 + .5) : 0;
+    badgers.push({ x, y, target, striking, facing: target.x >= x ? 1 : -1 });
+  }
+  return badgers;
+}
+
+function drawCrew(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, workers: WorkerPose[], badgers: WorkerPose[], time: number, reduced: boolean): void {
   for (const [index, worker] of workers.entries()) drawWorker(ctx, field.x + worker.x * field.w, field.y + worker.y * field.h, worker.facing, time + index, worker.striking, reduced);
+  for (const [index, badger] of badgers.entries()) drawBadger(ctx, field.x + badger.x * field.w, field.y + badger.y * field.h, badger.facing, time + index, badger.striking, reduced);
   for (let index = 0; index < Math.min(6, state.workers.hauler); index += 1) { const t = fract(time * .065 + index / 6), x = field.x + (t * 1.18 - .09) * field.w, y = field.y + field.h - 38 - index % 2 * 20; drawHauler(ctx, x, y, index, time, reduced); }
   for (let index = 0; index < Math.min(4, state.workers.surveyor); index += 1) { const x = field.x + field.w - 64 - index * 42, y = field.y + 72 + index % 2 * 26; drawSurveyor(ctx, x, y, time + index, reduced); }
   for (let index = 0; index < Math.min(3, state.workers.engineer); index += 1) drawForeman(ctx, field.x + field.w * .47 + index * 42, field.y + 58, time + index, reduced);
@@ -235,6 +264,21 @@ function drawWorker(ctx: CanvasRenderingContext2D, x: number, y: number, facing:
   ctx.fillStyle = "#f0d3a0"; ctx.beginPath(); ctx.arc(0, -10, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   ctx.fillStyle = "#567654"; ctx.beginPath(); ctx.moveTo(-11, -12); ctx.quadraticCurveTo(0, -23, 12, -12); ctx.lineTo(10, -8); ctx.lineTo(-10, -8); ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.fillStyle = "#29261f"; ctx.fillRect(3, -12, 2, 2); ctx.strokeStyle = "#2a261f"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(9, 2); ctx.lineTo(15 + striking * 15, 8 + striking * 5); ctx.stroke(); ctx.restore();
+}
+
+function drawBadger(ctx: CanvasRenderingContext2D, x: number, y: number, facing: number, time: number, striking: number, reduced: boolean): void {
+  const hop = reduced ? 0 : Math.sin(time * 10) * (1.5 + striking * 2), lunge = striking * 7;
+  ctx.save(); ctx.translate(x + facing * lunge, y + hop); ctx.scale(facing, 1);
+  ctx.fillStyle = "rgba(40,29,20,.28)"; ctx.beginPath(); ctx.ellipse(-3, 14, 20, 6, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#5f4938"; ctx.strokeStyle = "#29261f"; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(-3, 1, 20, 13, -.08, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#dac9a8"; ctx.beginPath(); ctx.moveTo(3, -10); ctx.quadraticCurveTo(19, -8, 24, 2); ctx.quadraticCurveTo(17, 12, 3, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#4a382e"; ctx.beginPath(); ctx.moveTo(4, -9); ctx.lineTo(13, -7); ctx.lineTo(8, 7); ctx.lineTo(1, 9); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(13, -6); ctx.lineTo(19, -3); ctx.lineTo(15, 8); ctx.lineTo(9, 8); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "#29261f"; ctx.beginPath(); ctx.arc(24, 2, 3.5, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.arc(14, -2, 1.7, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#dba848"; ctx.beginPath(); ctx.moveTo(0, -11); ctx.quadraticCurveTo(9, -19, 18, -10); ctx.lineTo(17, -6); ctx.lineTo(2, -7); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = "#29261f"; ctx.lineCap = "round"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(4, 9); ctx.lineTo(12 + striking * 9, 14); ctx.moveTo(-8, 10); ctx.lineTo(-3, 16); ctx.stroke();
+  ctx.strokeStyle = "#9c673d"; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(18, 8); ctx.lineTo(27 + striking * 13, 15 - striking * 4); ctx.stroke(); ctx.strokeStyle = "#d2d0c2"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(27 + striking * 13, 15 - striking * 4); ctx.lineTo(34 + striking * 14, 18 - striking * 5); ctx.stroke();
+  ctx.restore();
 }
 
 function drawHauler(ctx: CanvasRenderingContext2D, x: number, y: number, index: number, time: number, reduced: boolean): void {

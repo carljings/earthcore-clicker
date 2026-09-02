@@ -27,6 +27,14 @@ describe("game math", () => {
     expect(improved.findChance).toBeGreaterThan(base.findChance);
   });
 
+  it("adds independent automatic power for the rock badger helper", () => {
+    const state = createInitialState();
+    const before = getStats(state).autoDamage;
+    state.workers.badger = 1;
+    expect(getStats(state).autoDamage).toBeGreaterThan(before);
+    expect(getStats(state).autoDamage).toBeCloseTo(5.2);
+  });
+
   it("formats resource values readably", () => {
     expect(formatNumber(999)).toBe("999");
     expect(formatNumber(1200)).toBe("1.2K");

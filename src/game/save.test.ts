@@ -40,6 +40,7 @@ describe("saves and migration", () => {
     expect(loaded.badges).toEqual([]);
     expect(loaded.relicFragments).toEqual([]);
     expect(loaded.runStats.commandsUsed).toBe(0);
+    expect(loaded.workers.badger).toBe(0);
   });
 
   it("caps offline time at eight hours", () => {

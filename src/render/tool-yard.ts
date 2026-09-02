@@ -44,6 +44,11 @@ export function hitTestYardTool(tools: YardTool[], point: DrillPoint, aspectRati
   return winner;
 }
 
+export function resolveDigTarget(tools: YardTool[], point?: DrillPoint, aspectRatio = 1): DrillPoint | undefined {
+  const tool = point ? hitTestYardTool(tools, point, aspectRatio) : tools[0];
+  return tool ? { x: tool.x, y: tool.y } : undefined;
+}
+
 export function shouldTriggerHoverDig(previousToolId: string | undefined, nextTool: YardTool | null, lastTriggeredAt: number | undefined, now: number, cooldownMs = 240): boolean {
   if (!nextTool || nextTool.id === previousToolId) return false;
   return lastTriggeredAt === undefined || now - lastTriggeredAt >= cooldownMs;

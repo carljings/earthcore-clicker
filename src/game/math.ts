@@ -36,7 +36,8 @@ export function getStats(state: GameState): GameStats {
   const clickDamage = (3 + state.tools.striker * 3 * toolEfficiency) * (1 + state.skills.force * .15 + collection.click) * (1 + state.research.drive * .18) * relicClick * comboMultiplier * overdrive * eventDamage * boostDamage * modifierDamage;
   const workerKinds = Object.values(state.workers).filter((level) => level > 0).length;
   const coordination = 1 + workerKinds * state.skills.coordination * .035;
-  const autoDamage = state.workers.crawler * 3.6 * (1 + state.workers.engineer * .12) * (1 + state.skills.crew * .22 + state.skills.maintenance * .35 + collection.auto) * (1 + state.research.automation * .2) * relicAuto * coordination * eventDamage * boostDamage * modifierDamage;
+  const workerPower = state.workers.crawler * 3.6 + state.workers.badger * 5.2;
+  const autoDamage = workerPower * (1 + state.workers.engineer * .12) * (1 + state.skills.crew * .22 + state.skills.maintenance * .35 + collection.auto) * (1 + state.research.automation * .2) * relicAuto * coordination * eventDamage * boostDamage * modifierDamage;
   const eventYield = state.activeEvent === "热脉喷涌" ? 1.6 : 1;
   const boostYield = state.boosts.yield > 0 ? 1.75 : 1;
   const modifierYield = state.runModifier === "abundant" ? 1.2 : 1;

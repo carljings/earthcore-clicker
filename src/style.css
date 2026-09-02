@@ -184,9 +184,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 [data-purchase="capacitor"] .card-mark::after { bottom: 4px; left: 4px; width: 34px; height: 10px; border-radius: 2px; }
 [data-purchase="extractor"] .card-mark::before { top: 7px; left: 10px; width: 24px; height: 22px; background: #d28343; }
 [data-purchase="extractor"] .card-mark::after { bottom: 0; left: 17px; width: 8px; height: 17px; border-radius: 2px; background: #aeb4ae; }
-.branch-助手 .card-mark, .branch-手动树 .card-mark, .branch-自动树 .card-mark, .branch-勘探树 .card-mark { transform: none; }
+.branch-助手 .card-mark, .branch-动物 .card-mark, .branch-手动树 .card-mark, .branch-自动树 .card-mark, .branch-勘探树 .card-mark { transform: none; }
 .branch-助手 .card-mark::before { top: 6px; left: 10px; width: 22px; height: 24px; border-radius: 9px; background: #e5b75b; }
 .branch-助手 .card-mark::after { bottom: 2px; left: 13px; width: 16px; height: 12px; border-radius: 4px; background: #6d8458; }
+.branch-动物 .card-mark::before { top: 12px; left: 4px; width: 32px; height: 19px; border-radius: 55% 48% 45% 52%; background: linear-gradient(90deg, #6f543d 0 36%, #e3cfaa 37% 61%, #5a4334 62%); }
+.branch-动物 .card-mark::after { top: 17px; right: 0; bottom: auto; left: auto; width: 11px; height: 8px; border-radius: 50%; background: #342b25; }
 .branch-手动树 .card-mark::before, .branch-自动树 .card-mark::before, .branch-勘探树 .card-mark::before { top: 6px; left: 17px; width: 8px; height: 8px; border-radius: 50%; background: #efc86a; box-shadow: -11px 18px 0 #c86f48, 11px 18px 0 #71905e; }
 .branch-手动树 .card-mark::after, .branch-自动树 .card-mark::after, .branch-勘探树 .card-mark::after { top: 17px; bottom: auto; left: 9px; width: 25px; height: 14px; border: 0; border-radius: 0; background: linear-gradient(28deg, transparent 45%, #e7d4a1 47% 53%, transparent 55%), linear-gradient(-28deg, transparent 45%, #e7d4a1 47% 53%, transparent 55%); }
 .research-zone { margin-top: 7px; padding: 9px; border-radius: 9px; background: rgba(40, 29, 22, .34); }
@@ -250,6 +252,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .crew-engineer::after { width: 11px; height: 15px; background: #d7c894; }
 .crew-archivist::before { background: #b88961; }
 .crew-archivist::after { width: 17px; height: 14px; border-radius: 2px; background: #805238; }
+.crew-badger::before { top: 9px; left: 1px; width: 27px; height: 17px; border-radius: 55% 48% 45% 52%; background: linear-gradient(90deg, #6f543d 0 36%, #e3cfaa 37% 61%, #5a4334 62%); }
+.crew-badger::after { right: -1px; bottom: 5px; width: 10px; height: 8px; border-radius: 50%; background: #342b25; }
 .command-card { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 58px; padding: 7px; border: 1px solid rgba(255, 236, 187, .13); border-radius: 8px; color: #ead7a8; text-align: left; background: #3b2b20; }
 .command-card > span:nth-child(2) { display: grid; min-width: 0; gap: 2px; }
 .command-card b { font-size: .61rem; }

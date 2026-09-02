@@ -23,6 +23,7 @@ export const TOOLS: PurchaseDefinition[] = [
 
 export const WORKERS: PurchaseDefinition[] = [
   { id: "crawler", name: "搬运工", tag: "助手", description: "走向空闲工具并自动破岩 +3.6 力/秒", baseCost: 150, scale: 1.7 },
+  { id: "badger", name: "岩獾助手", tag: "动物", description: "叼起空闲工具刨土 +5.2 力/秒", baseCost: 850, scale: 1.73 },
   { id: "hauler", name: "推车工", tag: "助手", description: "搬走泥土，每块收益 +14%", baseCost: 520, scale: 1.72 },
   { id: "surveyor", name: "寻宝工", tag: "助手", description: "翻找掉落物，提高寻宝与售价", baseCost: 1100, scale: 1.74 },
   { id: "engineer", name: "工头", tag: "助手", description: "强化场上工具与自动产能", baseCost: 2600, scale: 1.76 },

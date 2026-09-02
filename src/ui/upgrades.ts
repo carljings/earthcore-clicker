@@ -3,7 +3,7 @@ import { BADGES, CONTRACTS, FIELD_COMMANDS, LAYERS, RELIC_FRAGMENTS, RESEARCH, S
 import { costAtLevel, formatNumber, getStats, researchCost } from "../game/math";
 import type { ContractId, FieldCommandId, GameState, PurchaseDefinition, PurchaseId, ResearchId, TreasureId, WorkerId } from "../game/types";
 
-const PURCHASE_UNLOCKS: Partial<Record<PurchaseId, number>> = { scanner: 1, breaker: 2, capacitor: 3, extractor: 4, hauler: 1, surveyor: 2, engineer: 3, archivist: 4 };
+const PURCHASE_UNLOCKS: Partial<Record<PurchaseId, number>> = { scanner: 1, breaker: 2, capacitor: 3, extractor: 4, hauler: 1, badger: 2, surveyor: 2, engineer: 3, archivist: 4 };
 
 export interface StoreRefs {
   element: HTMLElement;
@@ -25,7 +25,7 @@ export function createStore(onPurchase: (id: PurchaseId) => void, onResearch: (i
   element.innerHTML = `<div class="store-intro"><div><b>工具棚</b><span>泥土可以换来更多会动的东西</span></div><small class="shop-live">现场采购</small></div><nav class="store-tabs" aria-label="工具棚分类"><button type="button" data-store-tab="tools">工具</button><button type="button" data-store-tab="workers">工人</button><button type="button" data-store-tab="skills">技能</button><button type="button" data-store-tab="archive">收藏</button></nav><div class="store-scroll"><div data-tools></div><div data-workers></div><div data-skills></div><div data-archive><section class="badge-zone"><div class="store-heading"><b>远征徽章</b><span data-badge-count>0 / 8</span></div><div class="badge-wall"></div></section><section class="relic-zone"><div class="store-heading"><b>七层遗迹壁画</b><span data-relic-count>0 / 7</span></div><div class="relic-mosaic"></div><small class="relic-bonus"></small></section><div class="research-zone"><div class="store-heading"><b>永久研究</b><span>下个周目继续生效</span></div><div data-research></div></div><div class="discovery-head">物品陈列架 <span>0 / 28</span></div><small class="loadout-hint">选择 3 件藏品装配，永久效果翻倍</small><div class="discoveries"></div><button class="prestige-button" type="button">抵达地核后重开远征 <small>保留研究与发现记录</small></button></div><details class="contract-zone"><summary>挖土目标 <span>完成后领取奖励</span></summary><div data-contracts></div></details></div>`;
   const purchaseCards = new Map<PurchaseId, HTMLButtonElement>();
   addSection(element, "[data-tools]", "实体工具", "每次购买都会落到土地上", TOOLS, purchaseCards, onPurchase);
-  addSection(element, "[data-workers]", "作业队", "工人会寻找空闲工具", WORKERS, purchaseCards, onPurchase);
+  addSection(element, "[data-workers]", "作业队", "工人与岩獾会寻找空闲工具", WORKERS, purchaseCards, onPurchase);
   addSkillTree(element, purchaseCards, onPurchase);
   const workerPanel = mustFind(element, "[data-workers]"), crewLedger = document.createElement("section"); crewLedger.className = "crew-ledger"; crewLedger.innerHTML = `<div class="store-heading"><b>现场调度</b><span>谁在干活，一眼看清</span></div><div data-crew-ledger></div>`; workerPanel.append(crewLedger);
   const commandCards = new Map<FieldCommandId, HTMLButtonElement>(), commandZone = document.createElement("section"); commandZone.className = "command-zone"; commandZone.innerHTML = `<div class="store-heading"><b>现场指令</b><span>花泥土换短时爆发</span></div><div class="command-grid"></div>`; const commandGrid = mustFind(commandZone, ".command-grid");
@@ -60,11 +60,11 @@ export function renderStore(refs: StoreRefs, state: GameState): void {
   for (const item of [...TOOLS, ...WORKERS, ...SKILLS]) {
     const card = refs.purchaseCards.get(item.id); if (!card) continue;
     const level = getPurchaseLevel(state, item.id), cost = costAtLevel(item.baseCost, item.scale, level), maxed = item.maxLevel !== undefined && level >= item.maxLevel, locked = item.requires && state.skills[item.requires.id] < item.requires.level;
-    const isSkill = item.tag !== "工具" && item.tag !== "助手";
+    const isSkill = SKILLS.some((skill) => skill.id === item.id);
     card.hidden = state.coresReached === 0 && (state.layerIndex < (PURCHASE_UNLOCKS[item.id] ?? 0) || Boolean(!isSkill && item.requires && state.skills[item.requires.id] === 0));
     const purchasable = canPurchase(state, item.id); card.disabled = !purchasable; card.classList.toggle("locked", Boolean(locked)); card.classList.toggle("affordable", purchasable && !locked);
     const previousLevel = Number(card.dataset.level ?? level); if (level > previousLevel) { card.classList.remove("just-added"); requestAnimationFrame(() => card.classList.add("just-added")); window.setTimeout(() => card.classList.remove("just-added"), 650); } card.dataset.level = String(level);
-    const countLabel = item.tag === "工具" ? `场上 ${level + (item.id === "striker" ? 1 : 0)}` : item.tag === "助手" ? `已雇 ${level}` : `L${level}`;
+    const countLabel = item.id in state.tools ? `场上 ${level + (item.id === "striker" ? 1 : 0)}` : item.id in state.workers ? `已雇 ${level}` : `L${level}`;
     const label = card.querySelector("em"); if (label) label.textContent = maxed ? `${countLabel} · 已满` : locked ? `需 ${SKILLS.find((skill) => skill.id === item.requires?.id)?.name} L${item.requires?.level}` : `${countLabel} · ${formatNumber(cost)}`;
   }
   renderCrewLedger(refs.crewLedger, state);
@@ -90,6 +90,7 @@ function renderCrewLedger(root: HTMLElement, state: GameState): void {
   const signature = [...Object.values(state.workers), state.skills.crew, state.skills.maintenance, state.skills.coordination, state.research.automation, state.boosts.damage > 0 ? 1 : 0, state.activeEvent ?? ""].join("|"); if (root.dataset.signature === signature) return; root.dataset.signature = signature; root.replaceChildren(); const stats = getStats(state);
   const rows: Array<{ id: WorkerId; status: string; contribution: string }> = [
     { id: "crawler", status: "往返工具", contribution: `全队破岩 ${stats.autoDamage.toFixed(1)} 力/秒` },
+    { id: "badger", status: "叼工具刨土", contribution: `岩獾基础 ${(state.workers.badger * 5.2).toFixed(1)} 力/秒` },
     { id: "hauler", status: "推车运土", contribution: `每块泥土 +${state.workers.hauler * 14}%` },
     { id: "surveyor", status: "扫描异常", contribution: `寻宝 +${(state.workers.surveyor * 1.4).toFixed(1)}% · 售价 +${state.workers.surveyor * 8}%` },
     { id: "engineer", status: "巡场校准", contribution: `工具 +${state.workers.engineer * 8}% · 自动 +${state.workers.engineer * 12}%` },

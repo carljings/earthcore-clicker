@@ -1,5 +1,5 @@
 export type ToolId = "striker" | "resonator" | "scanner" | "breaker" | "capacitor" | "extractor";
-export type WorkerId = "crawler" | "hauler" | "surveyor" | "engineer" | "archivist";
+export type WorkerId = "crawler" | "badger" | "hauler" | "surveyor" | "engineer" | "archivist";
 export type SkillId = "force" | "combo" | "critical" | "overdrive" | "crew" | "logistics" | "coordination" | "maintenance" | "fortune" | "appraisal" | "archaeology" | "market";
 export type ResearchId = "drive" | "automation" | "geology";
 export type PurchaseId = ToolId | WorkerId | SkillId;

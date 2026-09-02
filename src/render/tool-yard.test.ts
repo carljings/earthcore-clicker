@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hitTestYardTool, layoutYardTools, shouldTriggerHoverDig, toolName } from "./tool-yard";
+import { hitTestYardTool, layoutYardTools, resolveDigTarget, shouldTriggerHoverDig, toolName } from "./tool-yard";
 import type { ToolId } from "../game/types";
 
 const levels = (overrides: Partial<Record<ToolId, number>> = {}): Record<ToolId, number> => ({ striker: 0, resonator: 0, scanner: 0, breaker: 0, capacitor: 0, extractor: 0, ...overrides });
@@ -35,5 +35,12 @@ describe("physical tool yard", () => {
     expect(shouldTriggerHoverDig(undefined, tool, 1_000, 1_100)).toBe(false);
     expect(shouldTriggerHoverDig(undefined, tool, 1_000, 1_240)).toBe(true);
     expect(shouldTriggerHoverDig(tool.id, null, 1_000, 2_000)).toBe(false);
+  });
+
+  it("allows digging only through an owned physical tool", () => {
+    const tools = layoutYardTools(levels({ resonator: 1 })), spoon = tools[0], shovel = tools[1];
+    expect(resolveDigTarget(tools)).toEqual({ x: spoon.x, y: spoon.y });
+    expect(resolveDigTarget(tools, { x: shovel.x, y: shovel.y }, 1)).toEqual({ x: shovel.x, y: shovel.y });
+    expect(resolveDigTarget(tools, { x: .99, y: .01 }, 1)).toBeUndefined();
   });
 });
