@@ -3,6 +3,7 @@ import type { GameState, GameStats, Layer, ResearchId } from "./types";
 
 export const costAtLevel = (base: number, scale: number, level: number) => Math.ceil(base * Math.pow(scale, Math.max(0, level)));
 export const blockHealth = (layer: Layer, blockIndex: number) => Math.ceil(layer.baseHp * (layer.startKm === 0 ? 1 : 1.08) * Math.pow(1.115, blockIndex) * (blockIndex === layer.blocks - 1 ? 1.65 : 1));
+export const comboFeedbackTier = (combo: number): 0 | 1 | 2 | 3 => !Number.isFinite(combo) || combo < 5 ? 0 : combo < 12 ? 1 : combo < 20 ? 2 : 3;
 
 export function researchCost(id: ResearchId, level: number): number {
   const entry = RESEARCH.find((item) => item.id === id);

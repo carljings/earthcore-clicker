@@ -1,0 +1,19 @@
+{
+  "verdict": {
+    "score": 92,
+    "verdict": "pass",
+    "category_match": true,
+    "differences": [
+      "后期手机端重工具命中时，浮字、角标和角色会短时集中在同一区域"
+    ],
+    "suggestions": [
+      "保持当前反馈密度；未来若继续提升最重工具，只调整半拍停顿或碎屑，不扩展新系统"
+    ],
+    "reasoning": "即时响应、工具重量层级、高连击升温、重复舒适度、遮挡和减少动画均已通过独立体验复审。"
+  },
+  "threshold": 90,
+  "passed": true,
+  "next_actions": [
+    "发布当前通过版本"
+  ]
+}

@@ -10,7 +10,7 @@ export class AudioEngine {
     catch { this.context = null; }
   }
 
-  hit(layer = 0, precision = false): void { this.unlock(); const base = 82 - Math.min(6, layer) * 6; this.tone(precision ? base * 2.2 : base, precision ? base * 3.4 : base * .65, precision ? .09 : .045, precision ? "triangle" : "square"); }
+  hit(layer = 0, precision = false, combo = 0): void { this.unlock(); const base = 82 - Math.min(6, layer) * 6, heat = 1 + Math.min(25, Math.max(0, combo)) * .012; this.tone((precision ? base * 2.2 : base) * heat, (precision ? base * 3.4 : base * .65) * heat, precision ? .09 : .045, precision ? "triangle" : "square"); }
   block(): void { this.tone(115, 48, .13, "sawtooth"); this.tone(62, 42, .17, "square", .04); }
   treasure(): void { this.tone(520, 880, .18, "sine"); }
   purchase(): void { this.unlock(); this.tone(260, 410, .11, "triangle"); }

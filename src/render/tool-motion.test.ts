@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toolMotionAt } from "./scene";
+import { impactShakeStrength, toolImpactProfile, toolMotionAt } from "./scene";
 
 describe("physical tool motion", () => {
   it("moves through windup, full swing, impact and rebound before settling", () => {
@@ -29,5 +29,17 @@ describe("physical tool motion", () => {
     expect(worker.rotation).toBeLessThan(1);
     expect(worker.lift).toBeGreaterThan(0);
     expect(toolMotionAt(.4, 0, true)).toEqual({ rotation: 0, lift: 0, scale: 1 });
+  });
+
+  it("gives heavy tools stronger impact profiles and bounds camera shake", () => {
+    const spoon = toolImpactProfile("striker"), breaker = toolImpactProfile("breaker"), extractor = toolImpactProfile("extractor");
+    expect(breaker.shake).toBeGreaterThan(spoon.shake);
+    expect(extractor.shake).toBeGreaterThan(spoon.shake);
+    expect(new Set([spoon.lift, breaker.lift, extractor.lift]).size).toBe(3);
+    expect(impactShakeStrength(.1, 1, 0, false, false)).toBe(0);
+    expect(impactShakeStrength(.24, 1, 0, false, false)).toBeGreaterThan(0);
+    expect(impactShakeStrength(.24, 1, 20, true, false)).toBeGreaterThan(impactShakeStrength(.24, 1, 0, false, false));
+    expect(impactShakeStrength(.4, 1, 20, true, false)).toBe(0);
+    expect(impactShakeStrength(.24, 2, 20, true, true)).toBe(0);
   });
 });

@@ -1,5 +1,5 @@
 import { LAYERS, RUN_MODIFIERS, TREASURES } from "../game/content";
-import { formatNumber, getStats } from "../game/math";
+import { comboFeedbackTier, formatNumber, getStats } from "../game/math";
 import type { GameSpeed } from "../game/speed";
 import type { CacheChoice, EventChoice, GameState } from "../game/types";
 
@@ -49,8 +49,9 @@ export function renderHud(refs: HudRefs, state: GameState, gameSpeed: GameSpeed 
   refs.dirt.textContent = formatNumber(state.dirt); refs.coreData.textContent = String(state.coreData);
   refs.cargoCount.textContent = String(stats.inventoryCount); refs.cargoValue.textContent = formatNumber(stats.inventoryValue);
   refs.click.textContent = stats.clickDamage.toFixed(1); refs.dps.textContent = (stats.autoDamage * gameSpeed).toFixed(1); refs.find.textContent = `${Math.round(stats.findChance * 100)}%`;
-  const comboRate = 1 + Math.min(25, state.combo) * (.018 + state.tools.resonator * .005 + state.skills.combo * .004);
-  refs.combo.textContent = `×${comboRate.toFixed(2)}`;
+  const comboRate = 1 + Math.min(25, state.combo) * (.018 + state.tools.resonator * .005 + state.skills.combo * .004), comboTier = comboFeedbackTier(state.combo), comboMetric = refs.combo.parentElement, previousTier = Number(comboMetric?.dataset.comboTier ?? 0);
+  refs.combo.textContent = `×${comboRate.toFixed(2)}`; refs.combo.title = comboTier ? `${Math.floor(state.combo)} 连击 · 反馈档位 ${comboTier}` : "连续使用工具可以提高伤害";
+  if (comboMetric) { comboMetric.dataset.comboTier = String(comboTier); if (comboTier > previousTier) { comboMetric.classList.remove("combo-tier-up"); void comboMetric.offsetWidth; comboMetric.classList.add("combo-tier-up"); } }
   const effect = state.activeEvent === "化石富集" ? "泥土 ×1.5" : state.activeEvent === "地下空洞" ? "全伤害 ×1.5" : state.activeEvent === "磁暴前兆" ? "手动伤害 ×2" : state.activeEvent === "热脉喷涌" ? "泥土 ×1.6" : state.activeEvent === "重力潮汐" ? "伤害 ×0.7，稀有率提高" : "";
   const boosts = [state.boosts.damage > 0 ? `超载 ${Math.ceil(state.boosts.damage)}s` : "", state.boosts.yield > 0 ? `物资 ${Math.ceil(state.boosts.yield)}s` : "", state.boosts.find > 0 ? `勘探 ${Math.ceil(state.boosts.find)}s` : ""].filter(Boolean).join(" · ");
   refs.event.textContent = state.activeEvent ? `${state.activeEvent} · ${effect} · ${Math.ceil(state.eventSeconds)} 秒${boosts ? ` · ${boosts}` : ""}` : boosts || (state.awaitingDescent ? "地层已勘通：继续开采宝物，或立即下潜" : "勘探系统待命 · 点击、按住或按 Space 挖掘");

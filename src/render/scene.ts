@@ -1,5 +1,5 @@
 import { LAYERS, TREASURES } from "../game/content";
-import { blockHealth, getStats } from "../game/math";
+import { blockHealth, comboFeedbackTier, getStats } from "../game/math";
 import type { DrillPoint, GameState, ToolId } from "../game/types";
 import { ParticleField } from "./particles";
 import { drawPixelSprite, getPixelToolSprite } from "./pixel-sprites";
@@ -17,8 +17,8 @@ import { hitTestYardTool, layoutYardTools, resolveDigTarget as resolveYardDigTar
 
 interface Rect { x: number; y: number; w: number; h: number; }
 interface WorkerPose { x: number; y: number; target: YardTool; striking: number; facing: number; }
-interface FloatingDirt extends DrillPoint { value: number; life: number; precision: boolean; }
-interface ImpactPulse extends DrillPoint { age: number; burst: boolean; marked: boolean; precision: boolean; color: string; secondaryColor: string; }
+interface FloatingDirt extends DrillPoint { value: number; life: number; precision: boolean; combo: number; }
+interface ImpactPulse extends DrillPoint { age: number; burst: boolean; marked: boolean; precision: boolean; color: string; secondaryColor: string; power: number; combo: number; }
 
 const LAYER_PALETTES = [
   { soil: "#a97943", dark: "#78502f", light: "#cf9d61", grass: "#86a867" },
@@ -77,10 +77,10 @@ export class DrillScene {
     const tools = layoutYardTools(this.state.tools), tool = hitTestYardTool(tools, point, this.canvasAspect());
     const impact = tool ? { x: tool.x, y: tool.y } : point;
     const precision = getVeins(this.state).some((vein) => Math.hypot(vein.x - impact.x, vein.y - impact.y) < .075);
-    const multiplier = tool?.power ?? 1;
+    const multiplier = tool?.power ?? 1, combo = Math.min(40, Math.floor(this.state.combo) + 1), impactPower = tool ? toolImpactProfile(tool.kind).shake : 1;
     if (tool) this.toolSwings.set(tool.id, 0);
-    this.floatingText.push({ ...impact, value: Math.max(1, Math.round(getStats(this.state).dirtMultiplier * multiplier * (precision ? 1.45 : 1))), life: 1, precision });
-    this.impactPulses.push({ ...impact, age: 0, burst: this.reducedMotion, marked: false, precision, color: layer.accent, secondaryColor: precision ? "#fff1a8" : layer.color });
+    this.floatingText.push({ ...impact, value: Math.max(1, Math.round(getStats(this.state).dirtMultiplier * multiplier * (precision ? 1.45 : 1))), life: 1, precision, combo });
+    this.impactPulses.push({ ...impact, age: 0, burst: this.reducedMotion, marked: false, precision, color: layer.accent, secondaryColor: precision ? "#fff1a8" : layer.color, power: impactPower, combo });
     if (this.impactPulses.length > 16) this.impactPulses.shift();
     return { precision, multiplier, point: impact, tool: tool?.kind, impactDelayMs: this.reducedMotion ? 0 : 230 };
   }
@@ -93,6 +93,8 @@ export class DrillScene {
     this.time += delta;
     this.updateTransient(delta);
     ctx.clearRect(0, 0, w, h);
+    const shake = Math.max(0, ...this.impactPulses.map((pulse) => impactShakeStrength(pulse.age, pulse.power, pulse.combo, pulse.precision, this.reducedMotion)));
+    ctx.save(); if (shake > 0) ctx.translate(Math.round(Math.sin(this.time * 137) * shake), Math.round(Math.cos(this.time * 173) * shake * .62));
     drawGround(ctx, field, palette, this.state, this.time, this.reducedMotion);
     drawEventAtmosphere(ctx, field, this.state.activeEvent, this.time, this.reducedMotion);
     drawImpactMarks(ctx, field, this.impactMarks);
@@ -120,6 +122,7 @@ export class DrillScene {
     if (isBoss) drawBossCore(ctx, field, layer.accent, this.time, this.reducedMotion);
     drawDepthRibbon(ctx, field, layer, this.state, stats.blockMaxHealth, stats.depthKm, isBoss);
     if (this.aimPoint) drawPointer(ctx, field, this.aimPoint, tools.find((tool) => tool.id === this.hoveredToolId), this.time);
+    ctx.restore();
   }
 
   private canvasAspect(): number { return this.canvas.clientWidth / Math.max(1, this.canvas.clientHeight); }
@@ -130,7 +133,7 @@ export class DrillScene {
     for (const pulse of this.impactPulses) {
       pulse.age += delta; const impactMoment = this.reducedMotion ? 0 : .23;
       if (!pulse.marked && pulse.age >= impactMoment) { this.impactMarks.push({ x: pulse.x, y: pulse.y, precision: pulse.precision }); if (this.impactMarks.length > 48) this.impactMarks.shift(); pulse.marked = true; }
-      if (!pulse.burst && pulse.age >= impactMoment) { this.particles.burst(pulse.x * this.canvas.clientWidth, pulse.y * this.canvas.clientHeight, pulse.color, pulse.secondaryColor); pulse.burst = true; }
+      if (!pulse.burst && pulse.age >= impactMoment) { this.particles.burst(pulse.x * this.canvas.clientWidth, pulse.y * this.canvas.clientHeight, pulse.color, pulse.secondaryColor, pulse.power * (1 + comboFeedbackTier(pulse.combo) * .12)); pulse.burst = true; }
     }
     this.impactPulses = this.impactPulses.filter((pulse) => pulse.age < (this.reducedMotion ? .4 : .62));
     for (const [id, value] of this.toolSwings) { const next = value + delta / (this.reducedMotion ? .08 : .34); if (next >= 1) this.toolSwings.delete(id); else this.toolSwings.set(id, next); }
@@ -238,24 +241,37 @@ function drawSurfaceGrain(ctx: CanvasRenderingContext2D, field: Rect): void {
   for (let y = field.y + 2; y < field.y + field.h; y += 4) ctx.fillRect(field.x, y, field.w, 1);
 }
 
-export function toolMotionAt(manualProgress?: number, workerStrike = 0, reduced = false): { rotation: number; lift: number; scale: number } {
+const TOOL_IMPACT_PROFILES: Record<ToolId, { lift: number; squash: number; shake: number }> = {
+  striker: { lift: 34, squash: .84, shake: 1 }, resonator: { lift: 31, squash: .8, shake: 1.16 }, scanner: { lift: 28, squash: .78, shake: 1.3 },
+  breaker: { lift: 26, squash: .74, shake: 1.52 }, capacitor: { lift: 22, squash: .79, shake: 1.36 }, extractor: { lift: 18, squash: .76, shake: 1.66 }
+};
+
+export function toolImpactProfile(kind: ToolId): { lift: number; squash: number; shake: number } { return TOOL_IMPACT_PROFILES[kind]; }
+
+export function impactShakeStrength(age: number, power: number, combo: number, precision: boolean, reduced = false): number {
+  if (reduced || !Number.isFinite(age)) return 0; const elapsed = age - .23; if (elapsed < 0 || elapsed >= .11) return 0;
+  return (1 - elapsed / .11) * Math.max(.7, Math.min(1.8, power)) * (1 + comboFeedbackTier(combo) * .16) * (precision ? 1.25 : 1) * 2.15;
+}
+
+export function toolMotionAt(manualProgress?: number, workerStrike = 0, reduced = false, kind: ToolId = "striker"): { rotation: number; lift: number; scale: number } {
   if (reduced) return { rotation: 0, lift: 0, scale: 1 };
-  if (manualProgress === undefined) { const strike = Math.max(0, Math.min(1, workerStrike)); return { rotation: strike * .72, lift: strike * 13, scale: 1 + strike * .07 }; }
+  const profile = toolImpactProfile(kind);
+  if (manualProgress === undefined) { const strike = Math.max(0, Math.min(1, workerStrike)); return { rotation: strike * .72, lift: strike * profile.lift * .38, scale: 1 + strike * .07 }; }
   const progress = Math.max(0, Math.min(1, manualProgress)); if (progress >= 1) return { rotation: 0, lift: 0, scale: 1 };
   if (progress < .14) { const windup = smoothstep(0, .14, progress); return { rotation: -.28 * windup, lift: -3 * windup, scale: 1 - windup * .035 }; }
-  if (progress < .68) { const swing = smoothstep(.14, .68, progress), arch = Math.sin(swing * Math.PI); return { rotation: -.28 + swing * (Math.PI * 2 + .28), lift: arch * 34, scale: 1 + arch * .15 }; }
-  if (progress < .82) return { rotation: Math.PI * 2, lift: 0, scale: .84 };
+  if (progress < .68) { const swing = smoothstep(.14, .68, progress), arch = Math.sin(swing * Math.PI); return { rotation: -.28 + swing * (Math.PI * 2 + .28), lift: arch * profile.lift, scale: 1 + arch * .15 }; }
+  if (progress < .82) return { rotation: Math.PI * 2, lift: 0, scale: profile.squash };
   const settle = smoothstep(.82, 1, progress), rebound = Math.sin(settle * Math.PI); return { rotation: Math.PI * 2 + rebound * .1, lift: rebound * 8, scale: 1 + rebound * .05 };
 }
 
 function drawTool(ctx: CanvasRenderingContext2D, field: Rect, tool: YardTool, state: { hovered: boolean; manualProgress?: number; workerStrike: number; drop: number; reduced: boolean }): void {
-  const x = field.x + tool.x * field.w, baseY = field.y + tool.y * field.h, dropOffset = state.reduced ? 0 : state.drop * state.drop * 72, motion = toolMotionAt(state.manualProgress, state.workerStrike, state.reduced), y = baseY - dropOffset - motion.lift;
+  const x = field.x + tool.x * field.w, baseY = field.y + tool.y * field.h, dropOffset = state.reduced ? 0 : state.drop * state.drop * 72, motion = toolMotionAt(state.manualProgress, state.workerStrike, state.reduced, tool.kind), y = baseY - dropOffset - motion.lift;
   const scale = (state.hovered ? 1.1 : 1) * (state.drop > 0 ? .9 + (1 - state.drop) * .1 : 1) * motion.scale;
   ctx.save(); ctx.translate(Math.round(x), Math.round(baseY + 21)); ctx.scale(Math.max(.58, 1 - motion.lift / 72), Math.max(.72, 1 - motion.lift / 110)); ctx.globalAlpha = Math.max(.08, .28 - motion.lift / 170); pixelRect(ctx, -14, -4, 32, 7, "#271d16"); pixelRect(ctx, -9, 3, 22, 3, "rgba(39,29,22,.55)"); ctx.restore();
   if (state.manualProgress !== undefined && state.manualProgress > .18 && state.manualProgress < .92 && !state.reduced) {
     const trailFade = state.manualProgress <= .68 ? 1 : Math.max(0, 1 - (state.manualProgress - .68) / .24), trailAnchor = Math.min(.68, state.manualProgress);
     const trails = [{ offset: .07, alpha: .28 }, { offset: .14, alpha: .16 }, { offset: .21, alpha: .08 }];
-    for (const trail of trails) { const ghost = toolMotionAt(Math.max(.14, trailAnchor - trail.offset)); ctx.save(); ctx.globalAlpha = trail.alpha * trailFade; ctx.translate(Math.round(x), Math.round(baseY - dropOffset - ghost.lift)); ctx.scale(scale / motion.scale * ghost.scale, scale / motion.scale * ghost.scale); ctx.rotate(tool.angle + ghost.rotation); drawToolShape(ctx, tool.kind); ctx.restore(); }
+    for (const trail of trails) { const ghost = toolMotionAt(Math.max(.14, trailAnchor - trail.offset), 0, false, tool.kind); ctx.save(); ctx.globalAlpha = trail.alpha * trailFade; ctx.translate(Math.round(x), Math.round(baseY - dropOffset - ghost.lift)); ctx.scale(scale / motion.scale * ghost.scale, scale / motion.scale * ghost.scale); ctx.rotate(tool.angle + ghost.rotation); drawToolShape(ctx, tool.kind); ctx.restore(); }
   }
   ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale); ctx.rotate(tool.angle + motion.rotation);
   ctx.globalAlpha = Math.max(.28, 1 - state.drop * .35);
@@ -382,8 +398,8 @@ function drawImpactPulses(ctx: CanvasRenderingContext2D, field: Rect, pulses: Im
   ctx.save();
   for (const pulse of pulses) {
     const delay = reduced ? 0 : .21; if (pulse.age < delay) continue;
-    const progress = Math.min(1, (pulse.age - delay) / (reduced ? .18 : .34)), x = field.x + pulse.x * field.w, y = field.y + pulse.y * field.h, fade = 1 - progress;
-    const ringWidth = Math.round(18 + progress * 54), ringHeight = Math.round(8 + progress * 20), ringColor = pulse.precision ? "#fff0a0" : pulse.color; ctx.globalAlpha = fade * (reduced ? .32 : .72); pixelRect(ctx, x - ringWidth / 2, y + 12 - ringHeight / 2, ringWidth, 3, ringColor); pixelRect(ctx, x - ringWidth / 2, y + 12 + ringHeight / 2 - 3, ringWidth, 3, ringColor); pixelRect(ctx, x - ringWidth / 2, y + 12 - ringHeight / 2, 3, ringHeight, ringColor); pixelRect(ctx, x + ringWidth / 2 - 3, y + 12 - ringHeight / 2, 3, ringHeight, ringColor);
+    const progress = Math.min(1, (pulse.age - delay) / (reduced ? .18 : .34)), x = field.x + pulse.x * field.w, y = field.y + pulse.y * field.h, fade = 1 - progress, force = Math.min(1.5, .8 + pulse.power * .28), tier = comboFeedbackTier(pulse.combo);
+    const ringWidth = Math.round((18 + progress * 54) * force), ringHeight = Math.round((8 + progress * 20) * force), ringColor = pulse.precision ? "#fff0a0" : pulse.color; ctx.globalAlpha = fade * (reduced ? .32 : .66 + tier * .06); pixelRect(ctx, x - ringWidth / 2, y + 12 - ringHeight / 2, ringWidth, 3, ringColor); pixelRect(ctx, x - ringWidth / 2, y + 12 + ringHeight / 2 - 3, ringWidth, 3, ringColor); pixelRect(ctx, x - ringWidth / 2, y + 12 - ringHeight / 2, 3, ringHeight, ringColor); pixelRect(ctx, x + ringWidth / 2 - 3, y + 12 - ringHeight / 2, 3, ringHeight, ringColor);
     ctx.globalAlpha = fade * .2; pixelRect(ctx, x - 13 - progress * 8, y + 8, 26 + progress * 16, 8, "#3b281d");
     if (pulse.precision) { ctx.globalAlpha = fade * .82; pixelRect(ctx, x - 2, y - 13 - progress * 8, 4, 17, "#fff4bd"); pixelRect(ctx, x - 2, y + 10, 4, 17 + progress * 8, "#fff4bd"); pixelRect(ctx, x - 22 - progress * 8, y + 2, 17, 4, "#fff4bd"); pixelRect(ctx, x + 6, y + 2, 17 + progress * 8, 4, "#fff4bd"); }
   }
@@ -396,8 +412,8 @@ function drawTreasureDrops(ctx: CanvasRenderingContext2D, field: Rect, state: Ga
 }
 
 function drawFloatingText(ctx: CanvasRenderingContext2D, field: Rect, items: FloatingDirt[]): void {
-  ctx.save(); ctx.textAlign = "center"; ctx.font = "800 17px ui-rounded, system-ui";
-  for (const item of items) { const x = field.x + item.x * field.w, y = field.y + (item.y - (1 - item.life) * .09) * field.h; ctx.globalAlpha = Math.max(0, item.life); ctx.lineWidth = 4; ctx.strokeStyle = "rgba(48,34,22,.62)"; ctx.strokeText(`+${item.value}`, x, y); ctx.fillStyle = item.precision ? "#fff0a0" : "#fff3cb"; ctx.fillText(`+${item.value}`, x, y); }
+  ctx.save(); ctx.textAlign = "center";
+  for (const item of items) { const tier = comboFeedbackTier(item.combo), x = Math.round(field.x + item.x * field.w), y = Math.round(field.y + (item.y - (1 - item.life) * (.09 + tier * .008)) * field.h), milestone = item.combo === 5 || item.combo === 12 || item.combo === 20; ctx.globalAlpha = Math.max(0, item.life); ctx.font = `800 ${17 + tier * 2}px ui-rounded, system-ui`; ctx.lineWidth = 4 + tier; ctx.strokeStyle = "rgba(48,34,22,.68)"; ctx.strokeText(`+${item.value}`, x, y); ctx.fillStyle = item.precision || tier >= 2 ? "#fff0a0" : "#fff3cb"; ctx.fillText(`+${item.value}`, x, y); if (milestone) { ctx.font = "900 11px ui-rounded, system-ui"; ctx.lineWidth = 3; ctx.strokeText(`连击 ${item.combo}`, x, y - 20 - tier * 2); ctx.fillStyle = "#efc96d"; ctx.fillText(`连击 ${item.combo}`, x, y - 20 - tier * 2); } }
   ctx.restore();
 }
 

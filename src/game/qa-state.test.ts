@@ -8,6 +8,7 @@ describe("development visual fixtures", () => {
     expect(Object.values(state.tools).every((level) => level > 0)).toBe(true);
     expect(Object.values(state.workers).every((level) => level > 0)).toBe(true);
     expect(state.workers.badger).toBe(2);
+    expect(state.combo).toBe(25);
     expect(state.sealedCaches).toBe(0);
     expect(state.activeEvent).toBeNull();
   });

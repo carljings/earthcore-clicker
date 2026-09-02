@@ -1,6 +1,6 @@
 import { createHud, renderHud, type HudRefs } from "./hud";
 import { createStore, renderStore, type StoreRefs } from "./upgrades";
-import { formatNumber, getStats } from "../game/math";
+import { comboFeedbackTier, formatNumber, getStats } from "../game/math";
 import { GAME_SPEEDS, type GameSpeed } from "../game/speed";
 import { layoutYardTools, toolName } from "../render/tool-yard";
 import type { CacheChoice, ContractId, DrillPoint, EventChoice, FieldCommandId, GameState, PurchaseId, ResearchId, TreasureId } from "../game/types";
@@ -89,7 +89,7 @@ export function createGameView(root: HTMLElement, actions: GameViewActions): Gam
     const startX = canvasRect.left - bayRect.left + point.x * canvasRect.width, startY = canvasRect.top - bayRect.top + point.y * canvasRect.height, targetX = counterRect.left - bayRect.left + counterRect.width * .36, targetY = counterRect.top - bayRect.top + counterRect.height * .55;
     const pieces = 7;
     for (let index = 0; index <= pieces; index += 1) {
-      while (dirtFlightLayer.childElementCount > 42) dirtFlightLayer.firstElementChild?.remove();
+      while (dirtFlightLayer.childElementCount >= 42) dirtFlightLayer.firstElementChild?.remove();
       const particle = document.createElement("span"), isValue = index === pieces, spread = (index - (pieces - 1) / 2) * 10;
       particle.className = isValue ? "dirt-flight-value" : "dirt-flight-particle"; if (isValue) particle.textContent = `+${value}`; else particle.classList.toggle("alt", index % 2 === 1); dirtFlightLayer.append(particle);
       const animation = particle.animate([
@@ -103,7 +103,7 @@ export function createGameView(root: HTMLElement, actions: GameViewActions): Gam
   };
   const celebrate = (kind: "badge" | "relic", title: string, detail: string) => { window.clearTimeout(milestoneTimer); milestone.dataset.kind = kind; milestoneKind.textContent = kind === "badge" ? "徽章解锁" : "遗迹入库"; milestoneTitle.textContent = title; milestoneDetail.textContent = detail; milestone.hidden = false; milestone.classList.remove("visible"); void milestone.offsetWidth; milestone.classList.add("visible"); milestoneTimer = window.setTimeout(() => { milestone.classList.remove("visible"); milestone.hidden = true; }, 3_800); };
   const renderToolAccess = (state: GameState) => { const tools = layoutYardTools(state.tools), signature = tools.map((tool) => tool.id).join("|"); if (toolAccess.dataset.signature === signature) return; toolAccess.dataset.signature = signature; toolAccess.replaceChildren(); for (const tool of tools) { const button = document.createElement("button"); button.type = "button"; button.textContent = `${toolName(tool.kind)} ${tool.index + 1}`; button.addEventListener("click", () => { actions.onDrillStart({ x: tool.x, y: tool.y }); actions.onDrillEnd(); }); toolAccess.append(button); } };
-  return { canvas, animateDirtGain, celebrate, render: (state) => { renderHud(hudRefs as HudRefs, state, selectedSpeed); renderStore(storeRefs as StoreRefs, state); renderToolAccess(state); const stats = getStats(state); descend.hidden = !state.awaitingDescent; quickDirt.textContent = formatNumber(state.dirt); quickCargo.textContent = String(stats.inventoryCount); quickAuto.textContent = `${(stats.autoDamage * selectedSpeed).toFixed(1)}力/s`; }, toast: (message) => { toast.textContent = message; toast.classList.add("visible"); window.setTimeout(() => toast.classList.remove("visible"), 3500); } };
+  return { canvas, animateDirtGain, celebrate, render: (state) => { renderHud(hudRefs as HudRefs, state, selectedSpeed); renderStore(storeRefs as StoreRefs, state); renderToolAccess(state); const stats = getStats(state); shell.dataset.comboTier = String(comboFeedbackTier(state.combo)); descend.hidden = !state.awaitingDescent; quickDirt.textContent = formatNumber(state.dirt); quickCargo.textContent = String(stats.inventoryCount); quickAuto.textContent = `${(stats.autoDamage * selectedSpeed).toFixed(1)}力/s`; }, toast: (message) => { toast.textContent = message; toast.classList.add("visible"); window.setTimeout(() => toast.classList.remove("visible"), 3500); } };
 }
 
 function mustFind<T extends HTMLElement = HTMLElement>(element: ParentNode, selector: string): T { const found = element.querySelector<T>(selector); if (!found) throw new Error(`View element missing: ${selector}`); return found; }

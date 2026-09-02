@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { LAYERS, TREASURES } from "./content";
 import { toggleEquippedTreasure } from "./actions";
-import { blockHealth, costAtLevel, formatNumber, getStats, researchCost } from "./math";
+import { blockHealth, comboFeedbackTier, costAtLevel, formatNumber, getStats, researchCost } from "./math";
 import { createInitialState } from "./state";
 
 describe("game math", () => {
@@ -38,6 +38,14 @@ describe("game math", () => {
   it("formats resource values readably", () => {
     expect(formatNumber(999)).toBe("999");
     expect(formatNumber(1200)).toBe("1.2K");
+  });
+
+  it("raises satisfying feedback at stable combo thresholds", () => {
+    expect(comboFeedbackTier(0)).toBe(0);
+    expect(comboFeedbackTier(5)).toBe(1);
+    expect(comboFeedbackTier(12)).toBe(2);
+    expect(comboFeedbackTier(20)).toBe(3);
+    expect(comboFeedbackTier(Number.NaN)).toBe(0);
   });
 
   it("ships four treasure rarities in every layer", () => {
