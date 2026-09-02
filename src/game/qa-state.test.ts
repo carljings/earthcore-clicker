@@ -1,0 +1,19 @@
+import { describe, expect, it } from "vitest";
+import { createQaState } from "./qa-state";
+
+describe("development visual fixtures", () => {
+  it("creates a reproducible late-game scene with every tool and helper class", () => {
+    const state = createQaState("late", 1_000)!;
+    expect(state.layerIndex).toBe(5);
+    expect(Object.values(state.tools).every((level) => level > 0)).toBe(true);
+    expect(Object.values(state.workers).every((level) => level > 0)).toBe(true);
+    expect(state.workers.badger).toBe(2);
+    expect(state.sealedCaches).toBe(0);
+    expect(state.activeEvent).toBeNull();
+  });
+
+  it("does not replace normal play without an explicit development stage", () => {
+    expect(createQaState(null)).toBeNull();
+    expect(createQaState("unknown")).toBeNull();
+  });
+});

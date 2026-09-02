@@ -114,8 +114,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .tool-access-list button { flex: none; min-height: 40px; padding: 7px 9px; border: 1px solid rgba(255, 238, 193, .28); border-radius: 7px; color: #fff0c1; background: #68482f; font-size: .58rem; }
 .tool-access-list button:focus { background: var(--gold); color: var(--ink); }
 
-.stage-actions { position: absolute; z-index: 10; top: 70px; right: 16px; width: min(330px, calc(100% - 32px)); }
-.cache-console, .event-line { padding: 10px; border-radius: 10px; color: #fff0bd; background: rgba(60, 43, 28, .92); box-shadow: 0 12px 28px rgba(44, 29, 17, .32); pointer-events: auto; }
+.stage-actions { position: absolute; z-index: 10; top: 70px; right: 16px; width: min(286px, calc(100% - 32px)); }
+.cache-console, .event-line { padding: 8px; border-radius: 9px; color: #fff0bd; background: rgba(60, 43, 28, .9); box-shadow: 0 10px 24px rgba(44, 29, 17, .28); pointer-events: auto; }
 .cache-console[hidden], .event-line[hidden] { display: none; }
 .cache-console > div { display: flex; justify-content: space-between; font-size: .68rem; font-weight: 800; }
 .cache-console > small { color: #dfc993; font-size: .55rem; }

@@ -82,7 +82,7 @@ export class DrillScene {
     this.floatingText.push({ ...impact, value: Math.max(1, Math.round(getStats(this.state).dirtMultiplier * multiplier * (precision ? 1.45 : 1))), life: 1, precision });
     this.impactPulses.push({ ...impact, age: 0, burst: this.reducedMotion, marked: false, precision, color: layer.accent, secondaryColor: precision ? "#fff1a8" : layer.color });
     if (this.impactPulses.length > 16) this.impactPulses.shift();
-    return { precision, multiplier, point: impact, tool: tool?.kind, impactDelayMs: this.reducedMotion ? 0 : 210 };
+    return { precision, multiplier, point: impact, tool: tool?.kind, impactDelayMs: this.reducedMotion ? 0 : 230 };
   }
 
   draw(delta: number): void {
@@ -128,7 +128,7 @@ export class DrillScene {
     this.particles.update(delta);
     this.floatingText = this.floatingText.filter((item) => (item.life -= delta * 1.65) > 0);
     for (const pulse of this.impactPulses) {
-      pulse.age += delta; const impactMoment = this.reducedMotion ? 0 : .21;
+      pulse.age += delta; const impactMoment = this.reducedMotion ? 0 : .23;
       if (!pulse.marked && pulse.age >= impactMoment) { this.impactMarks.push({ x: pulse.x, y: pulse.y, precision: pulse.precision }); if (this.impactMarks.length > 48) this.impactMarks.shift(); pulse.marked = true; }
       if (!pulse.burst && pulse.age >= impactMoment) { this.particles.burst(pulse.x * this.canvas.clientWidth, pulse.y * this.canvas.clientHeight, pulse.color, pulse.secondaryColor); pulse.burst = true; }
     }
@@ -149,7 +149,7 @@ type GroundMaterial = "grass" | "dirt" | "brick";
 interface GroundTile { index: number; column: number; row: number; order: number; }
 
 export function groundTileMaterial(campaignProgress: number, tileOrder: number, tileCount: number): GroundMaterial {
-  const threshold = (tileOrder + 1) / Math.max(1, tileCount), dirtProgress = smoothstep(.08, .78, campaignProgress);
+  const threshold = (tileOrder + 1) / Math.max(1, tileCount), dirtProgress = smoothstep(.04, .76, campaignProgress);
   if (dirtProgress < threshold) return "grass";
   return smoothstep(.48, .98, campaignProgress) >= threshold ? "brick" : "dirt";
 }
@@ -165,7 +165,7 @@ function drawGround(ctx: CanvasRenderingContext2D, field: Rect, palette: typeof 
     const column = index % columns, row = Math.floor(index / columns), radius = Math.max(Math.abs(column - centerX) / Math.max(1, centerX), Math.abs(row - centerY) / Math.max(1, centerY));
     return { index, column, row, order: radius + tileNoise(index, columns * 17 + rows) * .17 };
   }).sort((a, b) => a.order - b.order || a.index - b.index).map((tile, order) => ({ ...tile, order }));
-  const dirtExact = smoothstep(.08, .78, campaignProgress) * tiles.length, brickExact = smoothstep(.48, .98, campaignProgress) * tiles.length, dirtCount = Math.floor(dirtExact), brickCount = Math.floor(brickExact);
+  const dirtExact = smoothstep(.04, .76, campaignProgress) * tiles.length, brickExact = smoothstep(.48, .98, campaignProgress) * tiles.length, dirtCount = Math.floor(dirtExact), brickCount = Math.floor(brickExact);
   for (const tile of tiles) {
     const material = groundTileMaterial(campaignProgress, tile.order, tiles.length); if (material === "grass") continue;
     const activeStrength = Math.max(tile.order === dirtCount - 1 && dirtCount > 0 ? 1 - fract(dirtExact) : 0, tile.order === brickCount - 1 && brickCount > 0 ? 1 - fract(brickExact) : 0);
@@ -181,12 +181,23 @@ function drawGrassBackdrop(ctx: CanvasRenderingContext2D, field: Rect, time: num
   drawOrganicPatch(ctx, field.w * .06, field.h * .05, field.w * .58, field.h * .48, "rgba(91,145,78,.34)", 3);
   drawOrganicPatch(ctx, field.w * .42, field.h * .34, field.w * .56, field.h * .54, "rgba(139,183,104,.25)", 11);
   drawOrganicPatch(ctx, field.w * .12, field.h * .62, field.w * .42, field.h * .32, "rgba(80,132,72,.22)", 19);
+  drawFieldDebris(ctx, field);
   const sway = reduced ? 0 : Math.sin(time * 1.7) * 1.1;
   for (let index = 0; index < 84; index += 1) {
     const x = fract((index + 1) * .61803398875) * field.w, y = fract((index + 1) * .41421356237) * field.h;
     pixelRect(ctx, x - 5 + sway, y + 2, 3, 2, "rgba(47,99,48,.45)"); pixelRect(ctx, x - 2 + sway, y - 1, 2, 4, "rgba(47,99,48,.45)"); pixelRect(ctx, x + 1 + sway, y - 3, 2, 6, "rgba(47,99,48,.45)"); pixelRect(ctx, x + 3 + sway, y + 1, 3, 2, "rgba(47,99,48,.45)");
   }
   for (let index = 0; index < 12; index += 1) { const x = fract((index + 4) * .754877666) * field.w, y = fract((index + 2) * .569840291) * field.h; pixelRect(ctx, x, y, 3, 3, "rgba(255,238,153,.58)"); pixelRect(ctx, x + 1, y - 2, 1, 7, "rgba(255,247,188,.3)"); }
+}
+
+function drawFieldDebris(ctx: CanvasRenderingContext2D, field: Rect): void {
+  for (let index = 0; index < 32; index += 1) {
+    const x = Math.round(fract((index + 3) * .683281573) * field.w), y = Math.round(fract((index + 7) * .438447187) * field.h), variant = index % 4;
+    if (variant === 0) { pixelRect(ctx, x, y, 5, 3, "rgba(111,70,42,.46)"); pixelRect(ctx, x + 3, y - 2, 2, 5, "rgba(137,83,46,.5)"); }
+    else if (variant === 1) { pixelRect(ctx, x, y, 7, 5, "rgba(100,105,91,.4)"); pixelRect(ctx, x + 2, y - 2, 3, 3, "rgba(197,194,161,.34)"); pixelRect(ctx, x + 6, y + 3, 3, 2, "rgba(77,81,70,.32)"); }
+    else if (variant === 2) { pixelRect(ctx, x, y, 10, 2, "rgba(54,96,48,.42)"); pixelRect(ctx, x + 3, y - 3, 2, 5, "rgba(54,96,48,.42)"); pixelRect(ctx, x + 8, y - 2, 2, 4, "rgba(54,96,48,.42)"); }
+    else { pixelRect(ctx, x, y, 3, 3, "rgba(105,65,40,.48)"); pixelRect(ctx, x + 5, y + 2, 4, 3, "rgba(105,65,40,.38)"); pixelRect(ctx, x + 2, y + 5, 5, 2, "rgba(133,80,43,.32)"); }
+  }
 }
 
 function drawOrganicPatch(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, color: string, seed: number): void {
@@ -233,13 +244,19 @@ export function toolMotionAt(manualProgress?: number, workerStrike = 0, reduced 
   const progress = Math.max(0, Math.min(1, manualProgress)); if (progress >= 1) return { rotation: 0, lift: 0, scale: 1 };
   if (progress < .14) { const windup = smoothstep(0, .14, progress); return { rotation: -.28 * windup, lift: -3 * windup, scale: 1 - windup * .035 }; }
   if (progress < .68) { const swing = smoothstep(.14, .68, progress), arch = Math.sin(swing * Math.PI); return { rotation: -.28 + swing * (Math.PI * 2 + .28), lift: arch * 34, scale: 1 + arch * .15 }; }
-  const settle = smoothstep(.68, 1, progress), rebound = Math.sin(settle * Math.PI); return { rotation: Math.PI * 2 + rebound * .1, lift: rebound * 8, scale: 1 + rebound * .05 };
+  if (progress < .82) return { rotation: Math.PI * 2, lift: 0, scale: .84 };
+  const settle = smoothstep(.82, 1, progress), rebound = Math.sin(settle * Math.PI); return { rotation: Math.PI * 2 + rebound * .1, lift: rebound * 8, scale: 1 + rebound * .05 };
 }
 
 function drawTool(ctx: CanvasRenderingContext2D, field: Rect, tool: YardTool, state: { hovered: boolean; manualProgress?: number; workerStrike: number; drop: number; reduced: boolean }): void {
   const x = field.x + tool.x * field.w, baseY = field.y + tool.y * field.h, dropOffset = state.reduced ? 0 : state.drop * state.drop * 72, motion = toolMotionAt(state.manualProgress, state.workerStrike, state.reduced), y = baseY - dropOffset - motion.lift;
   const scale = (state.hovered ? 1.1 : 1) * (state.drop > 0 ? .9 + (1 - state.drop) * .1 : 1) * motion.scale;
   ctx.save(); ctx.translate(Math.round(x), Math.round(baseY + 21)); ctx.scale(Math.max(.58, 1 - motion.lift / 72), Math.max(.72, 1 - motion.lift / 110)); ctx.globalAlpha = Math.max(.08, .28 - motion.lift / 170); pixelRect(ctx, -14, -4, 32, 7, "#271d16"); pixelRect(ctx, -9, 3, 22, 3, "rgba(39,29,22,.55)"); ctx.restore();
+  if (state.manualProgress !== undefined && state.manualProgress > .18 && state.manualProgress < .92 && !state.reduced) {
+    const trailFade = state.manualProgress <= .68 ? 1 : Math.max(0, 1 - (state.manualProgress - .68) / .24), trailAnchor = Math.min(.68, state.manualProgress);
+    const trails = [{ offset: .07, alpha: .28 }, { offset: .14, alpha: .16 }, { offset: .21, alpha: .08 }];
+    for (const trail of trails) { const ghost = toolMotionAt(Math.max(.14, trailAnchor - trail.offset)); ctx.save(); ctx.globalAlpha = trail.alpha * trailFade; ctx.translate(Math.round(x), Math.round(baseY - dropOffset - ghost.lift)); ctx.scale(scale / motion.scale * ghost.scale, scale / motion.scale * ghost.scale); ctx.rotate(tool.angle + ghost.rotation); drawToolShape(ctx, tool.kind); ctx.restore(); }
+  }
   ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale); ctx.rotate(tool.angle + motion.rotation);
   ctx.globalAlpha = Math.max(.28, 1 - state.drop * .35);
   if (state.hovered) { const glow = "rgba(255,236,164,.9)"; pixelRect(ctx, -29, -29, 10, 2, glow); pixelRect(ctx, 19, -29, 10, 2, glow); pixelRect(ctx, -29, 27, 10, 2, glow); pixelRect(ctx, 19, 27, 10, 2, glow); pixelRect(ctx, -29, -29, 2, 10, glow); pixelRect(ctx, 27, -29, 2, 10, glow); pixelRect(ctx, -29, 19, 2, 10, glow); pixelRect(ctx, 27, 19, 2, 10, glow); }
@@ -265,7 +282,7 @@ function getWorkerPoses(state: GameState, tools: YardTool[], time: number, reduc
 
 function getBadgerPoses(state: GameState, tools: YardTool[], time: number, reduced: boolean): WorkerPose[] {
   if (tools.length === 0) return [];
-  const badgers: WorkerPose[] = [], count = Math.min(6, state.workers.badger), cycle = Math.max(1.05, 2.15 - state.skills.crew * .055 - state.workers.engineer * .018);
+  const badgers: WorkerPose[] = [], count = visibleBadgerCount(state.workers.badger), cycle = Math.max(1.05, 2.15 - state.skills.crew * .055 - state.workers.engineer * .018);
   for (let index = 0; index < count; index += 1) {
     const absolute = time / cycle + index * .43, turn = Math.floor(absolute), progress = fract(absolute), target = tools[(turn * 5 + index * 7 + 1) % tools.length];
     const home = { x: index % 2 === 0 ? .035 : .965, y: .18 + fract(index * .37) * .64 }, arriving = smoothstep(.05, .48, progress), leaving = smoothstep(.82, .98, progress), travel = arriving * (1 - leaving);
@@ -274,6 +291,8 @@ function getBadgerPoses(state: GameState, tools: YardTool[], time: number, reduc
   }
   return badgers;
 }
+
+export function visibleBadgerCount(level: number): number { return Math.min(6, Math.max(0, Math.floor(Number.isFinite(level) ? level : 0))); }
 
 function drawCrew(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, workers: WorkerPose[], badgers: WorkerPose[], time: number, reduced: boolean): void {
   for (const [index, worker] of workers.entries()) drawWorker(ctx, field.x + worker.x * field.w, field.y + worker.y * field.h, worker.facing, time + index, worker.striking, reduced);
@@ -362,9 +381,9 @@ function drawImpactMarks(ctx: CanvasRenderingContext2D, field: Rect, marks: Arra
 function drawImpactPulses(ctx: CanvasRenderingContext2D, field: Rect, pulses: ImpactPulse[], reduced: boolean): void {
   ctx.save();
   for (const pulse of pulses) {
-    const delay = reduced ? 0 : .19; if (pulse.age < delay) continue;
+    const delay = reduced ? 0 : .21; if (pulse.age < delay) continue;
     const progress = Math.min(1, (pulse.age - delay) / (reduced ? .18 : .34)), x = field.x + pulse.x * field.w, y = field.y + pulse.y * field.h, fade = 1 - progress;
-    const ringWidth = Math.round(18 + progress * 54), ringHeight = Math.round(8 + progress * 20), ringColor = pulse.precision ? "#fff0a0" : pulse.color; ctx.globalAlpha = fade * (reduced ? .28 : .58); pixelRect(ctx, x - ringWidth / 2, y + 12 - ringHeight / 2, ringWidth, 2, ringColor); pixelRect(ctx, x - ringWidth / 2, y + 12 + ringHeight / 2 - 2, ringWidth, 2, ringColor); pixelRect(ctx, x - ringWidth / 2, y + 12 - ringHeight / 2, 2, ringHeight, ringColor); pixelRect(ctx, x + ringWidth / 2 - 2, y + 12 - ringHeight / 2, 2, ringHeight, ringColor);
+    const ringWidth = Math.round(18 + progress * 54), ringHeight = Math.round(8 + progress * 20), ringColor = pulse.precision ? "#fff0a0" : pulse.color; ctx.globalAlpha = fade * (reduced ? .32 : .72); pixelRect(ctx, x - ringWidth / 2, y + 12 - ringHeight / 2, ringWidth, 3, ringColor); pixelRect(ctx, x - ringWidth / 2, y + 12 + ringHeight / 2 - 3, ringWidth, 3, ringColor); pixelRect(ctx, x - ringWidth / 2, y + 12 - ringHeight / 2, 3, ringHeight, ringColor); pixelRect(ctx, x + ringWidth / 2 - 3, y + 12 - ringHeight / 2, 3, ringHeight, ringColor);
     ctx.globalAlpha = fade * .2; pixelRect(ctx, x - 13 - progress * 8, y + 8, 26 + progress * 16, 8, "#3b281d");
     if (pulse.precision) { ctx.globalAlpha = fade * .82; pixelRect(ctx, x - 2, y - 13 - progress * 8, 4, 17, "#fff4bd"); pixelRect(ctx, x - 2, y + 10, 4, 17 + progress * 8, "#fff4bd"); pixelRect(ctx, x - 22 - progress * 8, y + 2, 17, 4, "#fff4bd"); pixelRect(ctx, x + 6, y + 2, 17 + progress * 8, 4, "#fff4bd"); }
   }

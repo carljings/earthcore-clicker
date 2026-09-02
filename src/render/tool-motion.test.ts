@@ -6,7 +6,8 @@ describe("physical tool motion", () => {
     const windup = toolMotionAt(.1);
     const apex = toolMotionAt(.4);
     const impact = toolMotionAt(.68);
-    const rebound = toolMotionAt(.82);
+    const impactHold = toolMotionAt(.75);
+    const rebound = toolMotionAt(.9);
     const settled = toolMotionAt(1);
 
     expect(windup.rotation).toBeLessThan(0);
@@ -15,6 +16,9 @@ describe("physical tool motion", () => {
     expect(apex.rotation).toBeGreaterThan(1);
     expect(impact.rotation).toBeCloseTo(Math.PI * 2);
     expect(impact.lift).toBeCloseTo(0);
+    expect(impactHold.lift).toBe(0);
+    expect(impactHold.scale).toBeLessThan(.9);
+    expect(impact.scale).toBeLessThan(.9);
     expect(rebound.lift).toBeGreaterThan(0);
     expect(settled).toEqual({ rotation: 0, lift: 0, scale: 1 });
   });

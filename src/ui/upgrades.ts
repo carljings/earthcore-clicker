@@ -64,7 +64,7 @@ export function renderStore(refs: StoreRefs, state: GameState): void {
     card.hidden = state.coresReached === 0 && (state.layerIndex < (PURCHASE_UNLOCKS[item.id] ?? 0) || Boolean(!isSkill && item.requires && state.skills[item.requires.id] === 0));
     const purchasable = canPurchase(state, item.id); card.disabled = !purchasable; card.classList.toggle("locked", Boolean(locked)); card.classList.toggle("affordable", purchasable && !locked);
     const previousLevel = Number(card.dataset.level ?? level); if (level > previousLevel) { card.classList.remove("just-added"); requestAnimationFrame(() => card.classList.add("just-added")); window.setTimeout(() => card.classList.remove("just-added"), 650); } card.dataset.level = String(level);
-    const countLabel = item.id in state.tools ? `场上 ${level + (item.id === "striker" ? 1 : 0)}` : item.id in state.workers ? `已雇 ${level}` : `L${level}`;
+    const countLabel = item.id in state.tools ? `场上 ${level + (item.id === "striker" ? 1 : 0)}` : item.id in state.workers ? level ? `已雇 ${level}` : "待雇" : `L${level}`;
     const label = card.querySelector("em"); if (label) label.textContent = maxed ? `${countLabel} · 已满` : locked ? `需 ${SKILLS.find((skill) => skill.id === item.requires?.id)?.name} L${item.requires?.level}` : `${countLabel} · ${formatNumber(cost)}`;
   }
   renderCrewLedger(refs.crewLedger, state);
