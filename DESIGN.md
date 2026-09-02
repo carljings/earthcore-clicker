@@ -1,6 +1,6 @@
 ---
 name: Earthcore Clicker
-description: Warm soil-yard clicker with a dominant canvas field and a narrow wooden tool shed.
+description: Warm pixel dig-yard clicker with a dominant canvas field and a narrow wooden tool shed.
 colors:
   shell: "#263528"
   cream: "#fff1c7"
@@ -106,15 +106,16 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Community Workbench"**
+**Creative North Star: "The Pixel Community Workbench"**
 
-This interface reads like a well-used garden workbench enlarged into a playable dig yard. Warm loam, moss cloth, enamel labels, and painted wood do the branding work; the game never slips into a polished dashboard or a sci-fi control room. The canvas is the stage, not decoration. Owned tools begin on an unbroken lawn; a square-edged excavation opens from the center later. The player and the crew use the same physical tool set, and every purchase changes what the field looks like before it changes a number.
+This interface reads like a well-used garden workbench rebuilt as a low-resolution playable dig yard. Warm loam, moss cloth, enamel labels, painted wood, limited colors, and chunky dark outlines do the branding work; the game never slips into a polished dashboard or a sci-fi control room. The canvas is the stage, not decoration. Owned pixel tools begin on an unbroken lawn; a square-edged excavation opens from the center later. The player and the crew use the same physical tool set, and every purchase changes what the field looks like before it changes a number.
 
 The composition stays direct and legible. The field owns most of the screen, the tool shed stays narrow, and the left-side HUD floats as a compact overlay instead of becoming a second layout. On mobile, the layout stacks but keeps the same character: the field still arrives first, the dock still feels like a shop, and the controls stay touchable. The typography pairing keeps the tone grounded and handmade rather than generic or corporate.
 
 **Key Characteristics:**
 
 - Warm earth palette with moss green, wood brown, cream, gold, and clay accents.
+- Integer-grid pixel sprites with one shared ink outline across tools, crew, animals, props, ground marks, and the pointer.
 - One dominant playable field on the left; one narrow tool-and-progress dock on the right on desktop.
 - Canvas-driven tool, worker, dirt, and treasure feedback stays visible instead of being abstracted away.
 - Mobile uses `clamp()` plus `svh` to keep the field tall without losing the surrounding UI.
@@ -190,7 +191,7 @@ The system uses shallow ambient shadows rather than a floating glass stack. The 
 
 The form language is compact, tactile, and furniture-like. Most surfaces use rounded rectangles with small radii; larger shells sit around 12-13px, while chips, buttons, and tiny controls stay at 4-9px so they feel built rather than pill-shaped. The canvas terrain is the exception: broad tonal lawn patches stay organic, while the later excavation grows with restrained square edges and hairline seams rather than a full-field grid.
 
-Tool silhouettes, badges, and small icons stay outline-heavy and slightly rotated. That tilt matters: it keeps the world playful and handmade, and it stops the interface from reading like a sterile admin tool.
+Tool silhouettes, field characters, badges, and small icons stay outline-heavy, pixel-stepped, and slightly rotated. That tilt matters: it keeps the world playful and handmade, and it stops the interface from reading like a sterile admin tool. Canvas characters use a consistent `1.5px` logical character scale; tools use integer-coordinate sprite tables scaled between `2.05` and `2.2`.
 
 **The Tactile Radius Rule.** Corners should feel like painted shop fixtures or stitched labels, not soft mobile genericism.
 
@@ -229,11 +230,11 @@ The store tabs are a four-up navigation bar that reads like a tool shelf index. 
 
 ### Canvas Stage
 
-The playfield is the signature component. It fills most of the viewport and starts as one continuous lawn with large soft tonal patches, sparse grass marks, and low-contrast horizontal surface grain—there is no opening grid. As campaign progress grows, a contiguous square-edged dirt excavation opens from the center and expands outward. Late in the run, its inner cells convert to varied brick and stone while a green perimeter remains visible. Seams stay hairline and earth-colored so the result reads as a dig site rather than a checkerboard. Tools, helpers, treasure bursts, and dirt feedback remain in the same physical space. Owned tools are literal objects on the ground, and only clicking, holding, or sweeping across those tools can dig; empty ground never generates dirt. Entering a tool starts one authored physical sequence: a short press-down windup, a complete forward rotation with a high point, ground contact, then a small rebound. The shadow stays anchored to the ground throughout. Contact creates a compressed soil mark, expanding ellipse, and two-tone square debris; the earned value and dirt pieces then arc into the upper-left counter. Repeated input restarts only the bounded tool sequence and keeps transient objects capped. Reduced-motion mode removes rotation, lift, debris travel, and resource flight while retaining the soil mark, value, and counter color response.
+The playfield is the signature component. It fills most of the viewport and starts as one continuous lawn with large stepped tonal patches, sparse pixel grass marks, and low-contrast horizontal surface grain—there is no opening grid. As campaign progress grows, a contiguous square-edged dirt excavation opens from the center and expands outward. Late in the run, its inner cells convert to varied brick and stone while a green perimeter remains visible. Seams stay hairline and earth-colored so the result reads as a dig site rather than a checkerboard. Every visible world object—tools, helpers, badgers, carts, flags, caches, veins, treasure glints, ground marks, and pointer—is assembled from integer-aligned rectangles with a shared dark outline. Owned tools are literal objects on the ground, and only clicking, holding, or sweeping across those tools can dig; empty ground never generates dirt. Entering a tool starts one authored physical sequence: a short press-down windup, a complete forward rotation with a high point, ground contact, then a small rebound. The blocky shadow stays anchored to the ground throughout. Contact creates a compressed pixel soil mark, expanding rectangular ring, and two-tone square debris; the earned value and dirt pieces then arc into the upper-left counter. Repeated input restarts only the bounded tool sequence and keeps transient objects capped. Reduced-motion mode removes rotation, lift, debris travel, and resource flight while retaining the soil mark, value, and counter color response.
 
 ### Crew Performances
 
-Each helper type must be readable without opening a stat sheet. Crawlers travel to shared tools and strike them; the original rock badger runs to free tools, wears a work hat, and visibly paws a small implement; haulers push loaded carts along the field edge; surveyors sweep a detector beside planted flags; foremen carry clipboards and point across the site; archivists stack sample crates near the exit. Their ledger repeats those roles in plain language and reports the exact derived contribution. Reduced motion holds the same poses while removing travel bob and scanning pulses.
+Each helper type must be readable as a distinct pixel silhouette without opening a stat sheet. Crawlers use gold hard hats and travel to shared tools; the original striped rock badger has a long low body, work hat, and visible implement; haulers push stepped carts; surveyors carry a teal coat and square detector; orange foremen hold clipboards; brown archivists stack outlined sample crates. Their ledger repeats those roles in plain language and reports the exact derived contribution. Reduced motion holds the same poses while removing travel bob and scanning pulses.
 
 ### Connected Skill Tree and Field Commands
 

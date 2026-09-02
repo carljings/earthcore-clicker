@@ -2,6 +2,7 @@ import { LAYERS, TREASURES } from "../game/content";
 import { blockHealth, getStats } from "../game/math";
 import type { DrillPoint, GameState, ToolId } from "../game/types";
 import { ParticleField } from "./particles";
+import { drawPixelSprite, getPixelToolSprite } from "./pixel-sprites";
 import { hitTestYardTool, layoutYardTools, resolveDigTarget as resolveYardDigTarget, shouldTriggerHoverDig, toolName, type YardTool } from "./tool-yard";
 
 /**
@@ -181,20 +182,20 @@ function drawGrassBackdrop(ctx: CanvasRenderingContext2D, field: Rect, time: num
   drawOrganicPatch(ctx, field.w * .42, field.h * .34, field.w * .56, field.h * .54, "rgba(139,183,104,.25)", 11);
   drawOrganicPatch(ctx, field.w * .12, field.h * .62, field.w * .42, field.h * .32, "rgba(80,132,72,.22)", 19);
   const sway = reduced ? 0 : Math.sin(time * 1.7) * 1.1;
-  ctx.strokeStyle = "rgba(47,99,48,.46)"; ctx.lineWidth = 1.25;
   for (let index = 0; index < 84; index += 1) {
     const x = fract((index + 1) * .61803398875) * field.w, y = fract((index + 1) * .41421356237) * field.h;
-    ctx.beginPath(); ctx.moveTo(x - 4, y + 3); ctx.quadraticCurveTo(x - 1 + sway, y - 4, x, y + 2); ctx.moveTo(x, y + 2); ctx.quadraticCurveTo(x + 2 + sway, y - 5, x + 5, y + 3); ctx.stroke();
+    pixelRect(ctx, x - 5 + sway, y + 2, 3, 2, "rgba(47,99,48,.45)"); pixelRect(ctx, x - 2 + sway, y - 1, 2, 4, "rgba(47,99,48,.45)"); pixelRect(ctx, x + 1 + sway, y - 3, 2, 6, "rgba(47,99,48,.45)"); pixelRect(ctx, x + 3 + sway, y + 1, 3, 2, "rgba(47,99,48,.45)");
   }
-  ctx.fillStyle = "rgba(255,238,153,.58)";
-  for (let index = 0; index < 12; index += 1) { const x = fract((index + 4) * .754877666) * field.w, y = fract((index + 2) * .569840291) * field.h; ctx.beginPath(); ctx.arc(x, y, 1.5 + index % 2, 0, Math.PI * 2); ctx.fill(); }
+  for (let index = 0; index < 12; index += 1) { const x = fract((index + 4) * .754877666) * field.w, y = fract((index + 2) * .569840291) * field.h; pixelRect(ctx, x, y, 3, 3, "rgba(255,238,153,.58)"); pixelRect(ctx, x + 1, y - 2, 1, 7, "rgba(255,247,188,.3)"); }
 }
 
 function drawOrganicPatch(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, color: string, seed: number): void {
-  const points: DrillPoint[] = [];
-  for (let index = 0; index < 18; index += 1) { const angle = index / 18 * Math.PI * 2, wobble = .88 + Math.sin(angle * 3 + seed) * .08 + Math.cos(angle * 5 + seed * .4) * .05; points.push({ x: x + width / 2 + Math.cos(angle) * width / 2 * wobble, y: y + height / 2 + Math.sin(angle) * height / 2 * wobble }); }
-  const first = points[0], last = points.at(-1)!; ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo((last.x + first.x) / 2, (last.y + first.y) / 2);
-  for (let index = 0; index < points.length; index += 1) { const point = points[index], next = points[(index + 1) % points.length]; ctx.quadraticCurveTo(point.x, point.y, (point.x + next.x) / 2, (point.y + next.y) / 2); } ctx.closePath(); ctx.fill();
+  const cell = 14, columns = Math.ceil(width / cell), rows = Math.ceil(height / cell);
+  for (let row = 0; row < rows; row += 1) {
+    let first = -1, last = -1;
+    for (let column = 0; column < columns; column += 1) { const nx = (column + .5) / columns * 2 - 1, ny = (row + .5) / rows * 2 - 1, wobble = (tileNoise(row * columns + column, seed) - .5) * .18; if (nx * nx + ny * ny < .92 + wobble) { if (first < 0) first = column; last = column; } }
+    if (first >= 0) pixelRect(ctx, x + first * cell, y + row * cell, Math.min(width, (last + 1) * cell) - first * cell, Math.min(cell, height - row * cell), color);
+  }
 }
 
 function drawGroundTile(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, material: Exclude<GroundMaterial, "grass">, palette: typeof LAYER_PALETTES[number], layerIndex: number, seed: number, activeStrength: number, reduced: boolean): void {
@@ -203,9 +204,8 @@ function drawGroundTile(ctx: CanvasRenderingContext2D, x: number, y: number, siz
   if (material === "dirt") {
     ctx.fillStyle = variation > .72 ? lighten(palette.soil, 7) : variation < .18 ? lighten(palette.soil, -5) : palette.soil; ctx.fillRect(px, py, side, side);
     ctx.fillStyle = "rgba(255,229,174,.09)"; ctx.fillRect(px, py, side, 3);
-    ctx.fillStyle = seed % 3 === 0 ? palette.light : palette.dark; ctx.globalAlpha = .3;
-    for (let pebble = 0; pebble < 3; pebble += 1) { const tx = px + 8 + fract(seed * .51 + pebble * .28) * Math.max(8, side - 16), ty = py + 9 + fract(seed * .23 + pebble * .41) * Math.max(8, side - 18); ctx.beginPath(); ctx.ellipse(tx, ty, 2 + pebble % 2, 1.4, seed, 0, Math.PI * 2); ctx.fill(); }
-    ctx.globalAlpha = 1; ctx.strokeStyle = "rgba(77,48,32,.32)"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(px + side * .18, py + side * .7); ctx.quadraticCurveTo(px + side * .45, py + side * .58, px + side * .74, py + side * .72); ctx.stroke();
+    for (let pebble = 0; pebble < 3; pebble += 1) { const tx = px + 8 + fract(seed * .51 + pebble * .28) * Math.max(8, side - 16), ty = py + 9 + fract(seed * .23 + pebble * .41) * Math.max(8, side - 18); pixelRect(ctx, tx, ty, 3 + pebble % 2, 2, seed % 3 === 0 ? palette.light : palette.dark); }
+    pixelLine(ctx, px + side * .18, py + side * .7, px + side * .42, py + side * .61, "rgba(77,48,32,.3)", 1); pixelLine(ctx, px + side * .42, py + side * .61, px + side * .74, py + side * .72, "rgba(77,48,32,.3)", 1);
   } else {
     const swatches = ["#c1814c", "#d09b58", "#a86146", "#786474", "#747b73", "#9a6d4e"], brick = swatches[Math.floor(tileNoise(seed, layerIndex * 19 + 11) * swatches.length)];
     ctx.fillStyle = lighten(brick, -11); ctx.fillRect(px, py, side, side);
@@ -239,36 +239,16 @@ export function toolMotionAt(manualProgress?: number, workerStrike = 0, reduced 
 function drawTool(ctx: CanvasRenderingContext2D, field: Rect, tool: YardTool, state: { hovered: boolean; manualProgress?: number; workerStrike: number; drop: number; reduced: boolean }): void {
   const x = field.x + tool.x * field.w, baseY = field.y + tool.y * field.h, dropOffset = state.reduced ? 0 : state.drop * state.drop * 72, motion = toolMotionAt(state.manualProgress, state.workerStrike, state.reduced), y = baseY - dropOffset - motion.lift;
   const scale = (state.hovered ? 1.1 : 1) * (state.drop > 0 ? .9 + (1 - state.drop) * .1 : 1) * motion.scale;
-  ctx.save(); ctx.translate(x, baseY + 21); ctx.scale(Math.max(.58, 1 - motion.lift / 72), Math.max(.72, 1 - motion.lift / 110)); ctx.globalAlpha = Math.max(.08, .28 - motion.lift / 170); ctx.fillStyle = "#271d16"; ctx.beginPath(); ctx.ellipse(5, 0, 18, 7, -.25, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.translate(Math.round(x), Math.round(baseY + 21)); ctx.scale(Math.max(.58, 1 - motion.lift / 72), Math.max(.72, 1 - motion.lift / 110)); ctx.globalAlpha = Math.max(.08, .28 - motion.lift / 170); pixelRect(ctx, -14, -4, 32, 7, "#271d16"); pixelRect(ctx, -9, 3, 22, 3, "rgba(39,29,22,.55)"); ctx.restore();
   ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale); ctx.rotate(tool.angle + motion.rotation);
   ctx.globalAlpha = Math.max(.28, 1 - state.drop * .35);
-  if (state.hovered) { ctx.strokeStyle = "rgba(255,236,164,.9)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, 29, 0, Math.PI * 2); ctx.stroke(); }
+  if (state.hovered) { const glow = "rgba(255,236,164,.9)"; pixelRect(ctx, -29, -29, 10, 2, glow); pixelRect(ctx, 19, -29, 10, 2, glow); pixelRect(ctx, -29, 27, 10, 2, glow); pixelRect(ctx, 19, 27, 10, 2, glow); pixelRect(ctx, -29, -29, 2, 10, glow); pixelRect(ctx, 27, -29, 2, 10, glow); pixelRect(ctx, -29, 19, 2, 10, glow); pixelRect(ctx, 27, 19, 2, 10, glow); }
   drawToolShape(ctx, tool.kind);
   ctx.restore();
 }
 
 function drawToolShape(ctx: CanvasRenderingContext2D, kind: ToolId): void {
-  ctx.lineCap = "round"; ctx.lineJoin = "round";
-  const wood = "#a96e3f", woodLight = "#d69a58", metal = "#d9d5c5", metalDark = "#565b58", outline = "#29261f";
-  const handle = (fromY: number, toY: number, width = 7) => { ctx.strokeStyle = outline; ctx.lineWidth = width + 4; ctx.beginPath(); ctx.moveTo(0, fromY); ctx.lineTo(0, toY); ctx.stroke(); ctx.strokeStyle = wood; ctx.lineWidth = width; ctx.stroke(); ctx.strokeStyle = woodLight; ctx.lineWidth = 1.5; ctx.stroke(); };
-  if (kind === "striker") {
-    ctx.strokeStyle = outline; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(0, -22); ctx.lineTo(0, 10); ctx.stroke(); ctx.strokeStyle = metal; ctx.lineWidth = 3.5; ctx.stroke();
-    ctx.fillStyle = metal; ctx.strokeStyle = outline; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(0, 18, 8, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); return;
-  }
-  if (kind === "resonator" || kind === "breaker") {
-    handle(-27, 8, kind === "breaker" ? 8 : 7);
-    ctx.strokeStyle = outline; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-8, -27); ctx.quadraticCurveTo(0, -35, 8, -27); ctx.stroke();
-    ctx.fillStyle = kind === "breaker" ? "#87918d" : metal; ctx.strokeStyle = outline; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-10, 7); ctx.lineTo(10, 7); ctx.lineTo(8, 23); ctx.quadraticCurveTo(0, 31, -8, 23); ctx.closePath(); ctx.fill(); ctx.stroke(); return;
-  }
-  if (kind === "scanner") {
-    handle(-18, 24, 6); ctx.strokeStyle = outline; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-17, -17); ctx.quadraticCurveTo(0, -27, 18, -16); ctx.stroke(); ctx.strokeStyle = metal; ctx.lineWidth = 4; ctx.stroke(); return;
-  }
-  if (kind === "capacitor") {
-    handle(-27, 20, 6); ctx.strokeStyle = outline; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-15, 18); ctx.lineTo(15, 18); ctx.stroke(); ctx.strokeStyle = metal; ctx.lineWidth = 3; ctx.stroke();
-    for (let tine = -12; tine <= 12; tine += 6) { ctx.strokeStyle = outline; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(tine, 18); ctx.lineTo(tine, 28); ctx.stroke(); ctx.strokeStyle = metal; ctx.lineWidth = 2; ctx.stroke(); } return;
-  }
-  ctx.fillStyle = "#d88b45"; ctx.strokeStyle = outline; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(-15, -14, 30, 26, 6); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = metalDark; ctx.fillRect(-7, -7, 14, 12); ctx.strokeStyle = outline; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, 12); ctx.lineTo(0, 30); ctx.stroke(); ctx.strokeStyle = metal; ctx.lineWidth = 2; ctx.stroke();
+  drawPixelSprite(ctx, getPixelToolSprite(kind), kind === "extractor" ? 2.05 : 2.2);
 }
 
 function getWorkerPoses(state: GameState, tools: YardTool[], time: number, reduced: boolean): WorkerPose[] {
@@ -304,28 +284,35 @@ function drawCrew(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, 
   for (let index = 0; index < Math.min(3, state.workers.archivist); index += 1) drawArchivist(ctx, field.x + field.w - 54 - index * 46, field.y + field.h - 62, time + index, reduced);
 }
 
+function pixelRect(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, color: string): void { ctx.fillStyle = color; ctx.fillRect(Math.round(x), Math.round(y), Math.round(width), Math.round(height)); }
+
+function pixelLine(ctx: CanvasRenderingContext2D, fromX: number, fromY: number, toX: number, toY: number, color: string, size = 2): void {
+  const steps = Math.max(Math.abs(toX - fromX), Math.abs(toY - fromY));
+  for (let step = 0; step <= steps; step += 1) { const progress = steps ? step / steps : 0; pixelRect(ctx, fromX + (toX - fromX) * progress, fromY + (toY - fromY) * progress, size, size, color); }
+}
+
+function drawPixelShadow(ctx: CanvasRenderingContext2D, width: number, y = 14): void { pixelRect(ctx, -width / 2, y, width, 3, "rgba(39,29,21,.24)"); pixelRect(ctx, -width / 2 + 3, y + 3, width - 6, 2, "rgba(39,29,21,.16)"); }
+
 function drawWorker(ctx: CanvasRenderingContext2D, x: number, y: number, facing: number, time: number, striking: number, reduced: boolean, coat = "#e7b95d"): void {
-  const bob = reduced ? 0 : Math.sin(time * 8) * (striking > 0 ? 3 : 2), lean = striking * .27 * facing;
-  ctx.save(); ctx.translate(x, y + bob); ctx.scale(facing, 1); ctx.rotate(lean);
-  ctx.fillStyle = "rgba(40,29,20,.28)"; ctx.beginPath(); ctx.ellipse(0, 14, 15, 5, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = coat; ctx.strokeStyle = "#2a261f"; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(-11, -8, 22, 24, 8); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = "#f0d3a0"; ctx.beginPath(); ctx.arc(0, -10, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = "#567654"; ctx.beginPath(); ctx.moveTo(-11, -12); ctx.quadraticCurveTo(0, -23, 12, -12); ctx.lineTo(10, -8); ctx.lineTo(-10, -8); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = "#29261f"; ctx.fillRect(3, -12, 2, 2); ctx.strokeStyle = "#2a261f"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(9, 2); ctx.lineTo(15 + striking * 15, 8 + striking * 5); ctx.stroke(); ctx.restore();
+  const bob = reduced ? 0 : Math.round(Math.sin(time * 8) * (striking > 0 ? 2 : 1)), armReach = Math.round(striking * 7), outline = "#25231f";
+  ctx.save(); ctx.translate(Math.round(x), Math.round(y + bob)); ctx.scale(facing * 1.5, 1.5); ctx.imageSmoothingEnabled = false; drawPixelShadow(ctx, 20);
+  pixelRect(ctx, -8, 9, 5, 7, outline); pixelRect(ctx, 3, 9, 5, 7, outline); pixelRect(ctx, -7, 9, 3, 5, "#5f4935"); pixelRect(ctx, 4, 9, 3, 5, "#5f4935");
+  pixelRect(ctx, -10, -6, 20, 17, outline); pixelRect(ctx, -8, -4, 16, 13, coat); pixelRect(ctx, -8, -4, 4, 13, lighten(coat, 14)); pixelRect(ctx, -2, 6, 9, 3, "#684b32");
+  pixelRect(ctx, -8, -15, 16, 11, outline); pixelRect(ctx, -6, -13, 12, 7, "#e9bd82"); pixelRect(ctx, 2, -11, 2, 2, outline); pixelRect(ctx, -4, -6, 8, 2, "#bd764a");
+  pixelRect(ctx, -8, -19, 16, 5, outline); pixelRect(ctx, -10, -15, 20, 3, outline); pixelRect(ctx, -6, -18, 12, 4, "#d8aa44"); pixelRect(ctx, -8, -15, 16, 2, "#f0c85b"); pixelRect(ctx, -3, -18, 3, 3, "#f7dd7b");
+  pixelRect(ctx, 8, -2, 4 + armReach, 5, outline); pixelRect(ctx, 8, -1, 2 + armReach, 3, "#e9bd82"); pixelRect(ctx, 11 + armReach, 1, 4, 3, outline);
+  ctx.restore();
 }
 
 function drawBadger(ctx: CanvasRenderingContext2D, x: number, y: number, facing: number, time: number, striking: number, reduced: boolean): void {
-  const hop = reduced ? 0 : Math.sin(time * 10) * (1.5 + striking * 2), lunge = striking * 7;
-  ctx.save(); ctx.translate(x + facing * lunge, y + hop); ctx.scale(facing, 1);
-  ctx.fillStyle = "rgba(40,29,20,.28)"; ctx.beginPath(); ctx.ellipse(-3, 14, 20, 6, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = "#5f4938"; ctx.strokeStyle = "#29261f"; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(-3, 1, 20, 13, -.08, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = "#dac9a8"; ctx.beginPath(); ctx.moveTo(3, -10); ctx.quadraticCurveTo(19, -8, 24, 2); ctx.quadraticCurveTo(17, 12, 3, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = "#4a382e"; ctx.beginPath(); ctx.moveTo(4, -9); ctx.lineTo(13, -7); ctx.lineTo(8, 7); ctx.lineTo(1, 9); ctx.closePath(); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(13, -6); ctx.lineTo(19, -3); ctx.lineTo(15, 8); ctx.lineTo(9, 8); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = "#29261f"; ctx.beginPath(); ctx.arc(24, 2, 3.5, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.arc(14, -2, 1.7, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = "#dba848"; ctx.beginPath(); ctx.moveTo(0, -11); ctx.quadraticCurveTo(9, -19, 18, -10); ctx.lineTo(17, -6); ctx.lineTo(2, -7); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.strokeStyle = "#29261f"; ctx.lineCap = "round"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(4, 9); ctx.lineTo(12 + striking * 9, 14); ctx.moveTo(-8, 10); ctx.lineTo(-3, 16); ctx.stroke();
-  ctx.strokeStyle = "#9c673d"; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(18, 8); ctx.lineTo(27 + striking * 13, 15 - striking * 4); ctx.stroke(); ctx.strokeStyle = "#d2d0c2"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(27 + striking * 13, 15 - striking * 4); ctx.lineTo(34 + striking * 14, 18 - striking * 5); ctx.stroke();
+  const hop = reduced ? 0 : Math.round(Math.sin(time * 10) * (1 + striking)), lunge = Math.round(striking * 4), outline = "#25231f";
+  ctx.save(); ctx.translate(Math.round(x + facing * lunge), Math.round(y + hop)); ctx.scale(facing * 1.5, 1.5); ctx.imageSmoothingEnabled = false; drawPixelShadow(ctx, 28, 12);
+  pixelRect(ctx, -15, -2, 5, 8, outline); pixelRect(ctx, -18, 0, 5, 5, "#5b4434");
+  pixelRect(ctx, -12, -7, 21, 17, outline); pixelRect(ctx, -14, -4, 4, 10, outline); pixelRect(ctx, -10, -5, 18, 13, "#624a38"); pixelRect(ctx, -8, -4, 6, 11, "#7b6047");
+  pixelRect(ctx, -9, 7, 5, 6, outline); pixelRect(ctx, 3, 7, 5, 6, outline); pixelRect(ctx, -8, 8, 3, 4, "#3c3028"); pixelRect(ctx, 4, 8, 3, 4, "#3c3028");
+  pixelRect(ctx, 7, -9, 12, 16, outline); pixelRect(ctx, 9, -7, 8, 12, "#d9c6a1"); pixelRect(ctx, 9, -7, 3, 11, "#44352c"); pixelRect(ctx, 15, -5, 2, 2, outline); pixelRect(ctx, 18, 0, 4, 4, outline);
+  pixelRect(ctx, 6, -13, 13, 5, outline); pixelRect(ctx, 8, -12, 9, 4, "#d7a43e"); pixelRect(ctx, 5, -9, 16, 3, outline); pixelRect(ctx, 8, -9, 10, 2, "#efc65b");
+  pixelLine(ctx, 14, 6, 21 + striking * 8, 11 - striking * 3, outline, 3); pixelLine(ctx, 15, 6, 21 + striking * 8, 11 - striking * 3, "#9f6137", 1); pixelRect(ctx, 20 + striking * 8, 9 - striking * 3, 7, 4, outline); pixelRect(ctx, 22 + striking * 8, 10 - striking * 3, 4, 2, "#c9c7bd");
   ctx.restore();
 }
 
@@ -334,33 +321,28 @@ function drawHauler(ctx: CanvasRenderingContext2D, x: number, y: number, index: 
 }
 
 function drawSurveyor(ctx: CanvasRenderingContext2D, x: number, y: number, time: number, reduced: boolean): void {
-  const sweep = reduced ? 0 : Math.sin(time * 3.2) * 7; drawWorker(ctx, x - 18, y, 1, time, 0, reduced, "#6e9b94");
-  ctx.save(); ctx.translate(x + 9, y + 4); ctx.strokeStyle = "#29261f"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-8, -3); ctx.lineTo(9 + sweep, 8); ctx.stroke(); ctx.strokeStyle = "#f1d274"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(12 + sweep, 10, 9, 0, Math.PI * 2); ctx.stroke(); if (!reduced) { ctx.globalAlpha = .2; ctx.beginPath(); ctx.arc(12 + sweep, 10, 15 + Math.sin(time * 5) * 3, 0, Math.PI * 2); ctx.stroke(); } ctx.restore(); drawSurveyFlag(ctx, x + 30, y - 3, time);
+  const sweep = reduced ? 0 : Math.round(Math.sin(time * 3.2) * 5); drawWorker(ctx, x - 18, y, 1, time, 0, reduced, "#6e9b94");
+  ctx.save(); ctx.translate(Math.round(x + 9), Math.round(y + 4)); pixelLine(ctx, -8, -4, 8 + sweep, 8, "#29261f", 3); pixelLine(ctx, -7, -4, 8 + sweep, 8, "#c7c4b5", 1); pixelRect(ctx, 7 + sweep, 7, 12, 3, "#29261f"); pixelRect(ctx, 7 + sweep, 16, 12, 3, "#29261f"); pixelRect(ctx, 7 + sweep, 9, 3, 7, "#29261f"); pixelRect(ctx, 16 + sweep, 9, 3, 7, "#29261f"); pixelRect(ctx, 10 + sweep, 10, 6, 5, "#f1d274"); if (!reduced) { ctx.globalAlpha = .2; pixelRect(ctx, 4 + sweep, 4, 18, 2, "#f1d274"); pixelRect(ctx, 4 + sweep, 20, 18, 2, "#f1d274"); } ctx.restore(); drawSurveyFlag(ctx, x + 30, y - 3, time);
 }
 
 function drawForeman(ctx: CanvasRenderingContext2D, x: number, y: number, time: number, reduced: boolean): void {
-  const point = reduced ? 0 : (Math.sin(time * 3) + 1) * .5; drawWorker(ctx, x, y, 1, time, point * .35, reduced, "#de8a4f"); ctx.save(); ctx.translate(x + 18, y - 1); ctx.rotate(-.16); ctx.fillStyle = "#d8c99e"; ctx.strokeStyle = "#29261f"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(-6, -10, 15, 21, 3); ctx.fill(); ctx.stroke(); ctx.strokeStyle = "#7b5636"; ctx.lineWidth = 1.5; for (let line = -4; line <= 5; line += 5) { ctx.beginPath(); ctx.moveTo(-2, line); ctx.lineTo(6, line); ctx.stroke(); } ctx.restore();
+  const point = reduced ? 0 : (Math.sin(time * 3) + 1) * .5; drawWorker(ctx, x, y, 1, time, point * .35, reduced, "#de8a4f"); ctx.save(); ctx.translate(Math.round(x + 18), Math.round(y - 1)); pixelRect(ctx, -7, -11, 15, 22, "#29261f"); pixelRect(ctx, -5, -9, 11, 18, "#d8c99e"); pixelRect(ctx, -2, -12, 5, 4, "#8c6842"); for (let line = -5; line <= 4; line += 4) pixelRect(ctx, -2, line, 6, 1, "#7b5636"); ctx.restore();
 }
 
 function drawArchivist(ctx: CanvasRenderingContext2D, x: number, y: number, time: number, reduced: boolean): void {
-  drawWorker(ctx, x, y, -1, time, 0, reduced, "#b88961"); const lift = reduced ? 0 : Math.max(0, Math.sin(time * 2.6)) * 4; ctx.save(); ctx.translate(x - 27, y + 8 - lift); for (let index = 0; index < 2; index += 1) { ctx.fillStyle = index ? "#875739" : "#9b6842"; ctx.strokeStyle = "#29261f"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(-16 + index * 14, -8 - index * 10, 24, 18, 3); ctx.fill(); ctx.stroke(); ctx.strokeStyle = "#d8b66a"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-12 + index * 14, -2 - index * 10); ctx.lineTo(4 + index * 14, -2 - index * 10); ctx.stroke(); } ctx.restore();
+  drawWorker(ctx, x, y, -1, time, 0, reduced, "#b88961"); const lift = reduced ? 0 : Math.round(Math.max(0, Math.sin(time * 2.6)) * 4); ctx.save(); ctx.translate(Math.round(x - 27), Math.round(y + 8 - lift)); for (let index = 0; index < 2; index += 1) { const bx = -16 + index * 14, by = -8 - index * 10; pixelRect(ctx, bx, by, 24, 18, "#29261f"); pixelRect(ctx, bx + 2, by + 2, 20, 14, index ? "#875739" : "#9b6842"); pixelRect(ctx, bx + 4, by + 6, 16, 2, "#d8b66a"); pixelRect(ctx, bx + 10, by + 2, 3, 14, "#6d4935"); } ctx.restore();
 }
 
 function drawCart(ctx: CanvasRenderingContext2D, x: number, y: number, index: number): void {
-  ctx.save(); ctx.translate(x, y); ctx.fillStyle = "rgba(38,27,18,.25)"; ctx.beginPath(); ctx.ellipse(0, 14, 19, 6, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = index % 2 ? "#a6673d" : "#86533b"; ctx.strokeStyle = "#2b2720"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-17, -7); ctx.lineTo(15, -7); ctx.lineTo(11, 9); ctx.lineTo(-12, 9); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = "#b77f48"; for (const dirt of [-10, -2, 7]) { ctx.beginPath(); ctx.arc(dirt, -8 - Math.abs(dirt) * .08, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
-  ctx.fillStyle = "#3c3b32"; for (const wheel of [-9, 8]) { ctx.beginPath(); ctx.arc(wheel, 12, 5, 0, Math.PI * 2); ctx.fill(); } ctx.restore();
+  ctx.save(); ctx.translate(Math.round(x), Math.round(y)); drawPixelShadow(ctx, 36, 14); const body = index % 2 ? "#a6673d" : "#86533b"; pixelRect(ctx, -18, -8, 34, 5, "#29261f"); pixelRect(ctx, -16, -4, 30, 13, "#29261f"); pixelRect(ctx, -13, 9, 24, 3, "#29261f"); pixelRect(ctx, -14, -4, 26, 12, body); pixelRect(ctx, -12, -3, 22, 3, lighten(body, 14)); for (const dirt of [-10, -3, 5]) { pixelRect(ctx, dirt, -10 - Math.abs(dirt) % 3, 7, 6, "#29261f"); pixelRect(ctx, dirt + 1, -9 - Math.abs(dirt) % 3, 5, 4, "#b77f48"); } pixelRect(ctx, -13, 11, 8, 7, "#29261f"); pixelRect(ctx, 5, 11, 8, 7, "#29261f"); pixelRect(ctx, -11, 13, 4, 4, "#55544b"); pixelRect(ctx, 7, 13, 4, 4, "#55544b"); ctx.restore();
 }
 
-function drawSurveyFlag(ctx: CanvasRenderingContext2D, x: number, y: number, time: number): void { ctx.save(); ctx.translate(x, y); ctx.strokeStyle = "#47392b"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, -18); ctx.lineTo(0, 18); ctx.stroke(); ctx.fillStyle = Math.sin(time * 3) > 0 ? "#f0c66a" : "#d77b4f"; ctx.beginPath(); ctx.moveTo(1, -17); ctx.lineTo(17, -10); ctx.lineTo(1, -4); ctx.closePath(); ctx.fill(); ctx.restore(); }
+function drawSurveyFlag(ctx: CanvasRenderingContext2D, x: number, y: number, time: number): void { ctx.save(); ctx.translate(Math.round(x), Math.round(y)); pixelRect(ctx, -2, -19, 4, 38, "#47392b"); pixelRect(ctx, 2, -17, 14, 3, "#29261f"); pixelRect(ctx, 2, -14, 18, 8, "#29261f"); pixelRect(ctx, 2, -13, 14, 6, Math.sin(time * 3) > 0 ? "#f0c66a" : "#d77b4f"); pixelRect(ctx, 16, -11, 3, 3, "#29261f"); ctx.restore(); }
 
 function drawCache(ctx: CanvasRenderingContext2D, field: Rect, count: number, time: number, reduced: boolean): void {
   if (count <= 0) return;
   const x = field.x + field.w * .68, y = field.y + field.h * .24, lift = reduced ? 0 : Math.sin(time * 2.5) * 2;
-  ctx.save(); ctx.translate(x, y + lift); ctx.fillStyle = "rgba(45,31,18,.28)"; ctx.beginPath(); ctx.ellipse(0, 23, 29, 8, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = "#9e5e37"; ctx.strokeStyle = "#2a251f"; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(-27, -11, 54, 34, 7); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = "#d9ac5f"; ctx.fillRect(-3, -10, 6, 34); ctx.strokeRect(-3, -10, 6, 34); ctx.fillStyle = "#f7df8e"; ctx.font = "700 12px system-ui"; ctx.textAlign = "center"; ctx.fillText(`×${count}`, 0, 10); ctx.restore();
+  ctx.save(); ctx.translate(Math.round(x), Math.round(y + lift)); drawPixelShadow(ctx, 52, 24); pixelRect(ctx, -28, -12, 56, 34, "#29261f"); pixelRect(ctx, -25, -9, 50, 28, "#9e5e37"); pixelRect(ctx, -25, -9, 50, 7, "#c27d45"); pixelRect(ctx, -28, -3, 56, 4, "#29261f"); pixelRect(ctx, -4, -10, 8, 30, "#29261f"); pixelRect(ctx, -2, -8, 4, 26, "#d9ac5f"); pixelRect(ctx, -5, 2, 10, 9, "#e0b75e"); pixelRect(ctx, -2, 5, 4, 3, "#29261f"); ctx.fillStyle = "#f7df8e"; ctx.font = "800 11px system-ui"; ctx.textAlign = "center"; ctx.fillText(`×${count}`, 0, 34); ctx.restore();
 }
 
 function getVeins(state: GameState): DrillPoint[] {
@@ -369,12 +351,12 @@ function getVeins(state: GameState): DrillPoint[] {
 }
 
 function drawVeins(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, time: number, reduced: boolean): void {
-  const accent = LAYERS[Math.min(state.layerIndex, LAYERS.length - 1)].accent, pulse = reduced ? 0 : Math.sin(time * 5) * 2;
-  for (const vein of getVeins(state)) { const x = field.x + vein.x * field.w, y = field.y + vein.y * field.h; ctx.fillStyle = accent; ctx.globalAlpha = .38; ctx.beginPath(); ctx.arc(x, y, 7 + pulse, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; ctx.fillStyle = "#fff0a0"; ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fill(); }
+  const accent = LAYERS[Math.min(state.layerIndex, LAYERS.length - 1)].accent, pulse = reduced ? 0 : Math.round((Math.sin(time * 5) + 1) * .75);
+  for (const vein of getVeins(state)) { const x = Math.round(field.x + vein.x * field.w), y = Math.round(field.y + vein.y * field.h); ctx.globalAlpha = .22; pixelRect(ctx, x - 5 - pulse, y - 1, 11 + pulse * 2, 3, accent); pixelRect(ctx, x - 1, y - 5 - pulse, 3, 11 + pulse * 2, accent); ctx.globalAlpha = 1; pixelRect(ctx, x - 2, y - 2, 5, 5, "#fff0a0"); pixelRect(ctx, x, y - 4, 1, 9, "#fff8c9"); pixelRect(ctx, x - 4, y, 9, 1, "#fff8c9"); }
 }
 
 function drawImpactMarks(ctx: CanvasRenderingContext2D, field: Rect, marks: Array<DrillPoint & { precision: boolean }>): void {
-  for (const [index, mark] of marks.entries()) { const x = field.x + mark.x * field.w, y = field.y + mark.y * field.h, age = index / Math.max(1, marks.length), radius = 5 + index % 4 * 2; ctx.globalAlpha = .22 + age * .5; ctx.fillStyle = "#3f2b1f"; ctx.beginPath(); ctx.ellipse(x, y, radius * 1.5, radius, index * .31, 0, Math.PI * 2); ctx.fill(); if (mark.precision) { ctx.strokeStyle = "#ffe78d"; ctx.lineWidth = 2; ctx.stroke(); } } ctx.globalAlpha = 1;
+  for (const [index, mark] of marks.entries()) { const x = Math.round(field.x + mark.x * field.w), y = Math.round(field.y + mark.y * field.h), age = index / Math.max(1, marks.length), radius = 5 + index % 4 * 2; ctx.globalAlpha = .22 + age * .5; pixelRect(ctx, x - radius, y - Math.round(radius / 2), radius * 2, radius, "#3f2b1f"); pixelRect(ctx, x - Math.round(radius * .65), y - radius, Math.round(radius * 1.3), radius * 2, "#3f2b1f"); if (mark.precision) { pixelRect(ctx, x - radius - 2, y - 1, radius * 2 + 4, 2, "#ffe78d"); pixelRect(ctx, x - 1, y - radius - 2, 2, radius * 2 + 4, "#ffe78d"); } } ctx.globalAlpha = 1;
 }
 
 function drawImpactPulses(ctx: CanvasRenderingContext2D, field: Rect, pulses: ImpactPulse[], reduced: boolean): void {
@@ -382,16 +364,16 @@ function drawImpactPulses(ctx: CanvasRenderingContext2D, field: Rect, pulses: Im
   for (const pulse of pulses) {
     const delay = reduced ? 0 : .19; if (pulse.age < delay) continue;
     const progress = Math.min(1, (pulse.age - delay) / (reduced ? .18 : .34)), x = field.x + pulse.x * field.w, y = field.y + pulse.y * field.h, fade = 1 - progress;
-    ctx.globalAlpha = fade * (reduced ? .28 : .58); ctx.strokeStyle = pulse.precision ? "#fff0a0" : pulse.color; ctx.lineWidth = 1.5 + fade * 2.5; ctx.beginPath(); ctx.ellipse(x, y + 12, 9 + progress * 27, 4 + progress * 10, 0, 0, Math.PI * 2); ctx.stroke();
-    ctx.globalAlpha = fade * .2; ctx.fillStyle = "#3b281d"; ctx.beginPath(); ctx.ellipse(x, y + 12, 14 + progress * 10, 6 + progress * 4, 0, 0, Math.PI * 2); ctx.fill();
-    if (pulse.precision) { ctx.globalAlpha = fade * .82; ctx.strokeStyle = "#fff4bd"; ctx.lineWidth = 2; for (let ray = 0; ray < 4; ray += 1) { const angle = Math.PI / 2 * ray + Math.PI / 4, inner = 8 + progress * 5, outer = 15 + progress * 12; ctx.beginPath(); ctx.moveTo(x + Math.cos(angle) * inner, y + 4 + Math.sin(angle) * inner); ctx.lineTo(x + Math.cos(angle) * outer, y + 4 + Math.sin(angle) * outer); ctx.stroke(); } }
+    const ringWidth = Math.round(18 + progress * 54), ringHeight = Math.round(8 + progress * 20), ringColor = pulse.precision ? "#fff0a0" : pulse.color; ctx.globalAlpha = fade * (reduced ? .28 : .58); pixelRect(ctx, x - ringWidth / 2, y + 12 - ringHeight / 2, ringWidth, 2, ringColor); pixelRect(ctx, x - ringWidth / 2, y + 12 + ringHeight / 2 - 2, ringWidth, 2, ringColor); pixelRect(ctx, x - ringWidth / 2, y + 12 - ringHeight / 2, 2, ringHeight, ringColor); pixelRect(ctx, x + ringWidth / 2 - 2, y + 12 - ringHeight / 2, 2, ringHeight, ringColor);
+    ctx.globalAlpha = fade * .2; pixelRect(ctx, x - 13 - progress * 8, y + 8, 26 + progress * 16, 8, "#3b281d");
+    if (pulse.precision) { ctx.globalAlpha = fade * .82; pixelRect(ctx, x - 2, y - 13 - progress * 8, 4, 17, "#fff4bd"); pixelRect(ctx, x - 2, y + 10, 4, 17 + progress * 8, "#fff4bd"); pixelRect(ctx, x - 22 - progress * 8, y + 2, 17, 4, "#fff4bd"); pixelRect(ctx, x + 6, y + 2, 17 + progress * 8, 4, "#fff4bd"); }
   }
   ctx.restore();
 }
 
 function drawTreasureDrops(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, time: number): void {
   const items = TREASURES.filter((item) => state.inventory[item.id] > 0).slice(0, 8);
-  items.forEach((item, index) => { const x = field.x + (.12 + fract(index * .283) * .72) * field.w, y = field.y + (.22 + fract(index * .417) * .58) * field.h, radius = 5 + (Math.sin(time * 5 + index) + 1) * 1.2; ctx.save(); ctx.shadowColor = item.color; ctx.shadowBlur = 12; ctx.fillStyle = item.color; ctx.strokeStyle = "#33291f"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y - radius); ctx.lineTo(x + radius, y); ctx.lineTo(x, y + radius); ctx.lineTo(x - radius, y); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); });
+  items.forEach((item, index) => { const x = Math.round(field.x + (.12 + fract(index * .283) * .72) * field.w), y = Math.round(field.y + (.22 + fract(index * .417) * .58) * field.h), pulse = Math.round((Math.sin(time * 5 + index) + 1) * 1.2); ctx.save(); pixelRect(ctx, x - 4 - pulse, y - 2, 9 + pulse * 2, 5, "#33291f"); pixelRect(ctx, x - 2, y - 4 - pulse, 5, 9 + pulse * 2, "#33291f"); pixelRect(ctx, x - 3 - pulse, y - 1, 7 + pulse * 2, 3, item.color); pixelRect(ctx, x - 1, y - 3 - pulse, 3, 7 + pulse * 2, item.color); pixelRect(ctx, x, y, 2, 2, "#fff4bd"); ctx.restore(); });
 }
 
 function drawFloatingText(ctx: CanvasRenderingContext2D, field: Rect, items: FloatingDirt[]): void {
@@ -418,8 +400,7 @@ function drawDepthRibbon(ctx: CanvasRenderingContext2D, field: Rect, layer: type
 }
 
 function drawPointer(ctx: CanvasRenderingContext2D, field: Rect, point: DrillPoint, tool: YardTool | undefined, time: number): void {
-  const x = field.x + point.x * field.w, y = field.y + point.y * field.h, bob = Math.sin(time * 8) * 1.5; ctx.save(); ctx.translate(x + 7, y + 7 + bob);
-  ctx.fillStyle = tool ? "#fff0bf" : "rgba(255,245,218,.82)"; ctx.strokeStyle = "#352c24"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(-5, -13, 11, 19, 5); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(5, -5); ctx.quadraticCurveTo(15, -5, 12, 4); ctx.lineTo(5, 11); ctx.lineTo(-4, 6); ctx.fill(); ctx.stroke();
+  const x = Math.round(field.x + point.x * field.w), y = Math.round(field.y + point.y * field.h), bob = Math.round(Math.sin(time * 8) * 1.5), glove = tool ? "#fff0bf" : "rgba(255,245,218,.82)"; ctx.save(); ctx.translate(x + 7, y + 7 + bob); ctx.scale(1.5, 1.5); pixelRect(ctx, -5, -13, 9, 17, "#352c24"); pixelRect(ctx, -3, -11, 5, 13, glove); pixelRect(ctx, 2, -8, 5, 12, "#352c24"); pixelRect(ctx, 3, -6, 3, 9, glove); pixelRect(ctx, 5, -4, 5, 10, "#352c24"); pixelRect(ctx, 6, -2, 3, 7, glove); pixelRect(ctx, -3, 2, 12, 7, "#352c24"); pixelRect(ctx, -1, 3, 8, 4, glove); ctx.scale(2 / 3, 2 / 3);
   if (tool) { ctx.font = "700 11px system-ui"; ctx.textAlign = "left"; const label = `${toolName(tool.kind)} · 掠过翻土`; const measure = ctx.measureText(label).width; ctx.fillStyle = "rgba(49,37,25,.9)"; ctx.beginPath(); ctx.roundRect(18, -15, measure + 18, 26, 7); ctx.fill(); ctx.fillStyle = "#fff0c8"; ctx.fillText(label, 27, 3); }
   ctx.restore();
 }
