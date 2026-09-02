@@ -52,6 +52,7 @@ export class DrillScene {
   private readonly toolDrops = new Map<string, number>();
   private readonly workerAgents = new Map<number, WorkerAgent>();
   private activeToolId?: string;
+  private activeContactPoint?: DrillPoint;
   private knownToolIds = new Set<string>();
 
   constructor(private readonly canvas: HTMLCanvasElement, initialState: GameState) {
@@ -66,17 +67,17 @@ export class DrillScene {
 
   resolveDigTarget(point?: DrillPoint): DrillPoint | undefined {
     const tools = this.yardTools(), tool = point ? hitTestYardTool(tools, point, this.canvasAspect()) : tools[0];
-    this.activeToolId = tool?.id;
+    this.activeToolId = tool?.id; this.activeContactPoint = point;
     return tool ? { x: tool.x, y: tool.y } : undefined;
   }
 
   resolveToolTarget(toolId: string): DrillPoint | undefined {
     const tool = this.yardTools().find((entry) => entry.id === toolId);
-    this.activeToolId = tool?.id;
+    this.activeToolId = tool?.id; this.activeContactPoint = undefined;
     return tool ? { x: tool.x, y: tool.y } : undefined;
   }
 
-  clearDigTarget(): void { this.activeToolId = undefined; }
+  clearDigTarget(): void { this.activeToolId = undefined; this.activeContactPoint = undefined; }
 
   setAim(point?: DrillPoint, now = performance.now()): DrillPoint | undefined {
     this.aimPoint = point;
@@ -85,7 +86,7 @@ export class DrillScene {
     this.hoveredToolId = tool?.id;
     const lastTriggeredAt = tool ? this.hoverTriggeredAt.get(tool.id) : undefined;
     if (!shouldTriggerHoverDig(previousToolId, tool, lastTriggeredAt, now)) return;
-    this.hoverTriggeredAt.set(tool!.id, now); return { x: tool!.x, y: tool!.y };
+    this.hoverTriggeredAt.set(tool!.id, now); return point;
   }
 
   hit(point: DrillPoint): { precision: boolean; multiplier: number; point: DrillPoint; tool?: ToolId; impactDelayMs: number } | null {
@@ -93,8 +94,8 @@ export class DrillScene {
     if (key !== this.faceKey) { this.faceKey = key; this.impactMarks = []; }
     const tools = this.yardTools(), tool = this.activeToolId ? tools.find((entry) => entry.id === this.activeToolId) ?? null : hitTestYardTool(tools, point, this.canvasAspect());
     if (!tool) return null;
-    const jump = this.startToolJump(tool);
-    const impact = jump.to;
+    const jump = this.startToolJump(tool, this.activeContactPoint);
+    const impact = jump.from;
     const precision = getVeins(this.state).some((vein) => Math.hypot(vein.x - impact.x, vein.y - impact.y) < .075);
     const multiplier = tool?.power ?? 1, combo = Math.min(40, Math.floor(this.state.combo) + 1), impactPower = tool ? toolImpactProfile(tool.kind).shake : 1;
     this.floatingText.push({ ...impact, value: Math.max(1, Math.round(getStats(this.state).dirtMultiplier * multiplier * (precision ? 1.45 : 1))), life: 1, precision, combo });
@@ -121,8 +122,8 @@ export class DrillScene {
 
     const tools = this.yardTools();
     this.registerNewTools(tools);
-    const workerPoses = this.updateWorkerAgents(tools, delta), badgerPoses = getBadgerPoses(this.state, tools, this.time, this.reducedMotion), workerStrikes = new Map<string, number>();
-    for (const pose of [...workerPoses, ...badgerPoses]) if (pose.striking > 0) workerStrikes.set(pose.target.id, Math.max(workerStrikes.get(pose.target.id) ?? 0, pose.striking));
+    const workerPoses = this.updateWorkerAgents(tools, delta), badgerPoses = getBadgerPoses(this.state, tools, this.time, this.reducedMotion), sporelingPoses = getSporelingPoses(this.state, tools, this.time, this.reducedMotion), golemPoses = getGolemPoses(this.state, tools, this.time, this.reducedMotion), workerStrikes = new Map<string, number>();
+    for (const pose of [...workerPoses, ...badgerPoses, ...sporelingPoses, ...golemPoses]) if (pose.striking > 0) workerStrikes.set(pose.target.id, Math.max(workerStrikes.get(pose.target.id) ?? 0, pose.striking));
     for (const tool of [...tools].sort((a, b) => a.y - b.y)) drawTool(ctx, field, tool, {
       hovered: tool.id === this.hoveredToolId,
       manualProgress: this.toolSwings.get(tool.id),
@@ -130,7 +131,7 @@ export class DrillScene {
       drop: this.toolDrops.get(tool.id) ?? 0,
       reduced: this.reducedMotion
     });
-    drawCrew(ctx, field, this.state, workerPoses, badgerPoses, this.time, this.reducedMotion);
+    drawCrew(ctx, field, this.state, workerPoses, badgerPoses, sporelingPoses, golemPoses, this.time, this.reducedMotion);
     drawCache(ctx, field, this.state.sealedCaches, this.time, this.reducedMotion);
     drawTreasureDrops(ctx, field, this.state, this.time);
     drawFloatingText(ctx, field, this.floatingText);
@@ -169,9 +170,9 @@ export class DrillScene {
     this.knownToolIds = current;
   }
 
-  private startToolJump(tool: YardTool): ToolJump {
+  private startToolJump(tool: YardTool, contact?: DrillPoint): ToolJump {
     const existing = this.toolJumps.get(tool.id); if (existing) return existing;
-    const jumpCount = (this.toolJumpCounts.get(tool.id) ?? 0) + 1, jump = { from: { x: tool.x, y: tool.y }, to: nextToolJumpPoint(tool, jumpCount) };
+    const jumpCount = (this.toolJumpCounts.get(tool.id) ?? 0) + 1, jump = { from: { x: tool.x, y: tool.y }, to: nextToolJumpPoint(tool, jumpCount, contact) };
     this.toolJumps.set(tool.id, jump); this.toolJumpCounts.set(tool.id, jumpCount); this.toolSwings.set(tool.id, 0); return jump;
   }
 
@@ -310,10 +311,10 @@ function drawSurfaceGrain(ctx: CanvasRenderingContext2D, field: Rect): void {
 }
 
 const TOOL_IMPACT_PROFILES: Record<ToolId, { lift: number; squash: number; shake: number }> = {
-  striker: { lift: 74, squash: .84, shake: 1 }, resonator: { lift: 52, squash: .8, shake: 1.16 }, scanner: { lift: 43, squash: .78, shake: 1.3 },
-  breaker: { lift: 35, squash: .74, shake: 1.52 }, capacitor: { lift: 28, squash: .79, shake: 1.36 }, extractor: { lift: 22, squash: .76, shake: 1.66 }
+  striker: { lift: 14, squash: .84, shake: 1 }, resonator: { lift: 12, squash: .8, shake: 1.16 }, scanner: { lift: 10, squash: .78, shake: 1.3 },
+  breaker: { lift: 8, squash: .74, shake: 1.52 }, capacitor: { lift: 7, squash: .79, shake: 1.36 }, extractor: { lift: 6, squash: .76, shake: 1.66 }
 };
-const TOOL_SWING_SECONDS = .46, TOOL_IMPACT_SECONDS = TOOL_SWING_SECONDS * .68;
+const TOOL_SWING_SECONDS = .5, TOOL_IMPACT_SECONDS = .07;
 
 export function toolImpactProfile(kind: ToolId): { lift: number; squash: number; shake: number } { return TOOL_IMPACT_PROFILES[kind]; }
 
@@ -327,16 +328,16 @@ export function toolMotionAt(manualProgress?: number, workerStrike = 0, reduced 
   const profile = toolImpactProfile(kind);
   if (manualProgress === undefined) { const strike = Math.max(0, Math.min(1, workerStrike)); return { rotation: strike * .72, lift: strike * profile.lift * .38, scale: 1 + strike * .07 }; }
   const progress = Math.max(0, Math.min(1, manualProgress)); if (progress >= 1) return { rotation: 0, lift: 0, scale: 1 };
-  if (progress < .14) { const windup = smoothstep(0, .14, progress); return { rotation: -.28 * windup, lift: -3 * windup, scale: 1 - windup * .035 }; }
-  if (progress < .68) { const swing = smoothstep(.14, .68, progress), arch = Math.sin(swing * Math.PI); return { rotation: -.28 + swing * (Math.PI * 2 + .28), lift: arch * profile.lift, scale: 1 + arch * .15 }; }
-  if (progress < .82) return { rotation: Math.PI * 2, lift: 0, scale: profile.squash };
-  const settle = smoothstep(.82, 1, progress), rebound = Math.sin(settle * Math.PI); return { rotation: Math.PI * 2 + rebound * .1, lift: rebound * 8, scale: 1 + rebound * .05 };
+  if (progress < .08) { const windup = smoothstep(0, .08, progress); return { rotation: -.12 * windup, lift: -2 * windup, scale: 1 - windup * .045 }; }
+  if (progress < .68) { const flight = smoothstep(.08, .68, progress), arch = Math.sin(flight * Math.PI); return { rotation: -.12 + flight * (Math.PI * 4 + .12), lift: arch * profile.lift, scale: 1 + arch * .18 }; }
+  if (progress < .82) return { rotation: Math.PI * 4, lift: 0, scale: profile.squash };
+  const settle = smoothstep(.82, 1, progress), rebound = Math.sin(settle * Math.PI); return { rotation: Math.PI * 4 + rebound * .08, lift: rebound * 3, scale: 1 + rebound * .04 };
 }
 
 function drawTool(ctx: CanvasRenderingContext2D, field: Rect, tool: YardTool, state: { hovered: boolean; manualProgress?: number; workerStrike: number; drop: number; reduced: boolean }): void {
   const x = field.x + tool.x * field.w, baseY = field.y + tool.y * field.h, dropOffset = state.reduced ? 0 : state.drop * state.drop * 72, motion = toolMotionAt(state.manualProgress, state.workerStrike, state.reduced, tool.kind), y = baseY - dropOffset - motion.lift;
   const scale = (state.hovered ? 1.1 : 1) * (state.drop > 0 ? .9 + (1 - state.drop) * .1 : 1) * motion.scale;
-  ctx.save(); ctx.translate(Math.round(x), Math.round(baseY + 21)); ctx.scale(Math.max(.58, 1 - motion.lift / 72), Math.max(.72, 1 - motion.lift / 110)); ctx.globalAlpha = Math.max(.08, .28 - motion.lift / 170); pixelRect(ctx, -14, -4, 32, 7, "#271d16"); pixelRect(ctx, -9, 3, 22, 3, "rgba(39,29,22,.55)"); ctx.restore();
+  ctx.save(); ctx.translate(Math.round(x), Math.round(baseY + 21)); ctx.scale(Math.max(.62, 1 - motion.lift / 25), Math.max(.74, 1 - motion.lift / 38)); ctx.globalAlpha = Math.max(.08, .28 - motion.lift / 62); pixelRect(ctx, -14, -4, 32, 7, "#271d16"); pixelRect(ctx, -9, 3, 22, 3, "rgba(39,29,22,.55)"); ctx.restore();
   if (state.manualProgress !== undefined && state.manualProgress > .18 && state.manualProgress < .92 && !state.reduced) {
     const trailFade = state.manualProgress <= .68 ? 1 : Math.max(0, 1 - (state.manualProgress - .68) / .24), trailAnchor = Math.min(.68, state.manualProgress);
     const trails = [{ offset: .07, alpha: .28 }, { offset: .14, alpha: .16 }, { offset: .21, alpha: .08 }];
@@ -372,15 +373,58 @@ function getBadgerPoses(state: GameState, tools: YardTool[], time: number, reduc
   return badgers;
 }
 
+function getSporelingPoses(state: GameState, tools: YardTool[], time: number, reduced: boolean): WorkerPose[] {
+  if (tools.length === 0) return [];
+  const poses: WorkerPose[] = [], count = Math.min(10, state.workers.sporeling), cycle = Math.max(.85, 1.6 - state.skills.crew * .035);
+  for (let index = 0; index < count; index += 1) {
+    const absolute = time / cycle + index * .31, turn = Math.floor(absolute), progress = fract(absolute), source = tools[positiveModulo(turn + index * 3, tools.length)], target = tools[positiveModulo(turn + index * 3 + 1, tools.length)], travel = smoothstep(.04, .68, progress), hop = reduced ? 0 : Math.sin(travel * Math.PI) * .018;
+    poses.push({ x: source.x + (target.x - source.x) * travel, y: source.y + (target.y - source.y) * travel - hop, target, striking: progress > .68 ? Math.sin((progress - .68) / .32 * Math.PI) : 0, facing: target.x >= source.x ? 1 : -1, step: reduced ? 0 : Math.sin(progress * Math.PI * 8) });
+  }
+  return poses;
+}
+
+function getGolemPoses(state: GameState, tools: YardTool[], time: number, reduced: boolean): WorkerPose[] {
+  if (tools.length === 0) return [];
+  const poses: WorkerPose[] = [], count = Math.min(4, state.workers.golem), cycle = Math.max(1.7, 3 - state.skills.crew * .045);
+  for (let index = 0; index < count; index += 1) {
+    const absolute = time / cycle + index * .43, turn = Math.floor(absolute), progress = fract(absolute), source = tools[positiveModulo(turn * 2 + index * 5, tools.length)], target = tools[positiveModulo(turn * 2 + index * 5 + 2, tools.length)], travel = smoothstep(.06, .72, progress);
+    poses.push({ x: source.x + (target.x - source.x) * travel, y: source.y + (target.y - source.y) * travel, target, striking: progress > .72 ? Math.sin((progress - .72) / .28 * Math.PI) : 0, facing: target.x >= source.x ? 1 : -1, step: reduced ? 0 : Math.sin(progress * Math.PI * 6) });
+  }
+  return poses;
+}
+
 export function visibleBadgerCount(level: number): number { return Math.min(6, Math.max(0, Math.floor(Number.isFinite(level) ? level : 0))); }
 
-function drawCrew(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, workers: WorkerPose[], badgers: WorkerPose[], time: number, reduced: boolean): void {
+function drawCrew(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, workers: WorkerPose[], badgers: WorkerPose[], sporelings: WorkerPose[], golems: WorkerPose[], time: number, reduced: boolean): void {
   for (const [index, worker] of workers.entries()) drawWorker(ctx, field.x + worker.x * field.w, field.y + worker.y * field.h, worker.facing, time + index, worker.striking, reduced, "#e7b95d", worker.step);
   for (const [index, badger] of badgers.entries()) drawBadger(ctx, field.x + badger.x * field.w, field.y + badger.y * field.h, badger.facing, time + index, badger.striking, reduced);
+  for (const [index, sporeling] of sporelings.entries()) drawSporeling(ctx, field.x + sporeling.x * field.w, field.y + sporeling.y * field.h, sporeling.facing, time + index, sporeling.striking, reduced);
+  for (const [index, golem] of golems.entries()) drawClayGolem(ctx, field.x + golem.x * field.w, field.y + golem.y * field.h, golem.facing, time + index, golem.striking, reduced);
+  for (let index = 0; index < Math.min(4, state.workers.rootkeeper); index += 1) { const angle = time * .16 + index * Math.PI * .5, x = field.x + (.5 + Math.cos(angle) * (.22 + index * .018)) * field.w, y = field.y + (.5 + Math.sin(angle) * (.16 + index * .012)) * field.h; drawRootkeeper(ctx, x, y, time + index, reduced); }
   for (let index = 0; index < Math.min(6, state.workers.hauler); index += 1) { const t = fract(time * .065 + index / 6), x = field.x + (t * 1.18 - .09) * field.w, y = field.y + field.h - 38 - index % 2 * 20; drawHauler(ctx, x, y, index, time, reduced); }
   for (let index = 0; index < Math.min(4, state.workers.surveyor); index += 1) { const x = field.x + field.w - 64 - index * 42, y = field.y + 72 + index % 2 * 26; drawSurveyor(ctx, x, y, time + index, reduced); }
   for (let index = 0; index < Math.min(3, state.workers.engineer); index += 1) drawForeman(ctx, field.x + field.w * .47 + index * 42, field.y + 58, time + index, reduced);
   for (let index = 0; index < Math.min(3, state.workers.archivist); index += 1) drawArchivist(ctx, field.x + field.w - 54 - index * 46, field.y + field.h - 62, time + index, reduced);
+}
+
+function drawSporeling(ctx: CanvasRenderingContext2D, x: number, y: number, facing: number, time: number, striking: number, reduced: boolean): void {
+  const hop = reduced ? 0 : Math.round(Math.abs(Math.sin(time * 8)) * 4 + striking * 5), outline = "#25231f";
+  ctx.save(); ctx.translate(Math.round(x), Math.round(y - hop)); ctx.scale(facing * 1.45, 1.45); ctx.imageSmoothingEnabled = false; drawPixelShadow(ctx, 22, 14 + hop * .25);
+  pixelRect(ctx, -10, -11, 20, 5, outline); pixelRect(ctx, -13, -7, 26, 9, outline); pixelRect(ctx, -10, -9, 20, 8, "#d95f52"); pixelRect(ctx, -5, -8, 4, 3, "#fff0c7"); pixelRect(ctx, 4, -5, 3, 3, "#fff0c7");
+  pixelRect(ctx, -7, 1, 14, 15, outline); pixelRect(ctx, -5, 2, 10, 12, "#ead7ae"); pixelRect(ctx, -3, 5, 2, 2, outline); pixelRect(ctx, 2, 5, 2, 2, outline); pixelRect(ctx, -8, 13, 6, 4, outline); pixelRect(ctx, 2, 13, 6, 4, outline); ctx.restore();
+}
+
+function drawClayGolem(ctx: CanvasRenderingContext2D, x: number, y: number, facing: number, time: number, striking: number, reduced: boolean): void {
+  const stomp = reduced ? 0 : Math.round(Math.abs(Math.sin(time * 4)) * 2), arm = Math.round(striking * 9), outline = "#25231f";
+  ctx.save(); ctx.translate(Math.round(x), Math.round(y - stomp)); ctx.scale(facing * 1.55, 1.55); ctx.imageSmoothingEnabled = false; drawPixelShadow(ctx, 34, 20);
+  pixelRect(ctx, -13, -18, 26, 17, outline); pixelRect(ctx, -10, -15, 20, 12, "#a86f49"); pixelRect(ctx, -6, -10, 4, 3, "#f2d46f"); pixelRect(ctx, 3, -10, 4, 3, "#f2d46f");
+  pixelRect(ctx, -16, -2, 32, 22, outline); pixelRect(ctx, -13, 0, 26, 17, "#8d5e43"); pixelRect(ctx, -21, 1 + arm, 8, 15, outline); pixelRect(ctx, 13, 1 - arm, 8, 15, outline); pixelRect(ctx, -11, 17, 9, 7, outline); pixelRect(ctx, 2, 17, 9, 7, outline); ctx.restore();
+}
+
+function drawRootkeeper(ctx: CanvasRenderingContext2D, x: number, y: number, time: number, reduced: boolean): void {
+  const pulse = reduced ? 0 : (Math.sin(time * 3) + 1) * .5, outline = "#25231f";
+  ctx.save(); ctx.translate(Math.round(x), Math.round(y)); ctx.globalAlpha = .18 + pulse * .12; ctx.strokeStyle = "#d8c776"; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(0, 12, 34 + pulse * 8, 15 + pulse * 4, 0, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1; ctx.scale(1.5, 1.5); drawPixelShadow(ctx, 22, 17);
+  pixelRect(ctx, -8, -16, 16, 12, outline); pixelRect(ctx, -6, -14, 12, 9, "#d7bc82"); pixelRect(ctx, -5, -19, 4, 7, "#6d945d"); pixelRect(ctx, 1, -20, 5, 8, "#79a568"); pixelRect(ctx, -10, -5, 20, 21, outline); pixelRect(ctx, -7, -3, 14, 17, "#668959"); pixelRect(ctx, 7, -10, 4, 27, "#c9a85f"); pixelRect(ctx, 6, -12, 7, 5, "#8fb76c"); ctx.restore();
 }
 
 function pixelRect(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, color: string): void { ctx.fillStyle = color; ctx.fillRect(Math.round(x), Math.round(y), Math.round(width), Math.round(height)); }

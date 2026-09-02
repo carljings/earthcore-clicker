@@ -44,7 +44,7 @@ export function canActivateFieldCommand(state: GameState, id: FieldCommandId): b
 
 export function activateFieldCommand(state: GameState, id: FieldCommandId): boolean {
   const command = FIELD_COMMANDS.find((entry) => entry.id === id); if (!command || !canActivateFieldCommand(state, id)) return false;
-  const duration = command.duration * (1 + state.skills.timeDilation * .2);
+  const duration = command.duration * (1 + state.skills.timeDilation * .2 + state.skills.echoCast * .15);
   state.dirt -= fieldCommandCost(state, id); state.boosts[command.boost] = Math.max(state.boosts[command.boost], duration); state.runStats.commandsUsed += 1; return true;
 }
 

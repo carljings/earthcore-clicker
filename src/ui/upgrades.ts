@@ -3,7 +3,7 @@ import { BADGES, CONTRACTS, FIELD_COMMANDS, LAYERS, RELIC_FRAGMENTS, RESEARCH, S
 import { costAtLevel, formatNumber, getStats, researchCost } from "../game/math";
 import type { ContractId, FieldCommandId, GameState, PurchaseDefinition, PurchaseId, ResearchId, TreasureId, WorkerId } from "../game/types";
 
-const PURCHASE_UNLOCKS: Partial<Record<PurchaseId, number>> = { scanner: 1, breaker: 2, capacitor: 3, extractor: 4, hauler: 1, badger: 2, surveyor: 2, engineer: 3, archivist: 4 };
+const PURCHASE_UNLOCKS: Partial<Record<PurchaseId, number>> = { scanner: 1, breaker: 2, capacitor: 3, extractor: 4, hauler: 1, badger: 2, surveyor: 2, golem: 3, engineer: 3, rootkeeper: 4, archivist: 4 };
 
 export interface StoreRefs {
   element: HTMLElement;
@@ -36,7 +36,7 @@ export function createStore(onPurchase: (id: PurchaseId) => void, onResearch: (i
   for (const contract of CONTRACTS) { const card = document.createElement("button"); card.className = "contract-card"; card.type = "button"; card.innerHTML = `<b>${contract.name}</b><small>${contract.description}</small><em>${contract.reward}</em>`; card.addEventListener("click", () => onContract(contract.id)); contractCards.set(contract.id, card); contractList.append(card); }
   const prestige = mustFind<HTMLButtonElement>(element, ".prestige-button"); prestige.addEventListener("click", onPrestige);
   const tabButtons = [...element.querySelectorAll<HTMLButtonElement>("[data-store-tab]")], storeScroll = mustFind<HTMLElement>(element, ".store-scroll"), panels: Record<string, HTMLElement> = { tools: mustFind(element, "[data-tools]"), workers: mustFind(element, "[data-workers]"), skills: mustFind(element, "[data-skills]"), archive: mustFind(element, "[data-archive]") };
-  const selectTab = (name: string) => { for (const [key, panel] of Object.entries(panels)) panel.hidden = key !== name; for (const button of tabButtons) { const selected = button.dataset.storeTab === name; button.classList.toggle("active", selected); button.setAttribute("aria-selected", String(selected)); } storeScroll.scrollTop = 0; };
+  const selectTab = (name: string) => { for (const [key, panel] of Object.entries(panels)) panel.hidden = key !== name; for (const button of tabButtons) { const selected = button.dataset.storeTab === name; button.classList.toggle("active", selected); button.setAttribute("aria-selected", String(selected)); } element.classList.toggle("skill-mode", name === "skills"); storeScroll.scrollTop = 0; storeScroll.scrollLeft = 0; };
   for (const button of tabButtons) button.addEventListener("click", () => selectTab(button.dataset.storeTab ?? "tools")); selectTab("tools");
   return { element, purchaseCards, researchCards, contractCards, commandCards, crewLedger: mustFind(crewLedger, "[data-crew-ledger]"), badgeWall: mustFind(element, ".badge-wall"), relicMosaic: mustFind(element, ".relic-mosaic"), relicBonus: mustFind(element, ".relic-bonus"), prestige, discoveries: mustFind(element, ".discoveries"), onEquip };
 }
@@ -47,11 +47,11 @@ function addSection(root: HTMLElement, selector: string, title: string, note: st
 }
 
 function addSkillTree(root: HTMLElement, cards: Map<PurchaseId, HTMLButtonElement>, onPurchase: (id: PurchaseId) => void): void {
-  const section = mustFind(root, "[data-skills]"); section.className = "store-section skill-tree-section"; section.innerHTML = `<div class="store-heading"><b>技能树</b><span>沿分支逐层解锁</span></div><div class="skill-tree"></div>`; const tree = mustFind(section, ".skill-tree");
+  const section = mustFind(root, "[data-skills]"); section.className = "store-section skill-tree-section"; section.innerHTML = `<div class="store-heading"><b>技能树地图 · 48 节点</b><span>四线成长，汇入地心秘术</span></div><div class="skill-map-hint">滚动查看完整路线 · 节点可直接点击升级</div><div class="skill-tree"></div>`; const tree = mustFind(section, ".skill-tree");
   const branches = [{ tag: "手动树", name: "手动破岩", note: "工具、连击与暴击" }, { tag: "自动树", name: "自动经营", note: "工人与工具协同" }, { tag: "勘探树", name: "异常勘探", note: "宝物、容器与遗迹" }, { tag: "秘术树", name: "地脉秘术", note: "三线汇合 · 终点 100 亿" }];
   for (const branch of branches) {
-    const lane = document.createElement("section"); lane.className = `skill-branch branch-${branch.tag}`; lane.innerHTML = `<header><b>${branch.name}</b><small>${branch.note}</small></header><div></div>`; const nodes = mustFind(lane, ":scope > div");
-    for (const item of SKILLS.filter((skill) => skill.tag === branch.tag)) { const card = document.createElement("button"); card.type = "button"; card.className = `store-card skill-node branch-${item.tag}`; card.dataset.purchase = item.id; card.innerHTML = `<span class="card-mark" aria-hidden="true"></span><span class="card-copy"><b>${item.name}</b><small>${item.description}</small></span><em></em>`; card.addEventListener("click", () => onPurchase(item.id)); cards.set(item.id, card); nodes.append(card); }
+    const lane = document.createElement("section"); lane.className = `skill-branch branch-${branch.tag}`; lane.innerHTML = `<header><span><b>${branch.name}</b><small>${branch.note}</small></span><em>12 节点</em></header><div></div>`; const nodes = mustFind(lane, ":scope > div");
+    for (const [index, item] of SKILLS.filter((skill) => skill.tag === branch.tag).entries()) { const card = document.createElement("button"); card.type = "button"; card.className = `store-card skill-node branch-${item.tag}`; card.dataset.purchase = item.id; card.dataset.nodeIndex = String(index + 1); card.innerHTML = `<span class="card-mark" aria-hidden="true"></span><span class="card-copy"><b>${item.name}</b><small>${item.description}</small></span><em></em>`; card.addEventListener("click", () => onPurchase(item.id)); cards.set(item.id, card); nodes.append(card); }
     tree.append(lane);
   }
 }
@@ -63,7 +63,7 @@ export function renderStore(refs: StoreRefs, state: GameState): void {
     const requirements = item.requires ? Array.isArray(item.requires) ? item.requires : [item.requires] : [], unmet = requirements.filter((requirement) => state.skills[requirement.id] < requirement.level), coreLocked = state.coresReached < (item.minCores ?? 0), locked = unmet.length > 0 || coreLocked;
     const isSkill = SKILLS.some((skill) => skill.id === item.id);
     card.hidden = state.coresReached === 0 && (state.layerIndex < (PURCHASE_UNLOCKS[item.id] ?? 0) || Boolean(!isSkill && unmet.length));
-    const purchasable = canPurchase(state, item.id); card.disabled = !purchasable; card.classList.toggle("locked", Boolean(locked)); card.classList.toggle("affordable", purchasable && !locked);
+    const purchasable = canPurchase(state, item.id); card.disabled = !purchasable; card.classList.toggle("locked", Boolean(locked)); card.classList.toggle("affordable", purchasable && !locked); card.classList.toggle("maxed", maxed);
     const previousLevel = Number(card.dataset.level ?? level); if (level > previousLevel) { card.classList.remove("just-added"); requestAnimationFrame(() => card.classList.add("just-added")); window.setTimeout(() => card.classList.remove("just-added"), 650); } card.dataset.level = String(level);
     const countLabel = item.id in state.tools ? `场上 ${level + (item.id === "striker" ? 1 : 0)}` : item.id in state.workers ? level ? `已雇 ${level}` : "待雇" : `L${level}`;
     const label = card.querySelector("em"); if (label) label.textContent = maxed ? `${countLabel} · 已满` : coreLocked ? `需抵达地心 ${item.minCores} 次` : unmet.length ? `需 ${unmet.map((requirement) => `${SKILLS.find((skill) => skill.id === requirement.id)?.name} L${requirement.level}`).join(" + ")}` : `${countLabel} · ${formatNumber(cost)}`;
@@ -91,6 +91,9 @@ function renderCrewLedger(root: HTMLElement, state: GameState): void {
   const signature = [...Object.values(state.workers), state.skills.crew, state.skills.maintenance, state.skills.coordination, state.research.automation, state.boosts.damage > 0 ? 1 : 0, state.activeEvent ?? ""].join("|"); if (root.dataset.signature === signature) return; root.dataset.signature = signature; root.replaceChildren(); const stats = getStats(state);
   const rows: Array<{ id: WorkerId; status: string; contribution: string }> = [
     { id: "crawler", status: "往返工具", contribution: `全队破岩 ${stats.autoDamage.toFixed(1)} 力/秒` },
+    { id: "sporeling", status: "弹跳追工具", contribution: `菌群基础 ${(state.workers.sporeling * 2.4).toFixed(1)} 力/秒` },
+    { id: "golem", status: "重踏硬土", contribution: `土偶基础 ${(state.workers.golem * 12).toFixed(1)} 力/秒` },
+    { id: "rootkeeper", status: "吟唱根脉", contribution: `全队自动 +${state.workers.rootkeeper * 8}%` },
     { id: "badger", status: "叼工具刨土", contribution: `岩獾基础 ${(state.workers.badger * 5.2).toFixed(1)} 力/秒` },
     { id: "hauler", status: "推车运土", contribution: `每块泥土 +${state.workers.hauler * 14}%` },
     { id: "surveyor", status: "扫描异常", contribution: `寻宝 +${(state.workers.surveyor * 1.4).toFixed(1)}% · 售价 +${state.workers.surveyor * 8}%` },

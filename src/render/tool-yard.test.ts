@@ -56,6 +56,13 @@ describe("physical tool yard", () => {
     expect(signatures.size).toBeGreaterThan(8);
   });
 
+  it("knocks a tool away from the pointer contact instead of choosing an unrelated arc", () => {
+    const tool = { ...layoutYardTools(levels())[0], x: .5, y: .5 };
+    const fromLeft = nextToolJumpPoint(tool, 1, { x: .46, y: .5 }), fromAbove = nextToolJumpPoint(tool, 1, { x: .5, y: .46 });
+    expect(fromLeft.x).toBeGreaterThan(tool.x);
+    expect(fromAbove.y).toBeGreaterThan(tool.y);
+  });
+
   it("interpolates a jump from the old location to the new landing point", () => {
     const from = { x: .2, y: .3 }, to = { x: .8, y: .7 };
     expect(interpolateToolJump(from, to, 0)).toEqual(from);

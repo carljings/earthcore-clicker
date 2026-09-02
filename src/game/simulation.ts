@@ -25,7 +25,7 @@ export function manualDrill(state: GameState, random: RandomSource = Math.random
 
 export function advanceTime(state: GameState, seconds: number, random: RandomSource = Math.random): void {
   if (!Number.isFinite(seconds) || seconds <= 0) return;
-  state.combo = Math.max(0, state.combo - seconds * .85); state.eventSeconds = Math.max(0, state.eventSeconds - seconds);
+  state.combo = Math.max(0, state.combo - seconds * .85 * Math.max(.35, 1 - state.skills.comboGuard * .12)); state.eventSeconds = Math.max(0, state.eventSeconds - seconds);
   state.boosts.damage = Math.max(0, state.boosts.damage - seconds); state.boosts.yield = Math.max(0, state.boosts.yield - seconds); state.boosts.find = Math.max(0, state.boosts.find - seconds);
   if (state.eventSeconds === 0) state.activeEvent = null;
   dealDamage(state, getStats(state).autoDamage * seconds, false, random);
@@ -61,7 +61,7 @@ function maybeFindTreasure(state: GameState, random: RandomSource): void {
 
 function chooseTreasure(state: GameState, random: RandomSource, rareBias = 0): TreasureDefinition {
   const pool = TREASURES.filter((entry) => entry.minLayer === Math.min(state.layerIndex, LAYERS.length - 1));
-  const bias = Math.min(.24, rareBias + state.skills.archaeology * .018 + state.workers.archivist * .012);
+  const bias = Math.min(.34, rareBias + state.skills.archaeology * .018 + state.skills.rareMap * .025 + state.workers.archivist * .012);
   const roll = random();
   const index = roll < .025 + bias * .35 ? 3 : roll < .12 + bias ? 2 : roll < .4 + bias ? 1 : 0;
   return pool[index];
@@ -79,7 +79,7 @@ export function openCache(state: GameState, choice: CacheChoice, random: RandomS
   if (state.sealedCaches <= 0) return null;
   state.sealedCaches -= 1; state.runStats.cachesOpened += 1;
   if (choice === "power") { state.boosts.damage = Math.max(state.boosts.damage, 60); return "超载协议：60 秒内全部伤害 ×2"; }
-  if (choice === "wealth") { const reward = Math.round(LAYERS[Math.min(state.layerIndex, LAYERS.length - 1)].dirt * 18 * (1 + state.layerIndex * .15)); state.dirt += reward; state.boosts.yield = Math.max(state.boosts.yield, 45); return `物资协议：获得 ${reward.toLocaleString("zh-CN")} 泥土，45 秒产量提高`; }
+  if (choice === "wealth") { const reward = Math.round(LAYERS[Math.min(state.layerIndex, LAYERS.length - 1)].dirt * 18 * (1 + state.layerIndex * .15) * (1 + state.skills.cacheYield * .25)); state.dirt += reward; state.boosts.yield = Math.max(state.boosts.yield, 45); return `物资协议：获得 ${reward.toLocaleString("zh-CN")} 泥土，45 秒产量提高`; }
   state.boosts.find = Math.max(state.boosts.find, 75); const treasure = chooseTreasure(state, random, .22); addTreasure(state, treasure); return `勘探协议：获得 ${treasure.name}，75 秒内寻宝率提高`;
 }
 

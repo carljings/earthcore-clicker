@@ -5,6 +5,7 @@ import { CloudSaveClient, synchronizeSave } from "./game/cloud-save";
 import { RELIC_FRAGMENTS } from "./game/content";
 import { MemberAuthClient, type MemberSession } from "./game/member-auth";
 import { normalizeGameSpeed, scaleGameDelta, type GameSpeed } from "./game/speed";
+import { getStats } from "./game/math";
 import { createQaState } from "./game/qa-state";
 import { calibrateCache, decodeEvent, descend, manualDrill, advanceTime, openCache, resolveEvent, sellAll } from "./game/simulation";
 import { ENVELOPE_KEY, SAVE_KEY, exportPortableSave, importPortableSave, loadGame, readLocalEnvelope, saveGame, writeLocalEnvelope } from "./game/save";
@@ -13,7 +14,7 @@ import { DrillScene } from "./render/scene";
 import { createGameView } from "./ui/game-view";
 import type { DrillPoint } from "./game/types";
 
-const HOLD_INTERVAL_MS = 240, MEMBER_SESSION_STORAGE = "earthcore-clicker-member-session-v1", GAME_SPEED_STORAGE = "earthcore-clicker-game-speed-v1";
+const HOLD_INTERVAL_MS = 240, MEMBER_SESSION_STORAGE = "earthcore-clicker-member-session-v1", GAME_SPEED_STORAGE = "earthcore-clicker-game-speed-v1", MUSIC_STORAGE = "earthcore-clicker-music-v1";
 
 void bootstrap();
 
@@ -40,9 +41,10 @@ function waitForTabControl(root: HTMLElement): void {
 
 function startGame(root: HTMLElement, control: TabControl): void {
   const loaded = loadGame();
-  let state = import.meta.env.DEV ? createQaState(new URLSearchParams(location.search).get("qaStage")) ?? loaded.state : loaded.state, reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches, gameSpeed: GameSpeed = normalizeGameSpeed(localStorage.getItem(GAME_SPEED_STORAGE)), holdTimer: number | null = null, lastTarget: DrillPoint | undefined, lastFrame = performance.now(), lastUi = 0, exiting = false;
+  let state = import.meta.env.DEV ? createQaState(new URLSearchParams(location.search).get("qaStage")) ?? loaded.state : loaded.state, reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches, gameSpeed: GameSpeed = normalizeGameSpeed(localStorage.getItem(GAME_SPEED_STORAGE)), musicEnabled = localStorage.getItem(MUSIC_STORAGE) !== "false", holdTimer: number | null = null, lastTarget: DrillPoint | undefined, lastFrame = performance.now(), lastUi = 0, exiting = false;
   const knownRelics = new Set(state.relicFragments);
   const audio = new AudioEngine();
+  audio.setMusicEnabled(musicEnabled);
   const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.DEV ? "http://127.0.0.1:48080/app-api" : `${location.origin}/app-api`);
   const cloud = new CloudSaveClient(apiBaseUrl), memberAuth = new MemberAuthClient(apiBaseUrl); let memberSession = restoreMemberSession();
 
@@ -64,6 +66,8 @@ function startGame(root: HTMLElement, control: TabControl): void {
     onPrestige: () => { const result = performPrestige(state); if (result) { audio.descend(); state = result.state; view.toast(`地核数据上传完成 · +${result.earned} 数据`); refresh(); } },
     onReducedMotion: (enabled) => { reducedMotion = enabled; scene.setReducedMotion(enabled); },
     onSound: (enabled) => audio.setEnabled(enabled),
+    onMusic: (enabled) => { musicEnabled = enabled; localStorage.setItem(MUSIC_STORAGE, String(enabled)); audio.setMusicEnabled(enabled); },
+    initialMusicEnabled: musicEnabled,
     initialGameSpeed: gameSpeed,
     onGameSpeedChange: (speed) => { gameSpeed = speed; localStorage.setItem(GAME_SPEED_STORAGE, String(speed)); },
     onClearSave: () => { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(ENVELOPE_KEY); location.reload(); },
@@ -86,7 +90,7 @@ function startGame(root: HTMLElement, control: TabControl): void {
   });
   const scene = new DrillScene(view.canvas, state); scene.setReducedMotion(reducedMotion);
 
-  function hitRock(): void { if (!lastTarget) return; const blocks = state.runStats.blocksBroken, items = state.discoveries.length, dirt = state.dirt, impact = scene.hit(lastTarget); if (!impact) return; manualDrill(state, Math.random, impact.multiplier * (impact.precision ? 1.45 : 1)); const dirtGain = Math.max(0, Math.round(state.dirt - dirt)), animateGain = () => view.animateDirtGain(impact.point, dirtGain); if (impact.impactDelayMs) window.setTimeout(animateGain, impact.impactDelayMs); else animateGain(); audio.hit(state.layerIndex, impact.precision, state.combo); if (state.runStats.blocksBroken > blocks) audio.block(); if (state.discoveries.length > items) audio.treasure(); }
+  function hitRock(): void { if (!lastTarget) return; const blocks = state.runStats.blocksBroken, items = state.discoveries.length, dirt = state.dirt, impact = scene.hit(lastTarget); if (!impact) return; manualDrill(state, Math.random, impact.multiplier * (impact.precision ? getStats(state).precisionMultiplier : 1)); const dirtGain = Math.max(0, Math.round(state.dirt - dirt)), animateGain = () => view.animateDirtGain(impact.point, dirtGain); if (impact.impactDelayMs) window.setTimeout(animateGain, impact.impactDelayMs); else animateGain(); audio.hit(state.layerIndex, impact.precision, state.combo); if (state.runStats.blocksBroken > blocks) audio.block(); if (state.discoveries.length > items) audio.treasure(); }
   function drillOnce(point?: DrillPoint): void { const target = scene.resolveDigTarget(point); if (!target) return; lastTarget = target; hitRock(); lastTarget = undefined; scene.clearDigTarget(); refresh(); }
   function drillToolOnce(toolId: string): void { const target = scene.resolveToolTarget(toolId); if (!target) return; lastTarget = target; hitRock(); lastTarget = undefined; scene.clearDigTarget(); refresh(); }
   function drill(point?: DrillPoint): void { const target = scene.resolveDigTarget(point); if (!target) return; lastTarget = target; hitRock(); if (holdTimer === null) holdTimer = window.setInterval(hitRock, HOLD_INTERVAL_MS); refresh(); }
@@ -114,5 +118,5 @@ function startGame(root: HTMLElement, control: TabControl): void {
   window.addEventListener("beforeunload", shutdown, { once: true });
   window.addEventListener("pageshow", (event) => { if (event.persisted) location.reload(); });
   window.addEventListener("blur", stopDrilling);
-  document.addEventListener("visibilitychange", () => { if (document.hidden) { stopDrilling(); saveGame(state); } });
+  document.addEventListener("visibilitychange", () => { audio.setPageVisible(!document.hidden); if (document.hidden) { stopDrilling(); saveGame(state); } });
 }

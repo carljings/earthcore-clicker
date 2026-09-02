@@ -3,7 +3,7 @@ import { impactShakeStrength, toolImpactProfile, toolMotionAt } from "./scene";
 
 describe("physical tool motion", () => {
   it("moves through windup, full swing, impact and rebound before settling", () => {
-    const windup = toolMotionAt(.1);
+    const windup = toolMotionAt(.05);
     const apex = toolMotionAt(.4);
     const impact = toolMotionAt(.68);
     const impactHold = toolMotionAt(.75);
@@ -12,9 +12,10 @@ describe("physical tool motion", () => {
 
     expect(windup.rotation).toBeLessThan(0);
     expect(windup.lift).toBeLessThan(0);
-    expect(apex.lift).toBeGreaterThan(20);
+    expect(apex.lift).toBeGreaterThan(6);
+    expect(apex.lift).toBeLessThan(18);
     expect(apex.rotation).toBeGreaterThan(1);
-    expect(impact.rotation).toBeCloseTo(Math.PI * 2);
+    expect(impact.rotation).toBeGreaterThan(Math.PI * 2);
     expect(impact.lift).toBeCloseTo(0);
     expect(impactHold.lift).toBe(0);
     expect(impactHold.scale).toBeLessThan(.9);
@@ -33,14 +34,15 @@ describe("physical tool motion", () => {
 
   it("gives heavy tools stronger impact profiles and bounds camera shake", () => {
     const spoon = toolImpactProfile("striker"), breaker = toolImpactProfile("breaker"), extractor = toolImpactProfile("extractor");
-    expect(spoon.lift).toBeGreaterThanOrEqual(70);
+    expect(spoon.lift).toBeGreaterThanOrEqual(10);
+    expect(spoon.lift).toBeLessThanOrEqual(16);
     expect(breaker.shake).toBeGreaterThan(spoon.shake);
     expect(extractor.shake).toBeGreaterThan(spoon.shake);
     expect(new Set([spoon.lift, breaker.lift, extractor.lift]).size).toBe(3);
-    expect(impactShakeStrength(.1, 1, 0, false, false)).toBe(0);
-    expect(impactShakeStrength(.32, 1, 0, false, false)).toBeGreaterThan(0);
-    expect(impactShakeStrength(.32, 1, 20, true, false)).toBeGreaterThan(impactShakeStrength(.32, 1, 0, false, false));
-    expect(impactShakeStrength(.5, 1, 20, true, false)).toBe(0);
-    expect(impactShakeStrength(.32, 2, 20, true, true)).toBe(0);
+    expect(impactShakeStrength(.05, 1, 0, false, false)).toBe(0);
+    expect(impactShakeStrength(.08, 1, 0, false, false)).toBeGreaterThan(0);
+    expect(impactShakeStrength(.08, 1, 20, true, false)).toBeGreaterThan(impactShakeStrength(.08, 1, 0, false, false));
+    expect(impactShakeStrength(.25, 1, 20, true, false)).toBe(0);
+    expect(impactShakeStrength(.08, 2, 20, true, true)).toBe(0);
   });
 });

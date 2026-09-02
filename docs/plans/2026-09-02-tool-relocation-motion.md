@@ -1,5 +1,7 @@
 # Tool Relocation Motion Plan
 
+> Superseded for V13 by `2026-09-02-dirt-clicker-depth-pass-design.md`: the final top-down motion uses planar collision knockback and only `6–14px` of visual lift instead of the earlier `74px` screen-space jump.
+
 ## Motion thesis
 
 手动命中后，工具不是在原地弹一下，而是从当前落点高高腾起、完成一整圈旋转，并沿可读抛物线落到新的空闲位置；新的落点产生压坑、泥屑和资源飞行，玩家自然追着工具移动鼠标。

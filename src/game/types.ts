@@ -1,10 +1,10 @@
 export type ToolId = "striker" | "resonator" | "scanner" | "breaker" | "capacitor" | "extractor";
-export type WorkerId = "crawler" | "badger" | "hauler" | "surveyor" | "engineer" | "archivist";
+export type WorkerId = "crawler" | "sporeling" | "golem" | "rootkeeper" | "badger" | "hauler" | "surveyor" | "engineer" | "archivist";
 export type SkillId =
-  | "force" | "tempo" | "combo" | "critical" | "faultBurst" | "overdrive"
-  | "crew" | "toolNetwork" | "logistics" | "coordination" | "badgerBond" | "maintenance"
-  | "fortune" | "cacheHunting" | "appraisal" | "archaeology" | "relicLore" | "market"
-  | "commandReserve" | "quake" | "prospectorSpell" | "timeDilation" | "earthSong" | "coreMastery";
+  | "force" | "tempo" | "combo" | "critical" | "faultBurst" | "overdrive" | "spoonBalance" | "shovelArc" | "steadyHands" | "comboGuard" | "earthbreaker" | "manualMastery"
+  | "crew" | "toolNetwork" | "logistics" | "coordination" | "badgerBond" | "maintenance" | "sporeTraining" | "golemAssembly" | "rootChorus" | "routePlanning" | "nightShift" | "autonomousSite"
+  | "fortune" | "cacheHunting" | "appraisal" | "archaeology" | "relicLore" | "market" | "rareMap" | "cacheYield" | "eventCompass" | "bulkSale" | "deepVault" | "deepCatalogue"
+  | "commandReserve" | "quake" | "prospectorSpell" | "timeDilation" | "commandAmplifier" | "magneticHarvest" | "echoCast" | "faultStorm" | "planetPulse" | "deepRitual" | "earthSong" | "coreMastery";
 export type ResearchId = "drive" | "automation" | "geology";
 export type PurchaseId = ToolId | WorkerId | SkillId;
 export type ContractId = "firstSale" | "crewReady" | "collector" | "deepDiver" | "cacheRunner";
@@ -69,6 +69,7 @@ export interface GameStats {
   cacheChance: number;
   critChance: number;
   criticalMultiplier: number;
+  precisionMultiplier: number;
   saleMultiplier: number;
   inventoryCount: number;
   inventoryValue: number;

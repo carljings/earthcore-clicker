@@ -55,16 +55,20 @@ export function chooseNearestOtherTool(tools: YardTool[], point: DrillPoint, exc
   return pool.reduce<YardTool | null>((nearest, tool) => !nearest || Math.hypot(tool.x - point.x, tool.y - point.y) < Math.hypot(nearest.x - point.x, nearest.y - point.y) ? tool : nearest, null);
 }
 
-export function nextToolJumpPoint(tool: YardTool, jumpCount: number): DrillPoint {
-  const kindIndex = TOOL_ORDER.indexOf(tool.kind), step = Math.max(1, Math.floor(jumpCount));
-  let x = .1 + fract((step + 1) * .61803398875 + tool.index * .173 + kindIndex * .219) * .8;
-  let y = .14 + fract((step + 1) * .41421356237 + tool.index * .271 + kindIndex * .137) * .72;
-  if (Math.hypot(x - tool.x, y - tool.y) <= .16) { x = .1 + fract((x - .1) / .8 + .5) * .8; y = .14 + fract((y - .14) / .72 + .5) * .72; }
+export function nextToolJumpPoint(tool: YardTool, jumpCount: number, contact?: DrillPoint): DrillPoint {
+  const kindIndex = TOOL_ORDER.indexOf(tool.kind), step = Math.max(1, Math.floor(jumpCount)), fallbackAngle = fract(step * .61803398875 + tool.index * .173 + kindIndex * .219) * Math.PI * 2;
+  let dx = tool.x - (contact?.x ?? tool.x), dy = tool.y - (contact?.y ?? tool.y), length = Math.hypot(dx, dy);
+  if (length < .015) { dx = Math.cos(fallbackAngle); dy = Math.sin(fallbackAngle); length = 1; }
+  let vx = dx / length, vy = dy / length; const distance = .19 + fract(step * .41421356237 + kindIndex * .137) * .08;
+  if (tool.x + vx * distance < .1 || tool.x + vx * distance > .9) vx *= -1;
+  if (tool.y + vy * distance < .14 || tool.y + vy * distance > .86) vy *= -1;
+  let x = Math.max(.1, Math.min(.9, tool.x + vx * distance)), y = Math.max(.14, Math.min(.86, tool.y + vy * distance));
+  if (Math.hypot(x - tool.x, y - tool.y) < .16) { x = Math.max(.1, Math.min(.9, tool.x - vy * .22)); y = Math.max(.14, Math.min(.86, tool.y + vx * .22)); }
   return { x: Math.round(x * 10_000) / 10_000, y: Math.round(y * 10_000) / 10_000 };
 }
 
 export function interpolateToolJump(from: DrillPoint, to: DrillPoint, progress: number): DrillPoint {
-  const raw = Math.max(0, Math.min(1, (progress - .14) / .54)), eased = raw * raw * (3 - 2 * raw);
+  const raw = Math.max(0, Math.min(1, (progress - .06) / .62)), eased = 1 - Math.pow(1 - raw, 3);
   return { x: from.x + (to.x - from.x) * eased, y: from.y + (to.y - from.y) * eased };
 }
 
