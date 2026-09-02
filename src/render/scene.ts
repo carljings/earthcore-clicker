@@ -221,9 +221,10 @@ function getWorkerPoses(state: GameState, tools: YardTool[], time: number, reduc
 
 function drawCrew(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, workers: WorkerPose[], time: number, reduced: boolean): void {
   for (const [index, worker] of workers.entries()) drawWorker(ctx, field.x + worker.x * field.w, field.y + worker.y * field.h, worker.facing, time + index, worker.striking, reduced);
-  for (let index = 0; index < Math.min(6, state.workers.hauler); index += 1) { const t = fract(time * .065 + index / 6), x = field.x + (t * 1.18 - .09) * field.w, y = field.y + field.h - 38 - index % 2 * 20; drawCart(ctx, x, y, index); }
-  for (let index = 0; index < Math.min(4, state.workers.surveyor); index += 1) { const x = field.x + field.w - 54 - index * 34, y = field.y + 56; drawSurveyFlag(ctx, x, y, time + index); }
-  for (let index = 0; index < Math.min(3, state.workers.engineer); index += 1) drawWorker(ctx, field.x + field.w * .47 + index * 32, field.y + 54, 1, time + index, 0, reduced, "#de8a4f");
+  for (let index = 0; index < Math.min(6, state.workers.hauler); index += 1) { const t = fract(time * .065 + index / 6), x = field.x + (t * 1.18 - .09) * field.w, y = field.y + field.h - 38 - index % 2 * 20; drawHauler(ctx, x, y, index, time, reduced); }
+  for (let index = 0; index < Math.min(4, state.workers.surveyor); index += 1) { const x = field.x + field.w - 64 - index * 42, y = field.y + 72 + index % 2 * 26; drawSurveyor(ctx, x, y, time + index, reduced); }
+  for (let index = 0; index < Math.min(3, state.workers.engineer); index += 1) drawForeman(ctx, field.x + field.w * .47 + index * 42, field.y + 58, time + index, reduced);
+  for (let index = 0; index < Math.min(3, state.workers.archivist); index += 1) drawArchivist(ctx, field.x + field.w - 54 - index * 46, field.y + field.h - 62, time + index, reduced);
 }
 
 function drawWorker(ctx: CanvasRenderingContext2D, x: number, y: number, facing: number, time: number, striking: number, reduced: boolean, coat = "#e7b95d"): void {
@@ -236,9 +237,27 @@ function drawWorker(ctx: CanvasRenderingContext2D, x: number, y: number, facing:
   ctx.fillStyle = "#29261f"; ctx.fillRect(3, -12, 2, 2); ctx.strokeStyle = "#2a261f"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(9, 2); ctx.lineTo(15 + striking * 15, 8 + striking * 5); ctx.stroke(); ctx.restore();
 }
 
+function drawHauler(ctx: CanvasRenderingContext2D, x: number, y: number, index: number, time: number, reduced: boolean): void {
+  const step = reduced ? 0 : Math.sin(time * 9 + index) * 2; drawWorker(ctx, x - 27, y - 5 + step, 1, time + index, 0, reduced, "#7fa35f"); drawCart(ctx, x, y, index);
+}
+
+function drawSurveyor(ctx: CanvasRenderingContext2D, x: number, y: number, time: number, reduced: boolean): void {
+  const sweep = reduced ? 0 : Math.sin(time * 3.2) * 7; drawWorker(ctx, x - 18, y, 1, time, 0, reduced, "#6e9b94");
+  ctx.save(); ctx.translate(x + 9, y + 4); ctx.strokeStyle = "#29261f"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-8, -3); ctx.lineTo(9 + sweep, 8); ctx.stroke(); ctx.strokeStyle = "#f1d274"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(12 + sweep, 10, 9, 0, Math.PI * 2); ctx.stroke(); if (!reduced) { ctx.globalAlpha = .2; ctx.beginPath(); ctx.arc(12 + sweep, 10, 15 + Math.sin(time * 5) * 3, 0, Math.PI * 2); ctx.stroke(); } ctx.restore(); drawSurveyFlag(ctx, x + 30, y - 3, time);
+}
+
+function drawForeman(ctx: CanvasRenderingContext2D, x: number, y: number, time: number, reduced: boolean): void {
+  const point = reduced ? 0 : (Math.sin(time * 3) + 1) * .5; drawWorker(ctx, x, y, 1, time, point * .35, reduced, "#de8a4f"); ctx.save(); ctx.translate(x + 18, y - 1); ctx.rotate(-.16); ctx.fillStyle = "#d8c99e"; ctx.strokeStyle = "#29261f"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(-6, -10, 15, 21, 3); ctx.fill(); ctx.stroke(); ctx.strokeStyle = "#7b5636"; ctx.lineWidth = 1.5; for (let line = -4; line <= 5; line += 5) { ctx.beginPath(); ctx.moveTo(-2, line); ctx.lineTo(6, line); ctx.stroke(); } ctx.restore();
+}
+
+function drawArchivist(ctx: CanvasRenderingContext2D, x: number, y: number, time: number, reduced: boolean): void {
+  drawWorker(ctx, x, y, -1, time, 0, reduced, "#b88961"); const lift = reduced ? 0 : Math.max(0, Math.sin(time * 2.6)) * 4; ctx.save(); ctx.translate(x - 27, y + 8 - lift); for (let index = 0; index < 2; index += 1) { ctx.fillStyle = index ? "#875739" : "#9b6842"; ctx.strokeStyle = "#29261f"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(-16 + index * 14, -8 - index * 10, 24, 18, 3); ctx.fill(); ctx.stroke(); ctx.strokeStyle = "#d8b66a"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-12 + index * 14, -2 - index * 10); ctx.lineTo(4 + index * 14, -2 - index * 10); ctx.stroke(); } ctx.restore();
+}
+
 function drawCart(ctx: CanvasRenderingContext2D, x: number, y: number, index: number): void {
   ctx.save(); ctx.translate(x, y); ctx.fillStyle = "rgba(38,27,18,.25)"; ctx.beginPath(); ctx.ellipse(0, 14, 19, 6, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = index % 2 ? "#a6673d" : "#86533b"; ctx.strokeStyle = "#2b2720"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-17, -7); ctx.lineTo(15, -7); ctx.lineTo(11, 9); ctx.lineTo(-12, 9); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#b77f48"; for (const dirt of [-10, -2, 7]) { ctx.beginPath(); ctx.arc(dirt, -8 - Math.abs(dirt) * .08, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
   ctx.fillStyle = "#3c3b32"; for (const wheel of [-9, 8]) { ctx.beginPath(); ctx.arc(wheel, 12, 5, 0, Math.PI * 2); ctx.fill(); } ctx.restore();
 }
 

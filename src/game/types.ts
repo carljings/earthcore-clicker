@@ -4,6 +4,7 @@ export type SkillId = "force" | "combo" | "critical" | "overdrive" | "crew" | "l
 export type ResearchId = "drive" | "automation" | "geology";
 export type PurchaseId = ToolId | WorkerId | SkillId;
 export type ContractId = "firstSale" | "crewReady" | "collector" | "deepDiver" | "cacheRunner";
+export type FieldCommandId = "rally" | "haulRush" | "surveyPulse";
 export type CacheChoice = "power" | "wealth" | "survey";
 export type EventChoice = "secure" | "push";
 export type RunModifier = "standard" | "abundant" | "fractured" | "volatile";
@@ -79,3 +80,4 @@ export interface PurchaseDefinition {
 export interface ResearchDefinition { id: ResearchId; name: string; description: string; baseCost: number; scale: number; }
 export interface TreasureDefinition { id: TreasureId; name: string; value: number; minLayer: number; rarity: TreasureRarity; color: string; effect: CollectionEffect; effectValue: number; effectText: string; }
 export interface ContractDefinition { id: ContractId; name: string; description: string; reward: string; }
+export interface FieldCommandDefinition { id: FieldCommandId; name: string; description: string; baseCost: number; scale: number; requires: WorkerId; boost: keyof Boosts; duration: number; }

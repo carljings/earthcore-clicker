@@ -231,6 +231,14 @@ The store tabs are a four-up navigation bar that reads like a tool shelf index. 
 
 The playfield is the signature component. It fills most of the viewport, draws the soil by layer, and keeps tools, workers, treasure bursts, and dirt feedback in the same physical space. This is where the game becomes legible: owned tools are literal objects on the ground, and the crew works around the same objects the player can click or sweep across with the mouse. Entering a tool triggers one cooldown-protected dig, launches a high-amplitude flip, and sends square dirt fragments plus the earned value along an arc into the upper-left dirt counter. Reduced-motion mode collapses the travel into a counter color response.
 
+### Crew Performances
+
+Each worker type must be readable without opening a stat sheet. Crawlers travel to shared tools and strike them; haulers push loaded carts along the field edge; surveyors sweep a detector beside planted flags; foremen carry clipboards and point across the site; archivists stack sample crates near the exit. Their ledger repeats those roles in plain language and reports the exact derived contribution. Reduced motion holds the same poses while removing travel bob and scanning pulses.
+
+### Connected Skill Tree and Field Commands
+
+Skills are grouped into three stacked, connected lanes that fit the narrow tool shed: manual breaking, automatic operations, and anomaly surveying. Locked downstream nodes remain visible as aspiration and state their prerequisites. The worker panel also offers three field commands—rally, hauling rush, and survey pulse—that trade dirt for short boosts. Active commands invert to signal gold and display truthful remaining time; unavailable commands name the worker required to unlock them.
+
 ### Keyboard Tool Strip
 
 The shortcut strip is intentionally hidden until focus enters it. When revealed, it becomes a horizontal row of small buttons that mirror the field tools and give keyboard users the same physical targets the pointer sees.

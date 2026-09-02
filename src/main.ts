@@ -1,6 +1,6 @@
 import "./style.css";
 import { AudioEngine } from "./audio";
-import { claimContract, performPrestige, purchase, purchaseResearch, toggleEquippedTreasure } from "./game/actions";
+import { activateFieldCommand, claimContract, performPrestige, purchase, purchaseResearch, toggleEquippedTreasure } from "./game/actions";
 import { CloudSaveClient, synchronizeSave } from "./game/cloud-save";
 import { MemberAuthClient, type MemberSession } from "./game/member-auth";
 import { normalizeGameSpeed, scaleGameDelta, type GameSpeed } from "./game/speed";
@@ -55,6 +55,7 @@ function startGame(root: HTMLElement, control: TabControl): void {
     onAim: (point, triggerHoverDig) => { const enteredTool = scene.setAim(point); if (triggerHoverDig && enteredTool && holdTimer === null) drillOnce(enteredTool); },
     onDecodeEvent: (success) => { const result = decodeEvent(state, success); if (result) { audio.calibration(success ? 1 : 0); view.toast(result); refresh(); } },
     onContract: (id) => { if (claimContract(state, id)) { audio.purchase(); view.toast("远征合同已结算 · 奖励入库"); refresh(); } },
+    onCommand: (id) => { if (activateFieldCommand(state, id)) { audio.cache(); view.toast("现场指令已执行 · 作业队进入强化状态"); refresh(); } },
     onEquip: (id) => { if (toggleEquippedTreasure(state, id)) { audio.purchase(); view.toast("地质陈列架已更新 · 装配藏品效果翻倍"); refresh(); } },
     onDescend: () => { if (descend(state)) { audio.descend(); view.toast("竖井闸门开启 · 新地层与限时事件已发现"); refresh(); } },
     onPrestige: () => { const result = performPrestige(state); if (result) { audio.descend(); state = result.state; view.toast(`地核数据上传完成 · +${result.earned} 数据`); refresh(); } },

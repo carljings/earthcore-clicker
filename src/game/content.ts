@@ -1,4 +1,4 @@
-import type { ContractDefinition, Layer, PurchaseDefinition, ResearchDefinition, TreasureDefinition } from "./types";
+import type { ContractDefinition, FieldCommandDefinition, Layer, PurchaseDefinition, ResearchDefinition, TreasureDefinition } from "./types";
 
 export const EARTH_DEPTH_KM = 6371;
 
@@ -27,6 +27,12 @@ export const WORKERS: PurchaseDefinition[] = [
   { id: "surveyor", name: "寻宝工", tag: "助手", description: "翻找掉落物，提高寻宝与售价", baseCost: 1100, scale: 1.74 },
   { id: "engineer", name: "工头", tag: "助手", description: "强化场上工具与自动产能", baseCost: 2600, scale: 1.76 },
   { id: "archivist", name: "仓库管理员", tag: "助手", description: "提高稀有物品与宝箱概率", baseCost: 6800, scale: 1.78 }
+];
+
+export const FIELD_COMMANDS: FieldCommandDefinition[] = [
+  { id: "rally", name: "全员冲刺", description: "20 秒内主动与自动破岩 ×2", baseCost: 180, scale: 2.15, requires: "crawler", boost: "damage", duration: 20 },
+  { id: "haulRush", name: "集中运土", description: "30 秒内每块泥土产量 ×1.75", baseCost: 480, scale: 2.1, requires: "hauler", boost: "yield", duration: 30 },
+  { id: "surveyPulse", name: "精密勘探", description: "45 秒内寻宝概率显著提高", baseCost: 960, scale: 2.05, requires: "surveyor", boost: "find", duration: 45 }
 ];
 
 export const SKILLS: PurchaseDefinition[] = [

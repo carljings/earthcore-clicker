@@ -1,7 +1,7 @@
-import { CONTRACTS, RESEARCH, SKILLS, TOOLS, WORKERS } from "./content";
+import { CONTRACTS, FIELD_COMMANDS, RESEARCH, SKILLS, TOOLS, WORKERS } from "./content";
 import { costAtLevel, researchCost } from "./math";
 import { prestige } from "./simulation";
-import type { ContractId, GameState, PurchaseId, ResearchId, SkillId, ToolId, TreasureId, WorkerId } from "./types";
+import type { ContractId, FieldCommandId, GameState, PurchaseId, ResearchId, SkillId, ToolId, TreasureId, WorkerId } from "./types";
 
 export function getPurchaseLevel(state: GameState, id: PurchaseId): number {
   if (id in state.tools) return state.tools[id as ToolId];
@@ -27,6 +27,21 @@ export function purchaseResearch(state: GameState, id: ResearchId): boolean {
   if (!RESEARCH.some((entry) => entry.id === id)) return false;
   const cost = researchCost(id, state.research[id]); if (state.coreData < cost) return false;
   state.coreData -= cost; state.research[id] += 1; return true;
+}
+
+export function fieldCommandCost(state: GameState, id: FieldCommandId): number {
+  const command = FIELD_COMMANDS.find((entry) => entry.id === id);
+  return command ? Math.ceil(command.baseCost * Math.pow(command.scale, Math.max(0, state.layerIndex))) : Number.POSITIVE_INFINITY;
+}
+
+export function canActivateFieldCommand(state: GameState, id: FieldCommandId): boolean {
+  const command = FIELD_COMMANDS.find((entry) => entry.id === id); if (!command) return false;
+  return state.workers[command.requires] > 0 && state.boosts[command.boost] <= 0 && state.dirt >= fieldCommandCost(state, id);
+}
+
+export function activateFieldCommand(state: GameState, id: FieldCommandId): boolean {
+  const command = FIELD_COMMANDS.find((entry) => entry.id === id); if (!command || !canActivateFieldCommand(state, id)) return false;
+  state.dirt -= fieldCommandCost(state, id); state.boosts[command.boost] = Math.max(state.boosts[command.boost], command.duration); return true;
 }
 
 export function isContractReady(state: GameState, id: ContractId): boolean {
