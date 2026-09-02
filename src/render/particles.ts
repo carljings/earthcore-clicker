@@ -11,11 +11,11 @@ export interface Particle {
 export class ParticleField {
   private particles: Particle[] = [];
 
-  burst(x: number, y: number, color: string): void {
-    for (let index = 0; index < 12; index += 1) {
-      const angle = (Math.PI * 2 * index) / 12 + Math.random() * 0.35;
-      const speed = 35 + Math.random() * 80;
-      this.particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 18, life: 0.55 + Math.random() * 0.35, size: 1.5 + Math.random() * 3, color });
+  burst(x: number, y: number, color: string, secondaryColor = color): void {
+    for (let index = 0; index < 10; index += 1) {
+      const angle = (Math.PI * 2 * index) / 10 + Math.random() * .38;
+      const speed = 42 + Math.random() * 88;
+      this.particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 24, life: .5 + Math.random() * .32, size: 2 + Math.random() * 3.4, color: index % 3 === 0 ? secondaryColor : color });
     }
     if (this.particles.length > 96) this.particles.splice(0, this.particles.length - 96);
   }

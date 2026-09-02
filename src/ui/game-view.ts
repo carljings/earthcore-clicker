@@ -87,17 +87,17 @@ export function createGameView(root: HTMLElement, actions: GameViewActions): Gam
     if (reducedMotion.checked) { pulseDirtCounter(); return; }
     const bayRect = drillBay.getBoundingClientRect(), canvasRect = canvas.getBoundingClientRect(), counterRect = dirtCounter.getBoundingClientRect();
     const startX = canvasRect.left - bayRect.left + point.x * canvasRect.width, startY = canvasRect.top - bayRect.top + point.y * canvasRect.height, targetX = counterRect.left - bayRect.left + counterRect.width * .36, targetY = counterRect.top - bayRect.top + counterRect.height * .55;
-    const pieces = 5;
+    const pieces = 7;
     for (let index = 0; index <= pieces; index += 1) {
       while (dirtFlightLayer.childElementCount > 42) dirtFlightLayer.firstElementChild?.remove();
       const particle = document.createElement("span"), isValue = index === pieces, spread = (index - (pieces - 1) / 2) * 10;
       particle.className = isValue ? "dirt-flight-value" : "dirt-flight-particle"; if (isValue) particle.textContent = `+${value}`; else particle.classList.toggle("alt", index % 2 === 1); dirtFlightLayer.append(particle);
       const animation = particle.animate([
         { opacity: 0, transform: `translate(${startX}px, ${startY}px) scale(.55)` },
-        { opacity: 1, offset: .2, transform: `translate(${startX + spread}px, ${startY - 28 - Math.abs(spread) * .25}px) scale(${isValue ? 1.05 : 1.28})` },
-        { opacity: .96, offset: .72, transform: `translate(${targetX + spread * .18}px, ${targetY - 18}px) scale(${isValue ? .9 : .75})` },
+        { opacity: 1, offset: .16, transform: `translate(${startX + spread}px, ${startY - 34 - Math.abs(spread) * .28}px) scale(${isValue ? 1.05 : 1.34})` },
+        { opacity: .96, offset: .7, transform: `translate(${targetX + spread * .16}px, ${targetY - 15}px) scale(${isValue ? .88 : .72})` },
         { opacity: 0, transform: `translate(${targetX}px, ${targetY}px) scale(.28)` }
-      ], { duration: 700 + index * 32, delay: index * 20, easing: "cubic-bezier(.2,.72,.18,1)", fill: "forwards" });
+      ], { duration: 540 + index * 18, delay: index * 12, easing: "cubic-bezier(.16,.82,.2,1)", fill: "forwards" });
       void animation.finished.then(() => { particle.remove(); if (isValue) pulseDirtCounter(); }).catch(() => particle.remove());
     }
   };
