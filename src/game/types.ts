@@ -5,6 +5,8 @@ export type ResearchId = "drive" | "automation" | "geology";
 export type PurchaseId = ToolId | WorkerId | SkillId;
 export type ContractId = "firstSale" | "crewReady" | "collector" | "deepDiver" | "cacheRunner";
 export type FieldCommandId = "rally" | "haulRush" | "surveyPulse";
+export type BadgeId = "firstDig" | "toolRack" | "crewFormed" | "collector" | "cacheExpert" | "commander" | "deepDiver" | "coreWitness";
+export type RelicFragmentId = "surfaceRelic" | "sedimentRelic" | "mantleRelic" | "transitionRelic" | "lowerMantleRelic" | "outerCoreRelic" | "innerCoreRelic";
 export type CacheChoice = "power" | "wealth" | "survey";
 export type EventChoice = "secure" | "push";
 export type RunModifier = "standard" | "abundant" | "fractured" | "volatile";
@@ -21,7 +23,7 @@ export type TreasureId =
   | "coreSeed" | "sunMetal" | "gravityEye" | "earthHeart";
 
 export interface Layer { name: string; shortName: string; startKm: number; endKm: number; blocks: number; baseHp: number; dirt: number; color: string; accent: string; material: string; }
-export interface RunStats { blocksBroken: number; itemsSold: number; purchases: number; cachesOpened: number; layersCleared: number; }
+export interface RunStats { blocksBroken: number; itemsSold: number; purchases: number; cachesOpened: number; layersCleared: number; commandsUsed: number; }
 export interface Boosts { damage: number; yield: number; find: number; }
 
 export interface GameState {
@@ -44,6 +46,8 @@ export interface GameState {
   boosts: Boosts;
   runStats: RunStats;
   claimedContracts: ContractId[];
+  badges: BadgeId[];
+  relicFragments: RelicFragmentId[];
   runModifier: RunModifier;
   activeEvent: string | null;
   eventSeconds: number;
@@ -81,3 +85,5 @@ export interface ResearchDefinition { id: ResearchId; name: string; description:
 export interface TreasureDefinition { id: TreasureId; name: string; value: number; minLayer: number; rarity: TreasureRarity; color: string; effect: CollectionEffect; effectValue: number; effectText: string; }
 export interface ContractDefinition { id: ContractId; name: string; description: string; reward: string; }
 export interface FieldCommandDefinition { id: FieldCommandId; name: string; description: string; baseCost: number; scale: number; requires: WorkerId; boost: keyof Boosts; duration: number; }
+export interface BadgeDefinition { id: BadgeId; name: string; description: string; rewardText: string; rewardDirt?: number; rewardCaches?: number; rewardCoreData?: number; }
+export interface RelicFragmentDefinition { id: RelicFragmentId; name: string; description: string; layerIndex: number; }

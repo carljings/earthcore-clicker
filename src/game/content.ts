@@ -1,4 +1,4 @@
-import type { ContractDefinition, FieldCommandDefinition, Layer, PurchaseDefinition, ResearchDefinition, TreasureDefinition } from "./types";
+import type { BadgeDefinition, ContractDefinition, FieldCommandDefinition, Layer, PurchaseDefinition, RelicFragmentDefinition, ResearchDefinition, TreasureDefinition } from "./types";
 
 export const EARTH_DEPTH_KM = 6371;
 
@@ -33,6 +33,27 @@ export const FIELD_COMMANDS: FieldCommandDefinition[] = [
   { id: "rally", name: "全员冲刺", description: "20 秒内主动与自动破岩 ×2", baseCost: 180, scale: 2.15, requires: "crawler", boost: "damage", duration: 20 },
   { id: "haulRush", name: "集中运土", description: "30 秒内每块泥土产量 ×1.75", baseCost: 480, scale: 2.1, requires: "hauler", boost: "yield", duration: 30 },
   { id: "surveyPulse", name: "精密勘探", description: "45 秒内寻宝概率显著提高", baseCost: 960, scale: 2.05, requires: "surveyor", boost: "find", duration: 45 }
+];
+
+export const BADGES: BadgeDefinition[] = [
+  { id: "firstDig", name: "第一抔土", description: "破坏第一个岩块", rewardText: "50 泥土", rewardDirt: 50 },
+  { id: "toolRack", name: "工具成列", description: "场上拥有 5 件工具", rewardText: "250 泥土", rewardDirt: 250 },
+  { id: "crewFormed", name: "五人成班", description: "雇员总数达到 5", rewardText: "1 个异常容器", rewardCaches: 1 },
+  { id: "collector", name: "异常目录", description: "记录 8 种宝物", rewardText: "1,200 泥土", rewardDirt: 1200 },
+  { id: "cacheExpert", name: "开箱有方", description: "开启 3 个异常容器", rewardText: "1 个异常容器", rewardCaches: 1 },
+  { id: "commander", name: "现场指挥", description: "执行一次现场指令", rewardText: "400 泥土", rewardDirt: 400 },
+  { id: "deepDiver", name: "地幔来客", description: "清通 3 个地层", rewardText: "2,000 泥土", rewardDirt: 2000 },
+  { id: "coreWitness", name: "地心见证", description: "抵达地心", rewardText: "1 地核数据", rewardCoreData: 1 }
+];
+
+export const RELIC_FRAGMENTS: RelicFragmentDefinition[] = [
+  { id: "surfaceRelic", name: "根脉纹片", description: "刻着植物根系与第一把勺子的浅色石片", layerIndex: 0 },
+  { id: "sedimentRelic", name: "古海螺片", description: "记录远古海床纹路的灰白陶片", layerIndex: 1 },
+  { id: "mantleRelic", name: "热脉晶片", description: "内部仍有橙色热流缓慢游动", layerIndex: 2 },
+  { id: "transitionRelic", name: "高压铭片", description: "表面文字在压力下折叠成双层", layerIndex: 3 },
+  { id: "lowerMantleRelic", name: "深流陶片", description: "描绘黏滞岩流和旧勘探站路线", layerIndex: 4 },
+  { id: "outerCoreRelic", name: "磁核铁片", description: "靠近工具时会轻微偏转的铁质拼片", layerIndex: 5 },
+  { id: "innerCoreRelic", name: "地心冠片", description: "壁画中央最后缺失的金红色核心", layerIndex: 6 }
 ];
 
 export const SKILLS: PurchaseDefinition[] = [

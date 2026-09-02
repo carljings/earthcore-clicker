@@ -1,7 +1,7 @@
-import { CONTRACTS, FIELD_COMMANDS, RESEARCH, SKILLS, TOOLS, WORKERS } from "./content";
+import { BADGES, CONTRACTS, FIELD_COMMANDS, LAYERS, RESEARCH, SKILLS, TOOLS, WORKERS } from "./content";
 import { costAtLevel, researchCost } from "./math";
 import { prestige } from "./simulation";
-import type { ContractId, FieldCommandId, GameState, PurchaseId, ResearchId, SkillId, ToolId, TreasureId, WorkerId } from "./types";
+import type { BadgeDefinition, BadgeId, ContractId, FieldCommandId, GameState, PurchaseId, ResearchId, SkillId, ToolId, TreasureId, WorkerId } from "./types";
 
 export function getPurchaseLevel(state: GameState, id: PurchaseId): number {
   if (id in state.tools) return state.tools[id as ToolId];
@@ -41,7 +41,27 @@ export function canActivateFieldCommand(state: GameState, id: FieldCommandId): b
 
 export function activateFieldCommand(state: GameState, id: FieldCommandId): boolean {
   const command = FIELD_COMMANDS.find((entry) => entry.id === id); if (!command || !canActivateFieldCommand(state, id)) return false;
-  state.dirt -= fieldCommandCost(state, id); state.boosts[command.boost] = Math.max(state.boosts[command.boost], command.duration); return true;
+  state.dirt -= fieldCommandCost(state, id); state.boosts[command.boost] = Math.max(state.boosts[command.boost], command.duration); state.runStats.commandsUsed += 1; return true;
+}
+
+export function unlockBadges(state: GameState): BadgeDefinition[] {
+  const unlocked: BadgeDefinition[] = [];
+  for (const badge of BADGES) {
+    if (state.badges.includes(badge.id) || !isBadgeReady(state, badge.id)) continue;
+    state.badges.push(badge.id); state.dirt += badge.rewardDirt ?? 0; state.sealedCaches += badge.rewardCaches ?? 0; state.coreData += badge.rewardCoreData ?? 0; unlocked.push(badge);
+  }
+  return unlocked;
+}
+
+function isBadgeReady(state: GameState, id: BadgeId): boolean {
+  if (id === "firstDig") return state.runStats.blocksBroken >= 1;
+  if (id === "toolRack") return Object.values(state.tools).reduce((sum, level) => sum + level, 1) >= 5;
+  if (id === "crewFormed") return Object.values(state.workers).reduce((sum, level) => sum + level, 0) >= 5;
+  if (id === "collector") return state.discoveries.length >= 8;
+  if (id === "cacheExpert") return state.runStats.cachesOpened >= 3;
+  if (id === "commander") return state.runStats.commandsUsed >= 1;
+  if (id === "deepDiver") return state.runStats.layersCleared >= 3;
+  return state.layerIndex >= LAYERS.length || state.coresReached > 0;
 }
 
 export function isContractReady(state: GameState, id: ContractId): boolean {

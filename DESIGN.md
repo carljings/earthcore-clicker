@@ -239,6 +239,10 @@ Each worker type must be readable without opening a stat sheet. Crawlers travel 
 
 Skills are grouped into three stacked, connected lanes that fit the narrow tool shed: manual breaking, automatic operations, and anomaly surveying. Locked downstream nodes remain visible as aspiration and state their prerequisites. The worker panel also offers three field commands—rally, hauling rush, and survey pulse—that trade dirt for short boosts. Active commands invert to signal gold and display truthful remaining time; unavailable commands name the worker required to unlock them.
 
+### Expedition Archive Wall
+
+The archive begins with an eight-stamp badge wall and a seven-piece geological mural. Earned badges use signal gold seals while incomplete conditions stay legible but quiet. Relic tiles retain an irregular stone silhouette, inherit the accent color of their source layer, and reveal their true name only after discovery. A one-line resonance summary translates the mural into permanent manual, automatic, and dirt bonuses. First-time badge and relic discoveries enter through a short field-level archive ribbon; it never blocks input and collapses to a static state under reduced motion.
+
 ### Keyboard Tool Strip
 
 The shortcut strip is intentionally hidden until focus enters it. When revealed, it becomes a horizontal row of small buttons that mirror the field tools and give keyboard users the same physical targets the pointer sees.

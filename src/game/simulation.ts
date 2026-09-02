@@ -1,7 +1,7 @@
-import { EVENTS, LAYERS, TREASURES } from "./content";
+import { EVENTS, LAYERS, RELIC_FRAGMENTS, TREASURES } from "./content";
 import { blockHealth, getCollectionBonuses, getStats } from "./math";
 import { createInitialState } from "./state";
-import type { CacheChoice, EventChoice, GameState, RunModifier, TreasureDefinition, TreasureId } from "./types";
+import type { CacheChoice, EventChoice, GameState, RelicFragmentDefinition, RunModifier, TreasureDefinition, TreasureId } from "./types";
 
 type RandomSource = () => number;
 
@@ -34,13 +34,24 @@ export function advanceTime(state: GameState, seconds: number, random: RandomSou
 function completeBlock(state: GameState, random: RandomSource): void {
   const layer = LAYERS[state.layerIndex], stats = getStats(state), eventYield = state.activeEvent === "化石富集" ? 1.5 : 1;
   state.dirt += Math.round(layer.dirt * stats.dirtMultiplier * eventYield); state.runStats.blocksBroken += 1;
-  maybeFindTreasure(state, random);
+  maybeFindTreasure(state, random); maybeDiscoverRelic(state, random);
   if (random() < stats.cacheChance) state.sealedCaches += 1;
   if (state.awaitingDescent) { state.blockHealth = Math.ceil(blockHealth(layer, layer.blocks - 1) * 1.25); return; }
   state.blockIndex += 1; state.combo = Math.max(0, state.combo - 2);
   if (state.blockIndex < layer.blocks) { state.blockHealth = blockHealth(layer, state.blockIndex); return; }
-  if (state.layerIndex === LAYERS.length - 1) { guaranteeLayerTreasure(state); state.sealedCaches += 2; state.layerIndex = LAYERS.length; state.blockIndex = 0; state.blockHealth = 0; state.awaitingDescent = false; state.runStats.layersCleared += 1; return; }
-  state.blockIndex = layer.blocks - 1; state.awaitingDescent = true; state.blockHealth = Math.ceil(blockHealth(layer, state.blockIndex) * 1.25); state.runStats.layersCleared += 1; state.sealedCaches += 1; guaranteeLayerTreasure(state);
+  if (state.layerIndex === LAYERS.length - 1) { guaranteeLayerTreasure(state); guaranteeLayerRelic(state); state.sealedCaches += 2; state.layerIndex = LAYERS.length; state.blockIndex = 0; state.blockHealth = 0; state.awaitingDescent = false; state.runStats.layersCleared += 1; return; }
+  state.blockIndex = layer.blocks - 1; state.awaitingDescent = true; state.blockHealth = Math.ceil(blockHealth(layer, state.blockIndex) * 1.25); state.runStats.layersCleared += 1; state.sealedCaches += 1; guaranteeLayerTreasure(state); guaranteeLayerRelic(state);
+}
+
+export function maybeDiscoverRelic(state: GameState, random: RandomSource = Math.random): RelicFragmentDefinition | null {
+  const relic = RELIC_FRAGMENTS.find((entry) => entry.layerIndex === state.layerIndex); if (!relic || state.relicFragments.includes(relic.id)) return null;
+  const chance = .018 + state.workers.archivist * .006 + state.skills.archaeology * .008; if (random() >= chance) return null;
+  state.relicFragments.push(relic.id); return relic;
+}
+
+export function guaranteeLayerRelic(state: GameState, layerIndex = state.layerIndex): RelicFragmentDefinition | null {
+  const relic = RELIC_FRAGMENTS.find((entry) => entry.layerIndex === layerIndex); if (!relic || state.relicFragments.includes(relic.id)) return null;
+  state.relicFragments.push(relic.id); return relic;
 }
 
 function maybeFindTreasure(state: GameState, random: RandomSource): void {
@@ -119,6 +130,6 @@ export function estimateOffline(state: GameState, seconds: number): { seconds: n
 export function prestige(state: GameState, now = Date.now()): { state: GameState; earned: number } | null {
   if (state.layerIndex < LAYERS.length) return null;
   const earned = Math.max(3, 3 + Math.floor(state.discoveries.length / 6) + Math.floor(state.coresReached / 2));
-  const next = createInitialState(now), modifiers: RunModifier[] = ["abundant", "fractured", "volatile"]; next.coreData = state.coreData + earned; next.research = { ...state.research }; next.discoveries = [...state.discoveries] as TreasureId[]; next.equipped = [...state.equipped]; next.coresReached = state.coresReached + 1; next.runModifier = modifiers[state.coresReached % modifiers.length];
+  const next = createInitialState(now), modifiers: RunModifier[] = ["abundant", "fractured", "volatile"]; next.coreData = state.coreData + earned; next.research = { ...state.research }; next.discoveries = [...state.discoveries] as TreasureId[]; next.equipped = [...state.equipped]; next.badges = [...state.badges]; next.relicFragments = [...state.relicFragments]; next.coresReached = state.coresReached + 1; next.runModifier = modifiers[state.coresReached % modifiers.length];
   return { state: next, earned };
 }

@@ -1,7 +1,8 @@
 import "./style.css";
 import { AudioEngine } from "./audio";
-import { activateFieldCommand, claimContract, performPrestige, purchase, purchaseResearch, toggleEquippedTreasure } from "./game/actions";
+import { activateFieldCommand, claimContract, performPrestige, purchase, purchaseResearch, toggleEquippedTreasure, unlockBadges } from "./game/actions";
 import { CloudSaveClient, synchronizeSave } from "./game/cloud-save";
+import { RELIC_FRAGMENTS } from "./game/content";
 import { MemberAuthClient, type MemberSession } from "./game/member-auth";
 import { normalizeGameSpeed, scaleGameDelta, type GameSpeed } from "./game/speed";
 import { calibrateCache, decodeEvent, descend, manualDrill, advanceTime, openCache, resolveEvent, sellAll } from "./game/simulation";
@@ -39,6 +40,7 @@ function waitForTabControl(root: HTMLElement): void {
 function startGame(root: HTMLElement, control: TabControl): void {
   const loaded = loadGame();
   let state = loaded.state, reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches, gameSpeed: GameSpeed = normalizeGameSpeed(localStorage.getItem(GAME_SPEED_STORAGE)), holdTimer: number | null = null, lastTarget: DrillPoint | undefined, lastFrame = performance.now(), lastUi = 0, exiting = false;
+  const knownRelics = new Set(state.relicFragments);
   const audio = new AudioEngine();
   const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.DEV ? "http://127.0.0.1:48080/app-api" : `${location.origin}/app-api`);
   const cloud = new CloudSaveClient(apiBaseUrl), memberAuth = new MemberAuthClient(apiBaseUrl); let memberSession = restoreMemberSession();
@@ -87,14 +89,21 @@ function startGame(root: HTMLElement, control: TabControl): void {
   function drillOnce(point?: DrillPoint): void { lastTarget = point; hitRock(); lastTarget = undefined; refresh(); }
   function drill(point?: DrillPoint): void { lastTarget = point; hitRock(); if (holdTimer === null) holdTimer = window.setInterval(hitRock, HOLD_INTERVAL_MS); refresh(); }
   function stopDrilling(): void { if (holdTimer !== null) { clearInterval(holdTimer); holdTimer = null; } lastTarget = undefined; }
-  function refresh(): void { scene.setState(state); view.render(state); saveGame(state); }
+  function refresh(): void { settleProgress(); scene.setState(state); view.render(state); saveGame(state); }
+  function settleProgress(): boolean {
+    const newRelicIds = state.relicFragments.filter((id) => !knownRelics.has(id)); for (const id of newRelicIds) knownRelics.add(id); const newBadges = unlockBadges(state);
+    if (!newRelicIds.length && !newBadges.length) return false;
+    if (newRelicIds.length) { const relic = RELIC_FRAGMENTS.find((entry) => entry.id === newRelicIds[0]); if (relic) view.celebrate("relic", relic.name, `${relic.description}${newBadges.length ? ` · 同时解锁 ${newBadges.length} 枚徽章` : ""}`); }
+    else { const title = newBadges.length === 1 ? newBadges[0].name : `${newBadges.length} 枚历史徽章补发`; view.celebrate("badge", title, newBadges.map((badge) => `${badge.name}：${badge.rewardText}`).join(" · ")); }
+    audio.treasure(); return true;
+  }
   function persistMemberSession(session: MemberSession): void { memberSession = session; sessionStorage.setItem(MEMBER_SESSION_STORAGE, JSON.stringify(session)); }
   function requireMemberToken(): string { if (!memberSession?.accessToken) throw new Error("请先登录会员账号"); return memberSession.accessToken; }
   function restoreMemberSession(): MemberSession | null { try { const raw = sessionStorage.getItem(MEMBER_SESSION_STORAGE), candidate = raw ? JSON.parse(raw) as Partial<MemberSession> : null; return candidate && Number.isSafeInteger(candidate.userId) && typeof candidate.accessToken === "string" && candidate.accessToken ? candidate as MemberSession : null; } catch { return null; } }
 
   if (loaded.offlineSeconds > 0 && (loaded.offlineDirt > 0 || loaded.offlineTreasures > 0)) view.toast(`离线挖土 ${Math.floor(loaded.offlineSeconds / 60)} 分钟 · +${loaded.offlineDirt} 泥土 · ${loaded.offlineTreasures} 件物品`);
   refresh();
-  function frame(now: number): void { const delta = scaleGameDelta((now - lastFrame) / 1000, gameSpeed); lastFrame = now; advanceTime(state, delta); scene.setState(state); scene.draw(delta); if (now - lastUi > 100) { view.render(state); lastUi = now; } requestAnimationFrame(frame); }
+  function frame(now: number): void { const delta = scaleGameDelta((now - lastFrame) / 1000, gameSpeed); lastFrame = now; advanceTime(state, delta); scene.setState(state); scene.draw(delta); if (now - lastUi > 100) { if (settleProgress()) saveGame(state); view.render(state); lastUi = now; } requestAnimationFrame(frame); }
   requestAnimationFrame(frame); window.setInterval(() => saveGame(state), 10_000);
 
   const shutdown = () => { if (exiting) return; exiting = true; stopDrilling(); saveGame(state); control.release(); };

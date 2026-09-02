@@ -1,5 +1,5 @@
 import { canActivateFieldCommand, canPurchase, contractProgress, fieldCommandCost, getPurchaseLevel, isContractReady } from "../game/actions";
-import { CONTRACTS, FIELD_COMMANDS, RESEARCH, SKILLS, TOOLS, TREASURES, WORKERS } from "../game/content";
+import { BADGES, CONTRACTS, FIELD_COMMANDS, LAYERS, RELIC_FRAGMENTS, RESEARCH, SKILLS, TOOLS, TREASURES, WORKERS } from "../game/content";
 import { costAtLevel, formatNumber, getStats, researchCost } from "../game/math";
 import type { ContractId, FieldCommandId, GameState, PurchaseDefinition, PurchaseId, ResearchId, TreasureId, WorkerId } from "../game/types";
 
@@ -12,6 +12,9 @@ export interface StoreRefs {
   contractCards: Map<ContractId, HTMLButtonElement>;
   commandCards: Map<FieldCommandId, HTMLButtonElement>;
   crewLedger: HTMLElement;
+  badgeWall: HTMLElement;
+  relicMosaic: HTMLElement;
+  relicBonus: HTMLElement;
   prestige: HTMLButtonElement;
   discoveries: HTMLElement;
   onEquip: (id: TreasureId) => void;
@@ -19,7 +22,7 @@ export interface StoreRefs {
 
 export function createStore(onPurchase: (id: PurchaseId) => void, onResearch: (id: ResearchId) => void, onContract: (id: ContractId) => void, onCommand: (id: FieldCommandId) => void, onEquip: (id: TreasureId) => void, onPrestige: () => void): StoreRefs {
   const element = document.createElement("aside"); element.className = "store-panel panel";
-  element.innerHTML = `<div class="store-intro"><div><b>工具棚</b><span>泥土可以换来更多会动的东西</span></div><small class="shop-live">现场采购</small></div><nav class="store-tabs" aria-label="工具棚分类"><button type="button" data-store-tab="tools">工具</button><button type="button" data-store-tab="workers">工人</button><button type="button" data-store-tab="skills">技能</button><button type="button" data-store-tab="archive">收藏</button></nav><div class="store-scroll"><div data-tools></div><div data-workers></div><div data-skills></div><div data-archive><div class="research-zone"><div class="store-heading"><b>永久研究</b><span>下个周目继续生效</span></div><div data-research></div></div><div class="discovery-head">物品陈列架 <span>0 / 28</span></div><small class="loadout-hint">选择 3 件藏品装配，永久效果翻倍</small><div class="discoveries"></div><button class="prestige-button" type="button">抵达地核后重开远征 <small>保留研究与发现记录</small></button></div><details class="contract-zone"><summary>挖土目标 <span>完成后领取奖励</span></summary><div data-contracts></div></details></div>`;
+  element.innerHTML = `<div class="store-intro"><div><b>工具棚</b><span>泥土可以换来更多会动的东西</span></div><small class="shop-live">现场采购</small></div><nav class="store-tabs" aria-label="工具棚分类"><button type="button" data-store-tab="tools">工具</button><button type="button" data-store-tab="workers">工人</button><button type="button" data-store-tab="skills">技能</button><button type="button" data-store-tab="archive">收藏</button></nav><div class="store-scroll"><div data-tools></div><div data-workers></div><div data-skills></div><div data-archive><section class="badge-zone"><div class="store-heading"><b>远征徽章</b><span data-badge-count>0 / 8</span></div><div class="badge-wall"></div></section><section class="relic-zone"><div class="store-heading"><b>七层遗迹壁画</b><span data-relic-count>0 / 7</span></div><div class="relic-mosaic"></div><small class="relic-bonus"></small></section><div class="research-zone"><div class="store-heading"><b>永久研究</b><span>下个周目继续生效</span></div><div data-research></div></div><div class="discovery-head">物品陈列架 <span>0 / 28</span></div><small class="loadout-hint">选择 3 件藏品装配，永久效果翻倍</small><div class="discoveries"></div><button class="prestige-button" type="button">抵达地核后重开远征 <small>保留研究与发现记录</small></button></div><details class="contract-zone"><summary>挖土目标 <span>完成后领取奖励</span></summary><div data-contracts></div></details></div>`;
   const purchaseCards = new Map<PurchaseId, HTMLButtonElement>();
   addSection(element, "[data-tools]", "实体工具", "每次购买都会落到土地上", TOOLS, purchaseCards, onPurchase);
   addSection(element, "[data-workers]", "作业队", "工人会寻找空闲工具", WORKERS, purchaseCards, onPurchase);
@@ -35,7 +38,7 @@ export function createStore(onPurchase: (id: PurchaseId) => void, onResearch: (i
   const tabButtons = [...element.querySelectorAll<HTMLButtonElement>("[data-store-tab]")], storeScroll = mustFind<HTMLElement>(element, ".store-scroll"), panels: Record<string, HTMLElement> = { tools: mustFind(element, "[data-tools]"), workers: mustFind(element, "[data-workers]"), skills: mustFind(element, "[data-skills]"), archive: mustFind(element, "[data-archive]") };
   const selectTab = (name: string) => { for (const [key, panel] of Object.entries(panels)) panel.hidden = key !== name; for (const button of tabButtons) { const selected = button.dataset.storeTab === name; button.classList.toggle("active", selected); button.setAttribute("aria-selected", String(selected)); } storeScroll.scrollTop = 0; };
   for (const button of tabButtons) button.addEventListener("click", () => selectTab(button.dataset.storeTab ?? "tools")); selectTab("tools");
-  return { element, purchaseCards, researchCards, contractCards, commandCards, crewLedger: mustFind(crewLedger, "[data-crew-ledger]"), prestige, discoveries: mustFind(element, ".discoveries"), onEquip };
+  return { element, purchaseCards, researchCards, contractCards, commandCards, crewLedger: mustFind(crewLedger, "[data-crew-ledger]"), badgeWall: mustFind(element, ".badge-wall"), relicMosaic: mustFind(element, ".relic-mosaic"), relicBonus: mustFind(element, ".relic-bonus"), prestige, discoveries: mustFind(element, ".discoveries"), onEquip };
 }
 
 function addSection(root: HTMLElement, selector: string, title: string, note: string, items: PurchaseDefinition[], cards: Map<PurchaseId, HTMLButtonElement>, onPurchase: (id: PurchaseId) => void): void {
@@ -71,7 +74,16 @@ export function renderStore(refs: StoreRefs, state: GameState): void {
   const discoverySignature = `${state.discoveries.join("|")}::${state.equipped.join("|")}`;
   if (refs.discoveries.dataset.signature !== discoverySignature) { refs.discoveries.dataset.signature = discoverySignature; refs.discoveries.replaceChildren(); for (const id of state.discoveries) { const badge = document.createElement("button"), item = TREASURES.find((entry) => entry.id === id), equipped = state.equipped.includes(id); badge.type = "button"; badge.className = `discovery-badge${equipped ? " equipped" : ""}`; badge.textContent = `${equipped ? "◆ " : ""}${item?.name ?? id}`; if (item) badge.title = `${item.rarity} · ${item.effectText}${equipped ? " · 已装配，效果翻倍" : ""}`; badge.addEventListener("click", () => refs.onEquip(id)); refs.discoveries.append(badge); } if (!state.discoveries.length) { const empty = document.createElement("small"); empty.textContent = "尚未记录异常样本"; refs.discoveries.append(empty); } }
   const count = refs.element.querySelector(".discovery-head span"); if (count) count.textContent = `${state.discoveries.length} / 28`;
+  renderArchiveProgress(refs, state);
   refs.prestige.disabled = state.layerIndex < 7; refs.prestige.classList.toggle("ready", state.layerIndex >= 7);
+}
+
+function renderArchiveProgress(refs: StoreRefs, state: GameState): void {
+  const signature = `${state.badges.join("|")}::${state.relicFragments.join("|")}`; if (refs.badgeWall.dataset.signature === signature) return; refs.badgeWall.dataset.signature = signature; refs.badgeWall.replaceChildren(); refs.relicMosaic.replaceChildren();
+  for (const badge of BADGES) { const earned = state.badges.includes(badge.id), stamp = document.createElement("article"); stamp.className = `badge-stamp${earned ? " earned" : ""}`; stamp.title = earned ? `${badge.description} · 奖励 ${badge.rewardText}` : `未完成 · ${badge.description}`; stamp.innerHTML = `<span class="badge-seal" aria-hidden="true"></span><b>${badge.name}</b><small>${earned ? `已获得 · ${badge.rewardText}` : badge.description}</small>`; refs.badgeWall.append(stamp); }
+  for (const relic of RELIC_FRAGMENTS) { const found = state.relicFragments.includes(relic.id), tile = document.createElement("article"), layer = LAYERS[relic.layerIndex]; tile.className = `relic-tile${found ? " found" : ""}`; tile.style.setProperty("--relic", layer.accent); tile.title = found ? relic.description : `第 ${relic.layerIndex + 1} 层仍有拼片未发现`; tile.innerHTML = `<span aria-hidden="true"></span><b>${found ? relic.name : `第 ${relic.layerIndex + 1} 块`}</b><small>${found ? layer.name : "尚未发现"}</small>`; refs.relicMosaic.append(tile); }
+  const relicCount = state.relicFragments.length; refs.relicBonus.textContent = relicCount ? `壁画共鸣 · 手动 +${(relicCount * 1.5).toFixed(1)}% · 自动 +${relicCount * 2}% · 泥土 +${(relicCount * 1.2).toFixed(1)}%` : "挖掘每个地层的遗迹拼片，壁画会提供永久共鸣";
+  const badgeCount = refs.element.querySelector("[data-badge-count]"), relicCounter = refs.element.querySelector("[data-relic-count]"); if (badgeCount) badgeCount.textContent = `${state.badges.length} / 8`; if (relicCounter) relicCounter.textContent = `${relicCount} / 7`;
 }
 
 function renderCrewLedger(root: HTMLElement, state: GameState): void {

@@ -26,20 +26,21 @@ export function getCollectionBonuses(state: GameState): Record<"click" | "auto" 
 export function getStats(state: GameState): GameStats {
   const layer = LAYERS[Math.min(state.layerIndex, LAYERS.length - 1)];
   const collection = getCollectionBonuses(state);
+  const relicCount = state.relicFragments.length, relicClick = 1 + relicCount * .015, relicAuto = 1 + relicCount * .02, relicDirt = 1 + relicCount * .012;
   const eventDamage = state.activeEvent === "地下空洞" ? 1.5 : state.activeEvent === "重力潮汐" ? .7 : 1;
   const modifierDamage = state.runModifier === "fractured" ? 1.22 : state.runModifier === "abundant" ? .92 : 1;
   const toolEfficiency = 1 + state.workers.engineer * .08;
   const overdrive = state.combo >= 18 ? 1 + state.skills.overdrive * .35 : 1;
   const comboMultiplier = 1 + Math.min(25, state.combo) * (.018 + state.tools.resonator * .005 * toolEfficiency + state.skills.combo * .004);
   const boostDamage = state.boosts.damage > 0 ? 2 : 1;
-  const clickDamage = (3 + state.tools.striker * 3 * toolEfficiency) * (1 + state.skills.force * .15 + collection.click) * (1 + state.research.drive * .18) * comboMultiplier * overdrive * eventDamage * boostDamage * modifierDamage;
+  const clickDamage = (3 + state.tools.striker * 3 * toolEfficiency) * (1 + state.skills.force * .15 + collection.click) * (1 + state.research.drive * .18) * relicClick * comboMultiplier * overdrive * eventDamage * boostDamage * modifierDamage;
   const workerKinds = Object.values(state.workers).filter((level) => level > 0).length;
   const coordination = 1 + workerKinds * state.skills.coordination * .035;
-  const autoDamage = state.workers.crawler * 3.6 * (1 + state.workers.engineer * .12) * (1 + state.skills.crew * .22 + state.skills.maintenance * .35 + collection.auto) * (1 + state.research.automation * .2) * coordination * eventDamage * boostDamage * modifierDamage;
+  const autoDamage = state.workers.crawler * 3.6 * (1 + state.workers.engineer * .12) * (1 + state.skills.crew * .22 + state.skills.maintenance * .35 + collection.auto) * (1 + state.research.automation * .2) * relicAuto * coordination * eventDamage * boostDamage * modifierDamage;
   const eventYield = state.activeEvent === "热脉喷涌" ? 1.6 : 1;
   const boostYield = state.boosts.yield > 0 ? 1.75 : 1;
   const modifierYield = state.runModifier === "abundant" ? 1.2 : 1;
-  const dirtMultiplier = (1 + state.workers.hauler * .14 + state.skills.logistics * .12 + state.tools.extractor * .1 * toolEfficiency + collection.dirt) * (1 + state.research.geology * .12) * eventYield * boostYield * modifierYield;
+  const dirtMultiplier = (1 + state.workers.hauler * .14 + state.skills.logistics * .12 + state.tools.extractor * .1 * toolEfficiency + collection.dirt) * (1 + state.research.geology * .12) * relicDirt * eventYield * boostYield * modifierYield;
   const boostFind = state.boosts.find > 0 ? .18 : 0;
   const eventFind = state.activeEvent === "重力潮汐" ? .14 : 0;
   const modifierFind = state.runModifier === "abundant" ? .08 : 0;

@@ -20,6 +20,7 @@ describe("active field commands", () => {
     expect(activateFieldCommand(state, "rally")).toBe(true);
     expect(state.dirt).toBe(50);
     expect(state.boosts.damage).toBe(20);
+    expect(state.runStats.commandsUsed).toBe(1);
     expect(activateFieldCommand(state, "rally")).toBe(false);
   });
 

@@ -37,6 +37,9 @@ describe("saves and migration", () => {
     expect(loaded.tools.striker).toBe(2);
     expect(loaded.workers.crawler).toBe(3);
     expect(loaded.research.drive).toBe(1);
+    expect(loaded.badges).toEqual([]);
+    expect(loaded.relicFragments).toEqual([]);
+    expect(loaded.runStats.commandsUsed).toBe(0);
   });
 
   it("caps offline time at eight hours", () => {
@@ -57,6 +60,12 @@ describe("saves and migration", () => {
     const store = storage();
     store.setItem(SAVE_KEY, JSON.stringify({ version: 1, discoveries: ["琥珀根脉", "螺旋化石", "磁性涡环"] }));
     expect(loadGame(store, 0).state.discoveries).toEqual(["amber", "fossil", "magneticInk"]);
+  });
+
+  it("backfills relic fragments for layers cleared by a pre-V4 save", () => {
+    const store = storage();
+    store.setItem(SAVE_KEY, JSON.stringify({ version: 3, layerIndex: 3, blockIndex: 0, blockHealth: 100, runStats: { layersCleared: 3 } }));
+    expect(loadGame(store, 2_000).state.relicFragments).toEqual(["surfaceRelic", "sedimentRelic", "mantleRelic"]);
   });
 
   it("reports an unavailable storage backend without throwing", () => {
