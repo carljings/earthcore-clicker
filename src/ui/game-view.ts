@@ -6,7 +6,7 @@ import { layoutYardTools, toolName } from "../render/tool-yard";
 import type { CacheChoice, ContractId, DrillPoint, EventChoice, FieldCommandId, GameState, PurchaseId, ResearchId, TreasureId } from "../game/types";
 
 export interface GameViewActions {
-  onDrillStart: (point?: DrillPoint) => void; onDrillEnd: () => void; onPurchase: (id: PurchaseId) => void; onResearch: (id: ResearchId) => void;
+  onDrillStart: (point?: DrillPoint) => void; onDrillTool: (id: string) => void; onDrillEnd: () => void; onPurchase: (id: PurchaseId) => void; onResearch: (id: ResearchId) => void;
   onSell: () => void; onOpenCache: (choice: CacheChoice) => void; onContract: (id: ContractId) => void; onDescend: () => void; onPrestige: () => void; onReducedMotion: (enabled: boolean) => void; onClearSave: () => void;
   onSound: (enabled: boolean) => void;
   initialGameSpeed: GameSpeed;
@@ -81,28 +81,29 @@ export function createGameView(root: HTMLElement, actions: GameViewActions): Gam
   mustFind<HTMLButtonElement>(shell, "[data-save-import]").addEventListener("click", () => { void (async () => { if (!saveCode.value.trim() || !await askConfirmation("导入迁移码？", "迁移码里的进度会覆盖当前浏览器存档。", "导入并覆盖")) return; const result = actions.onImportSave(saveCode.value); saveStatus.textContent = result.message; })(); });
   const toast = mustFind(shell, ".toast"), quickDirt = mustFind(shell, "[data-quick-dirt]"), quickCargo = mustFind(shell, "[data-quick-cargo]"), quickAuto = mustFind(shell, "[data-quick-auto]"), dirtFlightLayer = mustFind(shell, ".dirt-flight-layer"), dirtCounter = mustFind(shell, ".dirt-counter"), milestone = mustFind(shell, ".milestone-ribbon"), milestoneKind = mustFind(milestone, "span"), milestoneTitle = mustFind(milestone, "b"), milestoneDetail = mustFind(milestone, "small");
   let counterPulseTimer = 0, milestoneTimer = 0;
-  const pulseDirtCounter = () => { dirtCounter.classList.remove("gain-pulse"); void dirtCounter.offsetWidth; dirtCounter.classList.add("gain-pulse"); window.clearTimeout(counterPulseTimer); counterPulseTimer = window.setTimeout(() => dirtCounter.classList.remove("gain-pulse"), 420); };
+  const pulseDirtCounter = () => { dirtCounter.classList.remove("gain-pulse"); void dirtCounter.offsetWidth; dirtCounter.classList.add("gain-pulse"); window.clearTimeout(counterPulseTimer); counterPulseTimer = window.setTimeout(() => dirtCounter.classList.remove("gain-pulse"), 650); };
   const animateDirtGain = (point: DrillPoint, value: number) => {
     if (value <= 0) return;
     if (reducedMotion.checked) { pulseDirtCounter(); return; }
     const bayRect = drillBay.getBoundingClientRect(), canvasRect = canvas.getBoundingClientRect(), counterRect = dirtCounter.getBoundingClientRect();
     const startX = canvasRect.left - bayRect.left + point.x * canvasRect.width, startY = canvasRect.top - bayRect.top + point.y * canvasRect.height, targetX = counterRect.left - bayRect.left + counterRect.width * .36, targetY = counterRect.top - bayRect.top + counterRect.height * .55;
-    const pieces = 7;
+    const tier = Math.max(0, Math.min(3, Number(shell.dataset.comboTier) || 0)), pieces = Math.min(24, 15 + tier * 2 + Math.floor(Math.log10(value + 1)));
     for (let index = 0; index <= pieces; index += 1) {
-      while (dirtFlightLayer.childElementCount >= 42) dirtFlightLayer.firstElementChild?.remove();
-      const particle = document.createElement("span"), isValue = index === pieces, spread = (index - (pieces - 1) / 2) * 10;
-      particle.className = isValue ? "dirt-flight-value" : "dirt-flight-particle"; if (isValue) particle.textContent = `+${value}`; else particle.classList.toggle("alt", index % 2 === 1); dirtFlightLayer.append(particle);
+      while (dirtFlightLayer.childElementCount >= 84) dirtFlightLayer.firstElementChild?.remove();
+      const particle = document.createElement("span"), isValue = index === pieces, angle = index / Math.max(1, pieces) * Math.PI * 2, burst = 25 + tier * 8 + index % 4 * 5, burstX = Math.cos(angle) * burst, burstY = Math.sin(angle) * burst - 22 - tier * 4, arcX = startX + burstX + (targetX - startX) * .38, arcY = Math.min(startY, targetY) - 76 - tier * 18 - index % 3 * 9, spin = (index % 2 ? -1 : 1) * (180 + index * 27);
+      particle.className = isValue ? "dirt-flight-value" : index % 4 === 0 ? "dirt-flight-particle streak" : "dirt-flight-particle"; if (isValue) particle.textContent = `+${value}`; else particle.classList.toggle("alt", index % 3 === 1); dirtFlightLayer.append(particle);
       const animation = particle.animate([
-        { opacity: 0, transform: `translate(${startX}px, ${startY}px) scale(.55)` },
-        { opacity: 1, offset: .16, transform: `translate(${startX + spread}px, ${startY - 34 - Math.abs(spread) * .28}px) scale(${isValue ? 1.05 : 1.34})` },
-        { opacity: .96, offset: .7, transform: `translate(${targetX + spread * .16}px, ${targetY - 15}px) scale(${isValue ? .88 : .72})` },
-        { opacity: 0, transform: `translate(${targetX}px, ${targetY}px) scale(.28)` }
-      ], { duration: 540 + index * 18, delay: index * 12, easing: "cubic-bezier(.16,.82,.2,1)", fill: "forwards" });
+        { opacity: 0, transform: `translate(${startX}px, ${startY}px) scale(.35) rotate(0deg)` },
+        { opacity: 1, offset: .13, transform: `translate(${startX + burstX}px, ${startY + burstY}px) scale(${isValue ? 1.24 : 1.75}) rotate(${spin * .25}deg)` },
+        { opacity: 1, offset: .55, transform: `translate(${arcX}px, ${arcY}px) scale(${isValue ? 1.12 : 1.05}) rotate(${spin * .68}deg)` },
+        { opacity: .98, offset: .86, transform: `translate(${targetX + Math.cos(angle) * 12}px, ${targetY - 13}px) scale(${isValue ? .94 : .72}) rotate(${spin}deg)` },
+        { opacity: 0, transform: `translate(${targetX}px, ${targetY}px) scale(${isValue ? .62 : .16}) rotate(${spin * 1.18}deg)` }
+      ], { duration: isValue ? 560 + tier * 30 : 650 + index * 11 + tier * 42, delay: isValue ? 24 : index * 9, easing: "cubic-bezier(.18,.76,.16,1)", fill: "forwards" });
       void animation.finished.then(() => { particle.remove(); if (isValue) pulseDirtCounter(); }).catch(() => particle.remove());
     }
   };
   const celebrate = (kind: "badge" | "relic", title: string, detail: string) => { window.clearTimeout(milestoneTimer); milestone.dataset.kind = kind; milestoneKind.textContent = kind === "badge" ? "徽章解锁" : "遗迹入库"; milestoneTitle.textContent = title; milestoneDetail.textContent = detail; milestone.hidden = false; milestone.classList.remove("visible"); void milestone.offsetWidth; milestone.classList.add("visible"); milestoneTimer = window.setTimeout(() => { milestone.classList.remove("visible"); milestone.hidden = true; }, 3_800); };
-  const renderToolAccess = (state: GameState) => { const tools = layoutYardTools(state.tools), signature = tools.map((tool) => tool.id).join("|"); if (toolAccess.dataset.signature === signature) return; toolAccess.dataset.signature = signature; toolAccess.replaceChildren(); for (const tool of tools) { const button = document.createElement("button"); button.type = "button"; button.textContent = `${toolName(tool.kind)} ${tool.index + 1}`; button.addEventListener("click", () => { actions.onDrillStart({ x: tool.x, y: tool.y }); actions.onDrillEnd(); }); toolAccess.append(button); } };
+  const renderToolAccess = (state: GameState) => { const tools = layoutYardTools(state.tools), signature = tools.map((tool) => tool.id).join("|"); if (toolAccess.dataset.signature === signature) return; toolAccess.dataset.signature = signature; toolAccess.replaceChildren(); for (const tool of tools) { const button = document.createElement("button"); button.type = "button"; button.textContent = `${toolName(tool.kind)} ${tool.index + 1}`; button.addEventListener("click", () => actions.onDrillTool(tool.id)); toolAccess.append(button); } };
   return { canvas, animateDirtGain, celebrate, render: (state) => { renderHud(hudRefs as HudRefs, state, selectedSpeed); renderStore(storeRefs as StoreRefs, state); renderToolAccess(state); const stats = getStats(state); shell.dataset.comboTier = String(comboFeedbackTier(state.combo)); descend.hidden = !state.awaitingDescent; quickDirt.textContent = formatNumber(state.dirt); quickCargo.textContent = String(stats.inventoryCount); quickAuto.textContent = `${(stats.autoDamage * selectedSpeed).toFixed(1)}力/s`; }, toast: (message) => { toast.textContent = message; toast.classList.add("visible"); window.setTimeout(() => toast.classList.remove("visible"), 3500); } };
 }
 

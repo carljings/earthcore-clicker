@@ -39,4 +39,12 @@ describe("active field commands", () => {
     state.layerIndex = 3;
     expect(fieldCommandCost(state, "rally")).toBeGreaterThan(surfaceCost * 5);
   });
+
+  it("applies spell-tree command discounts and duration upgrades", () => {
+    const state = createInitialState(); state.workers.crawler = 1;
+    const baseCost = fieldCommandCost(state, "rally"); state.skills.commandReserve = 2; state.skills.timeDilation = 2;
+    const discounted = fieldCommandCost(state, "rally"); expect(discounted).toBeLessThan(baseCost);
+    state.dirt = discounted; expect(activateFieldCommand(state, "rally")).toBe(true);
+    expect(state.boosts.damage).toBe(28);
+  });
 });

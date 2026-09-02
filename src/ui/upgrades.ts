@@ -48,7 +48,7 @@ function addSection(root: HTMLElement, selector: string, title: string, note: st
 
 function addSkillTree(root: HTMLElement, cards: Map<PurchaseId, HTMLButtonElement>, onPurchase: (id: PurchaseId) => void): void {
   const section = mustFind(root, "[data-skills]"); section.className = "store-section skill-tree-section"; section.innerHTML = `<div class="store-heading"><b>技能树</b><span>沿分支逐层解锁</span></div><div class="skill-tree"></div>`; const tree = mustFind(section, ".skill-tree");
-  const branches = [{ tag: "手动树", name: "手动破岩", note: "连击与暴击" }, { tag: "自动树", name: "自动经营", note: "工人与产量" }, { tag: "勘探树", name: "异常勘探", note: "宝物与售价" }];
+  const branches = [{ tag: "手动树", name: "手动破岩", note: "工具、连击与暴击" }, { tag: "自动树", name: "自动经营", note: "工人与工具协同" }, { tag: "勘探树", name: "异常勘探", note: "宝物、容器与遗迹" }, { tag: "秘术树", name: "地脉秘术", note: "三线汇合 · 终点 100 亿" }];
   for (const branch of branches) {
     const lane = document.createElement("section"); lane.className = `skill-branch branch-${branch.tag}`; lane.innerHTML = `<header><b>${branch.name}</b><small>${branch.note}</small></header><div></div>`; const nodes = mustFind(lane, ":scope > div");
     for (const item of SKILLS.filter((skill) => skill.tag === branch.tag)) { const card = document.createElement("button"); card.type = "button"; card.className = `store-card skill-node branch-${item.tag}`; card.dataset.purchase = item.id; card.innerHTML = `<span class="card-mark" aria-hidden="true"></span><span class="card-copy"><b>${item.name}</b><small>${item.description}</small></span><em></em>`; card.addEventListener("click", () => onPurchase(item.id)); cards.set(item.id, card); nodes.append(card); }
@@ -59,13 +59,14 @@ function addSkillTree(root: HTMLElement, cards: Map<PurchaseId, HTMLButtonElemen
 export function renderStore(refs: StoreRefs, state: GameState): void {
   for (const item of [...TOOLS, ...WORKERS, ...SKILLS]) {
     const card = refs.purchaseCards.get(item.id); if (!card) continue;
-    const level = getPurchaseLevel(state, item.id), cost = costAtLevel(item.baseCost, item.scale, level), maxed = item.maxLevel !== undefined && level >= item.maxLevel, locked = item.requires && state.skills[item.requires.id] < item.requires.level;
+    const level = getPurchaseLevel(state, item.id), cost = costAtLevel(item.baseCost, item.scale, level), maxed = item.maxLevel !== undefined && level >= item.maxLevel;
+    const requirements = item.requires ? Array.isArray(item.requires) ? item.requires : [item.requires] : [], unmet = requirements.filter((requirement) => state.skills[requirement.id] < requirement.level), coreLocked = state.coresReached < (item.minCores ?? 0), locked = unmet.length > 0 || coreLocked;
     const isSkill = SKILLS.some((skill) => skill.id === item.id);
-    card.hidden = state.coresReached === 0 && (state.layerIndex < (PURCHASE_UNLOCKS[item.id] ?? 0) || Boolean(!isSkill && item.requires && state.skills[item.requires.id] === 0));
+    card.hidden = state.coresReached === 0 && (state.layerIndex < (PURCHASE_UNLOCKS[item.id] ?? 0) || Boolean(!isSkill && unmet.length));
     const purchasable = canPurchase(state, item.id); card.disabled = !purchasable; card.classList.toggle("locked", Boolean(locked)); card.classList.toggle("affordable", purchasable && !locked);
     const previousLevel = Number(card.dataset.level ?? level); if (level > previousLevel) { card.classList.remove("just-added"); requestAnimationFrame(() => card.classList.add("just-added")); window.setTimeout(() => card.classList.remove("just-added"), 650); } card.dataset.level = String(level);
     const countLabel = item.id in state.tools ? `场上 ${level + (item.id === "striker" ? 1 : 0)}` : item.id in state.workers ? level ? `已雇 ${level}` : "待雇" : `L${level}`;
-    const label = card.querySelector("em"); if (label) label.textContent = maxed ? `${countLabel} · 已满` : locked ? `需 ${SKILLS.find((skill) => skill.id === item.requires?.id)?.name} L${item.requires?.level}` : `${countLabel} · ${formatNumber(cost)}`;
+    const label = card.querySelector("em"); if (label) label.textContent = maxed ? `${countLabel} · 已满` : coreLocked ? `需抵达地心 ${item.minCores} 次` : unmet.length ? `需 ${unmet.map((requirement) => `${SKILLS.find((skill) => skill.id === requirement.id)?.name} L${requirement.level}`).join(" + ")}` : `${countLabel} · ${formatNumber(cost)}`;
   }
   renderCrewLedger(refs.crewLedger, state);
   for (const command of FIELD_COMMANDS) { const card = refs.commandCards.get(command.id); if (!card) continue; const unlocked = state.workers[command.requires] > 0, activeSeconds = state.boosts[command.boost], cost = fieldCommandCost(state, command.id), ready = canActivateFieldCommand(state, command.id); card.disabled = !ready; card.classList.toggle("locked", !unlocked); card.classList.toggle("active", activeSeconds > 0); card.classList.toggle("affordable", ready); const label = card.querySelector("em"); if (label) label.textContent = activeSeconds > 0 ? `执行中 · ${Math.ceil(activeSeconds)}s` : !unlocked ? `需雇佣${WORKERS.find((worker) => worker.id === command.requires)?.name}` : `执行 · ${formatNumber(cost)}`; }

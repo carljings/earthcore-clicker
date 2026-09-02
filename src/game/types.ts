@@ -1,6 +1,10 @@
 export type ToolId = "striker" | "resonator" | "scanner" | "breaker" | "capacitor" | "extractor";
 export type WorkerId = "crawler" | "badger" | "hauler" | "surveyor" | "engineer" | "archivist";
-export type SkillId = "force" | "combo" | "critical" | "overdrive" | "crew" | "logistics" | "coordination" | "maintenance" | "fortune" | "appraisal" | "archaeology" | "market";
+export type SkillId =
+  | "force" | "tempo" | "combo" | "critical" | "faultBurst" | "overdrive"
+  | "crew" | "toolNetwork" | "logistics" | "coordination" | "badgerBond" | "maintenance"
+  | "fortune" | "cacheHunting" | "appraisal" | "archaeology" | "relicLore" | "market"
+  | "commandReserve" | "quake" | "prospectorSpell" | "timeDilation" | "earthSong" | "coreMastery";
 export type ResearchId = "drive" | "automation" | "geology";
 export type PurchaseId = ToolId | WorkerId | SkillId;
 export type ContractId = "firstSale" | "crewReady" | "collector" | "deepDiver" | "cacheRunner";
@@ -64,6 +68,7 @@ export interface GameStats {
   findChance: number;
   cacheChance: number;
   critChance: number;
+  criticalMultiplier: number;
   saleMultiplier: number;
   inventoryCount: number;
   inventoryValue: number;
@@ -78,7 +83,8 @@ export interface PurchaseDefinition {
   baseCost: number;
   scale: number;
   maxLevel?: number;
-  requires?: { id: SkillId; level: number };
+  requires?: { id: SkillId; level: number } | Array<{ id: SkillId; level: number }>;
+  minCores?: number;
 }
 
 export interface ResearchDefinition { id: ResearchId; name: string; description: string; baseCost: number; scale: number; }

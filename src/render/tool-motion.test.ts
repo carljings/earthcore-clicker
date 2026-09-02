@@ -33,13 +33,14 @@ describe("physical tool motion", () => {
 
   it("gives heavy tools stronger impact profiles and bounds camera shake", () => {
     const spoon = toolImpactProfile("striker"), breaker = toolImpactProfile("breaker"), extractor = toolImpactProfile("extractor");
+    expect(spoon.lift).toBeGreaterThanOrEqual(70);
     expect(breaker.shake).toBeGreaterThan(spoon.shake);
     expect(extractor.shake).toBeGreaterThan(spoon.shake);
     expect(new Set([spoon.lift, breaker.lift, extractor.lift]).size).toBe(3);
     expect(impactShakeStrength(.1, 1, 0, false, false)).toBe(0);
-    expect(impactShakeStrength(.24, 1, 0, false, false)).toBeGreaterThan(0);
-    expect(impactShakeStrength(.24, 1, 20, true, false)).toBeGreaterThan(impactShakeStrength(.24, 1, 0, false, false));
-    expect(impactShakeStrength(.4, 1, 20, true, false)).toBe(0);
-    expect(impactShakeStrength(.24, 2, 20, true, true)).toBe(0);
+    expect(impactShakeStrength(.32, 1, 0, false, false)).toBeGreaterThan(0);
+    expect(impactShakeStrength(.32, 1, 20, true, false)).toBeGreaterThan(impactShakeStrength(.32, 1, 0, false, false));
+    expect(impactShakeStrength(.5, 1, 20, true, false)).toBe(0);
+    expect(impactShakeStrength(.32, 2, 20, true, true)).toBe(0);
   });
 });

@@ -47,7 +47,7 @@ function startGame(root: HTMLElement, control: TabControl): void {
   const cloud = new CloudSaveClient(apiBaseUrl), memberAuth = new MemberAuthClient(apiBaseUrl); let memberSession = restoreMemberSession();
 
   const view = createGameView(root, {
-    onDrillStart: drill, onDrillEnd: stopDrilling,
+    onDrillStart: drill, onDrillTool: drillToolOnce, onDrillEnd: stopDrilling,
     onPurchase: (id) => { if (purchase(state, id)) { audio.purchase(); view.toast("采购完成 · 现场产能已更新"); refresh(); } },
     onResearch: (id) => { if (purchaseResearch(state, id)) { audio.purchase(); view.toast("永久研究已写入地核档案"); refresh(); } },
     onSell: () => { const value = sellAll(state); if (value) { audio.sell(); view.toast(`背包出售 · +${value.toLocaleString("zh-CN")} 泥土`); refresh(); } },
@@ -86,10 +86,11 @@ function startGame(root: HTMLElement, control: TabControl): void {
   });
   const scene = new DrillScene(view.canvas, state); scene.setReducedMotion(reducedMotion);
 
-  function hitRock(): void { if (!lastTarget) return; const blocks = state.runStats.blocksBroken, items = state.discoveries.length, dirt = state.dirt, impact = scene.hit(lastTarget); manualDrill(state, Math.random, impact.multiplier * (impact.precision ? 1.45 : 1)); const dirtGain = Math.max(0, Math.round(state.dirt - dirt)), animateGain = () => view.animateDirtGain(impact.point, dirtGain); if (impact.impactDelayMs) window.setTimeout(animateGain, impact.impactDelayMs); else animateGain(); audio.hit(state.layerIndex, impact.precision, state.combo); if (state.runStats.blocksBroken > blocks) audio.block(); if (state.discoveries.length > items) audio.treasure(); }
-  function drillOnce(point?: DrillPoint): void { const target = scene.resolveDigTarget(point); if (!target) return; lastTarget = target; hitRock(); lastTarget = undefined; refresh(); }
+  function hitRock(): void { if (!lastTarget) return; const blocks = state.runStats.blocksBroken, items = state.discoveries.length, dirt = state.dirt, impact = scene.hit(lastTarget); if (!impact) return; manualDrill(state, Math.random, impact.multiplier * (impact.precision ? 1.45 : 1)); const dirtGain = Math.max(0, Math.round(state.dirt - dirt)), animateGain = () => view.animateDirtGain(impact.point, dirtGain); if (impact.impactDelayMs) window.setTimeout(animateGain, impact.impactDelayMs); else animateGain(); audio.hit(state.layerIndex, impact.precision, state.combo); if (state.runStats.blocksBroken > blocks) audio.block(); if (state.discoveries.length > items) audio.treasure(); }
+  function drillOnce(point?: DrillPoint): void { const target = scene.resolveDigTarget(point); if (!target) return; lastTarget = target; hitRock(); lastTarget = undefined; scene.clearDigTarget(); refresh(); }
+  function drillToolOnce(toolId: string): void { const target = scene.resolveToolTarget(toolId); if (!target) return; lastTarget = target; hitRock(); lastTarget = undefined; scene.clearDigTarget(); refresh(); }
   function drill(point?: DrillPoint): void { const target = scene.resolveDigTarget(point); if (!target) return; lastTarget = target; hitRock(); if (holdTimer === null) holdTimer = window.setInterval(hitRock, HOLD_INTERVAL_MS); refresh(); }
-  function stopDrilling(): void { if (holdTimer !== null) { clearInterval(holdTimer); holdTimer = null; } lastTarget = undefined; }
+  function stopDrilling(): void { if (holdTimer !== null) { clearInterval(holdTimer); holdTimer = null; } lastTarget = undefined; scene.clearDigTarget(); }
   function refresh(): void { settleProgress(); scene.setState(state); view.render(state); saveGame(state); }
   function settleProgress(): boolean {
     const newRelicIds = state.relicFragments.filter((id) => !knownRelics.has(id)); for (const id of newRelicIds) knownRelics.add(id); const newBadges = unlockBadges(state);
@@ -104,7 +105,7 @@ function startGame(root: HTMLElement, control: TabControl): void {
 
   if (loaded.offlineSeconds > 0 && (loaded.offlineDirt > 0 || loaded.offlineTreasures > 0)) view.toast(`离线挖土 ${Math.floor(loaded.offlineSeconds / 60)} 分钟 · +${loaded.offlineDirt} 泥土 · ${loaded.offlineTreasures} 件物品`);
   refresh();
-  function frame(now: number): void { const delta = scaleGameDelta((now - lastFrame) / 1000, gameSpeed); lastFrame = now; advanceTime(state, delta); scene.setState(state); scene.draw(delta); if (now - lastUi > 100) { if (settleProgress()) saveGame(state); view.render(state); lastUi = now; } requestAnimationFrame(frame); }
+  function frame(now: number): void { const visualDelta = Math.max(0, (now - lastFrame) / 1000), gameDelta = scaleGameDelta(visualDelta, gameSpeed); lastFrame = now; advanceTime(state, gameDelta); scene.setState(state); scene.draw(visualDelta); if (now - lastUi > 100) { if (settleProgress()) saveGame(state); view.render(state); lastUi = now; } requestAnimationFrame(frame); }
   requestAnimationFrame(frame); window.setInterval(() => saveGame(state), 10_000);
 
   const shutdown = () => { if (exiting) return; exiting = true; stopDrilling(); saveGame(state); control.release(); };

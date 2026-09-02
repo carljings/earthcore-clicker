@@ -49,6 +49,25 @@ export function resolveDigTarget(tools: YardTool[], point?: DrillPoint, aspectRa
   return tool ? { x: tool.x, y: tool.y } : undefined;
 }
 
+export function chooseNearestOtherTool(tools: YardTool[], point: DrillPoint, excludedId?: string): YardTool | null {
+  if (tools.length === 0) return null;
+  const candidates = tools.filter((tool) => tool.id !== excludedId), pool = candidates.length ? candidates : tools;
+  return pool.reduce<YardTool | null>((nearest, tool) => !nearest || Math.hypot(tool.x - point.x, tool.y - point.y) < Math.hypot(nearest.x - point.x, nearest.y - point.y) ? tool : nearest, null);
+}
+
+export function nextToolJumpPoint(tool: YardTool, jumpCount: number): DrillPoint {
+  const kindIndex = TOOL_ORDER.indexOf(tool.kind), step = Math.max(1, Math.floor(jumpCount));
+  let x = .1 + fract((step + 1) * .61803398875 + tool.index * .173 + kindIndex * .219) * .8;
+  let y = .14 + fract((step + 1) * .41421356237 + tool.index * .271 + kindIndex * .137) * .72;
+  if (Math.hypot(x - tool.x, y - tool.y) <= .16) { x = .1 + fract((x - .1) / .8 + .5) * .8; y = .14 + fract((y - .14) / .72 + .5) * .72; }
+  return { x: Math.round(x * 10_000) / 10_000, y: Math.round(y * 10_000) / 10_000 };
+}
+
+export function interpolateToolJump(from: DrillPoint, to: DrillPoint, progress: number): DrillPoint {
+  const raw = Math.max(0, Math.min(1, (progress - .14) / .54)), eased = raw * raw * (3 - 2 * raw);
+  return { x: from.x + (to.x - from.x) * eased, y: from.y + (to.y - from.y) * eased };
+}
+
 export function shouldTriggerHoverDig(previousToolId: string | undefined, nextTool: YardTool | null, lastTriggeredAt: number | undefined, now: number, cooldownMs = 240): boolean {
   if (!nextTool || nextTool.id === previousToolId) return false;
   return lastTriggeredAt === undefined || now - lastTriggeredAt >= cooldownMs;

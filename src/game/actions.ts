@@ -12,7 +12,9 @@ export function getPurchaseLevel(state: GameState, id: PurchaseId): number {
 export function canPurchase(state: GameState, id: PurchaseId): boolean {
   const definition = [...TOOLS, ...WORKERS, ...SKILLS].find((entry) => entry.id === id); if (!definition) return false;
   const level = getPurchaseLevel(state, id); if (definition.maxLevel !== undefined && level >= definition.maxLevel) return false;
-  if (definition.requires && state.skills[definition.requires.id] < definition.requires.level) return false;
+  const requirements = definition.requires ? Array.isArray(definition.requires) ? definition.requires : [definition.requires] : [];
+  if (requirements.some((requirement) => state.skills[requirement.id] < requirement.level)) return false;
+  if (state.coresReached < (definition.minCores ?? 0)) return false;
   return state.dirt >= costAtLevel(definition.baseCost, definition.scale, level);
 }
 
@@ -31,7 +33,8 @@ export function purchaseResearch(state: GameState, id: ResearchId): boolean {
 
 export function fieldCommandCost(state: GameState, id: FieldCommandId): number {
   const command = FIELD_COMMANDS.find((entry) => entry.id === id);
-  return command ? Math.ceil(command.baseCost * Math.pow(command.scale, Math.max(0, state.layerIndex))) : Number.POSITIVE_INFINITY;
+  const reserve = Math.max(.35, 1 - state.skills.commandReserve * .08);
+  return command ? Math.ceil(command.baseCost * Math.pow(command.scale, Math.max(0, state.layerIndex)) * reserve) : Number.POSITIVE_INFINITY;
 }
 
 export function canActivateFieldCommand(state: GameState, id: FieldCommandId): boolean {
@@ -41,7 +44,8 @@ export function canActivateFieldCommand(state: GameState, id: FieldCommandId): b
 
 export function activateFieldCommand(state: GameState, id: FieldCommandId): boolean {
   const command = FIELD_COMMANDS.find((entry) => entry.id === id); if (!command || !canActivateFieldCommand(state, id)) return false;
-  state.dirt -= fieldCommandCost(state, id); state.boosts[command.boost] = Math.max(state.boosts[command.boost], command.duration); state.runStats.commandsUsed += 1; return true;
+  const duration = command.duration * (1 + state.skills.timeDilation * .2);
+  state.dirt -= fieldCommandCost(state, id); state.boosts[command.boost] = Math.max(state.boosts[command.boost], duration); state.runStats.commandsUsed += 1; return true;
 }
 
 export function unlockBadges(state: GameState): BadgeDefinition[] {

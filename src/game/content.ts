@@ -59,17 +59,29 @@ export const RELIC_FRAGMENTS: RelicFragmentDefinition[] = [
 
 export const SKILLS: PurchaseDefinition[] = [
   { id: "force", name: "冲击工程", tag: "手动树", description: "手动伤害 +15%", baseCost: 80, scale: 1.82, maxLevel: 8 },
+  { id: "tempo", name: "节奏握柄", tag: "手动树", description: "勺与铲的手动伤害 +10%", baseCost: 650, scale: 1.95, maxLevel: 5, requires: { id: "force", level: 2 } },
   { id: "combo", name: "惯性回授", tag: "手动树", description: "连击加成更强", baseCost: 280, scale: 1.86, maxLevel: 6, requires: { id: "force", level: 2 } },
   { id: "critical", name: "断层定位", tag: "手动树", description: "暴击概率 +4%", baseCost: 980, scale: 1.9, maxLevel: 5, requires: { id: "combo", level: 2 } },
+  { id: "faultBurst", name: "裂隙爆发", tag: "手动树", description: "暴击倍率 +0.35", baseCost: 8000, scale: 2.1, maxLevel: 3, requires: { id: "critical", level: 2 } },
   { id: "overdrive", name: "红线超载", tag: "手动树", description: "高连击时伤害暴增", baseCost: 3600, scale: 2, maxLevel: 3, requires: { id: "critical", level: 2 } },
   { id: "crew", name: "轮班调度", tag: "自动树", description: "自动破岩 +22%", baseCost: 320, scale: 1.84, maxLevel: 8 },
+  { id: "toolNetwork", name: "工具联网", tag: "自动树", description: "每类已购工具提高自动效率", baseCost: 1400, scale: 1.98, maxLevel: 5, requires: { id: "crew", level: 2 } },
   { id: "logistics", name: "封闭运输", tag: "自动树", description: "泥土产量 +12%", baseCost: 760, scale: 1.88, maxLevel: 6, requires: { id: "crew", level: 2 } },
   { id: "coordination", name: "多组协同", tag: "自动树", description: "每类雇员提高自动效率", baseCost: 2200, scale: 1.94, maxLevel: 5, requires: { id: "logistics", level: 2 } },
+  { id: "badgerBond", name: "岩獾默契", tag: "自动树", description: "岩獾基础破岩力 +30%", baseCost: 9000, scale: 2.1, maxLevel: 4, requires: { id: "coordination", level: 2 } },
   { id: "maintenance", name: "无人检修", tag: "自动树", description: "自动破岩 +35%", baseCost: 6200, scale: 2, maxLevel: 3, requires: { id: "coordination", level: 2 } },
   { id: "fortune", name: "异常光谱", tag: "勘探树", description: "宝物概率 +3%", baseCost: 420, scale: 1.86, maxLevel: 8 },
+  { id: "cacheHunting", name: "容器嗅探", tag: "勘探树", description: "异常容器概率 +2%", baseCost: 1800, scale: 1.98, maxLevel: 4, requires: { id: "fortune", level: 2 } },
   { id: "appraisal", name: "样本定级", tag: "勘探树", description: "出售价值 +20%", baseCost: 960, scale: 1.9, maxLevel: 6, requires: { id: "fortune", level: 2 } },
   { id: "archaeology", name: "深层考据", tag: "勘探树", description: "稀有掉落和容器概率提高", baseCost: 2800, scale: 1.96, maxLevel: 5, requires: { id: "appraisal", level: 2 } },
-  { id: "market", name: "远征拍卖网", tag: "勘探树", description: "出售收益再次提高", baseCost: 7600, scale: 2.02, maxLevel: 3, requires: { id: "archaeology", level: 2 } }
+  { id: "relicLore", name: "遗迹共鸣学", tag: "勘探树", description: "每块遗迹拼片的加成 +12%", baseCost: 15000, scale: 2.1, maxLevel: 3, requires: { id: "archaeology", level: 2 } },
+  { id: "market", name: "远征拍卖网", tag: "勘探树", description: "出售收益再次提高", baseCost: 7600, scale: 2.02, maxLevel: 3, requires: { id: "archaeology", level: 2 } },
+  { id: "commandReserve", name: "秘术蓄能", tag: "秘术树", description: "现场指令消耗 -8%", baseCost: 75000, scale: 2.4, maxLevel: 5, requires: [{ id: "overdrive", level: 2 }, { id: "maintenance", level: 2 }, { id: "market", level: 2 }] },
+  { id: "quake", name: "地脉震击", tag: "秘术树", description: "手动与自动破岩 +20%", baseCost: 320000, scale: 2.5, maxLevel: 3, requires: { id: "commandReserve", level: 2 } },
+  { id: "prospectorSpell", name: "寻矿咒", tag: "秘术树", description: "宝物与容器概率显著提高", baseCost: 900000, scale: 2.6, maxLevel: 3, requires: { id: "quake", level: 2 } },
+  { id: "timeDilation", name: "时层延展", tag: "秘术树", description: "现场指令持续时间 +20%", baseCost: 2500000, scale: 2.7, maxLevel: 3, requires: { id: "prospectorSpell", level: 2 } },
+  { id: "earthSong", name: "大地回响", tag: "秘术树", description: "全部产能 ×2", baseCost: 100000000, scale: 1, maxLevel: 1, requires: { id: "timeDilation", level: 3 } },
+  { id: "coreMastery", name: "地心主宰", tag: "秘术树", description: "终极目标：全部产能再 ×5", baseCost: 10000000000, scale: 1, maxLevel: 1, requires: { id: "earthSong", level: 1 }, minCores: 1 }
 ];
 
 export const RESEARCH: ResearchDefinition[] = [

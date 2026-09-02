@@ -20,7 +20,7 @@ export function dealDamage(state: GameState, amount: number, isManual = false, r
 export function manualDrill(state: GameState, random: RandomSource = Math.random, aimMultiplier = 1): number {
   const stats = getStats(state), critical = random() < stats.critChance;
   state.dirt += Math.max(1, Math.round(stats.dirtMultiplier * Math.max(1, aimMultiplier)));
-  return dealDamage(state, stats.clickDamage * Math.max(1, aimMultiplier) * (critical ? 3 : 1), true, random);
+  return dealDamage(state, stats.clickDamage * Math.max(1, aimMultiplier) * (critical ? stats.criticalMultiplier : 1), true, random);
 }
 
 export function advanceTime(state: GameState, seconds: number, random: RandomSource = Math.random): void {

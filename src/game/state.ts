@@ -1,4 +1,4 @@
-import { BADGES, CONTRACTS, EVENTS, LAYERS, RELIC_FRAGMENTS, TREASURES } from "./content";
+import { BADGES, CONTRACTS, EVENTS, LAYERS, RELIC_FRAGMENTS, SKILLS, TREASURES } from "./content";
 import { blockHealth } from "./math";
 import type { BadgeId, ContractId, GameState, RelicFragmentId, ResearchId, RunModifier, SkillId, ToolId, TreasureId, WorkerId } from "./types";
 
@@ -15,7 +15,7 @@ export function createInitialState(now = Date.now()): GameState {
     version: SAVE_VERSION, dirt: 0, coreData: 0, layerIndex: 0, blockIndex: 0, blockHealth: blockHealth(LAYERS[0], 0), awaitingDescent: false, combo: 0,
     tools: zeroRecord<ToolId>(["striker", "resonator", "scanner", "breaker", "capacitor", "extractor"]),
     workers: zeroRecord<WorkerId>(["crawler", "badger", "hauler", "surveyor", "engineer", "archivist"]),
-    skills: zeroRecord<SkillId>(["force", "combo", "critical", "overdrive", "crew", "logistics", "coordination", "maintenance", "fortune", "appraisal", "archaeology", "market"]),
+    skills: zeroRecord<SkillId>(SKILLS.map((skill) => skill.id as SkillId)),
     research: zeroRecord<ResearchId>(["drive", "automation", "geology"]),
     inventory: zeroRecord<TreasureId>(TREASURES.map((entry) => entry.id)), discoveries: [], equipped: [], sealedCaches: 0,
     boosts: { damage: 0, yield: 0, find: 0 }, runStats: { blocksBroken: 0, itemsSold: 0, purchases: 0, cachesOpened: 0, layersCleared: 0, commandsUsed: 0 }, claimedContracts: [], badges: [], relicFragments: [],
@@ -34,7 +34,7 @@ export function normalizeState(candidate: Partial<GameState> & UnknownRecord, no
     awaitingDescent: candidate.awaitingDescent === true, combo: typeof candidate.combo === "number" ? candidate.combo : 0,
     tools: { striker: numberLevel(incomingTools.striker ?? oldUpgrades.impact), resonator: numberLevel(incomingTools.resonator ?? oldUpgrades.resonance), scanner: numberLevel(incomingTools.scanner ?? oldUpgrades.conveyor), breaker: numberLevel(incomingTools.breaker), capacitor: numberLevel(incomingTools.capacitor), extractor: numberLevel(incomingTools.extractor) },
     workers: { crawler: numberLevel(incomingWorkers.crawler ?? oldDevices.drone), badger: numberLevel(incomingWorkers.badger), hauler: numberLevel(incomingWorkers.hauler ?? oldDevices.belt), surveyor: numberLevel(incomingWorkers.surveyor ?? oldDevices.cooling), engineer: numberLevel(incomingWorkers.engineer), archivist: numberLevel(incomingWorkers.archivist) },
-    skills: { force: numberLevel(incomingSkills.force), combo: numberLevel(incomingSkills.combo), critical: numberLevel(incomingSkills.critical), overdrive: numberLevel(incomingSkills.overdrive), crew: numberLevel(incomingSkills.crew), logistics: numberLevel(incomingSkills.logistics), coordination: numberLevel(incomingSkills.coordination), maintenance: numberLevel(incomingSkills.maintenance), fortune: numberLevel(incomingSkills.fortune), appraisal: numberLevel(incomingSkills.appraisal), archaeology: numberLevel(incomingSkills.archaeology), market: numberLevel(incomingSkills.market) },
+    skills: zeroRecord<SkillId>(SKILLS.map((skill) => skill.id as SkillId)),
     research: { drive: numberLevel(oldResearch.drive ?? oldResearch.calibration, 100), automation: numberLevel(oldResearch.automation ?? oldResearch.thermal, 100), geology: numberLevel(oldResearch.geology ?? oldResearch.seismic, 100) },
     inventory: zeroRecord<TreasureId>(TREASURES.map((entry) => entry.id)),
     discoveries: Array.isArray(candidate.discoveries) ? candidate.discoveries.map((entry) => typeof entry === "string" ? LEGACY_DISCOVERIES[entry] ?? entry : "").filter((entry): entry is TreasureId => TREASURES.some((item) => item.id === entry)) : [],
@@ -49,6 +49,7 @@ export function normalizeState(candidate: Partial<GameState> & UnknownRecord, no
     activeEvent: EVENTS.includes(candidate.activeEvent as (typeof EVENTS)[number]) ? candidate.activeEvent as string : null,
     eventSeconds: typeof candidate.eventSeconds === "number" ? candidate.eventSeconds : 0, coresReached: numberLevel(candidate.coresReached, 1_000_000), lastSavedAt: typeof candidate.lastSavedAt === "number" ? candidate.lastSavedAt : now
   };
+  for (const skill of SKILLS) migrated.skills[skill.id as SkillId] = numberLevel(incomingSkills[skill.id]);
   const incomingVersion = typeof candidate.version === "number" ? candidate.version : 0;
   if (incomingVersion < SAVE_VERSION && migrated.relicFragments.length === 0) {
     const clearedLayers = Math.min(RELIC_FRAGMENTS.length, Math.max(migrated.runStats.layersCleared, migrated.layerIndex + (migrated.awaitingDescent ? 1 : 0)));

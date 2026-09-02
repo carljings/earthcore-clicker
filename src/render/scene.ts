@@ -3,7 +3,7 @@ import { blockHealth, comboFeedbackTier, getStats } from "../game/math";
 import type { DrillPoint, GameState, ToolId } from "../game/types";
 import { ParticleField } from "./particles";
 import { drawPixelSprite, getPixelToolSprite } from "./pixel-sprites";
-import { hitTestYardTool, layoutYardTools, resolveDigTarget as resolveYardDigTarget, shouldTriggerHoverDig, toolName, type YardTool } from "./tool-yard";
+import { chooseNearestOtherTool, hitTestYardTool, interpolateToolJump, layoutYardTools, nextToolJumpPoint, shouldTriggerHoverDig, toolName, type YardTool } from "./tool-yard";
 
 /**
  * DIRECTION CONTRACT — seed 15571856
@@ -16,9 +16,11 @@ import { hitTestYardTool, layoutYardTools, resolveDigTarget as resolveYardDigTar
  */
 
 interface Rect { x: number; y: number; w: number; h: number; }
-interface WorkerPose { x: number; y: number; target: YardTool; striking: number; facing: number; }
+interface WorkerPose { x: number; y: number; target: YardTool; striking: number; facing: number; step: number; }
+interface WorkerAgent { position: DrillPoint; from: DrillPoint; targetPoint: DrillPoint; targetId: string; phase: "walk" | "strike"; progress: number; didJump: boolean; }
 interface FloatingDirt extends DrillPoint { value: number; life: number; precision: boolean; combo: number; }
 interface ImpactPulse extends DrillPoint { age: number; burst: boolean; marked: boolean; precision: boolean; color: string; secondaryColor: string; power: number; combo: number; }
+interface ToolJump { from: DrillPoint; to: DrillPoint; }
 
 const LAYER_PALETTES = [
   { soil: "#a97943", dark: "#78502f", light: "#cf9d61", grass: "#86a867" },
@@ -44,7 +46,12 @@ export class DrillScene {
   private hoveredToolId?: string;
   private readonly hoverTriggeredAt = new Map<string, number>();
   private readonly toolSwings = new Map<string, number>();
+  private readonly toolPositions = new Map<string, DrillPoint>();
+  private readonly toolJumps = new Map<string, ToolJump>();
+  private readonly toolJumpCounts = new Map<string, number>();
   private readonly toolDrops = new Map<string, number>();
+  private readonly workerAgents = new Map<number, WorkerAgent>();
+  private activeToolId?: string;
   private knownToolIds = new Set<string>();
 
   constructor(private readonly canvas: HTMLCanvasElement, initialState: GameState) {
@@ -58,31 +65,42 @@ export class DrillScene {
   setReducedMotion(enabled: boolean): void { this.reducedMotion = enabled; }
 
   resolveDigTarget(point?: DrillPoint): DrillPoint | undefined {
-    return resolveYardDigTarget(layoutYardTools(this.state.tools), point, this.canvasAspect());
+    const tools = this.yardTools(), tool = point ? hitTestYardTool(tools, point, this.canvasAspect()) : tools[0];
+    this.activeToolId = tool?.id;
+    return tool ? { x: tool.x, y: tool.y } : undefined;
   }
+
+  resolveToolTarget(toolId: string): DrillPoint | undefined {
+    const tool = this.yardTools().find((entry) => entry.id === toolId);
+    this.activeToolId = tool?.id;
+    return tool ? { x: tool.x, y: tool.y } : undefined;
+  }
+
+  clearDigTarget(): void { this.activeToolId = undefined; }
 
   setAim(point?: DrillPoint, now = performance.now()): DrillPoint | undefined {
     this.aimPoint = point;
     if (!point) { this.hoveredToolId = undefined; return; }
-    const previousToolId = this.hoveredToolId, tool = hitTestYardTool(layoutYardTools(this.state.tools), point, this.canvasAspect());
+    const previousToolId = this.hoveredToolId, tool = hitTestYardTool(this.yardTools(), point, this.canvasAspect());
     this.hoveredToolId = tool?.id;
     const lastTriggeredAt = tool ? this.hoverTriggeredAt.get(tool.id) : undefined;
     if (!shouldTriggerHoverDig(previousToolId, tool, lastTriggeredAt, now)) return;
     this.hoverTriggeredAt.set(tool!.id, now); return { x: tool!.x, y: tool!.y };
   }
 
-  hit(point: DrillPoint): { precision: boolean; multiplier: number; point: DrillPoint; tool?: ToolId; impactDelayMs: number } {
+  hit(point: DrillPoint): { precision: boolean; multiplier: number; point: DrillPoint; tool?: ToolId; impactDelayMs: number } | null {
     const layer = LAYERS[Math.min(this.state.layerIndex, LAYERS.length - 1)], key = `${this.state.layerIndex}:${this.state.blockIndex}`;
     if (key !== this.faceKey) { this.faceKey = key; this.impactMarks = []; }
-    const tools = layoutYardTools(this.state.tools), tool = hitTestYardTool(tools, point, this.canvasAspect());
-    const impact = tool ? { x: tool.x, y: tool.y } : point;
+    const tools = this.yardTools(), tool = this.activeToolId ? tools.find((entry) => entry.id === this.activeToolId) ?? null : hitTestYardTool(tools, point, this.canvasAspect());
+    if (!tool) return null;
+    const jump = this.startToolJump(tool);
+    const impact = jump.to;
     const precision = getVeins(this.state).some((vein) => Math.hypot(vein.x - impact.x, vein.y - impact.y) < .075);
     const multiplier = tool?.power ?? 1, combo = Math.min(40, Math.floor(this.state.combo) + 1), impactPower = tool ? toolImpactProfile(tool.kind).shake : 1;
-    if (tool) this.toolSwings.set(tool.id, 0);
     this.floatingText.push({ ...impact, value: Math.max(1, Math.round(getStats(this.state).dirtMultiplier * multiplier * (precision ? 1.45 : 1))), life: 1, precision, combo });
     this.impactPulses.push({ ...impact, age: 0, burst: this.reducedMotion, marked: false, precision, color: layer.accent, secondaryColor: precision ? "#fff1a8" : layer.color, power: impactPower, combo });
     if (this.impactPulses.length > 16) this.impactPulses.shift();
-    return { precision, multiplier, point: impact, tool: tool?.kind, impactDelayMs: this.reducedMotion ? 0 : 230 };
+    return { precision, multiplier, point: impact, tool: tool?.kind, impactDelayMs: this.reducedMotion ? 0 : Math.round(TOOL_IMPACT_SECONDS * 1000) };
   }
 
   draw(delta: number): void {
@@ -101,9 +119,9 @@ export class DrillScene {
     drawImpactPulses(ctx, field, this.impactPulses, this.reducedMotion);
     drawVeins(ctx, field, this.state, this.time, this.reducedMotion);
 
-    const tools = layoutYardTools(this.state.tools);
+    const tools = this.yardTools();
     this.registerNewTools(tools);
-    const workerPoses = getWorkerPoses(this.state, tools, this.time, this.reducedMotion), badgerPoses = getBadgerPoses(this.state, tools, this.time, this.reducedMotion), workerStrikes = new Map<string, number>();
+    const workerPoses = this.updateWorkerAgents(tools, delta), badgerPoses = getBadgerPoses(this.state, tools, this.time, this.reducedMotion), workerStrikes = new Map<string, number>();
     for (const pose of [...workerPoses, ...badgerPoses]) if (pose.striking > 0) workerStrikes.set(pose.target.id, Math.max(workerStrikes.get(pose.target.id) ?? 0, pose.striking));
     for (const tool of [...tools].sort((a, b) => a.y - b.y)) drawTool(ctx, field, tool, {
       hovered: tool.id === this.hoveredToolId,
@@ -131,19 +149,69 @@ export class DrillScene {
     this.particles.update(delta);
     this.floatingText = this.floatingText.filter((item) => (item.life -= delta * 1.65) > 0);
     for (const pulse of this.impactPulses) {
-      pulse.age += delta; const impactMoment = this.reducedMotion ? 0 : .23;
+      pulse.age += delta; const impactMoment = this.reducedMotion ? 0 : TOOL_IMPACT_SECONDS;
       if (!pulse.marked && pulse.age >= impactMoment) { this.impactMarks.push({ x: pulse.x, y: pulse.y, precision: pulse.precision }); if (this.impactMarks.length > 48) this.impactMarks.shift(); pulse.marked = true; }
       if (!pulse.burst && pulse.age >= impactMoment) { this.particles.burst(pulse.x * this.canvas.clientWidth, pulse.y * this.canvas.clientHeight, pulse.color, pulse.secondaryColor, pulse.power * (1 + comboFeedbackTier(pulse.combo) * .12)); pulse.burst = true; }
     }
     this.impactPulses = this.impactPulses.filter((pulse) => pulse.age < (this.reducedMotion ? .4 : .62));
-    for (const [id, value] of this.toolSwings) { const next = value + delta / (this.reducedMotion ? .08 : .34); if (next >= 1) this.toolSwings.delete(id); else this.toolSwings.set(id, next); }
+    for (const [id, value] of this.toolSwings) {
+      const next = value + delta / (this.reducedMotion ? .08 : TOOL_SWING_SECONDS);
+      if (next >= 1) { this.toolSwings.delete(id); const jump = this.toolJumps.get(id); if (jump) { this.toolPositions.set(id, jump.to); this.toolJumps.delete(id); } }
+      else this.toolSwings.set(id, next);
+    }
     for (const [id, value] of this.toolDrops) { const next = value - delta * (this.reducedMotion ? 8 : 1.8); if (next <= 0) this.toolDrops.delete(id); else this.toolDrops.set(id, next); }
   }
 
   private registerNewTools(tools: YardTool[]): void {
     const current = new Set(tools.map((tool) => tool.id));
     for (const id of current) if (!this.knownToolIds.has(id)) this.toolDrops.set(id, this.knownToolIds.size === 0 ? .35 : 1);
+    for (const id of this.knownToolIds) if (!current.has(id)) { this.toolPositions.delete(id); this.toolJumps.delete(id); this.toolJumpCounts.delete(id); }
     this.knownToolIds = current;
+  }
+
+  private startToolJump(tool: YardTool): ToolJump {
+    const existing = this.toolJumps.get(tool.id); if (existing) return existing;
+    const jumpCount = (this.toolJumpCounts.get(tool.id) ?? 0) + 1, jump = { from: { x: tool.x, y: tool.y }, to: nextToolJumpPoint(tool, jumpCount) };
+    this.toolJumps.set(tool.id, jump); this.toolJumpCounts.set(tool.id, jumpCount); this.toolSwings.set(tool.id, 0); return jump;
+  }
+
+  private updateWorkerAgents(tools: YardTool[], delta: number): WorkerPose[] {
+    const count = Math.min(12, Math.max(0, Math.floor(this.state.workers.crawler)));
+    for (const index of this.workerAgents.keys()) if (index >= count) this.workerAgents.delete(index);
+    if (tools.length === 0) { this.workerAgents.clear(); return []; }
+    const poses: WorkerPose[] = [], walkSeconds = Math.max(.58, 1.28 - this.state.skills.crew * .035 - this.state.workers.engineer * .015), strikeSeconds = Math.max(.3, .5 - this.state.skills.crew * .012), stepDelta = Math.min(.06, Math.max(0, delta));
+    for (let index = 0; index < count; index += 1) {
+      let agent = this.workerAgents.get(index), target = agent ? tools.find((tool) => tool.id === agent?.targetId) : undefined;
+      if (!agent || !target) {
+        const start = tools[index % tools.length], next = chooseNearestOtherTool(tools, start, start.id) ?? start;
+        agent = { position: { x: start.x, y: start.y }, from: { x: start.x, y: start.y }, targetPoint: { x: next.x, y: next.y }, targetId: next.id, phase: "walk", progress: 0, didJump: false };
+        this.workerAgents.set(index, agent); target = next;
+      }
+      if (agent.phase === "walk") {
+        agent.targetPoint = { x: target.x, y: target.y }; agent.progress = Math.min(1, agent.progress + stepDelta / walkSeconds);
+        const walk = workerWalkPose(agent.from, agent.targetPoint, smoothstep(0, 1, agent.progress), false, fract(agent.progress * 3.4 + index * .23), index);
+        agent.position = { x: walk.x, y: walk.y }; poses.push({ ...walk, target, striking: 0 });
+        if (agent.progress >= 1) { agent.position = { ...agent.targetPoint }; agent.from = { ...agent.targetPoint }; agent.phase = "strike"; agent.progress = 0; agent.didJump = false; }
+        continue;
+      }
+      agent.progress = Math.min(1, agent.progress + stepDelta / strikeSeconds);
+      if (!agent.didJump && agent.progress >= .32) { this.startToolJump(target); agent.didJump = true; }
+      const striking = this.reducedMotion ? .2 : Math.sin(agent.progress * Math.PI), facing = target.x >= agent.position.x ? 1 : -1;
+      poses.push({ ...agent.position, target, striking, facing, step: 0 });
+      if (agent.progress >= 1) {
+        const latestTools = this.yardTools(), next = chooseNearestOtherTool(latestTools, agent.position, agent.targetId) ?? latestTools[0];
+        if (next) { agent.from = { ...agent.position }; agent.targetPoint = { x: next.x, y: next.y }; agent.targetId = next.id; agent.phase = "walk"; agent.progress = 0; agent.didJump = false; }
+      }
+    }
+    return poses;
+  }
+
+  private yardTools(): YardTool[] {
+    return layoutYardTools(this.state.tools).map((tool) => {
+      const jump = this.toolJumps.get(tool.id), settled = this.toolPositions.get(tool.id);
+      const point = jump ? (this.reducedMotion ? jump.to : interpolateToolJump(jump.from, jump.to, this.toolSwings.get(tool.id) ?? 1)) : settled;
+      return point ? { ...tool, ...point } : tool;
+    });
   }
 }
 
@@ -242,14 +310,15 @@ function drawSurfaceGrain(ctx: CanvasRenderingContext2D, field: Rect): void {
 }
 
 const TOOL_IMPACT_PROFILES: Record<ToolId, { lift: number; squash: number; shake: number }> = {
-  striker: { lift: 34, squash: .84, shake: 1 }, resonator: { lift: 31, squash: .8, shake: 1.16 }, scanner: { lift: 28, squash: .78, shake: 1.3 },
-  breaker: { lift: 26, squash: .74, shake: 1.52 }, capacitor: { lift: 22, squash: .79, shake: 1.36 }, extractor: { lift: 18, squash: .76, shake: 1.66 }
+  striker: { lift: 74, squash: .84, shake: 1 }, resonator: { lift: 52, squash: .8, shake: 1.16 }, scanner: { lift: 43, squash: .78, shake: 1.3 },
+  breaker: { lift: 35, squash: .74, shake: 1.52 }, capacitor: { lift: 28, squash: .79, shake: 1.36 }, extractor: { lift: 22, squash: .76, shake: 1.66 }
 };
+const TOOL_SWING_SECONDS = .46, TOOL_IMPACT_SECONDS = TOOL_SWING_SECONDS * .68;
 
 export function toolImpactProfile(kind: ToolId): { lift: number; squash: number; shake: number } { return TOOL_IMPACT_PROFILES[kind]; }
 
 export function impactShakeStrength(age: number, power: number, combo: number, precision: boolean, reduced = false): number {
-  if (reduced || !Number.isFinite(age)) return 0; const elapsed = age - .23; if (elapsed < 0 || elapsed >= .11) return 0;
+  if (reduced || !Number.isFinite(age)) return 0; const elapsed = age - TOOL_IMPACT_SECONDS; if (elapsed < 0 || elapsed >= .11) return 0;
   return (1 - elapsed / .11) * Math.max(.7, Math.min(1.8, power)) * (1 + comboFeedbackTier(combo) * .16) * (precision ? 1.25 : 1) * 2.15;
 }
 
@@ -284,26 +353,21 @@ function drawToolShape(ctx: CanvasRenderingContext2D, kind: ToolId): void {
   drawPixelSprite(ctx, getPixelToolSprite(kind), kind === "extractor" ? 2.05 : 2.2);
 }
 
-function getWorkerPoses(state: GameState, tools: YardTool[], time: number, reduced: boolean): WorkerPose[] {
-  if (tools.length === 0) return [];
-  const workers: WorkerPose[] = [], count = Math.min(12, state.workers.crawler), cycle = Math.max(1.25, 2.7 - state.skills.crew * .08 - state.workers.engineer * .025);
-  for (let index = 0; index < count; index += 1) {
-    const absolute = time / cycle + index * .37, turn = Math.floor(absolute), progress = fract(absolute), target = tools[(turn * 3 + index * 5) % tools.length];
-    const home = { x: .06 + fract(index * .41) * .88, y: index % 2 === 0 ? .08 : .92 }, arriving = smoothstep(.08, .55, progress), leaving = smoothstep(.78, .98, progress), travel = arriving * (1 - leaving), x = home.x + (target.x - home.x) * travel, y = home.y + (target.y - home.y) * travel;
-    const striking = progress >= .55 && progress < .78 ? (reduced ? .2 : Math.sin((progress - .55) / .23 * Math.PI)) : 0;
-    workers.push({ x, y, target, striking, facing: target.x >= x ? 1 : -1 });
-  }
-  return workers;
+export function workerWalkPose(home: DrillPoint, target: DrillPoint, travel: number, returning: boolean, phase: number, index: number): { x: number; y: number; facing: number; step: number } {
+  const amount = Math.max(0, Math.min(1, travel)), dx = target.x - home.x, dy = target.y - home.y, distance = Math.max(.001, Math.hypot(dx, dy));
+  const bend = Math.sin(amount * Math.PI) * (index % 2 === 0 ? -.05 : .05), x = home.x + dx * amount - dy / distance * bend, y = home.y + dy * amount + dx / distance * bend;
+  const destinationX = returning ? home.x : target.x;
+  return { x, y, facing: destinationX >= x ? 1 : -1, step: Math.sin(Math.max(0, Math.min(1, phase)) * Math.PI * 2) };
 }
 
 function getBadgerPoses(state: GameState, tools: YardTool[], time: number, reduced: boolean): WorkerPose[] {
   if (tools.length === 0) return [];
   const badgers: WorkerPose[] = [], count = visibleBadgerCount(state.workers.badger), cycle = Math.max(1.05, 2.15 - state.skills.crew * .055 - state.workers.engineer * .018);
   for (let index = 0; index < count; index += 1) {
-    const absolute = time / cycle + index * .43, turn = Math.floor(absolute), progress = fract(absolute), target = tools[(turn * 5 + index * 7 + 1) % tools.length];
-    const home = { x: index % 2 === 0 ? .035 : .965, y: .18 + fract(index * .37) * .64 }, arriving = smoothstep(.05, .48, progress), leaving = smoothstep(.82, .98, progress), travel = arriving * (1 - leaving);
-    const x = home.x + (target.x - home.x) * travel, y = home.y + (target.y - home.y) * travel, striking = progress >= .48 && progress < .82 ? (reduced ? .2 : Math.sin((progress - .48) / .34 * Math.PI * 2) * .5 + .5) : 0;
-    badgers.push({ x, y, target, striking, facing: target.x >= x ? 1 : -1 });
+    const absolute = time / cycle + index * .43, turn = Math.floor(absolute), progress = fract(absolute), target = tools[positiveModulo(turn * 5 + index * 7 + 1, tools.length)];
+    const home = { x: index % 2 === 0 ? .035 : .965, y: .18 + fract(index * .37) * .64 }, arriving = smoothstep(.05, .48, progress), leaving = smoothstep(.82, .98, progress), travel = arriving * (1 - leaving), walk = workerWalkPose(home, target, travel, leaving > .01, fract(absolute * 5.2), index + 7);
+    const striking = progress >= .48 && progress < .82 ? (reduced ? .2 : Math.sin((progress - .48) / .34 * Math.PI * 2) * .5 + .5) : 0;
+    badgers.push({ ...walk, target, striking });
   }
   return badgers;
 }
@@ -311,7 +375,7 @@ function getBadgerPoses(state: GameState, tools: YardTool[], time: number, reduc
 export function visibleBadgerCount(level: number): number { return Math.min(6, Math.max(0, Math.floor(Number.isFinite(level) ? level : 0))); }
 
 function drawCrew(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, workers: WorkerPose[], badgers: WorkerPose[], time: number, reduced: boolean): void {
-  for (const [index, worker] of workers.entries()) drawWorker(ctx, field.x + worker.x * field.w, field.y + worker.y * field.h, worker.facing, time + index, worker.striking, reduced);
+  for (const [index, worker] of workers.entries()) drawWorker(ctx, field.x + worker.x * field.w, field.y + worker.y * field.h, worker.facing, time + index, worker.striking, reduced, "#e7b95d", worker.step);
   for (const [index, badger] of badgers.entries()) drawBadger(ctx, field.x + badger.x * field.w, field.y + badger.y * field.h, badger.facing, time + index, badger.striking, reduced);
   for (let index = 0; index < Math.min(6, state.workers.hauler); index += 1) { const t = fract(time * .065 + index / 6), x = field.x + (t * 1.18 - .09) * field.w, y = field.y + field.h - 38 - index % 2 * 20; drawHauler(ctx, x, y, index, time, reduced); }
   for (let index = 0; index < Math.min(4, state.workers.surveyor); index += 1) { const x = field.x + field.w - 64 - index * 42, y = field.y + 72 + index % 2 * 26; drawSurveyor(ctx, x, y, time + index, reduced); }
@@ -328,14 +392,16 @@ function pixelLine(ctx: CanvasRenderingContext2D, fromX: number, fromY: number, 
 
 function drawPixelShadow(ctx: CanvasRenderingContext2D, width: number, y = 14): void { pixelRect(ctx, -width / 2, y, width, 3, "rgba(39,29,21,.24)"); pixelRect(ctx, -width / 2 + 3, y + 3, width - 6, 2, "rgba(39,29,21,.16)"); }
 
-function drawWorker(ctx: CanvasRenderingContext2D, x: number, y: number, facing: number, time: number, striking: number, reduced: boolean, coat = "#e7b95d"): void {
-  const bob = reduced ? 0 : Math.round(Math.sin(time * 8) * (striking > 0 ? 2 : 1)), armReach = Math.round(striking * 7), outline = "#25231f";
-  ctx.save(); ctx.translate(Math.round(x), Math.round(y + bob)); ctx.scale(facing * 1.5, 1.5); ctx.imageSmoothingEnabled = false; drawPixelShadow(ctx, 20);
-  pixelRect(ctx, -8, 9, 5, 7, outline); pixelRect(ctx, 3, 9, 5, 7, outline); pixelRect(ctx, -7, 9, 3, 5, "#5f4935"); pixelRect(ctx, 4, 9, 3, 5, "#5f4935");
+function drawWorker(ctx: CanvasRenderingContext2D, x: number, y: number, facing: number, time: number, striking: number, reduced: boolean, coat = "#e7b95d", gait = 0): void {
+  const step = reduced || striking > .05 ? 0 : gait, bob = reduced ? 0 : striking > 0 ? Math.round(Math.sin(time * 8) * 2) : -Math.round(Math.abs(step) * 3), stride = Math.round(step * 4), leftLift = Math.round(Math.max(0, step) * 4), rightLift = Math.round(Math.max(0, -step) * 4), armSwing = Math.round(step * 4), armReach = Math.round(striking * 7), outline = "#25231f";
+  ctx.save(); ctx.translate(Math.round(x), Math.round(y + bob)); ctx.rotate(reduced ? 0 : step * facing * .045); ctx.scale(facing * 1.5, 1.5); ctx.imageSmoothingEnabled = false; drawPixelShadow(ctx, 20 + Math.abs(stride) * 2);
+  if (Math.abs(step) > .72) pixelRect(ctx, step > 0 ? -11 : 7, 15, 5, 2, "rgba(225,193,125,.4)");
+  pixelRect(ctx, -8 + stride, 9 - leftLift, 5, 7, outline); pixelRect(ctx, 3 - stride, 9 - rightLift, 5, 7, outline); pixelRect(ctx, -7 + stride, 9 - leftLift, 3, 5, "#5f4935"); pixelRect(ctx, 4 - stride, 9 - rightLift, 3, 5, "#5f4935");
+  pixelRect(ctx, -12 - armSwing, -2, 5, 8, outline); pixelRect(ctx, -11 - armSwing, -1, 3, 6, "#e9bd82");
   pixelRect(ctx, -10, -6, 20, 17, outline); pixelRect(ctx, -8, -4, 16, 13, coat); pixelRect(ctx, -8, -4, 4, 13, lighten(coat, 14)); pixelRect(ctx, -2, 6, 9, 3, "#684b32");
   pixelRect(ctx, -8, -15, 16, 11, outline); pixelRect(ctx, -6, -13, 12, 7, "#e9bd82"); pixelRect(ctx, 2, -11, 2, 2, outline); pixelRect(ctx, -4, -6, 8, 2, "#bd764a");
   pixelRect(ctx, -8, -19, 16, 5, outline); pixelRect(ctx, -10, -15, 20, 3, outline); pixelRect(ctx, -6, -18, 12, 4, "#d8aa44"); pixelRect(ctx, -8, -15, 16, 2, "#f0c85b"); pixelRect(ctx, -3, -18, 3, 3, "#f7dd7b");
-  pixelRect(ctx, 8, -2, 4 + armReach, 5, outline); pixelRect(ctx, 8, -1, 2 + armReach, 3, "#e9bd82"); pixelRect(ctx, 11 + armReach, 1, 4, 3, outline);
+  pixelRect(ctx, 8 + armSwing, -2, 4 + armReach, 5, outline); pixelRect(ctx, 8 + armSwing, -1, 2 + armReach, 3, "#e9bd82"); pixelRect(ctx, 11 + armSwing + armReach, 1, 4, 3, outline);
   ctx.restore();
 }
 
@@ -352,7 +418,7 @@ function drawBadger(ctx: CanvasRenderingContext2D, x: number, y: number, facing:
 }
 
 function drawHauler(ctx: CanvasRenderingContext2D, x: number, y: number, index: number, time: number, reduced: boolean): void {
-  const step = reduced ? 0 : Math.sin(time * 9 + index) * 2; drawWorker(ctx, x - 27, y - 5 + step, 1, time + index, 0, reduced, "#7fa35f"); drawCart(ctx, x, y, index);
+  const step = reduced ? 0 : Math.sin(time * 9 + index); drawWorker(ctx, x - 27, y - 5, 1, time + index, 0, reduced, "#7fa35f", step); drawCart(ctx, x, y, index);
 }
 
 function drawSurveyor(ctx: CanvasRenderingContext2D, x: number, y: number, time: number, reduced: boolean): void {
@@ -442,5 +508,6 @@ function drawPointer(ctx: CanvasRenderingContext2D, field: Rect, point: DrillPoi
 
 function smoothstep(edge0: number, edge1: number, value: number): number { const x = Math.max(0, Math.min(1, (value - edge0) / (edge1 - edge0))); return x * x * (3 - 2 * x); }
 function fract(value: number): number { return value - Math.floor(value); }
+export function positiveModulo(value: number, divisor: number): number { return ((value % divisor) + divisor) % divisor; }
 function tileNoise(value: number, salt = 0): number { return fract(Math.sin((value + 1) * 12.9898 + salt * 78.233) * 43758.5453); }
 function lighten(hex: string, amount: number): string { const value = Number.parseInt(hex.slice(1), 16), r = Math.min(255, (value >> 16) + amount), g = Math.min(255, ((value >> 8) & 255) + amount), b = Math.min(255, (value & 255) + amount); return `rgb(${r} ${g} ${b})`; }
