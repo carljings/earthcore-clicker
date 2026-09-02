@@ -229,7 +229,7 @@ The store tabs are a four-up navigation bar that reads like a tool shelf index. 
 
 ### Canvas Stage
 
-The playfield is the signature component. It fills most of the viewport, draws the soil by layer, and keeps tools, workers, treasure bursts, and dirt feedback in the same physical space. This is where the game becomes legible: owned tools are literal objects on the ground, and the crew works around the same objects the player can click.
+The playfield is the signature component. It fills most of the viewport, draws the soil by layer, and keeps tools, workers, treasure bursts, and dirt feedback in the same physical space. This is where the game becomes legible: owned tools are literal objects on the ground, and the crew works around the same objects the player can click or sweep across with the mouse. Entering a tool triggers one cooldown-protected dig, launches a high-amplitude flip, and sends square dirt fragments plus the earned value along an arc into the upper-left dirt counter. Reduced-motion mode collapses the travel into a counter color response.
 
 ### Keyboard Tool Strip
 

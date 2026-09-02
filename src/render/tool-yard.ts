@@ -44,6 +44,11 @@ export function hitTestYardTool(tools: YardTool[], point: DrillPoint, aspectRati
   return winner;
 }
 
+export function shouldTriggerHoverDig(previousToolId: string | undefined, nextTool: YardTool | null, lastTriggeredAt: number | undefined, now: number, cooldownMs = 240): boolean {
+  if (!nextTool || nextTool.id === previousToolId) return false;
+  return lastTriggeredAt === undefined || now - lastTriggeredAt >= cooldownMs;
+}
+
 export function toolName(kind: ToolId): string {
   return kind === "striker" ? "旧餐勺" : kind === "resonator" ? "短柄铲" : kind === "scanner" ? "地质镐" : kind === "breaker" ? "重型铁锹" : kind === "capacitor" ? "电动耙" : "自动钻土机";
 }

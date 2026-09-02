@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hitTestYardTool, layoutYardTools, toolName } from "./tool-yard";
+import { hitTestYardTool, layoutYardTools, shouldTriggerHoverDig, toolName } from "./tool-yard";
 import type { ToolId } from "../game/types";
 
 const levels = (overrides: Partial<Record<ToolId, number>> = {}): Record<ToolId, number> => ({ striker: 0, resonator: 0, scanner: 0, breaker: 0, capacitor: 0, extractor: 0, ...overrides });
@@ -26,5 +26,14 @@ describe("physical tool yard", () => {
     expect(hitTestYardTool(tools, { x: .99, y: .01 }, 1)).toBeNull();
     expect(shovel.power).toBeGreaterThan(tools[0].power);
     expect(toolName(shovel.kind)).toBe("短柄铲");
+  });
+
+  it("triggers once when the pointer enters a tool and suppresses edge jitter", () => {
+    const tool = layoutYardTools(levels())[0];
+    expect(shouldTriggerHoverDig(undefined, tool, undefined, 1_000)).toBe(true);
+    expect(shouldTriggerHoverDig(tool.id, tool, 1_000, 1_050)).toBe(false);
+    expect(shouldTriggerHoverDig(undefined, tool, 1_000, 1_100)).toBe(false);
+    expect(shouldTriggerHoverDig(undefined, tool, 1_000, 1_240)).toBe(true);
+    expect(shouldTriggerHoverDig(tool.id, null, 1_000, 2_000)).toBe(false);
   });
 });

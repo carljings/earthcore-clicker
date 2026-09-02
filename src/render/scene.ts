@@ -2,7 +2,7 @@ import { LAYERS, TREASURES } from "../game/content";
 import { getStats } from "../game/math";
 import type { DrillPoint, GameState, ToolId } from "../game/types";
 import { ParticleField } from "./particles";
-import { hitTestYardTool, layoutYardTools, toolName, type YardTool } from "./tool-yard";
+import { hitTestYardTool, layoutYardTools, shouldTriggerHoverDig, toolName, type YardTool } from "./tool-yard";
 
 /**
  * DIRECTION CONTRACT — seed 15571856
@@ -19,13 +19,13 @@ interface WorkerPose { x: number; y: number; target: YardTool; striking: number;
 interface FloatingDirt extends DrillPoint { value: number; life: number; precision: boolean; }
 
 const LAYER_PALETTES = [
-  { soil: "#8f6a3e", dark: "#69492e", light: "#ae8552", grass: "#76945b" },
-  { soil: "#a67443", dark: "#754a2b", light: "#c69359", grass: "#81945d" },
-  { soil: "#9b623b", dark: "#6f3c2c", light: "#c27a47", grass: "#738457" },
-  { soil: "#8c5740", dark: "#63372f", light: "#ae7052", grass: "#687a52" },
-  { soil: "#74483d", dark: "#4f302d", light: "#965e4d", grass: "#596d4e" },
-  { soil: "#59606a", dark: "#363b44", light: "#77828d", grass: "#4f6653" },
-  { soil: "#814a35", dark: "#522d27", light: "#ae6846", grass: "#5e6846" }
+  { soil: "#a97943", dark: "#78502f", light: "#cf9d61", grass: "#86a867" },
+  { soil: "#b77f48", dark: "#805132", light: "#d6a367", grass: "#8eaa6b" },
+  { soil: "#ad6b42", dark: "#773f30", light: "#d18a55", grass: "#7f9d61" },
+  { soil: "#a45643", dark: "#733a35", light: "#ca7660", grass: "#76935e" },
+  { soil: "#8a4f47", dark: "#5d3535", light: "#b56b5c", grass: "#698458" },
+  { soil: "#636a7c", dark: "#3f4656", light: "#8792a3", grass: "#5f7b69" },
+  { soil: "#9b5239", dark: "#623329", light: "#c97450", grass: "#70835a" }
 ] as const;
 
 export class DrillScene {
@@ -39,6 +39,7 @@ export class DrillScene {
   private faceKey = "";
   private aimPoint?: DrillPoint;
   private hoveredToolId?: string;
+  private readonly hoverTriggeredAt = new Map<string, number>();
   private readonly toolFlips = new Map<string, number>();
   private readonly toolDrops = new Map<string, number>();
   private knownToolIds = new Set<string>();
@@ -53,13 +54,17 @@ export class DrillScene {
   setState(state: GameState): void { this.state = state; }
   setReducedMotion(enabled: boolean): void { this.reducedMotion = enabled; }
 
-  setAim(point?: DrillPoint): void {
+  setAim(point?: DrillPoint, now = performance.now()): DrillPoint | undefined {
     this.aimPoint = point;
     if (!point) { this.hoveredToolId = undefined; return; }
-    this.hoveredToolId = hitTestYardTool(layoutYardTools(this.state.tools), point, this.canvasAspect())?.id;
+    const previousToolId = this.hoveredToolId, tool = hitTestYardTool(layoutYardTools(this.state.tools), point, this.canvasAspect());
+    this.hoveredToolId = tool?.id;
+    const lastTriggeredAt = tool ? this.hoverTriggeredAt.get(tool.id) : undefined;
+    if (!shouldTriggerHoverDig(previousToolId, tool, lastTriggeredAt, now)) return;
+    this.hoverTriggeredAt.set(tool!.id, now); return { x: tool!.x, y: tool!.y };
   }
 
-  hit(point: DrillPoint = { x: .5, y: .5 }): { precision: boolean; multiplier: number; tool?: ToolId } {
+  hit(point: DrillPoint = { x: .5, y: .5 }): { precision: boolean; multiplier: number; point: DrillPoint; tool?: ToolId } {
     const layer = LAYERS[Math.min(this.state.layerIndex, LAYERS.length - 1)], key = `${this.state.layerIndex}:${this.state.blockIndex}`;
     if (key !== this.faceKey) { this.faceKey = key; this.impactMarks = []; }
     const tools = layoutYardTools(this.state.tools), tool = hitTestYardTool(tools, point, this.canvasAspect());
@@ -71,7 +76,7 @@ export class DrillScene {
     if (this.impactMarks.length > 48) this.impactMarks.shift();
     this.floatingText.push({ ...impact, value: Math.max(1, Math.round(getStats(this.state).dirtMultiplier * multiplier * (precision ? 1.45 : 1))), life: 1, precision });
     this.particles.burst(impact.x * this.canvas.clientWidth, impact.y * this.canvas.clientHeight, precision ? "#fff1a8" : layer.accent);
-    return { precision, multiplier, tool: tool?.kind };
+    return { precision, multiplier, point: impact, tool: tool?.kind };
   }
 
   draw(delta: number): void {
@@ -114,7 +119,7 @@ export class DrillScene {
   private updateTransient(delta: number): void {
     if (!this.reducedMotion) this.particles.update(delta);
     this.floatingText = this.floatingText.filter((item) => (item.life -= delta * 1.65) > 0);
-    for (const [id, value] of this.toolFlips) { const next = value - delta * (this.reducedMotion ? 7 : 2.8); if (next <= 0) this.toolFlips.delete(id); else this.toolFlips.set(id, next); }
+    for (const [id, value] of this.toolFlips) { const next = value - delta * (this.reducedMotion ? 7 : 2.35); if (next <= 0) this.toolFlips.delete(id); else this.toolFlips.set(id, next); }
     for (const [id, value] of this.toolDrops) { const next = value - delta * (this.reducedMotion ? 8 : 1.8); if (next <= 0) this.toolDrops.delete(id); else this.toolDrops.set(id, next); }
   }
 
@@ -127,20 +132,30 @@ export class DrillScene {
 
 function drawGround(ctx: CanvasRenderingContext2D, field: Rect, palette: typeof LAYER_PALETTES[number], layerIndex: number, blockIndex: number, time: number, reduced: boolean): void {
   const grass = ctx.createLinearGradient(0, 0, 0, field.h);
-  grass.addColorStop(0, lighten(palette.grass, 12)); grass.addColorStop(1, palette.grass);
+  grass.addColorStop(0, lighten(palette.grass, 24)); grass.addColorStop(.62, lighten(palette.grass, 8)); grass.addColorStop(1, palette.grass);
   ctx.fillStyle = grass; ctx.fillRect(0, 0, field.w, field.h);
   ctx.fillStyle = palette.soil;
-  organicPatch(ctx, field.w * .03, field.h * .07, field.w * .92, field.h * .86, layerIndex * 11 + blockIndex);
-  ctx.fillStyle = palette.light; ctx.globalAlpha = .18;
-  organicPatch(ctx, field.w * .08, field.h * .12, field.w * .42, field.h * .29, layerIndex * 17 + 3);
-  ctx.fillStyle = palette.dark; ctx.globalAlpha = .2;
-  organicPatch(ctx, field.w * .5, field.h * .5, field.w * .42, field.h * .32, layerIndex * 23 + 7);
+  organicPatch(ctx, field.w * .035, field.h * .065, field.w * .91, field.h * .86, layerIndex * 11 + blockIndex);
+  ctx.strokeStyle = palette.dark; ctx.globalAlpha = .48; ctx.lineWidth = 4; ctx.stroke();
+  ctx.strokeStyle = palette.light; ctx.globalAlpha = .34; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = palette.light; ctx.globalAlpha = .11;
+  organicPatch(ctx, field.w * .1, field.h * .12, field.w * .34, field.h * .24, layerIndex * 17 + 3);
+  ctx.fillStyle = palette.dark; ctx.globalAlpha = .1;
+  organicPatch(ctx, field.w * .56, field.h * .53, field.w * .3, field.h * .24, layerIndex * 23 + 7);
   ctx.globalAlpha = 1;
-  const sway = reduced ? 0 : Math.sin(time * 1.3) * 1.5;
-  for (let index = 0; index < 84; index += 1) {
-    const x = ((index * 83 + layerIndex * 37) % 997) / 997 * field.w, y = ((index * 47 + blockIndex * 71) % 991) / 991 * field.h;
-    ctx.strokeStyle = index % 4 === 0 ? "rgba(54,74,43,.38)" : "rgba(60,41,27,.2)"; ctx.lineWidth = 1.25; ctx.beginPath(); ctx.moveTo(x - 3, y + 3); ctx.quadraticCurveTo(x + sway, y - 4, x + 4, y + 2); ctx.stroke();
+  const sway = reduced ? 0 : Math.sin(time * 1.3) * 1.2;
+  for (let index = 0; index < 104; index += 1) {
+    const x = ((index * 83 + layerIndex * 37) % 997) / 997 * field.w, y = ((index * 47 + blockIndex * 71) % 991) / 991 * field.h, nx = x / field.w, ny = y / field.h;
+    const inSoil = Math.pow((nx - .49) / .455, 2) + Math.pow((ny - .5) / .415, 2) < 1;
+    if (inSoil) {
+      ctx.fillStyle = index % 5 === 0 ? palette.light : palette.dark; ctx.globalAlpha = index % 5 === 0 ? .3 : .22;
+      ctx.beginPath(); ctx.arc(x, y, 1.2 + index % 3, 0, Math.PI * 2); ctx.fill();
+      if (index % 9 === 0) { ctx.strokeStyle = palette.dark; ctx.globalAlpha = .3; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(x - 4, y); ctx.quadraticCurveTo(x, y + 5, x + 5, y - 1); ctx.stroke(); }
+    } else {
+      ctx.strokeStyle = "rgba(48,78,42,.42)"; ctx.globalAlpha = .75; ctx.lineWidth = 1.35; ctx.beginPath(); ctx.moveTo(x - 4, y + 4); ctx.quadraticCurveTo(x - 1 + sway, y - 5, x, y + 2); ctx.moveTo(x, y + 2); ctx.quadraticCurveTo(x + 2 + sway, y - 4, x + 5, y + 3); ctx.stroke();
+    }
   }
+  ctx.globalAlpha = 1;
   ctx.strokeStyle = "rgba(47,38,25,.38)"; ctx.lineWidth = 8; ctx.strokeRect(4, 4, field.w - 8, field.h - 8);
   ctx.strokeStyle = "rgba(255,239,191,.18)"; ctx.lineWidth = 2; ctx.strokeRect(9, 9, field.w - 18, field.h - 18);
 }
@@ -158,8 +173,8 @@ function organicPatch(ctx: CanvasRenderingContext2D, x: number, y: number, width
 }
 
 function drawTool(ctx: CanvasRenderingContext2D, field: Rect, tool: YardTool, state: { hovered: boolean; flip: number; drop: number; reduced: boolean }): void {
-  const x = field.x + tool.x * field.w, baseY = field.y + tool.y * field.h, dropOffset = state.reduced ? 0 : state.drop * state.drop * 72, phase = 1 - state.flip, flipLift = state.flip > 0 && !state.reduced ? Math.sin(Math.max(0, phase) * Math.PI) * 18 : 0, flipAngle = state.flip > 0 && !state.reduced ? Math.sin(Math.max(0, phase) * Math.PI) * Math.PI * 1.15 : 0;
-  const y = baseY - dropOffset - flipLift, scale = (state.hovered ? 1.1 : 1) * (state.drop > 0 ? .9 + (1 - state.drop) * .1 : 1);
+  const x = field.x + tool.x * field.w, baseY = field.y + tool.y * field.h, dropOffset = state.reduced ? 0 : state.drop * state.drop * 72, phase = 1 - state.flip, flipPulse = state.flip > 0 && !state.reduced ? Math.sin(Math.max(0, phase) * Math.PI) : 0, flipLift = flipPulse * 32, flipAngle = flipPulse * Math.PI * 1.45;
+  const y = baseY - dropOffset - flipLift, scale = (state.hovered ? 1.1 : 1) * (state.drop > 0 ? .9 + (1 - state.drop) * .1 : 1) * (1 + flipPulse * .16);
   ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale); ctx.rotate(tool.angle + flipAngle);
   ctx.globalAlpha = Math.max(.28, 1 - state.drop * .35);
   ctx.fillStyle = "rgba(39,28,18,.28)"; ctx.beginPath(); ctx.ellipse(5, 21 + dropOffset, 18, 7, -.25, 0, Math.PI * 2); ctx.fill();
@@ -212,13 +227,13 @@ function drawCrew(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, 
 }
 
 function drawWorker(ctx: CanvasRenderingContext2D, x: number, y: number, facing: number, time: number, striking: number, reduced: boolean, coat = "#e7b95d"): void {
-  const bob = reduced ? 0 : Math.sin(time * 8) * (striking > 0 ? 1 : 2), lean = striking * .16 * facing;
+  const bob = reduced ? 0 : Math.sin(time * 8) * (striking > 0 ? 3 : 2), lean = striking * .27 * facing;
   ctx.save(); ctx.translate(x, y + bob); ctx.scale(facing, 1); ctx.rotate(lean);
   ctx.fillStyle = "rgba(40,29,20,.28)"; ctx.beginPath(); ctx.ellipse(0, 14, 15, 5, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = coat; ctx.strokeStyle = "#2a261f"; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(-11, -8, 22, 24, 8); ctx.fill(); ctx.stroke();
   ctx.fillStyle = "#f0d3a0"; ctx.beginPath(); ctx.arc(0, -10, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   ctx.fillStyle = "#567654"; ctx.beginPath(); ctx.moveTo(-11, -12); ctx.quadraticCurveTo(0, -23, 12, -12); ctx.lineTo(10, -8); ctx.lineTo(-10, -8); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = "#29261f"; ctx.fillRect(3, -12, 2, 2); ctx.strokeStyle = "#2a261f"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(9, 2); ctx.lineTo(15 + striking * 8, 8); ctx.stroke(); ctx.restore();
+  ctx.fillStyle = "#29261f"; ctx.fillRect(3, -12, 2, 2); ctx.strokeStyle = "#2a261f"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(9, 2); ctx.lineTo(15 + striking * 15, 8 + striking * 5); ctx.stroke(); ctx.restore();
 }
 
 function drawCart(ctx: CanvasRenderingContext2D, x: number, y: number, index: number): void {
@@ -282,7 +297,7 @@ function drawDepthRibbon(ctx: CanvasRenderingContext2D, field: Rect, layer: type
 function drawPointer(ctx: CanvasRenderingContext2D, field: Rect, point: DrillPoint, tool: YardTool | undefined, time: number): void {
   const x = field.x + point.x * field.w, y = field.y + point.y * field.h, bob = Math.sin(time * 8) * 1.5; ctx.save(); ctx.translate(x + 7, y + 7 + bob);
   ctx.fillStyle = tool ? "#fff0bf" : "rgba(255,245,218,.82)"; ctx.strokeStyle = "#352c24"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(-5, -13, 11, 19, 5); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(5, -5); ctx.quadraticCurveTo(15, -5, 12, 4); ctx.lineTo(5, 11); ctx.lineTo(-4, 6); ctx.fill(); ctx.stroke();
-  if (tool) { ctx.font = "700 11px system-ui"; ctx.textAlign = "left"; const label = `${toolName(tool.kind)} · 点击翻土`; const measure = ctx.measureText(label).width; ctx.fillStyle = "rgba(49,37,25,.9)"; ctx.beginPath(); ctx.roundRect(18, -15, measure + 18, 26, 7); ctx.fill(); ctx.fillStyle = "#fff0c8"; ctx.fillText(label, 27, 3); }
+  if (tool) { ctx.font = "700 11px system-ui"; ctx.textAlign = "left"; const label = `${toolName(tool.kind)} · 掠过翻土`; const measure = ctx.measureText(label).width; ctx.fillStyle = "rgba(49,37,25,.9)"; ctx.beginPath(); ctx.roundRect(18, -15, measure + 18, 26, 7); ctx.fill(); ctx.fillStyle = "#fff0c8"; ctx.fillText(label, 27, 3); }
   ctx.restore();
 }
 

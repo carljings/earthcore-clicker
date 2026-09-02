@@ -52,7 +52,7 @@ function startGame(root: HTMLElement, control: TabControl): void {
     onCalibrate: (score) => { const reward = calibrateCache(state, score); if (reward) { audio.calibration(score); view.toast(reward); refresh(); } },
     onResolveEvent: (choice) => { const result = resolveEvent(state, choice); if (result) { audio.cache(); view.toast(result); refresh(); } },
     onBeginDecode: () => { state.eventSeconds = Math.max(state.eventSeconds, 30); refresh(); },
-    onAim: (point) => scene.setAim(point),
+    onAim: (point, triggerHoverDig) => { const enteredTool = scene.setAim(point); if (triggerHoverDig && enteredTool && holdTimer === null) drillOnce(enteredTool); },
     onDecodeEvent: (success) => { const result = decodeEvent(state, success); if (result) { audio.calibration(success ? 1 : 0); view.toast(result); refresh(); } },
     onContract: (id) => { if (claimContract(state, id)) { audio.purchase(); view.toast("远征合同已结算 · 奖励入库"); refresh(); } },
     onEquip: (id) => { if (toggleEquippedTreasure(state, id)) { audio.purchase(); view.toast("地质陈列架已更新 · 装配藏品效果翻倍"); refresh(); } },
@@ -82,7 +82,8 @@ function startGame(root: HTMLElement, control: TabControl): void {
   });
   const scene = new DrillScene(view.canvas, state); scene.setReducedMotion(reducedMotion);
 
-  function hitRock(): void { const blocks = state.runStats.blocksBroken, items = state.discoveries.length, impact = scene.hit(lastTarget); manualDrill(state, Math.random, impact.multiplier * (impact.precision ? 1.45 : 1)); audio.hit(state.layerIndex, impact.precision); if (state.runStats.blocksBroken > blocks) audio.block(); if (state.discoveries.length > items) audio.treasure(); }
+  function hitRock(): void { const blocks = state.runStats.blocksBroken, items = state.discoveries.length, dirt = state.dirt, impact = scene.hit(lastTarget); manualDrill(state, Math.random, impact.multiplier * (impact.precision ? 1.45 : 1)); view.animateDirtGain(impact.point, Math.max(0, Math.round(state.dirt - dirt))); audio.hit(state.layerIndex, impact.precision); if (state.runStats.blocksBroken > blocks) audio.block(); if (state.discoveries.length > items) audio.treasure(); }
+  function drillOnce(point?: DrillPoint): void { lastTarget = point; hitRock(); lastTarget = undefined; refresh(); }
   function drill(point?: DrillPoint): void { lastTarget = point; hitRock(); if (holdTimer === null) holdTimer = window.setInterval(hitRock, HOLD_INTERVAL_MS); refresh(); }
   function stopDrilling(): void { if (holdTimer !== null) { clearInterval(holdTimer); holdTimer = null; } lastTarget = undefined; }
   function refresh(): void { scene.setState(state); view.render(state); saveGame(state); }
