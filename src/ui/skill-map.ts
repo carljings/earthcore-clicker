@@ -52,7 +52,7 @@ export function createSkillMapController(root: HTMLElement): SkillMapController 
       scale = Math.max(.58, scale); center = { x: (minX + maxX) / 2, y: (minY + maxY) / 2 };
     }
     initialized = true; userMoved = markUserMoved; apply({ x: viewport.clientWidth / 2 - center.x * scale, y: viewport.clientHeight / 2 - center.y * scale, scale });
-    ready.classList.remove("skill-target-pulse"); void ready.offsetWidth; ready.classList.add("skill-target-pulse"); window.setTimeout(() => ready.classList.remove("skill-target-pulse"), 700);
+    if (markUserMoved) { ready.classList.remove("skill-target-pulse"); void ready.offsetWidth; ready.classList.add("skill-target-pulse"); window.setTimeout(() => ready.classList.remove("skill-target-pulse"), 700); }
   };
   const focusCurrent = () => focusFrontier(true);
 

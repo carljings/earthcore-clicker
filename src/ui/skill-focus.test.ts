@@ -29,16 +29,22 @@ describe("skill-tree progressive focus", () => {
     expect(skillVisualState(state, skill("coreMastery"))).toBe("locked");
   });
 
-  it("reveals new branches only after their parent has started growing", () => {
+  it("reveals new branches only after their dependency level is reached", () => {
     const state = createInitialState();
     expect(isSkillRevealed(state, skill("force"))).toBe(true);
     expect(isSkillRevealed(state, skill("tempo"))).toBe(false);
     state.skills.force = 1;
+    expect(isSkillRevealed(state, skill("tempo"))).toBe(false);
+    state.skills.force = 2;
     expect(isSkillRevealed(state, skill("tempo"))).toBe(true);
     expect(isSkillRevealed(state, skill("combo"))).toBe(true);
     expect(isSkillRevealed(state, skill("critical"))).toBe(false);
-    state.skills.combo = 1;
+    state.skills.combo = 2;
     expect(isSkillRevealed(state, skill("critical"))).toBe(true);
+    state.skills.earthbreaker = 2; state.skills.faultBurst = 3;
+    expect(isSkillRevealed(state, skill("manualMastery"))).toBe(false);
+    state.skills.earthbreaker = 3;
+    expect(isSkillRevealed(state, skill("manualMastery"))).toBe(true);
     state.skills.manualMastery = 1; state.skills.autonomousSite = 1; state.skills.deepCatalogue = 1;
     expect(isSkillRevealed(state, skill("commandReserve"))).toBe(true);
   });

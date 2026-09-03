@@ -8,7 +8,7 @@ The zoomable skill view still renders each upgrade as a large information card i
 
 - Keep all 48 existing skills, costs, dependencies, save fields, and purchase behavior.
 - Render every skill as a compact icon point with a generous invisible hit target.
-- Reveal only roots at first; purchasing a parent sprouts its direct children and dependency paths into the canvas.
+- Reveal only roots at first; reaching each declared dependency level sprouts its direct children and paths, so max-level dependencies grow only after completion.
 - Use distinct hollow and filled treatments for unpurchased and purchased nodes.
 - Frame the currently revealed frontier on entry; keep mobile nodes readable instead of fitting the entire world.
 - Show a drawn lock and live dirt shortfall until a node becomes affordable, then remove the lock and light it in place.
