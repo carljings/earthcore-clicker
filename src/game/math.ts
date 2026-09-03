@@ -35,6 +35,10 @@ export function getCollectionBonuses(state: GameState): Record<"click" | "auto" 
   return result;
 }
 
+export function getInventoryCapacity(state: GameState): number {
+  return 10 + state.skills.appraisal * 3 + state.skills.deepVault * 5;
+}
+
 export function getStats(state: GameState): GameStats {
   const layer = LAYERS[Math.min(state.layerIndex, LAYERS.length - 1)];
   const collection = getCollectionBonuses(state);
@@ -69,10 +73,11 @@ export function getStats(state: GameState): GameStats {
   const criticalMultiplier = 3 + state.skills.faultBurst * .35;
   const precisionMultiplier = 1.45 + state.skills.steadyHands * .08;
   const saleMultiplier = (1 + state.workers.surveyor * .08 + state.skills.appraisal * .2 + state.skills.market * .35 + state.skills.bulkSale * .45 + collection.sale) * (state.skills.deepCatalogue ? 2 : 1) * (1 + state.research.geology * .12) * globalMystic * (state.runModifier === "fractured" ? .88 : 1);
-  let inventoryCount = 0, inventoryValue = 0;
-  for (const entry of TREASURES) { inventoryCount += state.inventory[entry.id]; inventoryValue += state.inventory[entry.id] * entry.value; }
+  let inventoryCount = 0, inventorySlotsUsed = 0, inventoryValue = 0;
+  for (const entry of TREASURES) { const count = state.inventory[entry.id]; inventoryCount += count; inventorySlotsUsed += count > 0 ? 1 : 0; inventoryValue += count * entry.value; }
+  const inventoryCapacity = getInventoryCapacity(state);
   const normalMax = state.layerIndex >= LAYERS.length ? 0 : blockHealth(layer, state.blockIndex), expectedMax = state.awaitingDescent ? Math.ceil(normalMax * 1.25) : normalMax;
-  return { depthKm: getDepthKm(state), blockMaxHealth: Math.max(expectedMax, state.blockHealth), clickDamage, autoDamage, dirtMultiplier, findChance, cacheChance, critChance, criticalMultiplier, precisionMultiplier, saleMultiplier, inventoryCount, inventoryValue: Math.floor(inventoryValue * saleMultiplier), atCore: state.layerIndex >= LAYERS.length };
+  return { depthKm: getDepthKm(state), blockMaxHealth: Math.max(expectedMax, state.blockHealth), clickDamage, autoDamage, dirtMultiplier, findChance, cacheChance, critChance, criticalMultiplier, precisionMultiplier, saleMultiplier, inventoryCount, inventorySlotsUsed, inventoryCapacity, inventoryValue: Math.floor(inventoryValue * saleMultiplier), atCore: state.layerIndex >= LAYERS.length };
 }
 
 export function formatNumber(value: number): string {

@@ -117,14 +117,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .metrics span.combo-tier-up { animation: combo-tier-up .28s cubic-bezier(.16, 1, .3, 1); }
 .resource-strip { display: flex; flex-wrap: wrap; gap: 5px 11px; padding: 7px 0 0; border-top: 1px solid rgba(255, 239, 195, .12); border-radius: 0; color: #ead7a8; background: transparent; font-size: .56rem; }
 .resource-strip b { color: #fff2ca; font-variant-numeric: tabular-nums; }
-.cargo-drawer { width: 100%; border-radius: 8px; color: #f3deb0; background: rgba(57, 42, 27, .82); pointer-events: auto; }
-.cargo-drawer summary { padding: 8px 10px; cursor: pointer; font-size: .61rem; font-weight: 800; }
-.sell-button { width: calc(100% - 16px); min-height: 34px; margin: 0 8px; border: 0; border-radius: 7px; color: var(--ink); background: var(--gold); font-size: .64rem; font-weight: 800; box-shadow: 0 5px 12px rgba(44, 30, 18, .28); }
-.sell-button b { display: block; font-size: .56rem; }
-.inventory-list { display: flex; flex-wrap: wrap; gap: 4px; max-height: 90px; min-height: 25px; padding: 8px; overflow: auto; }
-.inventory-list span { padding: 3px 5px; border: 1px solid color-mix(in srgb, var(--item), transparent 25%); border-radius: 6px; color: var(--item); background: #34291d; font-size: .53rem; }
-.inventory-list small { color: #d0bd8f; font-size: .55rem; }
-
 .scene-label { position: absolute; z-index: 5; top: 18px; left: 50%; display: flex; align-items: center; gap: 7px; padding: 7px 10px; border-radius: 8px; color: #fff0c2; background: rgba(58, 42, 28, .76); box-shadow: 0 7px 18px rgba(43, 29, 18, .2); transform: translateX(-50%); font-size: .64rem; font-weight: 800; pointer-events: none; }
 .scene-label i { width: 7px; height: 7px; border-radius: 50%; background: #f1c967; box-shadow: 0 0 0 4px rgba(241, 201, 103, .2); }
 .drill-instruction { position: absolute; z-index: 6; right: 18px; bottom: 17px; min-height: 38px; padding: 8px 11px; border: 1px solid rgba(255, 239, 194, .36); border-radius: 9px; color: #fff0c5; background: rgba(55, 40, 27, .8); font-size: .62rem; }
@@ -168,12 +160,28 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .store-intro b { font: 400 1.2rem/1 "Bree Serif", serif; }
 .store-intro span { color: #dbc698; font-size: .59rem; }
 .shop-live { flex: none; padding: 4px 6px; border: 1px solid rgba(255, 236, 183, .25); border-radius: 6px; color: #f4d98f; font-size: .52rem; }
-.store-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin: 0 10px 9px; padding: 3px; border-radius: 9px; background: var(--wood-deep); }
+.store-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; margin: 0 10px 9px; padding: 3px; border-radius: 9px; background: var(--wood-deep); }
 .store-tabs button { min-height: 44px; border: 0; border-radius: 7px; color: #d6c193; background: transparent; font-size: .72rem; font-weight: 800; }
 .store-tabs button:hover { color: var(--cream); background: rgba(255, 239, 194, .08); }
 .store-tabs button.active { color: var(--ink); background: var(--gold); box-shadow: 0 5px 12px rgba(35, 24, 16, .25); }
 .store-scroll { min-height: 0; padding: 0 10px 12px; overflow: auto; }
-.store-panel [data-tools][hidden], .store-panel [data-workers][hidden], .store-panel [data-skills][hidden], .store-panel [data-archive][hidden] { display: none; }
+.store-panel [data-tools][hidden], .store-panel [data-workers][hidden], .store-panel [data-skills][hidden], .store-panel [data-backpack][hidden], .store-panel [data-archive][hidden] { display: none; }
+.backpack-panel { padding-bottom: 8px; }
+.backpack-summary { display: flex; justify-content: space-between; gap: 8px; margin: 8px 0; padding: 8px 9px; border-radius: 7px; color: #dfcc9c; background: rgba(46, 33, 25, .72); font-size: .62rem; }
+.backpack-summary b { color: #fff0bf; font-variant-numeric: tabular-nums; }
+.backpack-sell-all { width: 100%; min-height: 44px; border: 0; border-radius: 9px; color: var(--ink); background: var(--gold); font-size: .7rem; font-weight: 900; box-shadow: 0 6px 15px rgba(44, 30, 18, .3); }
+.backpack-sell-all b { display: block; margin-top: 2px; font-size: .58rem; }
+.backpack-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 9px; }
+.treasure-slot { position: relative; display: grid; place-items: center; aspect-ratio: 1; min-height: 48px; padding: 0; overflow: hidden; border: 1px solid color-mix(in srgb, var(--treasure, #6d5a42), #211b12 38%); border-radius: 5px; color: var(--treasure, #7c6a50); background: #2b241c; box-shadow: inset 0 0 0 1px rgba(255, 240, 198, .05); }
+button.treasure-slot:hover { border-color: var(--treasure); background: #392d20; transform: translateY(-1px); }
+.treasure-slot.empty { border-color: rgba(255, 236, 187, .09); background: rgba(40, 31, 24, .42); box-shadow: none; }
+.treasure-slot.tier-3, .treasure-slot.tier-4 { background: color-mix(in srgb, var(--treasure), #211b12 78%); }
+.treasure-slot small { position: absolute; top: 3px; left: 4px; color: #f6e6bd; font-size: .48rem; font-weight: 900; text-shadow: 0 1px 2px #211b12; }
+.treasure-slot > b { position: absolute; right: 4px; bottom: 2px; color: #fff3c9; font-size: .55rem; font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px #211b12; }
+.treasure-icon { position: relative; display: block; width: 24px; height: 24px; filter: drop-shadow(1px 2px 0 #211b12); }
+.treasure-icon i { position: absolute; top: 2px; left: 2px; width: 4px; height: 4px; background: transparent; }
+.backpack-hint { display: block; margin-top: 8px; color: #cdb887; font-size: .56rem; line-height: 1.45; text-align: center; }
+.backpack-panel.full [data-backpack-capacity], .backpack-panel.full .backpack-hint { color: #ffb26f; }
 .store-section { padding: 7px 2px 0; }
 .store-panel.skill-mode { --skill-canvas: #061a25; --skill-surface: #0c2630; --skill-raised: #153640; --skill-text: #f7f2df; --skill-muted: #c5d4cf; --skill-line: #9eafb1; --skill-locked: #2a4048; --skill-locked-border: #91a6a8; --skill-ready: #f2a72b; --skill-ready-bright: #ffe69b; position: fixed; z-index: 45; inset: 72px 12px 24px; height: auto; border: 1px solid rgba(170, 195, 194, .36); background: var(--skill-surface); box-shadow: 0 24px 70px rgba(3, 12, 18, .68); }
 .store-panel.skill-mode .store-intro { padding-block: 10px 7px; background: #17343d; }

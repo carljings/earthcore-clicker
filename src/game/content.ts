@@ -87,7 +87,7 @@ export const SKILLS: PurchaseDefinition[] = [
   { id: "autonomousSite", name: "自律工地", tag: "自动树", description: "自动破岩 ×2", baseCost: 1200000, scale: 1, maxLevel: 1, requires: [{ id: "nightShift", level: 3 }, { id: "rootChorus", level: 3 }] },
   { id: "fortune", name: "异常光谱", tag: "勘探树", description: "宝物概率 +3%", baseCost: 420, scale: 1.86, maxLevel: 8 },
   { id: "cacheHunting", name: "容器嗅探", tag: "勘探树", description: "异常容器概率 +2%", baseCost: 1800, scale: 1.98, maxLevel: 4, requires: { id: "fortune", level: 2 } },
-  { id: "appraisal", name: "样本定级", tag: "勘探树", description: "出售价值 +20%", baseCost: 960, scale: 1.9, maxLevel: 6, requires: { id: "fortune", level: 2 } },
+  { id: "appraisal", name: "样本定级", tag: "勘探树", description: "出售价值 +20%，背包 +3格", baseCost: 960, scale: 1.9, maxLevel: 6, requires: { id: "fortune", level: 2 } },
   { id: "archaeology", name: "深层考据", tag: "勘探树", description: "稀有掉落和容器概率提高", baseCost: 2800, scale: 1.96, maxLevel: 5, requires: { id: "appraisal", level: 2 } },
   { id: "relicLore", name: "遗迹共鸣学", tag: "勘探树", description: "每块遗迹拼片的加成 +12%", baseCost: 15000, scale: 2.1, maxLevel: 3, requires: { id: "archaeology", level: 2 } },
   { id: "market", name: "远征拍卖网", tag: "勘探树", description: "出售收益再次提高", baseCost: 7600, scale: 2.02, maxLevel: 3, requires: { id: "archaeology", level: 2 } },
@@ -95,7 +95,7 @@ export const SKILLS: PurchaseDefinition[] = [
   { id: "cacheYield", name: "容器增殖", tag: "勘探树", description: "物资容器泥土奖励 +25%", baseCost: 18000, scale: 2.08, maxLevel: 4, requires: { id: "appraisal", level: 2 } },
   { id: "eventCompass", name: "异象罗盘", tag: "勘探树", description: "宝物概率 +4%", baseCost: 52000, scale: 2.12, maxLevel: 4, requires: { id: "relicLore", level: 2 } },
   { id: "bulkSale", name: "整库议价", tag: "勘探树", description: "出售价值 +45%", baseCost: 90000, scale: 2.16, maxLevel: 3, requires: { id: "market", level: 2 } },
-  { id: "deepVault", name: "深层密库", tag: "勘探树", description: "异常容器概率 +3%", baseCost: 260000, scale: 2.2, maxLevel: 3, requires: { id: "eventCompass", level: 2 } },
+  { id: "deepVault", name: "深层密库", tag: "勘探树", description: "异常容器概率 +3%，背包 +5格", baseCost: 260000, scale: 2.2, maxLevel: 3, requires: { id: "eventCompass", level: 2 } },
   { id: "deepCatalogue", name: "地心总目录", tag: "勘探树", description: "寻宝与出售收益 ×2", baseCost: 1800000, scale: 1, maxLevel: 1, requires: [{ id: "bulkSale", level: 3 }, { id: "deepVault", level: 3 }] },
   { id: "commandReserve", name: "秘术蓄能", tag: "秘术树", description: "现场指令消耗 -8%", baseCost: 75000, scale: 2.4, maxLevel: 5, requires: [{ id: "manualMastery", level: 1 }, { id: "autonomousSite", level: 1 }, { id: "deepCatalogue", level: 1 }] },
   { id: "quake", name: "地脉震击", tag: "秘术树", description: "手动与自动破岩 +20%", baseCost: 320000, scale: 2.5, maxLevel: 3, requires: { id: "commandReserve", level: 2 } },
@@ -119,19 +119,20 @@ export const RESEARCH: ResearchDefinition[] = [
 
 const EFFECTS: TreasureDefinition["effect"][] = ["click", "auto", "dirt", "find", "sale", "crit", "cache", "event"];
 const EFFECT_NAMES: Record<TreasureDefinition["effect"], string> = { click: "永久手动伤害", auto: "永久自动破岩", dirt: "永久土方产量", find: "永久寻宝概率", sale: "永久出售价值", crit: "永久暴击概率", cache: "永久容器概率", event: "永久事件时长" };
+export const TREASURE_TIER_CHANCES = [0.6, 0.28, 0.095, 0.025] as const;
 const item = (id: TreasureDefinition["id"], name: string, value: number, minLayer: number, rarity: TreasureDefinition["rarity"], color: string): TreasureDefinition => {
   const rarityIndex = ["普通", "精良", "稀有", "奇珍"].indexOf(rarity), effect = EFFECTS[(minLayer * 4 + rarityIndex) % EFFECTS.length];
   const effectValue = [.012, .02, .035, .06][rarityIndex] + minLayer * .002;
-  return { id, name, value, minLayer, rarity, color, effect, effectValue, effectText: `${EFFECT_NAMES[effect]} +${Math.round(effectValue * 1000) / 10}%` };
+  return { id, name, value, minLayer, rarity, tier: (rarityIndex + 1) as TreasureDefinition["tier"], baseChance: TREASURE_TIER_CHANCES[rarityIndex], color, effect, effectValue, effectText: `${EFFECT_NAMES[effect]} +${Math.round(effectValue * 1000) / 10}%` };
 };
 export const TREASURES: TreasureDefinition[] = [
-  item("amber", "树脂琥珀", 18, 0, "普通", "#f2b35e"), item("rootIdol", "根脉雕像", 44, 0, "精良", "#db9556"), item("copperButton", "旧站铜扣", 105, 0, "稀有", "#d17c54"), item("surveyToken", "先遣队铭牌", 280, 0, "奇珍", "#ffe39a"),
-  item("fossil", "螺旋化石", 60, 1, "普通", "#e7d7a6"), item("pyriteRose", "黄铁矿花", 145, 1, "精良", "#d8bd6f"), item("shellPlate", "古海甲片", 360, 1, "稀有", "#dbc9a2"), item("chalkMap", "白垩纪岩图", 920, 1, "奇珍", "#fff0c7"),
-  item("quartz", "热脉石英", 190, 2, "普通", "#ff9b6a"), item("olivineEgg", "橄榄石卵", 470, 2, "精良", "#b7c66b"), item("basaltLens", "玄武岩透镜", 1180, 2, "稀有", "#7a6570"), item("thermalCoil", "天然热能线圈", 3100, 2, "奇珍", "#ffbf78"),
-  item("spinel", "尖晶晶格", 620, 3, "普通", "#f06f78"), item("pressurePearl", "高压珍珠", 1550, 3, "精良", "#efa0ae"), item("garnetGear", "石榴石齿轮", 3900, 3, "稀有", "#c94b62"), item("phaseSlate", "相变岩板", 10200, 3, "奇珍", "#ffafaa"),
-  item("mantleGlass", "地幔玻璃", 2050, 4, "普通", "#bc7181"), item("magmaThread", "岩浆丝束", 5100, 4, "精良", "#e36b52"), item("deepCoral", "深层石珊瑚", 12800, 4, "稀有", "#df8875"), item("seismicBone", "震源骨架", 33500, 4, "奇珍", "#ffd0ae"),
-  item("ironPearl", "铁镍珠", 6800, 5, "普通", "#92a5bb"), item("magneticInk", "磁流墨滴", 17000, 5, "精良", "#748aa9"), item("nickelCrown", "镍晶冠", 42500, 5, "稀有", "#c4cad9"), item("voidCompass", "空洞罗盘", 112000, 5, "奇珍", "#b8c8ff"),
-  item("coreSeed", "地核种子", 22500, 6, "普通", "#ffd691"), item("sunMetal", "日耀金属", 56000, 6, "精良", "#ffb94e"), item("gravityEye", "引力之眼", 142000, 6, "稀有", "#f28b5f"), item("earthHeart", "行星心脏", 380000, 6, "奇珍", "#fff0ad")
+  item("amber", "树脂琥珀", 18, 0, "普通", "#f2b35e"), item("seedLocket", "种子吊坠", 22, 0, "普通", "#dba35f"), item("rootIdol", "根脉雕像", 44, 0, "精良", "#db9556"), item("clayWhistle", "陶土哨", 56, 0, "精良", "#c9824c"), item("copperButton", "旧站铜扣", 105, 0, "稀有", "#d17c54"), item("surveyToken", "先遣队铭牌", 280, 0, "奇珍", "#ffe39a"),
+  item("fossil", "螺旋化石", 60, 1, "普通", "#e7d7a6"), item("trilobiteComb", "三叶虫梳", 75, 1, "普通", "#cdbb8e"), item("pyriteRose", "黄铁矿花", 145, 1, "精良", "#d8bd6f"), item("tideBottle", "潮纹瓶", 180, 1, "精良", "#9db7ad"), item("shellPlate", "古海甲片", 360, 1, "稀有", "#dbc9a2"), item("chalkMap", "白垩纪岩图", 920, 1, "奇珍", "#fff0c7"),
+  item("quartz", "热脉石英", 190, 2, "普通", "#ff9b6a"), item("emberDie", "熔纹骰", 240, 2, "普通", "#e78359"), item("olivineEgg", "橄榄石卵", 470, 2, "精良", "#b7c66b"), item("pyroxeneFeather", "辉石羽片", 580, 2, "精良", "#8fa66b"), item("basaltLens", "玄武岩透镜", 1180, 2, "稀有", "#7a6570"), item("thermalCoil", "天然热能线圈", 3100, 2, "奇珍", "#ffbf78"),
+  item("spinel", "尖晶晶格", 620, 3, "普通", "#f06f78"), item("crystalStud", "压晶扣", 780, 3, "普通", "#d76475"), item("pressurePearl", "高压珍珠", 1550, 3, "精良", "#efa0ae"), item("redNeedle", "深红针盘", 1900, 3, "精良", "#e77f91"), item("garnetGear", "石榴石齿轮", 3900, 3, "稀有", "#c94b62"), item("phaseSlate", "相变岩板", 10200, 3, "奇珍", "#ffafaa"),
+  item("mantleGlass", "地幔玻璃", 2050, 4, "普通", "#bc7181"), item("mantleSpindle", "地幔纺锤", 2500, 4, "普通", "#a45e72"), item("magmaThread", "岩浆丝束", 5100, 4, "精良", "#e36b52"), item("igneousKite", "火成纸鸢", 6400, 4, "精良", "#d95e48"), item("deepCoral", "深层石珊瑚", 12800, 4, "稀有", "#df8875"), item("seismicBone", "震源骨架", 33500, 4, "奇珍", "#ffd0ae"),
+  item("ironPearl", "铁镍珠", 6800, 5, "普通", "#92a5bb"), item("ironRaindrop", "铁雨滴", 8500, 5, "普通", "#778ca5"), item("magneticInk", "磁流墨滴", 17000, 5, "精良", "#748aa9"), item("magneticKey", "极磁钥匙", 21000, 5, "精良", "#667da0"), item("nickelCrown", "镍晶冠", 42500, 5, "稀有", "#c4cad9"), item("voidCompass", "空洞罗盘", 112000, 5, "奇珍", "#b8c8ff"),
+  item("coreSeed", "地核种子", 22500, 6, "普通", "#ffd691"), item("morningFlake", "晨星薄片", 28000, 6, "普通", "#e8b967"), item("sunMetal", "日耀金属", 56000, 6, "精良", "#ffb94e"), item("coreBell", "核光铃", 70000, 6, "精良", "#f5a43b"), item("gravityEye", "引力之眼", 142000, 6, "稀有", "#f28b5f"), item("earthHeart", "行星心脏", 380000, 6, "奇珍", "#fff0ad")
 ];
 
 export const CONTRACTS: ContractDefinition[] = [

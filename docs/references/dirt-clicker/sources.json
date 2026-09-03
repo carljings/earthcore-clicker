@@ -18,5 +18,12 @@
       "trailer-10-skill-tree-close.jpg": "00:00:10",
       "trailer-14-skill-tree-wide.jpg": "00:00:14"
     }
+  },
+  "inventoryEvidence": {
+    "playtester": "https://playtester.io/dirt-clicker",
+    "gameplayVideo": "https://www.youtube.com/watch?v=yMm1kewUN2E",
+    "gameplayInventoryTimestamp": "00:42:57",
+    "steamPatchNotes": "https://steamcommunity.com/app/4572120/announcements/",
+    "steamInventoryHelp": "https://steamcommunity.com/app/4572120/discussions/0/562534024812332598/"
   }
 }

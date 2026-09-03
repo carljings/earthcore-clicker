@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { LAYERS } from "./content";
+import { LAYERS, TREASURES } from "./content";
 import { claimContract, purchase, purchaseResearch } from "./actions";
 import { getStats } from "./math";
-import { advanceTime, calibrateCache, dealDamage, decodeEvent, descend, manualDrill, openCache, prestige, resolveEvent, sellAll } from "./simulation";
+import { advanceTime, calibrateCache, dealDamage, decodeEvent, descend, manualDrill, openCache, prestige, resolveEvent, sellAll, sellTreasure, storeTreasure } from "./simulation";
 import { createInitialState } from "./state";
 
 describe("expanded gameplay loop", () => {
@@ -15,6 +15,16 @@ describe("expanded gameplay loop", () => {
     expect(sellAll(state)).toBeGreaterThan(0);
     expect(state.dirt).toBeGreaterThan(before);
     expect(getStats(state).inventoryCount).toBe(0);
+  });
+
+  it("uses stack slots, rejects a new type when full and frees the slot after selling", () => {
+    const state = createInitialState();
+    for (const item of TREASURES.slice(0, 10)) expect(storeTreasure(state, item)).toBe(true);
+    expect(getStats(state).inventorySlotsUsed).toBe(10); expect(getStats(state).inventoryCapacity).toBe(10);
+    expect(storeTreasure(state, TREASURES[0])).toBe(true); expect(state.inventory[TREASURES[0].id]).toBe(2);
+    expect(storeTreasure(state, TREASURES[10])).toBe(false); expect(state.inventory[TREASURES[10].id]).toBe(0);
+    const dirt = state.dirt; expect(sellTreasure(state, TREASURES[0].id)).toBeGreaterThan(0); expect(state.dirt).toBeGreaterThan(dirt); expect(state.inventory[TREASURES[0].id]).toBe(1);
+    sellTreasure(state, TREASURES[0].id); expect(getStats(state).inventorySlotsUsed).toBe(9); expect(storeTreasure(state, TREASURES[10])).toBe(true);
   });
 
   it("uses dirt to buy visible tools and hired crews", () => {
@@ -82,6 +92,14 @@ describe("expanded gameplay loop", () => {
     const survey = createInitialState(); survey.sealedCaches = 1;
     expect(openCache(survey, "survey", () => 0)).toContain("获得");
     expect(getStats(survey).inventoryCount).toBe(1);
+  });
+
+  it("does not consume a survey cache when its new treasure cannot fit", () => {
+    const state = createInitialState(); state.layerIndex = 1; state.sealedCaches = 1;
+    for (const item of [...TREASURES.filter((entry) => entry.minLayer === 0), ...TREASURES.filter((entry) => entry.minLayer === 2).slice(0, 4)]) expect(storeTreasure(state, item)).toBe(true);
+    expect(getStats(state).inventorySlotsUsed).toBe(10);
+    expect(openCache(state, "survey", () => 0)).toContain("宝箱没有消耗");
+    expect(state.sealedCaches).toBe(1); expect(state.runStats.cachesOpened).toBe(0);
   });
 
   it("grades the timing calibration minigame into different rewards", () => {

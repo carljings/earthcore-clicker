@@ -1,5 +1,5 @@
-import { EVENTS, LAYERS, RELIC_FRAGMENTS, TREASURES } from "./content";
-import { blockHealth, getCollectionBonuses, getStats } from "./math";
+import { EVENTS, LAYERS, RELIC_FRAGMENTS, TREASURES, TREASURE_TIER_CHANCES } from "./content";
+import { blockHealth, getCollectionBonuses, getInventoryCapacity, getStats } from "./math";
 import { createInitialState } from "./state";
 import { damageTerrainAutomatically, damageTerrainTile, emptyTerrain, isTerrainTileDepleted, terrainTileRemainingHealth } from "./terrain";
 import type { AutoStrikeTarget, CacheChoice, EventChoice, GameState, RelicFragmentDefinition, RunModifier, TreasureDefinition, TreasureId } from "./types";
@@ -76,53 +76,58 @@ export function guaranteeLayerRelic(state: GameState, layerIndex = state.layerIn
 
 function maybeFindTreasure(state: GameState, random: RandomSource): void {
   if (random() >= getStats(state).findChance) return;
-  addTreasure(state, chooseTreasure(state, random));
+  storeTreasure(state, chooseTreasure(state, random));
 }
 
 function chooseTreasure(state: GameState, random: RandomSource, rareBias = 0): TreasureDefinition {
   const pool = TREASURES.filter((entry) => entry.minLayer === Math.min(state.layerIndex, LAYERS.length - 1));
   const bias = Math.min(.34, rareBias + state.skills.archaeology * .018 + state.skills.rareMap * .025 + state.workers.archivist * .012);
-  const roll = random();
-  const index = roll < .025 + bias * .35 ? 3 : roll < .12 + bias ? 2 : roll < .4 + bias ? 1 : 0;
-  return pool[index];
+  const weights = [TREASURE_TIER_CHANCES[0] - bias, TREASURE_TIER_CHANCES[1], TREASURE_TIER_CHANCES[2] + bias * .65, TREASURE_TIER_CHANCES[3] + bias * .35];
+  const roll = random(); let cumulative = 0, index = 0;
+  for (let candidate = 0; candidate < weights.length; candidate += 1) { cumulative += weights[candidate]; if (roll < cumulative) { index = candidate; break; } }
+  const tierPool = pool.filter((entry) => entry.tier === index + 1);
+  return tierPool[Math.min(tierPool.length - 1, Math.floor(random() * tierPool.length))];
 }
 
-function addTreasure(state: GameState, entry: TreasureDefinition): void {
+export function storeTreasure(state: GameState, entry: TreasureDefinition): boolean {
+  if (state.inventory[entry.id] === 0 && getStats(state).inventorySlotsUsed >= getInventoryCapacity(state)) return false;
   state.inventory[entry.id] += 1; if (!state.discoveries.includes(entry.id)) state.discoveries.push(entry.id);
+  return true;
 }
 
 function guaranteeLayerTreasure(state: GameState): void {
-  const pool = TREASURES.filter((entry) => entry.minLayer === state.layerIndex); addTreasure(state, pool[1]); addTreasure(state, pool[2]);
+  const pool = TREASURES.filter((entry) => entry.minLayer === state.layerIndex); storeTreasure(state, pool.find((entry) => entry.tier === 2)!); storeTreasure(state, pool.find((entry) => entry.tier === 3)!);
 }
 
 export function openCache(state: GameState, choice: CacheChoice, random: RandomSource = Math.random): string | null {
   if (state.sealedCaches <= 0) return null;
+  if (choice === "survey") { const treasure = chooseTreasure(state, random, .22); if (!storeTreasure(state, treasure)) return `背包新格不足，L${treasure.tier} ${treasure.name} 未收入，宝箱没有消耗`; state.sealedCaches -= 1; state.runStats.cachesOpened += 1; state.boosts.find = Math.max(state.boosts.find, 75); return `勘探协议：获得 L${treasure.tier} ${treasure.name}，75 秒内寻宝率提高`; }
   state.sealedCaches -= 1; state.runStats.cachesOpened += 1;
   if (choice === "power") { state.boosts.damage = Math.max(state.boosts.damage, 60); return "超载协议：60 秒内全部伤害 ×2"; }
   if (choice === "wealth") { const reward = Math.round(LAYERS[Math.min(state.layerIndex, LAYERS.length - 1)].dirt * 18 * (1 + state.layerIndex * .15) * (1 + state.skills.cacheYield * .25)); state.dirt += reward; state.boosts.yield = Math.max(state.boosts.yield, 45); return `物资协议：获得 ${reward.toLocaleString("zh-CN")} 泥土，45 秒产量提高`; }
-  state.boosts.find = Math.max(state.boosts.find, 75); const treasure = chooseTreasure(state, random, .22); addTreasure(state, treasure); return `勘探协议：获得 ${treasure.name}，75 秒内寻宝率提高`;
+  return null;
 }
 
 export function calibrateCache(state: GameState, score: number, random: RandomSource = Math.random): string | null {
   if (state.sealedCaches <= 0) return null;
   state.sealedCaches -= 1; state.runStats.cachesOpened += 1; const accuracy = Math.max(0, Math.min(1, score));
-  if (accuracy >= .85) { const first = chooseTreasure(state, random, .38), second = chooseTreasure(state, random, .3); addTreasure(state, first); addTreasure(state, second); state.boosts.damage = Math.max(state.boosts.damage, 90); state.boosts.find = Math.max(state.boosts.find, 90); return `完美校准：获得 ${first.name}、${second.name}，90 秒超载与勘探强化`; }
-  if (accuracy >= .55) { const treasure = chooseTreasure(state, random, .2); addTreasure(state, treasure); state.boosts.find = Math.max(state.boosts.find, 60); return `校准成功：获得 ${treasure.name}，60 秒寻宝强化`; }
+  if (accuracy >= .85) { const first = chooseTreasure(state, random, .38), second = chooseTreasure(state, random, .3); storeTreasure(state, first); const storedSecond = storeTreasure(state, second); state.boosts.damage = Math.max(state.boosts.damage, 90); state.boosts.find = Math.max(state.boosts.find, 90); return storedSecond ? `完美校准：获得 L${first.tier} ${first.name}、L${second.tier} ${second.name}，90 秒超载与勘探强化` : `完美校准：获得 L${first.tier} ${first.name}；背包随后装满，第二件未能收入`; }
+  if (accuracy >= .55) { const treasure = chooseTreasure(state, random, .2); storeTreasure(state, treasure); state.boosts.find = Math.max(state.boosts.find, 60); return `校准成功：获得 L${treasure.tier} ${treasure.name}，60 秒寻宝强化`; }
   const layer = LAYERS[Math.min(state.layerIndex, LAYERS.length - 1)], fallback = Math.round(layer.dirt * 8); state.dirt += fallback; return `校准偏移：回收 ${fallback.toLocaleString("zh-CN")} 泥土`;
 }
 
 export function resolveEvent(state: GameState, choice: EventChoice, random: RandomSource = Math.random): string | null {
   if (!state.activeEvent || state.eventSeconds <= 0) return null;
   const eventName = state.activeEvent; state.activeEvent = null; state.eventSeconds = 0;
-  if (choice === "secure") { const item = TREASURES.find((entry) => entry.minLayer === Math.min(state.layerIndex, LAYERS.length - 1) && entry.rarity === "普通")!; addTreasure(state, item); return `已封存 ${eventName}：获得 ${item.name}`; }
-  if (random() < .68) { const item = chooseTreasure(state, random, .3); addTreasure(state, item); state.sealedCaches += 1; state.boosts.damage = Math.max(state.boosts.damage, 30); return `超限成功：获得 ${item.name}、异常容器和 30 秒超载`; }
+  if (choice === "secure") { const item = TREASURES.find((entry) => entry.minLayer === Math.min(state.layerIndex, LAYERS.length - 1) && entry.rarity === "普通")!; return storeTreasure(state, item) ? `已封存 ${eventName}：获得 L${item.tier} ${item.name}` : `已封存 ${eventName}，但背包已满，未能收入宝物`; }
+  if (random() < .68) { const item = chooseTreasure(state, random, .3), stored = storeTreasure(state, item); state.sealedCaches += 1; state.boosts.damage = Math.max(state.boosts.damage, 30); return stored ? `超限成功：获得 L${item.tier} ${item.name}、异常容器和 30 秒超载` : "超限成功：获得异常容器和 30 秒超载；背包已满，未能收入宝物"; }
   state.blockHealth = Math.ceil(state.blockHealth * 1.2); return `超限失败：${eventName} 扰动岩层，当前岩块耐久提高 20%`;
 }
 
 export function decodeEvent(state: GameState, success: boolean, random: RandomSource = Math.random): string | null {
   if (!state.activeEvent || state.eventSeconds <= 0) return null;
   const eventName = state.activeEvent; state.activeEvent = null; state.eventSeconds = 0;
-  if (success) { const treasure = chooseTreasure(state, random, .36); addTreasure(state, treasure); state.sealedCaches += 2; state.boosts.yield = Math.max(state.boosts.yield, 75); return `频谱解码成功：获得 ${treasure.name}、2 个异常容器和 75 秒产量强化`; }
+  if (success) { const treasure = chooseTreasure(state, random, .36), stored = storeTreasure(state, treasure); state.sealedCaches += 2; state.boosts.yield = Math.max(state.boosts.yield, 75); return stored ? `频谱解码成功：获得 L${treasure.tier} ${treasure.name}、2 个异常容器和 75 秒产量强化` : "频谱解码成功：获得 2 个异常容器和 75 秒产量强化；背包已满，未能收入宝物"; }
   state.blockHealth = Math.ceil(state.blockHealth * 1.1); return `频谱错位：${eventName} 消散，当前岩块耐久提高 10%`;
 }
 
@@ -137,6 +142,11 @@ export function sellAll(state: GameState): number {
   state.dirt += value; state.runStats.itemsSold += stats.inventoryCount;
   for (const entry of TREASURES) state.inventory[entry.id] = 0;
   return value;
+}
+
+export function sellTreasure(state: GameState, id: TreasureId, amount = 1): number {
+  const entry = TREASURES.find((item) => item.id === id), sold = Math.min(state.inventory[id], Math.max(0, Math.floor(amount))); if (!entry || sold <= 0) return 0;
+  const value = Math.max(1, Math.floor(entry.value * getStats(state).saleMultiplier)) * sold; state.inventory[id] -= sold; state.dirt += value; state.runStats.itemsSold += sold; return value;
 }
 
 export function estimateOffline(state: GameState, seconds: number): { seconds: number; dirt: number; treasures: number } {

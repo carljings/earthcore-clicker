@@ -216,6 +216,10 @@ Card-like surfaces are rows and panels, not glossy product cards. The store rows
 - **Research and contract rows:** the same row language, with slightly denser copy and a stronger right-side status tag.
 - **Panels:** the compact brown HUD and event surfaces that hover over the field.
 
+### Treasure Backpack
+
+The upper-left backpack counter is a shortcut, not a second inventory. Activating it switches the right workbench dock to a dedicated backpack tab, matching the player's existing shop-navigation model and keeping the field unobstructed. The backpack uses five compact columns of real slots. One treasure type occupies one slot and duplicate finds stack behind a visible count; every occupied slot carries its own authored pixel icon, `L1`-`L4` grade, rarity color, base sale value, and hover explanation. Empty slots remain visibly carved into the dark wood so capacity is understood without reading a paragraph. The base ten-slot bag grows through `样本定级` and `深层密库` to 43 slots, enough for the full 42-item original collection. Clicking an occupied slot sells one copy, while the signal-gold primary action sells everything. Capacity, total item count, and current appraisal stay visible above the grid.
+
 ### Chips / Badges
 
 Chips are small status labels for scene names, layer state, live shop flags, and discovered items. They stay dark until they need to show readiness, then they flip to gold and ink.

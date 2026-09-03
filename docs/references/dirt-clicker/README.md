@@ -29,6 +29,13 @@ Retrieved on 2026-09-03 from the official Steam store assets and the official St
 - The camera shows a useful local section rather than shrinking the entire tree until labels become unreadable.
 - These findings describe interaction principles only. Earthcore keeps its original palette, icons, content, and implementation.
 
+## Inventory interaction findings
+
+- Public gameplay footage at `42:57` shows the inventory replacing the right shop panel after the player activates the bag icon in the right-side navigation rail.
+- The clear frame contains five columns and fourteen rows, or 70 visible slots. Identical items stack in one slot and show a count; the hovered item exposes rarity, unit sale value, and an all-of-type sale action.
+- The Playtester listing advertises more than 40 valuable items, and its late-game screenshot shows the same right-side inventory grid. Earthcore therefore aligns to the same content scale with 42 original treasures while keeping original names and icon art.
+- Steam patch v0.5.1 added a global `Sell All` action to the inventory. A community help thread indicates that item finding and the inventory appear after their related upgrades; no developer-authored source found in this review explicitly labels 70 as the starting capacity, so 70 is recorded only as the visible grid count in that late-game frame.
+
 ## Refreshing this folder
 
 Use the official Steam app-details endpoint recorded in `sources.json` to check whether screenshots or trailer URLs changed. Keep only a small representative set, update the retrieval date, and regenerate `reference-board.jpg`. Never add the complete trailer or screenshot archive to the repository.

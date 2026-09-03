@@ -21,13 +21,13 @@ export interface TerrainTile { stage: TerrainStage; health: number; }
 export type TreasureRarity = "普通" | "精良" | "稀有" | "奇珍";
 export type CollectionEffect = "click" | "auto" | "dirt" | "find" | "sale" | "crit" | "cache" | "event";
 export type TreasureId =
-  | "amber" | "rootIdol" | "copperButton" | "surveyToken"
-  | "fossil" | "pyriteRose" | "shellPlate" | "chalkMap"
-  | "quartz" | "olivineEgg" | "basaltLens" | "thermalCoil"
-  | "spinel" | "pressurePearl" | "garnetGear" | "phaseSlate"
-  | "mantleGlass" | "magmaThread" | "deepCoral" | "seismicBone"
-  | "ironPearl" | "magneticInk" | "nickelCrown" | "voidCompass"
-  | "coreSeed" | "sunMetal" | "gravityEye" | "earthHeart";
+  | "amber" | "seedLocket" | "rootIdol" | "clayWhistle" | "copperButton" | "surveyToken"
+  | "fossil" | "trilobiteComb" | "pyriteRose" | "tideBottle" | "shellPlate" | "chalkMap"
+  | "quartz" | "emberDie" | "olivineEgg" | "pyroxeneFeather" | "basaltLens" | "thermalCoil"
+  | "spinel" | "crystalStud" | "pressurePearl" | "redNeedle" | "garnetGear" | "phaseSlate"
+  | "mantleGlass" | "mantleSpindle" | "magmaThread" | "igneousKite" | "deepCoral" | "seismicBone"
+  | "ironPearl" | "ironRaindrop" | "magneticInk" | "magneticKey" | "nickelCrown" | "voidCompass"
+  | "coreSeed" | "morningFlake" | "sunMetal" | "coreBell" | "gravityEye" | "earthHeart";
 
 export interface Layer { name: string; shortName: string; startKm: number; endKm: number; blocks: number; baseHp: number; dirt: number; color: string; accent: string; material: string; }
 export interface RunStats { blocksBroken: number; itemsSold: number; purchases: number; cachesOpened: number; layersCleared: number; commandsUsed: number; }
@@ -77,6 +77,8 @@ export interface GameStats {
   precisionMultiplier: number;
   saleMultiplier: number;
   inventoryCount: number;
+  inventorySlotsUsed: number;
+  inventoryCapacity: number;
   inventoryValue: number;
   atCore: boolean;
 }
@@ -94,7 +96,7 @@ export interface PurchaseDefinition {
 }
 
 export interface ResearchDefinition { id: ResearchId; name: string; description: string; baseCost: number; scale: number; }
-export interface TreasureDefinition { id: TreasureId; name: string; value: number; minLayer: number; rarity: TreasureRarity; color: string; effect: CollectionEffect; effectValue: number; effectText: string; }
+export interface TreasureDefinition { id: TreasureId; name: string; value: number; minLayer: number; rarity: TreasureRarity; tier: 1 | 2 | 3 | 4; baseChance: number; color: string; effect: CollectionEffect; effectValue: number; effectText: string; }
 export interface ContractDefinition { id: ContractId; name: string; description: string; reward: string; }
 export interface FieldCommandDefinition { id: FieldCommandId; name: string; description: string; baseCost: number; scale: number; requires: WorkerId; boost: keyof Boosts; duration: number; }
 export interface BadgeDefinition { id: BadgeId; name: string; description: string; rewardText: string; rewardDirt?: number; rewardCaches?: number; rewardCoreData?: number; }

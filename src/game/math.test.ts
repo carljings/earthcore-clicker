@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { LAYERS, TREASURES } from "./content";
+import { LAYERS, TREASURES, TREASURE_TIER_CHANCES } from "./content";
 import { toggleEquippedTreasure } from "./actions";
-import { blockHealth, comboFeedbackTier, costAtLevel, formatNumber, getStats, researchCost } from "./math";
+import { blockHealth, comboFeedbackTier, costAtLevel, formatNumber, getInventoryCapacity, getStats, researchCost } from "./math";
 import { createInitialState } from "./state";
 
 describe("game math", () => {
@@ -48,11 +48,21 @@ describe("game math", () => {
     expect(comboFeedbackTier(Number.NaN)).toBe(0);
   });
 
-  it("ships four treasure rarities in every layer", () => {
-    expect(TREASURES).toHaveLength(28);
+  it("ships forty-two tiered treasures with lower odds and higher values at higher levels", () => {
+    expect(TREASURES).toHaveLength(42);
+    expect(TREASURE_TIER_CHANCES.reduce((sum, chance) => sum + chance, 0)).toBeCloseTo(1);
+    expect([...TREASURE_TIER_CHANCES].sort((left, right) => right - left)).toEqual([...TREASURE_TIER_CHANCES]);
     for (let layer = 0; layer < LAYERS.length; layer += 1) {
-      expect(TREASURES.filter((item) => item.minLayer === layer)).toHaveLength(4);
+      const items = TREASURES.filter((item) => item.minLayer === layer); expect(items).toHaveLength(6);
+      expect([1, 2, 3, 4].map((tier) => items.filter((item) => item.tier === tier).length)).toEqual([2, 2, 1, 1]);
+      for (let tier = 1; tier < 4; tier += 1) expect(Math.min(...items.filter((item) => item.tier === tier + 1).map((item) => item.value))).toBeGreaterThan(Math.max(...items.filter((item) => item.tier === tier).map((item) => item.value)));
     }
+  });
+
+  it("grows backpack slots through appraisal and deep vault skills", () => {
+    const state = createInitialState(); expect(getInventoryCapacity(state)).toBe(10);
+    state.skills.appraisal = 6; state.skills.deepVault = 3;
+    expect(getInventoryCapacity(state)).toBe(43);
   });
 
   it("turns discovered treasures into permanent collection bonuses", () => {

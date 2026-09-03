@@ -1,5 +1,6 @@
 import { LAYERS, TREASURES } from "../game/content";
 import { comboFeedbackTier, getAutoWorkerContributions, getStats } from "../game/math";
+import { TREASURE_ICON_PATTERNS } from "../game/treasure-icons";
 import { TERRAIN_STAGE_HEALTH, isTerrainTileDepleted } from "../game/terrain";
 import type { AutoStrikeTarget, DrillPoint, GameState, TerrainStage, TerrainTile, ToolId } from "../game/types";
 import { ParticleField } from "./particles";
@@ -598,7 +599,7 @@ function drawImpactPulses(ctx: CanvasRenderingContext2D, field: Rect, pulses: Im
 
 function drawTreasureDrops(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, time: number): void {
   const items = TREASURES.filter((item) => state.inventory[item.id] > 0).slice(0, 8);
-  items.forEach((item, index) => { const x = Math.round(field.x + (.12 + fract(index * .283) * .72) * field.w), y = Math.round(field.y + (.22 + fract(index * .417) * .58) * field.h), pulse = Math.round((Math.sin(time * 5 + index) + 1) * 1.2); ctx.save(); pixelRect(ctx, x - 4 - pulse, y - 2, 9 + pulse * 2, 5, "#33291f"); pixelRect(ctx, x - 2, y - 4 - pulse, 5, 9 + pulse * 2, "#33291f"); pixelRect(ctx, x - 3 - pulse, y - 1, 7 + pulse * 2, 3, item.color); pixelRect(ctx, x - 1, y - 3 - pulse, 3, 7 + pulse * 2, item.color); pixelRect(ctx, x, y, 2, 2, "#fff4bd"); ctx.restore(); });
+  items.forEach((item, index) => { const x = Math.round(field.x + (.12 + fract(index * .283) * .72) * field.w), y = Math.round(field.y + (.22 + fract(index * .417) * .58) * field.h), lift = Math.round((Math.sin(time * 5 + index) + 1) * 1.2); ctx.save(); ctx.translate(x - 5, y - 5 - lift); for (const [row, line] of TREASURE_ICON_PATTERNS[item.id].entries()) for (const [column, value] of [...line].entries()) if (value === "#") pixelRect(ctx, column * 2 + 1, row * 2 + 2, 2, 2, "#33291f"); for (const [row, line] of TREASURE_ICON_PATTERNS[item.id].entries()) for (const [column, value] of [...line].entries()) if (value === "#") pixelRect(ctx, column * 2, row * 2, 2, 2, item.color); pixelRect(ctx, 2, 1, 2, 2, "#fff4bd"); ctx.restore(); });
 }
 
 function drawFloatingText(ctx: CanvasRenderingContext2D, field: Rect, items: FloatingDirt[]): void {
