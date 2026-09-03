@@ -2,7 +2,7 @@ import "./style.css";
 import { AudioEngine } from "./audio";
 import { activateFieldCommand, claimContract, performPrestige, purchase, purchaseResearch, toggleEquippedTreasure, unlockBadges } from "./game/actions";
 import { CloudSaveClient, synchronizeSave } from "./game/cloud-save";
-import { RELIC_FRAGMENTS } from "./game/content";
+import { RELIC_FRAGMENTS, TREASURES } from "./game/content";
 import { MemberAuthClient, type MemberSession } from "./game/member-auth";
 import { normalizeGameSpeed, scaleGameDelta, type GameSpeed } from "./game/speed";
 import { getStats } from "./game/math";
@@ -90,7 +90,7 @@ function startGame(root: HTMLElement, control: TabControl): void {
   });
   const scene = new DrillScene(view.canvas, state); scene.setReducedMotion(reducedMotion);
 
-  function hitRock(): void { if (!lastTarget) return; const blocks = state.runStats.blocksBroken, items = state.discoveries.length, dirt = state.dirt, impact = scene.hit(lastTarget); if (!impact) return; manualDrill(state, Math.random, impact.multiplier * (impact.precision ? getStats(state).precisionMultiplier : 1), impact.tileIndex); const dirtGain = Math.max(0, Math.round(state.dirt - dirt)), animateGain = () => view.animateDirtGain(impact.point, dirtGain); if (dirtGain > 0) { if (impact.impactDelayMs) window.setTimeout(animateGain, impact.impactDelayMs); else animateGain(); } audio.hit(state.layerIndex, impact.precision, state.combo); if (state.runStats.blocksBroken > blocks) audio.block(); if (state.discoveries.length > items) audio.treasure(); }
+  function hitRock(): void { if (!lastTarget) return; const blocks = state.runStats.blocksBroken, items = state.discoveries.length, dirt = state.dirt, impact = scene.hit(lastTarget); if (!impact) return; manualDrill(state, Math.random, impact.multiplier * (impact.precision ? getStats(state).precisionMultiplier : 1), impact.tileIndex); const dirtGain = Math.max(0, Math.round(state.dirt - dirt)), animateGain = () => view.animateDirtGain(impact.point, dirtGain); if (dirtGain > 0) { if (impact.impactDelayMs) window.setTimeout(animateGain, impact.impactDelayMs); else animateGain(); } audio.hit(state.layerIndex, impact.precision, state.combo); if (state.runStats.blocksBroken > blocks) audio.block(); if (state.discoveries.length > items) { audio.treasure(); const treasure = TREASURES.find((entry) => entry.id === state.discoveries.at(-1)); if (treasure) view.toast(`发现宝物 · ${treasure.name} 已放入背包`); } }
   function drillToolOnce(toolId: string): void { const target = scene.resolveToolTarget(toolId); if (!target) return; lastTarget = target; hitRock(); lastTarget = undefined; scene.clearDigTarget(); refresh(); }
   function drill(point?: DrillPoint): void { const target = scene.resolveDigTarget(point); if (!target) return; lastTarget = target; hitRock(); if (holdTimer === null) holdTimer = window.setInterval(hitRock, HOLD_INTERVAL_MS); refresh(); }
   function stopDrilling(): void { if (holdTimer !== null) { clearInterval(holdTimer); holdTimer = null; } lastTarget = undefined; scene.clearDigTarget(); }

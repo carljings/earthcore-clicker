@@ -3,6 +3,7 @@ import { BADGES, CONTRACTS, FIELD_COMMANDS, LAYERS, RELIC_FRAGMENTS, RESEARCH, S
 import { costAtLevel, formatNumber, getStats, researchCost } from "../game/math";
 import type { ContractId, FieldCommandId, GameState, PurchaseDefinition, PurchaseId, ResearchId, SkillId, TreasureId, WorkerId } from "../game/types";
 import { createSkillMapController } from "./skill-map";
+import { skillSigil } from "./skill-sigils";
 import { buildSkillTreeLayout, SKILL_TREE_WORLD } from "./skill-tree-layout";
 
 const PURCHASE_UNLOCKS: Partial<Record<PurchaseId, number>> = { scanner: 1, breaker: 2, capacitor: 3, extractor: 4, hauler: 1, badger: 2, surveyor: 2, golem: 3, engineer: 3, rootkeeper: 4, archivist: 4 };
@@ -62,7 +63,7 @@ function addSkillTree(root: HTMLElement, cards: Map<PurchaseId, HTMLButtonElemen
   const nodePositions = new Map(graph.nodes.map((node) => [node.id, node]));
   for (const [index, item] of SKILLS.entries()) {
     const point = nodePositions.get(item.id); if (!point) continue;
-    const card = document.createElement("button"); card.type = "button"; card.className = `store-card skill-node branch-${item.tag}`; card.dataset.purchase = item.id; card.dataset.nodeIndex = String(index % 12 + 1); card.style.left = `${point.x}px`; card.style.top = `${point.y}px`; card.innerHTML = `<span class="card-mark" aria-hidden="true"></span><span class="skill-lock" aria-hidden="true"></span><span class="card-copy"><b>${item.name}</b><small>${item.description}</small></span><em></em>`;
+    const card = document.createElement("button"); card.type = "button"; card.className = `store-card skill-node branch-${item.tag}`; card.dataset.purchase = item.id; card.dataset.nodeIndex = String(index % 12 + 1); card.style.left = `${point.x}px`; card.style.top = `${point.y}px`; card.innerHTML = `<span class="skill-sigil" aria-hidden="true">${skillSigil(item.id as SkillId)}</span><span class="skill-lock" aria-hidden="true"></span><span class="card-copy"><b>${item.name}</b><small>${item.description}</small></span><em></em>`;
     const inspect = () => { inspector.dataset.skillId = item.id; renderSkillInspector(inspector, item, card); };
     card.addEventListener("pointerenter", inspect); card.addEventListener("focus", inspect); card.addEventListener("click", () => { onPurchase(item.id); window.queueMicrotask(inspect); }); cards.set(item.id, card); tree.append(card);
   }

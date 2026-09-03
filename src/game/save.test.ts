@@ -8,6 +8,16 @@ function storage(): Storage {
 }
 
 describe("saves and migration", () => {
+  it("starts independent empty browser stores from a clean all-grass run", () => {
+    const first = storage(), second = storage(), firstLoad = loadGame(first, 1_000), secondLoad = loadGame(second, 1_000);
+    expect(firstLoad.state.dirt).toBe(0); expect(secondLoad.state.dirt).toBe(0);
+    expect(firstLoad.state.terrain.every((tile) => tile.stage === 0 && tile.health === 12)).toBe(true);
+    expect(secondLoad.state.terrain.every((tile) => tile.stage === 0 && tile.health === 12)).toBe(true);
+    expect(firstLoad.envelope.playerId).not.toBe(secondLoad.envelope.playerId);
+    firstLoad.state.dirt = 500; saveGame(firstLoad.state, first, 2_000);
+    expect(loadGame(second, 2_000).state.dirt).toBe(0);
+  });
+
   it("round trips inventory and hired crews", () => {
     const store = storage(), game = createInitialState(1_000);
     game.inventory.amber = 3; game.discoveries.push("amber"); game.equipped.push("amber"); game.workers.crawler = 2; game.sealedCaches = 4; game.runStats.itemsSold = 9;
