@@ -219,6 +219,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .skill-node .card-mark { position: absolute; z-index: 1; top: 7px; left: 16px; width: 40px; transform: scale(.62); transform-origin: center; pointer-events: none; }
 .skill-node[data-node-index="2"] .card-mark, .skill-node[data-node-index="5"] .card-mark, .skill-node[data-node-index="8"] .card-mark, .skill-node[data-node-index="11"] .card-mark { transform: rotate(45deg) scale(.58); }
 .skill-node[data-node-index="3"] .card-mark, .skill-node[data-node-index="6"] .card-mark, .skill-node[data-node-index="9"] .card-mark, .skill-node[data-node-index="12"] .card-mark { transform: rotate(90deg) scale(.55); }
+.skill-lock { position: absolute; z-index: 3; top: 24px; left: 28px; width: 16px; height: 13px; border: 2px solid #25231f; border-radius: 2px; background: #c8b47f; box-shadow: 0 2px 5px rgba(3, 14, 15, .4); opacity: 0; pointer-events: none; transition: opacity .16s, transform .16s cubic-bezier(.16, 1, .3, 1); }
+.skill-lock::before { position: absolute; top: -10px; left: 2px; width: 8px; height: 10px; border: 2px solid #25231f; border-bottom: 0; border-radius: 7px 7px 0 0; content: ""; }
+.skill-lock::after { position: absolute; top: 4px; left: 5px; width: 3px; height: 5px; content: ""; background: #5a4934; }
+.skill-node[aria-disabled="true"] .skill-lock { opacity: 1; }
+.skill-node[data-skill-state="ready"] .skill-lock, .skill-node[data-skill-state="maxed"] .skill-lock { opacity: 0; transform: scale(.6); }
 .skill-node .card-copy { position: absolute; top: 57px; left: 50%; display: block; width: 136px; transform: translateX(-50%); pointer-events: none; }
 .skill-node .card-copy b { display: block; overflow: hidden; color: #f0e4b9; font-size: .54rem; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
 .skill-node .card-copy small { display: none; }
@@ -230,17 +235,20 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .store-card.skill-node.affordable { background: transparent; box-shadow: none; }
 .store-card.skill-node[data-skill-state="ready"] { opacity: 1; filter: none; }
 .store-card.skill-node[data-skill-state="ready"]::before { border-color: var(--gold); background: color-mix(in srgb, var(--branch), #193133 62%); box-shadow: 0 0 0 4px rgba(239, 201, 109, .13), 0 9px 22px rgba(3, 14, 15, .4); }
-.store-card.skill-node[data-skill-state="available"] { opacity: .9; filter: saturate(.86); }
-.store-card.skill-node[data-skill-state="available"]::before { border-color: color-mix(in srgb, var(--branch), #d9d5b3 28%); }
-.store-card.skill-node[data-skill-state="near"] { opacity: .62; filter: saturate(.68); }
-.store-card.skill-node[data-skill-state="locked"] { opacity: .3; filter: saturate(.35); }
+.store-card.skill-node[data-skill-state="available"], .store-card.skill-node[data-skill-state="near"], .store-card.skill-node[data-skill-state="locked"] { opacity: 1; filter: none; }
+.store-card.skill-node[data-skill-state="available"]::before { border-color: #4d625f; background: #14282b; box-shadow: 0 5px 12px rgba(3, 14, 15, .28); }
+.store-card.skill-node[data-skill-state="near"]::before, .store-card.skill-node[data-skill-state="locked"]::before { border-color: #425653; background: #122528; box-shadow: 0 4px 10px rgba(3, 14, 15, .24); }
+.store-card.skill-node[data-skill-state="available"] .card-mark, .store-card.skill-node[data-skill-state="near"] .card-mark, .store-card.skill-node[data-skill-state="locked"] .card-mark { opacity: .28; filter: saturate(.35); }
+.store-card.skill-node[data-skill-state="available"] .card-copy, .store-card.skill-node[data-skill-state="available"] > em { opacity: .72; }
+.store-card.skill-node[data-skill-state="near"] .card-copy, .store-card.skill-node[data-skill-state="near"] > em, .store-card.skill-node[data-skill-state="locked"] .card-copy, .store-card.skill-node[data-skill-state="locked"] > em { opacity: .5; }
 .store-card.skill-node[data-level]:not([data-level="0"]) { opacity: 1; filter: none; }
 .store-card.skill-node[data-level]:not([data-level="0"])::before { border-color: var(--branch); background: color-mix(in srgb, var(--branch), #193133 54%); box-shadow: 0 0 0 4px color-mix(in srgb, var(--branch), transparent 84%), 0 7px 17px rgba(3, 14, 15, .38); }
 .store-card.skill-node[data-level]:not([data-level="0"])::after { border-color: rgba(255, 239, 194, .3); }
-.store-card.skill-node[data-level]:not([data-level="0"]) .card-mark { filter: brightness(1.24) saturate(1.15); }
+.store-card.skill-node[data-level]:not([data-level="0"]) .card-mark { opacity: 1; filter: brightness(1.24) saturate(1.15); }
 .store-card.skill-node[data-skill-state="maxed"] { opacity: 1; filter: none; }
 .store-card.skill-node[data-skill-state="maxed"]::before { border-color: #f4d77d; background: color-mix(in srgb, var(--branch), #574426 48%); }
 .store-card.skill-node.skill-sprout { animation: skill-sprout .72s cubic-bezier(.16, 1, .3, 1); }
+.store-card.skill-node.skill-ready-pop::before { animation: skill-ready-pop .62s cubic-bezier(.16, 1, .3, 1); }
 .skill-node.skill-target-pulse::before { animation: skill-target-pulse .7s cubic-bezier(.16, 1, .3, 1); }
 .store-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 4px 3px 8px; }
 .store-heading b { color: #fff0bf; font-size: .68rem; }
@@ -252,7 +260,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .store-card.just-added { animation: purchased .62s cubic-bezier(.16, 1, .3, 1); }
 .store-card.skill-node.just-added { animation: none; }
 .store-card.skill-node.just-added::before { animation: skill-point-purchased .62s cubic-bezier(.16, 1, .3, 1); }
-.store-card.locked { opacity: .33; }
+.store-card:not(.skill-node).locked { opacity: .33; }
 .store-card[hidden] { display: none; }
 .card-copy { display: grid; min-width: 0; gap: 2px; }
 .store-card b, .research-card b { font-size: .68rem; }
@@ -410,6 +418,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 @keyframes skill-target-pulse { 0% { filter: brightness(1.8); box-shadow: 0 0 0 0 var(--gold); } 45% { box-shadow: 0 0 0 8px rgba(239, 201, 109, .18); } 100% { filter: none; box-shadow: 0 0 0 0 transparent; } }
 @keyframes skill-point-purchased { 0% { transform: scale(.9); filter: brightness(1.8); } 55% { transform: scale(1.16); filter: brightness(1.25); } 100% { transform: none; filter: none; } }
 @keyframes skill-sprout { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.38); filter: brightness(1.7); } 64% { opacity: 1; transform: translate(-50%, -50%) scale(1.14); filter: brightness(1.22); } 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: none; } }
+@keyframes skill-ready-pop { 0% { transform: scale(.78); filter: brightness(.7); } 52% { transform: scale(1.14); filter: brightness(1.55); box-shadow: 0 0 0 8px rgba(239, 201, 109, .16), 0 9px 22px rgba(3, 14, 15, .4); } 100% { transform: none; filter: none; } }
 
 @media (max-width: 920px) {
   body { overflow: auto; }
@@ -472,7 +481,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .descend-button, .store-card.just-added, .speed-control button.active, .metrics span.combo-tier-up, .skill-node.skill-target-pulse::before, .skill-node.skill-sprout { animation: none; }
+  .descend-button, .store-card.just-added, .speed-control button.active, .metrics span.combo-tier-up, .skill-node.skill-target-pulse::before, .skill-node.skill-sprout, .skill-node.skill-ready-pop::before { animation: none; }
   .skill-link { transition: none; }
   .toast, .store-card, .research-card { transition-duration: .01ms; }
   .dirt-flight-layer { display: none; }
@@ -481,7 +490,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
   .dirt-counter.gain-pulse strong { animation: none; }
   .milestone-ribbon.visible { animation: none; opacity: 1; transform: translate(-50%, 0); }
 }
-.station-shell.reduced-motion .descend-button, .station-shell.reduced-motion .store-card.just-added, .station-shell.reduced-motion .speed-control button.active, .station-shell.reduced-motion .metrics span.combo-tier-up, .station-shell.reduced-motion .skill-node.skill-target-pulse::before, .station-shell.reduced-motion .skill-node.skill-sprout { animation: none; }
+.station-shell.reduced-motion .descend-button, .station-shell.reduced-motion .store-card.just-added, .station-shell.reduced-motion .speed-control button.active, .station-shell.reduced-motion .metrics span.combo-tier-up, .station-shell.reduced-motion .skill-node.skill-target-pulse::before, .station-shell.reduced-motion .skill-node.skill-sprout, .station-shell.reduced-motion .skill-node.skill-ready-pop::before { animation: none; }
 .station-shell.reduced-motion .skill-link { transition: none; }
 .station-shell.reduced-motion .toast, .station-shell.reduced-motion .store-card, .station-shell.reduced-motion .research-card { transition-duration: .01ms; }
 .station-shell.reduced-motion .dirt-flight-layer { display: none; }

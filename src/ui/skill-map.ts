@@ -2,7 +2,7 @@ export interface SkillMapPoint { x: number; y: number; }
 export interface SkillMapSize { width: number; height: number; }
 export interface SkillMapView extends SkillMapPoint { scale: number; }
 
-export const SKILL_ZOOM_MIN = .1;
+export const SKILL_ZOOM_MIN = .12;
 export const SKILL_ZOOM_MAX = 1.6;
 const MAP_PADDING = 56;
 
@@ -39,15 +39,22 @@ export function createSkillMapController(root: HTMLElement): SkillMapController 
     const size = sizes(); if (size.viewport.width <= 0 || size.viewport.height <= 0) return;
     view = clampSkillMapView(candidate, size.viewport, size.world); canvas.style.transform = `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`; zoomOutput.value = `${Math.round(view.scale * 100)}%`; zoomOutput.textContent = zoomOutput.value;
   };
-  const fit = () => { const size = sizes(); if (size.viewport.width <= 0 || size.viewport.height <= 0) return; view = fitSkillMap(size.viewport, size.world); initialized = true; userMoved = false; apply(); };
+  const fit = () => { const size = sizes(); if (size.viewport.width <= 0 || size.viewport.height <= 0) return; view = fitSkillMap(size.viewport, size.world); initialized = true; userMoved = true; apply(); };
   const zoomBy = (factor: number, anchor: SkillMapPoint = { x: viewport.clientWidth / 2, y: viewport.clientHeight / 2 }) => { userMoved = true; apply(zoomSkillMapAt(view, view.scale * factor, anchor)); };
-  const focusCurrent = () => {
-    const target = canvas.querySelector<HTMLElement>('.skill-node:not([hidden])[data-skill-state="ready"], .skill-node:not([hidden])[data-skill-state="available"], .skill-node:not([hidden])[data-skill-state="near"]'); if (!target) { fit(); return; }
-    let x = target.offsetWidth / 2, y = target.offsetHeight / 2, current: HTMLElement | null = target;
-    while (current && current !== canvas) { x += current.offsetLeft; y += current.offsetTop; current = current.offsetParent as HTMLElement | null; }
-    const scale = Math.max(.82, view.scale), next = { x: viewport.clientWidth / 2 - x * scale, y: viewport.clientHeight / 2 - y * scale, scale };
-    initialized = true; userMoved = true; apply(next); target.classList.remove("skill-target-pulse"); void target.offsetWidth; target.classList.add("skill-target-pulse"); window.setTimeout(() => target.classList.remove("skill-target-pulse"), 700);
+  const focusFrontier = (markUserMoved: boolean) => {
+    const visible = [...canvas.querySelectorAll<HTMLElement>(".skill-node:not([hidden])")], actionable = visible.filter((node) => ["ready", "available", "near"].includes(node.dataset.skillState ?? "")), targets = actionable.length ? actionable : visible; if (!targets.length) { fit(); return; }
+    const ready = targets.find((node) => node.dataset.skillState === "ready") ?? targets[0], point = (node: HTMLElement) => ({ x: Number.parseFloat(node.style.left) || node.offsetLeft, y: Number.parseFloat(node.style.top) || node.offsetTop });
+    let scale: number, center: SkillMapPoint;
+    if (viewport.clientWidth < 600) { scale = .82; center = point(ready); }
+    else {
+      const points = targets.map(point), minX = Math.min(...points.map((entry) => entry.x)), maxX = Math.max(...points.map((entry) => entry.x)), minY = Math.min(...points.map((entry) => entry.y)), maxY = Math.max(...points.map((entry) => entry.y)), marginX = 80, marginY = 110;
+      scale = clampSkillZoom(Math.min(.86, (viewport.clientWidth - marginX * 2) / Math.max(1, maxX - minX), (viewport.clientHeight - marginY * 2) / Math.max(1, maxY - minY)));
+      scale = Math.max(.58, scale); center = { x: (minX + maxX) / 2, y: (minY + maxY) / 2 };
+    }
+    initialized = true; userMoved = markUserMoved; apply({ x: viewport.clientWidth / 2 - center.x * scale, y: viewport.clientHeight / 2 - center.y * scale, scale });
+    ready.classList.remove("skill-target-pulse"); void ready.offsetWidth; ready.classList.add("skill-target-pulse"); window.setTimeout(() => ready.classList.remove("skill-target-pulse"), 700);
   };
+  const focusCurrent = () => focusFrontier(true);
 
   requireElement<HTMLButtonElement>(root, "[data-skill-zoom-in]").addEventListener("click", () => zoomBy(1.2));
   requireElement<HTMLButtonElement>(root, "[data-skill-zoom-out]").addEventListener("click", () => zoomBy(1 / 1.2));
@@ -64,8 +71,9 @@ export function createSkillMapController(root: HTMLElement): SkillMapController 
   viewport.addEventListener("keydown", (event) => {
     if (event.key === "+" || event.key === "=") zoomBy(1.2); else if (event.key === "-") zoomBy(1 / 1.2); else if (event.key === "0") fit(); else if (event.key.toLowerCase() === "f") focusCurrent(); else if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) { const step = 42, dx = event.key === "ArrowLeft" ? step : event.key === "ArrowRight" ? -step : 0, dy = event.key === "ArrowUp" ? step : event.key === "ArrowDown" ? -step : 0; userMoved = true; apply({ x: view.x + dx, y: view.y + dy, scale: view.scale }); } else return; event.preventDefault();
   });
-  if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { if (!initialized) return; if (userMoved) apply(); else fit(); }).observe(viewport);
-  return { activate: () => window.requestAnimationFrame(() => { if (initialized) apply(); else focusCurrent(); }), fit, focusCurrent };
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { if (!initialized) return; if (userMoved) apply(); else focusFrontier(false); }).observe(viewport);
+  if (typeof MutationObserver !== "undefined") new MutationObserver(() => { if (!initialized || userMoved) return; window.requestAnimationFrame(() => focusFrontier(false)); }).observe(canvas, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+  return { activate: () => window.requestAnimationFrame(() => { if (initialized) apply(); else focusFrontier(false); }), fit, focusCurrent };
 }
 
 function requireElement<T extends HTMLElement>(root: ParentNode, selector: string): T {

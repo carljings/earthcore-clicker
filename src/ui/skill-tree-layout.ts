@@ -1,6 +1,6 @@
 import type { PurchaseDefinition, PurchaseId, SkillId } from "../game/types";
 
-export const SKILL_TREE_WORLD = { width: 2400, height: 2200 } as const;
+export const SKILL_TREE_WORLD = { width: 2100, height: 1900 } as const;
 
 interface BranchLayout {
   tag: string;
@@ -14,10 +14,10 @@ interface BranchLayout {
 }
 
 const BRANCHES: BranchLayout[] = [
-  { tag: "手动树", name: "手动破岩", note: "工具 · 连击 · 暴击", centerX: 420, rootY: 2000, stepY: 150, width: 620, labelY: 2120 },
-  { tag: "自动树", name: "自动经营", note: "工人 · 工具 · 离线", centerX: 1200, rootY: 2000, stepY: 150, width: 620, labelY: 2120 },
-  { tag: "勘探树", name: "异常勘探", note: "宝物 · 容器 · 遗迹", centerX: 1980, rootY: 2000, stepY: 150, width: 620, labelY: 2120 },
-  { tag: "秘术树", name: "地脉秘术", note: "三线汇合 · 终点 100 亿", centerX: 1200, rootY: 960, stepY: 95, width: 680, labelY: 1045 },
+  { tag: "手动树", name: "手动破岩", note: "工具 · 连击 · 暴击", centerX: 360, rootY: 1720, stepY: 130, width: 540, labelY: 1825 },
+  { tag: "自动树", name: "自动经营", note: "工人 · 工具 · 离线", centerX: 1050, rootY: 1720, stepY: 130, width: 540, labelY: 1825 },
+  { tag: "勘探树", name: "异常勘探", note: "宝物 · 容器 · 遗迹", centerX: 1740, rootY: 1720, stepY: 130, width: 540, labelY: 1825 },
+  { tag: "秘术树", name: "地脉秘术", note: "三线汇合 · 终点 100 亿", centerX: 1050, rootY: 820, stepY: 80, width: 600, labelY: 900 },
 ];
 
 export interface SkillTreeNodeLayout { id: PurchaseId; tag: string; x: number; y: number; depth: number; }
@@ -46,7 +46,7 @@ export function buildSkillTreeLayout(items: PurchaseDefinition[]): SkillTreeLayo
         };
         return parentCenter(left) - parentCenter(right) || (sourceOrder.get(left.id) ?? 0) - (sourceOrder.get(right.id) ?? 0);
       });
-      const spacing = level.length > 1 ? Math.min(210, branch.width / (level.length - 1)) : 0;
+      const spacing = level.length > 1 ? Math.min(180, branch.width / (level.length - 1)) : 0;
       level.forEach((item, index) => {
         const node = { id: item.id, tag: branch.tag, x: branch.centerX + (index - (level.length - 1) / 2) * spacing, y: branch.rootY - depth * branch.stepY, depth };
         positions.set(item.id, node); nodes.push(node);

@@ -10,6 +10,8 @@ The zoomable skill view still renders each upgrade as a large information card i
 - Render every skill as a compact icon point with a generous invisible hit target.
 - Reveal only roots at first; purchasing a parent sprouts its direct children and dependency paths into the canvas.
 - Use distinct hollow and filled treatments for unpurchased and purchased nodes.
+- Frame the currently revealed frontier on entry; keep mobile nodes readable instead of fitting the entire world.
+- Show a drawn lock and live dirt shortfall until a node becomes affordable, then remove the lock and light it in place.
 - Move descriptions, prerequisites, and changing costs into one persistent inspector outside the transformed world.
 - Lay the three production trees out from bottom to top, then connect their mastery nodes into the central mystic tree.
 - Draw dependency paths in one SVG layer beneath the native HTML buttons.
