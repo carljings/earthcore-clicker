@@ -1,8 +1,10 @@
 import { LAYERS, TREASURES } from "../game/content";
-import { blockHealth, comboFeedbackTier, getStats } from "../game/math";
-import type { DrillPoint, GameState, ToolId } from "../game/types";
+import { comboFeedbackTier, getStats } from "../game/math";
+import { TERRAIN_STAGE_HEALTH, isTerrainTileDepleted } from "../game/terrain";
+import type { DrillPoint, GameState, TerrainStage, TerrainTile, ToolId } from "../game/types";
 import { ParticleField } from "./particles";
 import { drawPixelSprite, getPixelToolSprite } from "./pixel-sprites";
+import { terrainGridLayout, terrainTileCenter, terrainTileIndexAtPoint } from "./terrain-grid";
 import { chooseNearestOtherTool, hitTestYardTool, interpolateToolJump, layoutYardTools, nextToolJumpPoint, shouldTriggerHoverDig, toolName, type YardTool } from "./tool-yard";
 
 /**
@@ -22,16 +24,6 @@ interface FloatingDirt extends DrillPoint { value: number; life: number; precisi
 interface ImpactPulse extends DrillPoint { age: number; burst: boolean; marked: boolean; precision: boolean; color: string; secondaryColor: string; power: number; combo: number; }
 interface ToolJump { from: DrillPoint; to: DrillPoint; }
 
-const LAYER_PALETTES = [
-  { soil: "#a97943", dark: "#78502f", light: "#cf9d61", grass: "#86a867" },
-  { soil: "#b77f48", dark: "#805132", light: "#d6a367", grass: "#8eaa6b" },
-  { soil: "#ad6b42", dark: "#773f30", light: "#d18a55", grass: "#7f9d61" },
-  { soil: "#a45643", dark: "#733a35", light: "#ca7660", grass: "#76935e" },
-  { soil: "#8a4f47", dark: "#5d3535", light: "#b56b5c", grass: "#698458" },
-  { soil: "#636a7c", dark: "#3f4656", light: "#8792a3", grass: "#5f7b69" },
-  { soil: "#9b5239", dark: "#623329", light: "#c97450", grass: "#70835a" }
-] as const;
-
 export class DrillScene {
   private readonly context: CanvasRenderingContext2D;
   private readonly particles = new ParticleField();
@@ -41,7 +33,6 @@ export class DrillScene {
   private impactMarks: Array<DrillPoint & { precision: boolean }> = [];
   private impactPulses: ImpactPulse[] = [];
   private floatingText: FloatingDirt[] = [];
-  private faceKey = "";
   private aimPoint?: DrillPoint;
   private hoveredToolId?: string;
   private readonly hoverTriggeredAt = new Map<string, number>();
@@ -53,6 +44,7 @@ export class DrillScene {
   private readonly workerAgents = new Map<number, WorkerAgent>();
   private activeToolId?: string;
   private activeContactPoint?: DrillPoint;
+  private autoTileIndex?: number;
   private knownToolIds = new Set<string>();
 
   constructor(private readonly canvas: HTMLCanvasElement, initialState: GameState) {
@@ -64,6 +56,7 @@ export class DrillScene {
 
   setState(state: GameState): void { this.state = state; }
   setReducedMotion(enabled: boolean): void { this.reducedMotion = enabled; }
+  getAutoTileIndex(): number | undefined { return this.autoTileIndex; }
 
   resolveDigTarget(point?: DrillPoint): DrillPoint | undefined {
     const tools = this.yardTools(), tool = point ? hitTestYardTool(tools, point, this.canvasAspect()) : tools[0];
@@ -89,32 +82,30 @@ export class DrillScene {
     this.hoverTriggeredAt.set(tool!.id, now); return point;
   }
 
-  hit(point: DrillPoint): { precision: boolean; multiplier: number; point: DrillPoint; tool?: ToolId; impactDelayMs: number } | null {
-    const layer = LAYERS[Math.min(this.state.layerIndex, LAYERS.length - 1)], key = `${this.state.layerIndex}:${this.state.blockIndex}`;
-    if (key !== this.faceKey) { this.faceKey = key; this.impactMarks = []; }
+  hit(point: DrillPoint): { precision: boolean; multiplier: number; point: DrillPoint; tileIndex: number; depleted: boolean; tool?: ToolId; impactDelayMs: number } | null {
+    const layer = LAYERS[Math.min(this.state.layerIndex, LAYERS.length - 1)];
     const tools = this.yardTools(), tool = this.activeToolId ? tools.find((entry) => entry.id === this.activeToolId) ?? null : hitTestYardTool(tools, point, this.canvasAspect());
     if (!tool) return null;
     const jump = this.startToolJump(tool, this.activeContactPoint);
-    const impact = jump.from;
+    const tileIndex = terrainTileIndexAtPoint(jump.from, this.canvas.clientWidth, this.canvas.clientHeight), impact = terrainTileCenter(tileIndex, this.canvas.clientWidth, this.canvas.clientHeight), depleted = isTerrainTileDepleted(this.state, tileIndex);
     const precision = getVeins(this.state).some((vein) => Math.hypot(vein.x - impact.x, vein.y - impact.y) < .075);
     const multiplier = tool?.power ?? 1, combo = Math.min(40, Math.floor(this.state.combo) + 1), impactPower = tool ? toolImpactProfile(tool.kind).shake : 1;
-    this.floatingText.push({ ...impact, value: Math.max(1, Math.round(getStats(this.state).dirtMultiplier * multiplier * (precision ? 1.45 : 1))), life: 1, precision, combo });
-    this.impactPulses.push({ ...impact, age: 0, burst: this.reducedMotion, marked: false, precision, color: layer.accent, secondaryColor: precision ? "#fff1a8" : layer.color, power: impactPower, combo });
+    if (!depleted) { this.floatingText.push({ ...impact, value: Math.max(1, Math.round(getStats(this.state).dirtMultiplier * multiplier * (precision ? getStats(this.state).precisionMultiplier : 1))), life: 1, precision, combo }); this.impactPulses.push({ ...impact, age: 0, burst: this.reducedMotion, marked: false, precision, color: layer.accent, secondaryColor: precision ? "#fff1a8" : layer.color, power: impactPower, combo }); }
     if (this.impactPulses.length > 16) this.impactPulses.shift();
-    return { precision, multiplier, point: impact, tool: tool?.kind, impactDelayMs: this.reducedMotion ? 0 : Math.round(TOOL_IMPACT_SECONDS * 1000) };
+    return { precision, multiplier, point: impact, tileIndex, depleted, tool: tool?.kind, impactDelayMs: this.reducedMotion ? 0 : Math.round(TOOL_IMPACT_SECONDS * 1000) };
   }
 
   draw(delta: number): void {
     const rect = this.canvas.getBoundingClientRect(), ratio = window.devicePixelRatio || 1, width = Math.max(1, Math.floor(rect.width * ratio)), height = Math.max(1, Math.floor(rect.height * ratio));
     if (this.canvas.width !== width || this.canvas.height !== height) { this.canvas.width = width; this.canvas.height = height; }
-    const ctx = this.context, w = rect.width, h = rect.height, field = { x: 0, y: 0, w, h }, layer = LAYERS[Math.min(this.state.layerIndex, LAYERS.length - 1)], stats = getStats(this.state), palette = LAYER_PALETTES[Math.min(this.state.layerIndex, LAYER_PALETTES.length - 1)];
+    const ctx = this.context, w = rect.width, h = rect.height, field = { x: 0, y: 0, w, h }, layer = LAYERS[Math.min(this.state.layerIndex, LAYERS.length - 1)], stats = getStats(this.state);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     this.time += delta;
     this.updateTransient(delta);
     ctx.clearRect(0, 0, w, h);
     const shake = Math.max(0, ...this.impactPulses.map((pulse) => impactShakeStrength(pulse.age, pulse.power, pulse.combo, pulse.precision, this.reducedMotion)));
     ctx.save(); if (shake > 0) ctx.translate(Math.round(Math.sin(this.time * 137) * shake), Math.round(Math.cos(this.time * 173) * shake * .62));
-    drawGround(ctx, field, palette, this.state, this.time, this.reducedMotion);
+    drawGround(ctx, field, this.state, this.time, this.reducedMotion);
     drawEventAtmosphere(ctx, field, this.state.activeEvent, this.time, this.reducedMotion);
     drawImpactMarks(ctx, field, this.impactMarks);
     drawImpactPulses(ctx, field, this.impactPulses, this.reducedMotion);
@@ -123,7 +114,9 @@ export class DrillScene {
     const tools = this.yardTools();
     this.registerNewTools(tools);
     const workerPoses = this.updateWorkerAgents(tools, delta), badgerPoses = getBadgerPoses(this.state, tools, this.time, this.reducedMotion), sporelingPoses = getSporelingPoses(this.state, tools, this.time, this.reducedMotion), golemPoses = getGolemPoses(this.state, tools, this.time, this.reducedMotion), workerStrikes = new Map<string, number>();
-    for (const pose of [...workerPoses, ...badgerPoses, ...sporelingPoses, ...golemPoses]) if (pose.striking > 0) workerStrikes.set(pose.target.id, Math.max(workerStrikes.get(pose.target.id) ?? 0, pose.striking));
+    const allWorkerPoses = [...workerPoses, ...badgerPoses, ...sporelingPoses, ...golemPoses];
+    for (const pose of allWorkerPoses) if (pose.striking > 0) workerStrikes.set(pose.target.id, Math.max(workerStrikes.get(pose.target.id) ?? 0, pose.striking));
+    const activeWorker = [...allWorkerPoses].sort((left, right) => right.striking - left.striking)[0]; if (activeWorker?.striking > 0) this.autoTileIndex = terrainTileIndexAtPoint(activeWorker.target, w, h);
     for (const tool of [...tools].sort((a, b) => a.y - b.y)) drawTool(ctx, field, tool, {
       hovered: tool.id === this.hoveredToolId,
       manualProgress: this.toolSwings.get(tool.id),
@@ -190,7 +183,7 @@ export class DrillScene {
       }
       if (agent.phase === "walk") {
         agent.targetPoint = { x: target.x, y: target.y }; agent.progress = Math.min(1, agent.progress + stepDelta / walkSeconds);
-        const walk = workerWalkPose(agent.from, agent.targetPoint, smoothstep(0, 1, agent.progress), false, fract(agent.progress * 3.4 + index * .23), index);
+        const travel = smoothstep(0, 1, agent.progress), pathDistance = Math.hypot(agent.targetPoint.x - agent.from.x, agent.targetPoint.y - agent.from.y), walk = workerWalkPose(agent.from, agent.targetPoint, travel, false, workerGaitPhase(travel, pathDistance, index), index);
         agent.position = { x: walk.x, y: walk.y }; poses.push({ ...walk, target, striking: 0 });
         if (agent.progress >= 1) { agent.position = { ...agent.targetPoint }; agent.from = { ...agent.targetPoint }; agent.phase = "strike"; agent.progress = 0; agent.didJump = false; }
         continue;
@@ -216,34 +209,17 @@ export class DrillScene {
   }
 }
 
-type GroundMaterial = "grass" | "dirt" | "brick";
+type GroundMaterial = "grass" | "dirt" | "brick" | "mantle" | "empty";
 
-interface GroundTile { index: number; column: number; row: number; order: number; }
+export function terrainMaterial(stage: TerrainStage): GroundMaterial { return stage === 0 ? "grass" : stage === 1 ? "dirt" : stage === 2 ? "brick" : stage === 3 ? "mantle" : "empty"; }
 
-export function groundTileMaterial(campaignProgress: number, tileOrder: number, tileCount: number): GroundMaterial {
-  const threshold = (tileOrder + 1) / Math.max(1, tileCount), dirtProgress = smoothstep(.04, .76, campaignProgress);
-  if (dirtProgress < threshold) return "grass";
-  return smoothstep(.48, .98, campaignProgress) >= threshold ? "brick" : "dirt";
-}
-
-function drawGround(ctx: CanvasRenderingContext2D, field: Rect, palette: typeof LAYER_PALETTES[number], state: GameState, time: number, reduced: boolean): void {
-  const layer = LAYERS[Math.min(state.layerIndex, LAYERS.length - 1)], maxHealth = blockHealth(layer, state.blockIndex), blockProgress = 1 - Math.min(1, state.blockHealth / Math.max(1, maxHealth));
-  const layerProgress = state.awaitingDescent ? 1 : Math.min(1, (state.blockIndex + blockProgress) / layer.blocks), campaignProgress = state.layerIndex >= LAYERS.length ? 1 : (state.layerIndex + layerProgress) / LAYERS.length;
-  drawGrassBackdrop(ctx, field, time, reduced);
-
-  const cell = Math.max(44, Math.min(64, Math.round(field.w / 14))), columns = Math.max(5, Math.floor((field.w - 32) / cell)), rows = Math.max(5, Math.floor((field.h - 36) / cell));
-  const gridWidth = columns * cell, gridHeight = rows * cell, startX = (field.w - gridWidth) / 2, startY = (field.h - gridHeight) / 2, centerX = (columns - 1) / 2, centerY = (rows - 1) / 2;
-  const tiles: GroundTile[] = Array.from({ length: columns * rows }, (_, index) => {
-    const column = index % columns, row = Math.floor(index / columns), radius = Math.max(Math.abs(column - centerX) / Math.max(1, centerX), Math.abs(row - centerY) / Math.max(1, centerY));
-    return { index, column, row, order: radius + tileNoise(index, columns * 17 + rows) * .17 };
-  }).sort((a, b) => a.order - b.order || a.index - b.index).map((tile, order) => ({ ...tile, order }));
-  const dirtExact = smoothstep(.04, .76, campaignProgress) * tiles.length, brickExact = smoothstep(.48, .98, campaignProgress) * tiles.length, dirtCount = Math.floor(dirtExact), brickCount = Math.floor(brickExact);
-  for (const tile of tiles) {
-    const material = groundTileMaterial(campaignProgress, tile.order, tiles.length); if (material === "grass") continue;
-    const activeStrength = Math.max(tile.order === dirtCount - 1 && dirtCount > 0 ? 1 - fract(dirtExact) : 0, tile.order === brickCount - 1 && brickCount > 0 ? 1 - fract(brickExact) : 0);
-    drawGroundTile(ctx, startX + tile.column * cell, startY + tile.row * cell, cell, material, palette, state.layerIndex, tile.index, activeStrength, reduced);
+function drawGround(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, time: number, reduced: boolean): void {
+  drawGrassBackdrop(ctx, field, time, reduced); drawSurfaceGrain(ctx, field);
+  const layout = terrainGridLayout(field.w, field.h);
+  for (const [index, tile] of state.terrain.entries()) {
+    const column = index % layout.columns, row = Math.floor(index / layout.columns), maxHealth = TERRAIN_STAGE_HEALTH[tile.stage] || 1, damageProgress = tile.stage === 4 ? 1 : Math.max(0, Math.min(1, 1 - tile.health / maxHealth));
+    drawTerrainTile(ctx, layout.startX + column * layout.cell, layout.startY + row * layout.cell, layout.cell, tile, terrainMaterial(tile.stage), index, damageProgress);
   }
-  drawSurfaceGrain(ctx, field);
   ctx.strokeStyle = "rgba(40,33,25,.46)"; ctx.lineWidth = 6; ctx.strokeRect(3, 3, field.w - 6, field.h - 6);
   ctx.strokeStyle = "rgba(255,242,200,.16)"; ctx.lineWidth = 1.5; ctx.strokeRect(8, 8, field.w - 16, field.h - 16);
 }
@@ -281,28 +257,31 @@ function drawOrganicPatch(ctx: CanvasRenderingContext2D, x: number, y: number, w
   }
 }
 
-function drawGroundTile(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, material: Exclude<GroundMaterial, "grass">, palette: typeof LAYER_PALETTES[number], layerIndex: number, seed: number, activeStrength: number, reduced: boolean): void {
-  const px = x, py = y, side = size, variation = tileNoise(seed, layerIndex + 3);
+function drawTerrainTile(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, tile: TerrainTile, material: GroundMaterial, seed: number, damageProgress: number): void {
+  const px = x, py = y, side = size, variation = tileNoise(seed, 3);
   ctx.save(); ctx.beginPath(); ctx.rect(px, py, side, side); ctx.clip();
-  if (material === "dirt") {
-    ctx.fillStyle = variation > .72 ? lighten(palette.soil, 7) : variation < .18 ? lighten(palette.soil, -5) : palette.soil; ctx.fillRect(px, py, side, side);
-    ctx.fillStyle = "rgba(255,229,174,.09)"; ctx.fillRect(px, py, side, 3);
-    for (let pebble = 0; pebble < 3; pebble += 1) { const tx = px + 8 + fract(seed * .51 + pebble * .28) * Math.max(8, side - 16), ty = py + 9 + fract(seed * .23 + pebble * .41) * Math.max(8, side - 18); pixelRect(ctx, tx, ty, 3 + pebble % 2, 2, seed % 3 === 0 ? palette.light : palette.dark); }
-    pixelLine(ctx, px + side * .18, py + side * .7, px + side * .42, py + side * .61, "rgba(77,48,32,.3)", 1); pixelLine(ctx, px + side * .42, py + side * .61, px + side * .74, py + side * .72, "rgba(77,48,32,.3)", 1);
+  if (material === "grass") {
+    const grass = variation > .7 ? "#83b36b" : variation < .2 ? "#6f9f5d" : "#78aa62"; ctx.fillStyle = grass; ctx.fillRect(px, py, side, side); ctx.fillStyle = "rgba(199,226,146,.12)"; ctx.fillRect(px, py, side, 3);
+    for (let blade = 0; blade < 4; blade += 1) { const bx = px + 7 + fract(seed * .31 + blade * .27) * Math.max(4, side - 14), by = py + 8 + fract(seed * .53 + blade * .19) * Math.max(4, side - 16); pixelRect(ctx, bx, by, 2, 5, "rgba(45,103,48,.48)"); pixelRect(ctx, bx + 2, by + 2, 3, 2, "rgba(45,103,48,.38)"); }
+  } else if (material === "dirt") {
+    const dirt = variation > .72 ? "#bd8750" : variation < .18 ? "#98633c" : "#aa7445"; ctx.fillStyle = dirt; ctx.fillRect(px, py, side, side); ctx.fillStyle = "rgba(255,229,174,.09)"; ctx.fillRect(px, py, side, 3);
+    for (let pebble = 0; pebble < 3; pebble += 1) { const tx = px + 7 + fract(seed * .51 + pebble * .28) * Math.max(6, side - 14), ty = py + 8 + fract(seed * .23 + pebble * .41) * Math.max(6, side - 16); pixelRect(ctx, tx, ty, 3 + pebble % 2, 2, seed % 3 === 0 ? "#d2a163" : "#70472f"); }
+  } else if (material === "brick") {
+    const swatches = ["#bd7049", "#c5824e", "#9e5d43"], brick = swatches[Math.floor(tileNoise(seed, 30) * swatches.length)], brickHeight = side / 3; ctx.fillStyle = lighten(brick, -12); ctx.fillRect(px, py, side, side);
+    for (let row = 0; row < 3; row += 1) { const offset = row % 2 ? -side * .25 : 0; for (let column = -1; column < 3; column += 1) { const bx = px + offset + column * side * .5 + 1, by = py + row * brickHeight + 1; ctx.fillStyle = brick; ctx.fillRect(bx, by, side * .5 - 2, brickHeight - 2); ctx.fillStyle = "rgba(255,232,185,.1)"; ctx.fillRect(bx, by, side * .5 - 2, 2); } }
+  } else if (material === "mantle") {
+    const stone = variation > .55 ? "#57484f" : "#443c49"; ctx.fillStyle = stone; ctx.fillRect(px, py, side, side); ctx.fillStyle = "rgba(213,103,63,.16)"; ctx.fillRect(px, py, side, 3);
+    pixelLine(ctx, px + side * .12, py + side * (.2 + variation * .2), px + side * .48, py + side * .54, "#d26748", 2); pixelLine(ctx, px + side * .48, py + side * .54, px + side * .86, py + side * (.32 + variation * .3), "#f0a15c", 2); pixelRect(ctx, px + side * .46, py + side * .5, 4, 4, "#ffd17a");
   } else {
-    const swatches = ["#c1814c", "#d09b58", "#a86146", "#786474", "#747b73", "#9a6d4e"], brick = swatches[Math.floor(tileNoise(seed, layerIndex * 19 + 11) * swatches.length)];
-    ctx.fillStyle = lighten(brick, -11); ctx.fillRect(px, py, side, side);
-    if (variation < .78) {
-      const brickHeight = side / 3;
-      for (let row = 0; row < 3; row += 1) { const offset = row % 2 ? -side * .25 : 0; for (let column = -1; column < 3; column += 1) { const bx = px + offset + column * side * .5 + 1, by = py + row * brickHeight + 1; ctx.fillStyle = brick; ctx.fillRect(bx, by, side * .5 - 2, brickHeight - 2); ctx.fillStyle = "rgba(255,232,185,.1)"; ctx.fillRect(bx, by, side * .5 - 2, 2); } }
-    } else {
-      ctx.fillStyle = brick; ctx.fillRect(px + 2, py + 2, side * .58 - 3, side * .46 - 3); ctx.fillRect(px + side * .6, py + 2, side * .4 - 2, side * .46 - 3); ctx.fillRect(px + 2, py + side * .49, side * .38 - 3, side * .51 - 2); ctx.fillRect(px + side * .42, py + side * .49, side * .58 - 2, side * .51 - 2);
-    }
-    if (seed % 3 === 0) { ctx.strokeStyle = "rgba(50,37,32,.42)"; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(px + side * .62, py + side * .14); ctx.lineTo(px + side * .52, py + side * .42); ctx.lineTo(px + side * .68, py + side * .63); ctx.stroke(); }
+    ctx.fillStyle = "#20232a"; ctx.fillRect(px, py, side, side); ctx.fillStyle = "#303039"; ctx.fillRect(px + 3, py + 3, side - 6, side - 6); ctx.fillStyle = "#161a20"; ctx.fillRect(px + 7, py + 7, side - 14, side - 14); ctx.fillStyle = "rgba(133,151,162,.18)"; ctx.fillRect(px + 7, py + 7, side - 14, 3);
   }
-  if (activeStrength > 0) { ctx.fillStyle = `rgba(255,226,133,${activeStrength * (reduced ? .07 : .16)})`; ctx.fillRect(px, py, side, side); }
-  ctx.restore();
-  ctx.strokeStyle = "rgba(58,40,29,.18)"; ctx.lineWidth = .75; ctx.strokeRect(px + .5, py + .5, side - 1, side - 1);
+  if (tile.stage < 4 && damageProgress > .08) drawTileCracks(ctx, px, py, side, seed, damageProgress, material === "mantle" ? "#f0a15c" : "rgba(49,35,29,.52)");
+  ctx.restore(); ctx.strokeStyle = material === "grass" ? "rgba(45,83,43,.13)" : material === "empty" ? "rgba(8,12,16,.74)" : "rgba(58,40,29,.28)"; ctx.lineWidth = 1; ctx.strokeRect(px + .5, py + .5, side - 1, side - 1);
+}
+
+function drawTileCracks(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, seed: number, progress: number, color: string): void {
+  const cracks = 1 + Math.floor(progress * 4); ctx.strokeStyle = color; ctx.lineWidth = 1 + progress;
+  for (let index = 0; index < cracks; index += 1) { const startX = x + size * (.18 + fract(seed * .17 + index * .31) * .64), startY = y + size * (.16 + fract(seed * .43 + index * .23) * .62), reach = size * (.1 + progress * .18); ctx.beginPath(); ctx.moveTo(startX, startY); ctx.lineTo(startX + (index % 2 ? -1 : 1) * reach * .45, startY + reach * .5); ctx.lineTo(startX + (index % 3 - 1) * reach, startY + reach); ctx.stroke(); }
 }
 
 function drawSurfaceGrain(ctx: CanvasRenderingContext2D, field: Rect): void {
@@ -360,6 +339,8 @@ export function workerWalkPose(home: DrillPoint, target: DrillPoint, travel: num
   const destinationX = returning ? home.x : target.x;
   return { x, y, facing: destinationX >= x ? 1 : -1, step: Math.sin(Math.max(0, Math.min(1, phase)) * Math.PI * 2) };
 }
+
+export function workerGaitPhase(travel: number, pathDistance: number, index: number): number { return fract(Math.max(0, travel) * Math.max(0, pathDistance) * 24 + index * .23); }
 
 function getBadgerPoses(state: GameState, tools: YardTool[], time: number, reduced: boolean): WorkerPose[] {
   if (tools.length === 0) return [];

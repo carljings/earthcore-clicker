@@ -1,6 +1,7 @@
 import { EVENTS, LAYERS, RELIC_FRAGMENTS, TREASURES } from "./content";
 import { blockHealth, getCollectionBonuses, getStats } from "./math";
 import { createInitialState } from "./state";
+import { damageTerrainAutomatically, damageTerrainTile, emptyTerrain, isTerrainTileDepleted, terrainTileRemainingHealth } from "./terrain";
 import type { CacheChoice, EventChoice, GameState, RelicFragmentDefinition, RunModifier, TreasureDefinition, TreasureId } from "./types";
 
 type RandomSource = () => number;
@@ -10,25 +11,31 @@ export function dealDamage(state: GameState, amount: number, isManual = false, r
   const eventMultiplier = state.activeEvent === "磁暴前兆" && isManual ? 2 : 1;
   let remaining = amount * eventMultiplier, dealt = 0;
   while (remaining > 0 && state.layerIndex < LAYERS.length) {
-    const hit = Math.min(state.blockHealth, remaining); state.blockHealth -= hit; remaining -= hit; dealt += hit;
-    if (state.blockHealth <= 0) completeBlock(state, random);
+    const wasAwaiting = state.awaitingDescent, hit = Math.min(state.blockHealth, remaining); state.blockHealth -= hit; remaining -= hit; dealt += hit;
+    if (state.blockHealth <= 0) { completeBlock(state, random); if (!wasAwaiting && state.awaitingDescent) remaining = 0; }
   }
   if (isManual) state.combo = Math.min(40, state.combo + 1);
   return dealt;
 }
 
-export function manualDrill(state: GameState, random: RandomSource = Math.random, aimMultiplier = 1): number {
+export function manualDrill(state: GameState, random: RandomSource = Math.random, aimMultiplier = 1, tileIndex = state.terrainCursor): number {
+  const mirrorTerrain = !state.awaitingDescent;
+  if (mirrorTerrain && isTerrainTileDepleted(state, tileIndex)) return 0;
   const stats = getStats(state), critical = random() < stats.critChance;
-  state.dirt += Math.max(1, Math.round(stats.dirtMultiplier * Math.max(1, aimMultiplier)));
-  return dealDamage(state, stats.clickDamage * Math.max(1, aimMultiplier) * (critical ? stats.criticalMultiplier : 1), true, random);
+  const requestedDamage = stats.clickDamage * Math.max(1, aimMultiplier) * (critical ? stats.criticalMultiplier : 1), damage = mirrorTerrain ? Math.min(requestedDamage, terrainTileRemainingHealth(state.terrain[tileIndex])) : requestedDamage, dealt = dealDamage(state, damage, true, random);
+  if (dealt <= 0) return 0;
+  state.dirt += Math.max(1, Math.round(stats.dirtMultiplier * Math.max(1, aimMultiplier))); if (mirrorTerrain) damageTerrainTile(state, tileIndex, dealt); state.terrainCursor = tileIndex;
+  if (state.layerIndex >= LAYERS.length) emptyTerrain(state);
+  return dealt;
 }
 
-export function advanceTime(state: GameState, seconds: number, random: RandomSource = Math.random): void {
+export function advanceTime(state: GameState, seconds: number, random: RandomSource = Math.random, preferredTileIndex?: number): void {
   if (!Number.isFinite(seconds) || seconds <= 0) return;
   state.combo = Math.max(0, state.combo - seconds * .85 * Math.max(.35, 1 - state.skills.comboGuard * .12)); state.eventSeconds = Math.max(0, state.eventSeconds - seconds);
   state.boosts.damage = Math.max(0, state.boosts.damage - seconds); state.boosts.yield = Math.max(0, state.boosts.yield - seconds); state.boosts.find = Math.max(0, state.boosts.find - seconds);
   if (state.eventSeconds === 0) state.activeEvent = null;
-  dealDamage(state, getStats(state).autoDamage * seconds, false, random);
+  const mirrorTerrain = !state.awaitingDescent, dealt = dealDamage(state, getStats(state).autoDamage * seconds, false, random); if (mirrorTerrain) damageTerrainAutomatically(state, dealt, preferredTileIndex);
+  if (state.layerIndex >= LAYERS.length) emptyTerrain(state);
 }
 
 function completeBlock(state: GameState, random: RandomSource): void {

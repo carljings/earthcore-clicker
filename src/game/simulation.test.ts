@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { LAYERS } from "./content";
 import { claimContract, purchase, purchaseResearch } from "./actions";
 import { getStats } from "./math";
-import { calibrateCache, dealDamage, decodeEvent, descend, manualDrill, openCache, prestige, resolveEvent, sellAll } from "./simulation";
+import { advanceTime, calibrateCache, dealDamage, decodeEvent, descend, manualDrill, openCache, prestige, resolveEvent, sellAll } from "./simulation";
 import { createInitialState } from "./state";
 
 describe("expanded gameplay loop", () => {
@@ -134,6 +134,20 @@ describe("expanded gameplay loop", () => {
     const state = createInitialState();
     manualDrill(state, () => .99);
     expect(state.dirt).toBeGreaterThan(0);
+  });
+
+  it("binds a manual hit to one terrain tile and grants nothing on an empty tile", () => {
+    const state = createInitialState(), other = { ...state.terrain[4] }, blockBefore = state.blockHealth;
+    expect(manualDrill(state, () => .99, 1, 3)).toBeGreaterThan(0);
+    expect(state.terrain[3].health).toBeLessThan(12); expect(state.terrain[4]).toEqual(other);
+    state.terrain[3] = { stage: 4, health: 0 }; const dirtBefore = state.dirt, healthBefore = state.blockHealth;
+    expect(manualDrill(state, () => .99, 1, 3)).toBe(0); expect(state.dirt).toBe(dirtBefore); expect(state.blockHealth).toBe(healthBefore); expect(blockBefore).toBeGreaterThan(state.blockHealth);
+  });
+
+  it("routes automatic production into the crew-selected terrain tile", () => {
+    const state = createInitialState(); state.workers.crawler = 1; const before = state.terrain[9].health;
+    advanceTime(state, 1, () => 1, 9);
+    expect(state.terrain[9].health).toBeLessThan(before); expect(state.terrain[8].health).toBe(12);
   });
 
   it("makes a stronger physical tool produce visibly more dirt", () => {

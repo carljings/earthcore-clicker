@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { positiveModulo, workerWalkPose } from "./scene";
+import { positiveModulo, workerGaitPhase, workerWalkPose } from "./scene";
 
 describe("crew walking motion", () => {
   it("follows a curved route instead of sliding on a straight line", () => {
@@ -18,5 +18,11 @@ describe("crew walking motion", () => {
   it("keeps the first-frame worker target valid when animation time is slightly negative", () => {
     expect(positiveModulo(-3, 14)).toBe(11);
     expect(positiveModulo(17, 14)).toBe(3);
+  });
+
+  it("ties gait phase to distance traveled instead of elapsed idle time", () => {
+    expect(workerGaitPhase(.4, .5, 0)).toBe(workerGaitPhase(.4, .5, 0));
+    expect(workerGaitPhase(.5, .5, 0)).not.toBe(workerGaitPhase(.4, .5, 0));
+    expect(workerGaitPhase(.4, 0, 0)).toBe(0);
   });
 });

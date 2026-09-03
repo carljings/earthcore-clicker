@@ -23,6 +23,13 @@ describe("saves and migration", () => {
     expect(readLocalEnvelope(store, 3_000)?.revision).toBe(2);
   });
 
+  it("round trips independent terrain stage and health", () => {
+    const store = storage(), state = createInitialState(1_000); state.terrain[7] = { stage: 2, health: 1234 }; state.terrainCursor = 7;
+    expect(saveGame(state, store, 2_000)).toBe(true);
+    const loaded = loadGame(store, 2_000).state;
+    expect(loaded.terrain[7]).toEqual({ stage: 2, health: 1234 }); expect(loaded.terrainCursor).toBe(7);
+  });
+
   it("safely ignores corrupt saves", () => {
     const store = storage(); store.setItem(SAVE_KEY, "nope");
     expect(loadGame(store, 2_000).state.dirt).toBe(0);

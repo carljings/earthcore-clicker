@@ -17,4 +17,9 @@ describe("development visual fixtures", () => {
     expect(createQaState(null)).toBeNull();
     expect(createQaState("unknown")).toBeNull();
   });
+
+  it("creates a clean restart fixture with every tile restored to grass", () => {
+    const state = createQaState("fresh", 1_000)!;
+    expect(state.dirt).toBe(0); expect(state.terrain).toHaveLength(140); expect(state.terrain.every((tile) => tile.stage === 0 && tile.health === 12)).toBe(true);
+  });
 });
