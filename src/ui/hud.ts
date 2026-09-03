@@ -12,12 +12,14 @@ export interface HudRefs {
 
 export function createHud(onSell: () => void, onOpenCache: (choice: CacheChoice) => void, onCalibrate: (score: number) => void, onResolveEvent: (choice: EventChoice) => void, onBeginDecode: () => void, onDecodeEvent: (success: boolean) => void): { element: HTMLElement; refs: HudRefs } {
   const element = document.createElement("section");
-  element.className = "hud-panel panel";
+  element.className = "hud-panel";
   element.innerHTML = `
-    <div class="dirt-counter"><span>泥土</span><strong id="dirt">0</strong><small title="自动破岩力；岩块破坏后泥土批量到账">自动破岩 <b id="dps">0</b> 力/秒</small></div>
-    <div class="field-status"><div class="layer-chip" id="layer"></div><div class="progress-track"><i id="progress"></i></div><div class="metrics"><span>每次翻土 <b id="click">0</b></span><span>寻宝 <b id="find">0%</b></span><span>连击 <b id="combo">×1.00</b></span></div></div>
-    <div class="resource-strip"><span>深度 <b id="depth">0</b> KM</span><span>挖空 <b id="tiles">0/140</b></span><span>地核数据 <b id="coreData">0</b></span><span>背包 <b id="cargoCount">0</b></span><span>估值 <b id="cargoValue">0</b></span></div>
-    <details class="cargo-drawer"><summary>本次发现与出售</summary><button type="button" class="sell-button">全部出售 <b>+0 泥土</b></button><div class="inventory-list" aria-label="宝物货仓"></div></details>
+    <div class="dirt-counter" aria-label="当前泥土数量"><span>泥土</span><strong id="dirt">0</strong></div>
+    <details class="hud-details"><summary>作业数据</summary><div class="hud-detail-card">
+      <div class="field-status"><div class="layer-chip" id="layer"></div><div class="progress-track"><i id="progress"></i></div><div class="metrics"><span>自动 <b id="dps">0</b>/秒</span><span>每次 <b id="click">0</b></span><span>寻宝 <b id="find">0%</b></span><span>连击 <b id="combo">×1.00</b></span></div></div>
+      <div class="resource-strip"><span>深度 <b id="depth">0</b> KM</span><span>挖空 <b id="tiles">0/140</b></span><span>地核数据 <b id="coreData">0</b></span><span>背包 <b id="cargoCount">0</b></span><span>估值 <b id="cargoValue">0</b></span></div>
+      <details class="cargo-drawer"><summary>本次发现与出售</summary><button type="button" class="sell-button">全部出售 <b>+0 泥土</b></button><div class="inventory-list" aria-label="宝物货仓"></div></details>
+    </div></details>
     <div class="cache-console"><div><span>土地里冒出了宝箱</span><b id="cacheCount">0</b></div><small>选择一种开启方式</small><section><button type="button" data-cache="power">超载<br><i>伤害 ×2</i></button><button type="button" data-cache="wealth">物资<br><i>泥土 + 产量</i></button><button type="button" data-cache="survey">勘探<br><i>宝物 + 寻宝</i></button><button type="button" data-calibrate>校准<br><i>时机小游戏</i></button></section><div class="calibration-panel" hidden><div class="calibration-track"><b></b><i></i></div><button type="button" data-calibration-stop>锁定频率</button></div></div>
     <div class="event-line"><span id="event">土地平静</span><section class="event-actions"><button type="button" data-event-choice="secure">封存样本<small>保底宝物</small></button><button type="button" data-event-choice="push">超限开采<small>高收益或扰动</small></button><button type="button" data-event-decode>频谱解码<small>记忆序列</small></button></section><div class="spectrum-panel" hidden><b>1 → 2 → 3</b><small>记住脉冲顺序</small><section><button type="button" data-tone="0">一</button><button type="button" data-tone="1">二</button><button type="button" data-tone="2">三</button></section></div></div>`;
   const query = <T extends HTMLElement>(selector: string): T => {
