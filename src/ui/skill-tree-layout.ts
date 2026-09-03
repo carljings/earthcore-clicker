@@ -59,8 +59,8 @@ export function buildSkillTreeLayout(items: PurchaseDefinition[]): SkillTreeLayo
     const target = positions.get(item.id); if (!target) continue;
     for (const requirement of requirementsOf(item)) {
       const source = positions.get(requirement.id); if (!source) continue;
-      const bendY = source.y + (target.y - source.y) * .5;
-      links.push({ from: requirement.id, to: item.id, path: `M ${source.x} ${source.y} C ${source.x} ${bendY}, ${target.x} ${bendY}, ${target.x} ${target.y}` });
+      const sourceY = source.y - 30, targetY = target.y + 30, bendY = sourceY + (targetY - sourceY) * .5;
+      links.push({ from: requirement.id, to: item.id, path: `M ${source.x} ${sourceY} C ${source.x} ${bendY}, ${target.x} ${bendY}, ${target.x} ${targetY}` });
     }
   }
   return { nodes, links, regions: BRANCHES.map((branch) => ({ tag: branch.tag, name: branch.name, note: branch.note, x: branch.centerX, y: branch.labelY })) };

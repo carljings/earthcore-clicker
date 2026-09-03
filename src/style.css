@@ -164,7 +164,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .store-intro span { color: #dbc698; font-size: .59rem; }
 .shop-live { flex: none; padding: 4px 6px; border: 1px solid rgba(255, 236, 183, .25); border-radius: 6px; color: #f4d98f; font-size: .52rem; }
 .store-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin: 0 10px 9px; padding: 3px; border-radius: 9px; background: var(--wood-deep); }
-.store-tabs button { min-height: 39px; border: 0; border-radius: 7px; color: #d6c193; background: transparent; font-size: .62rem; font-weight: 800; }
+.store-tabs button { min-height: 44px; border: 0; border-radius: 7px; color: #d6c193; background: transparent; font-size: .72rem; font-weight: 800; }
 .store-tabs button:hover { color: var(--cream); background: rgba(255, 239, 194, .08); }
 .store-tabs button.active { color: var(--ink); background: var(--gold); box-shadow: 0 5px 12px rgba(35, 24, 16, .25); }
 .store-scroll { min-height: 0; padding: 0 10px 12px; overflow: auto; }
@@ -177,6 +177,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .store-panel.skill-mode .shop-live { display: none; }
 .store-panel.skill-mode .skill-close { display: inline-flex; }
 .store-panel.skill-mode .store-tabs { margin-bottom: 6px; background: #061820; }
+.store-panel.skill-mode .store-tabs button { font-size: .88rem; }
 .store-panel.skill-mode .store-scroll { padding: 0 14px 14px; overflow: hidden; background: radial-gradient(circle at 50% 0, rgba(49, 91, 104, .34), transparent 44%), #0a222c; }
 .skill-tree-section { display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: 100%; min-height: 0; }
 .skill-tree-section > .store-heading { z-index: 6; padding: 12px 6px 8px; background: #0a222c; }
@@ -234,10 +235,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .skill-lock::after { position: absolute; top: 4px; left: 5px; width: 3px; height: 5px; content: ""; background: #40535a; }
 .skill-node[aria-disabled="true"] .skill-lock { opacity: 1; }
 .skill-node[data-skill-state="ready"] .skill-lock, .skill-node[data-skill-state="maxed"] .skill-lock { opacity: 0; transform: scale(.6); }
-.skill-node .card-copy { position: absolute; top: 57px; left: 50%; display: block; width: 136px; transform: translateX(-50%); pointer-events: none; }
+.skill-node .card-copy { position: absolute; z-index: 4; top: 56px; left: 50%; display: block; width: max-content; min-width: 82px; max-width: 156px; padding: 2px 6px; overflow: hidden; border-radius: 4px; background: rgba(5, 24, 32, .94); box-shadow: 0 2px 7px rgba(1, 8, 13, .42); text-overflow: ellipsis; transform: translateX(-50%); pointer-events: none; }
 .skill-node .card-copy b { display: block; overflow: hidden; color: var(--skill-text); font-size: .88rem; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
 .skill-node .card-copy small { display: none; }
-.store-card.skill-node > em { position: absolute; z-index: 4; top: 72px; left: 50%; width: max-content; min-width: 72px; max-width: 176px; padding: 2px 6px; overflow: hidden; border: 1px solid rgba(127, 154, 157, .56); border-radius: 4px; color: #e2e9e5; background: rgba(5, 24, 32, .94); box-shadow: 0 2px 7px rgba(1, 8, 13, .42); font-size: .72rem; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; transform: translateX(-50%); pointer-events: none; }
+.store-card.skill-node > em { position: absolute; z-index: 4; top: 77px; left: 50%; width: max-content; min-width: 72px; max-width: 176px; padding: 2px 6px; overflow: hidden; border: 1px solid rgba(127, 154, 157, .56); border-radius: 4px; color: #e2e9e5; background: rgba(5, 24, 32, .94); box-shadow: 0 2px 7px rgba(1, 8, 13, .42); font-size: .72rem; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; transform: translateX(-50%); pointer-events: none; }
 .skill-tree .store-card.skill-node:hover, .skill-tree .store-card.skill-node:focus-visible { z-index: 5; background: transparent; transform: translate(-50%, -50%) scale(1.08); }
 .skill-tree .store-card.skill-node:hover::before, .skill-tree .store-card.skill-node:focus-visible::before { border-color: #d8e1dd; background: #3a5057; box-shadow: 0 9px 22px rgba(1, 8, 13, .48); }
 .store-card.skill-node:focus-visible { outline: 0; }
@@ -259,6 +260,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .store-card.skill-node[data-level]:not([data-level="0"])::before { border-color: color-mix(in srgb, var(--branch), #f0f1df 24%); background: color-mix(in srgb, var(--branch), #17313b 38%); box-shadow: 0 0 0 4px color-mix(in srgb, var(--branch), transparent 78%), 0 7px 17px rgba(1, 8, 13, .44); }
 .store-card.skill-node[data-level]:not([data-level="0"])::after { border-color: rgba(255, 239, 194, .3); }
 .store-card.skill-node[data-level]:not([data-level="0"]) .card-mark { opacity: 1; filter: brightness(1.24) saturate(1.15); }
+.store-card.skill-node[data-level]:not([data-level="0"])[data-skill-state="ready"]::before { border-color: var(--skill-ready-bright); background: var(--skill-ready); box-shadow: 0 0 0 5px rgba(242, 167, 43, .28), 0 0 24px rgba(242, 167, 43, .46), 0 9px 22px rgba(1, 8, 13, .48); }
 .store-card.skill-node[data-skill-state="maxed"] { opacity: 1; filter: none; }
 .store-card.skill-node[data-skill-state="maxed"]::before { border-color: #fff0ad; background: #f39b20; box-shadow: 0 0 0 6px rgba(243, 155, 32, .3), 0 0 28px rgba(243, 155, 32, .52); }
 .store-card.skill-node[data-skill-state="maxed"] .card-copy b, .store-card.skill-node[data-skill-state="maxed"] > em { color: #fff0ad; opacity: 1; }
