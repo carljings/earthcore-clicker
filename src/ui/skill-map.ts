@@ -2,7 +2,7 @@ export interface SkillMapPoint { x: number; y: number; }
 export interface SkillMapSize { width: number; height: number; }
 export interface SkillMapView extends SkillMapPoint { scale: number; }
 
-export const SKILL_ZOOM_MIN = .14;
+export const SKILL_ZOOM_MIN = .1;
 export const SKILL_ZOOM_MAX = 1.6;
 const MAP_PADDING = 56;
 
@@ -42,7 +42,7 @@ export function createSkillMapController(root: HTMLElement): SkillMapController 
   const fit = () => { const size = sizes(); if (size.viewport.width <= 0 || size.viewport.height <= 0) return; view = fitSkillMap(size.viewport, size.world); initialized = true; userMoved = false; apply(); };
   const zoomBy = (factor: number, anchor: SkillMapPoint = { x: viewport.clientWidth / 2, y: viewport.clientHeight / 2 }) => { userMoved = true; apply(zoomSkillMapAt(view, view.scale * factor, anchor)); };
   const focusCurrent = () => {
-    const target = canvas.querySelector<HTMLElement>('.skill-node[data-skill-state="ready"], .skill-node[data-skill-state="available"], .skill-node[data-skill-state="near"]'); if (!target) { fit(); return; }
+    const target = canvas.querySelector<HTMLElement>('.skill-node:not([hidden])[data-skill-state="ready"], .skill-node:not([hidden])[data-skill-state="available"], .skill-node:not([hidden])[data-skill-state="near"]'); if (!target) { fit(); return; }
     let x = target.offsetWidth / 2, y = target.offsetHeight / 2, current: HTMLElement | null = target;
     while (current && current !== canvas) { x += current.offsetLeft; y += current.offsetTop; current = current.offsetParent as HTMLElement | null; }
     const scale = Math.max(.82, view.scale), next = { x: viewport.clientWidth / 2 - x * scale, y: viewport.clientHeight / 2 - y * scale, scale };
