@@ -68,13 +68,8 @@ export function nextToolJumpPoint(tool: YardTool, jumpCount: number, contact?: D
 }
 
 export function interpolateToolJump(from: DrillPoint, to: DrillPoint, progress: number): DrillPoint {
-  const raw = Math.max(0, Math.min(1, (progress - .06) / .62)), eased = 1 - Math.pow(1 - raw, 3);
+  const raw = Math.max(0, Math.min(1, (progress - .08) / .68)), eased = 1 - Math.pow(1 - raw, 2);
   return { x: from.x + (to.x - from.x) * eased, y: from.y + (to.y - from.y) * eased };
-}
-
-export function shouldTriggerHoverDig(previousToolId: string | undefined, nextTool: YardTool | null, lastTriggeredAt: number | undefined, now: number, cooldownMs = 240): boolean {
-  if (!nextTool || nextTool.id === previousToolId) return false;
-  return lastTriggeredAt === undefined || now - lastTriggeredAt >= cooldownMs;
 }
 
 export function toolName(kind: ToolId): string {

@@ -5,7 +5,7 @@ import type { AutoStrikeTarget, DrillPoint, GameState, TerrainStage, TerrainTile
 import { ParticleField } from "./particles";
 import { drawPixelSprite, getPixelToolSprite } from "./pixel-sprites";
 import { terrainGridLayout, terrainTileCenter, terrainTileIndexAtPoint } from "./terrain-grid";
-import { chooseNearestOtherTool, hitTestYardTool, interpolateToolJump, layoutYardTools, nextToolJumpPoint, shouldTriggerHoverDig, toolName, type YardTool } from "./tool-yard";
+import { chooseNearestOtherTool, hitTestYardTool, interpolateToolJump, layoutYardTools, nextToolJumpPoint, toolName, type YardTool } from "./tool-yard";
 
 /**
  * DIRECTION CONTRACT — seed 15571856
@@ -35,7 +35,6 @@ export class DrillScene {
   private floatingText: FloatingDirt[] = [];
   private aimPoint?: DrillPoint;
   private hoveredToolId?: string;
-  private readonly hoverTriggeredAt = new Map<string, number>();
   private readonly toolSwings = new Map<string, number>();
   private readonly toolPositions = new Map<string, DrillPoint>();
   private readonly toolJumps = new Map<string, ToolJump>();
@@ -73,14 +72,11 @@ export class DrillScene {
 
   clearDigTarget(): void { this.activeToolId = undefined; this.activeContactPoint = undefined; }
 
-  setAim(point?: DrillPoint, now = performance.now()): DrillPoint | undefined {
+  setAim(point?: DrillPoint): void {
     this.aimPoint = point;
     if (!point) { this.hoveredToolId = undefined; return; }
-    const previousToolId = this.hoveredToolId, tool = hitTestYardTool(this.yardTools(), point, this.canvasAspect());
+    const tool = hitTestYardTool(this.yardTools(), point, this.canvasAspect());
     this.hoveredToolId = tool?.id;
-    const lastTriggeredAt = tool ? this.hoverTriggeredAt.get(tool.id) : undefined;
-    if (!shouldTriggerHoverDig(previousToolId, tool, lastTriggeredAt, now)) return;
-    this.hoverTriggeredAt.set(tool!.id, now); return point;
   }
 
   hit(point: DrillPoint): { precision: boolean; multiplier: number; point: DrillPoint; tileIndex: number; depleted: boolean; tool?: ToolId; impactDelayMs: number } | null {
@@ -165,9 +161,10 @@ export class DrillScene {
       if (!pulse.burst && pulse.age >= impactMoment) { this.particles.burst(pulse.x * this.canvas.clientWidth, pulse.y * this.canvas.clientHeight, pulse.color, pulse.secondaryColor, pulse.power * (1 + comboFeedbackTier(pulse.combo) * .12)); pulse.burst = true; }
     }
     this.impactPulses = this.impactPulses.filter((pulse) => pulse.age < (this.reducedMotion ? .4 : .62));
+    const toolKinds = new Map(layoutYardTools(this.state.tools).map((tool) => [tool.id, tool.kind]));
     for (const [id, value] of this.toolSwings) {
-      const next = value + delta / (this.reducedMotion ? .08 : TOOL_SWING_SECONDS);
-      if (next >= 1) { this.toolSwings.delete(id); const jump = this.toolJumps.get(id); if (jump) { this.toolPositions.set(id, jump.to); this.toolJumps.delete(id); } }
+      const kind = toolKinds.get(id) ?? "striker", next = value + delta / (this.reducedMotion ? .08 : toolSwingDuration(kind));
+      if (next >= 1) { this.toolSwings.delete(id); const jump = this.toolJumps.get(id); if (jump) { this.toolPositions.set(id, jump.to); this.toolJumps.delete(id); if (!this.reducedMotion) this.emitToolLanding(jump.to, kind); } }
       else this.toolSwings.set(id, next);
     }
     for (const [id, value] of this.toolDrops) { const next = value - delta * (this.reducedMotion ? 8 : 1.8); if (next <= 0) this.toolDrops.delete(id); else this.toolDrops.set(id, next); }
@@ -178,6 +175,12 @@ export class DrillScene {
     for (const id of current) if (!this.knownToolIds.has(id)) this.toolDrops.set(id, this.knownToolIds.size === 0 ? .35 : 1);
     for (const id of this.knownToolIds) if (!current.has(id)) { this.toolPositions.delete(id); this.toolJumps.delete(id); this.toolJumpCounts.delete(id); }
     this.knownToolIds = current;
+  }
+
+  private emitToolLanding(point: DrillPoint, kind: ToolId): void {
+    const tileIndex = terrainTileIndexAtPoint(point, this.canvas.clientWidth, this.canvas.clientHeight), impact = terrainTileCenter(tileIndex, this.canvas.clientWidth, this.canvas.clientHeight), tile = this.state.terrain[tileIndex], palette = terrainImpactPalette(tile?.stage ?? 0), profile = toolImpactProfile(kind);
+    this.impactPulses.push({ ...impact, age: 0, burst: false, marked: false, precision: false, automatic: true, color: palette.primary, secondaryColor: palette.secondary, power: .52 + profile.shake * .16, combo: 0 });
+    if (this.impactPulses.length > 16) this.impactPulses.shift();
   }
 
   private startToolJump(tool: YardTool, contact?: DrillPoint): ToolJump {
@@ -332,13 +335,20 @@ function drawSurfaceGrain(ctx: CanvasRenderingContext2D, field: Rect): void {
   for (let y = field.y + 2; y < field.y + field.h; y += 4) ctx.fillRect(field.x, y, field.w, 1);
 }
 
-const TOOL_IMPACT_PROFILES: Record<ToolId, { lift: number; squash: number; shake: number }> = {
-  striker: { lift: 14, squash: .84, shake: 1 }, resonator: { lift: 12, squash: .8, shake: 1.16 }, scanner: { lift: 10, squash: .78, shake: 1.3 },
-  breaker: { lift: 8, squash: .74, shake: 1.52 }, capacitor: { lift: 7, squash: .79, shake: 1.36 }, extractor: { lift: 6, squash: .76, shake: 1.66 }
-};
-const TOOL_SWING_SECONDS = .5, TOOL_IMPACT_SECONDS = .07;
+interface ToolImpactProfile { lift: number; squash: number; shake: number; duration: number; airScale: number; rebound: number; }
 
-export function toolImpactProfile(kind: ToolId): { lift: number; squash: number; shake: number } { return TOOL_IMPACT_PROFILES[kind]; }
+const TOOL_IMPACT_PROFILES: Record<ToolId, ToolImpactProfile> = {
+  striker: { lift: 30, squash: .82, shake: 1, duration: .68, airScale: .26, rebound: 5 },
+  resonator: { lift: 26, squash: .79, shake: 1.16, duration: .64, airScale: .23, rebound: 4.5 },
+  scanner: { lift: 22, squash: .77, shake: 1.3, duration: .6, airScale: .2, rebound: 4 },
+  breaker: { lift: 17, squash: .73, shake: 1.52, duration: .56, airScale: .17, rebound: 3.5 },
+  capacitor: { lift: 15, squash: .78, shake: 1.36, duration: .54, airScale: .15, rebound: 3 },
+  extractor: { lift: 12, squash: .75, shake: 1.66, duration: .52, airScale: .13, rebound: 2.5 }
+};
+const TOOL_IMPACT_SECONDS = .07;
+
+export function toolImpactProfile(kind: ToolId): ToolImpactProfile { return TOOL_IMPACT_PROFILES[kind]; }
+export function toolSwingDuration(kind: ToolId): number { return TOOL_IMPACT_PROFILES[kind].duration; }
 
 export function impactShakeStrength(age: number, power: number, combo: number, precision: boolean, reduced = false): number {
   if (reduced || !Number.isFinite(age)) return 0; const elapsed = age - TOOL_IMPACT_SECONDS; if (elapsed < 0 || elapsed >= .11) return 0;
@@ -348,12 +358,18 @@ export function impactShakeStrength(age: number, power: number, combo: number, p
 export function toolMotionAt(manualProgress?: number, workerStrike = 0, reduced = false, kind: ToolId = "striker"): { rotation: number; lift: number; scale: number } {
   if (reduced) return { rotation: 0, lift: 0, scale: 1 };
   const profile = toolImpactProfile(kind);
-  if (manualProgress === undefined) { const strike = Math.max(0, Math.min(1, workerStrike)); return { rotation: strike * .72, lift: strike * profile.lift * .38, scale: 1 + strike * .07 }; }
+  if (manualProgress === undefined) { const strike = Math.max(0, Math.min(1, workerStrike)); return { rotation: strike * .62, lift: strike * profile.lift * .22, scale: 1 + strike * .07 }; }
   const progress = Math.max(0, Math.min(1, manualProgress)); if (progress >= 1) return { rotation: 0, lift: 0, scale: 1 };
-  if (progress < .08) { const windup = smoothstep(0, .08, progress); return { rotation: -.12 * windup, lift: -2 * windup, scale: 1 - windup * .045 }; }
-  if (progress < .68) { const flight = smoothstep(.08, .68, progress), arch = Math.sin(flight * Math.PI); return { rotation: -.12 + flight * (Math.PI * 4 + .12), lift: arch * profile.lift, scale: 1 + arch * .18 }; }
-  if (progress < .82) return { rotation: Math.PI * 4, lift: 0, scale: profile.squash };
-  const settle = smoothstep(.82, 1, progress), rebound = Math.sin(settle * Math.PI); return { rotation: Math.PI * 4 + rebound * .08, lift: rebound * 3, scale: 1 + rebound * .04 };
+  if (progress < .1) { const windup = smoothstep(0, .1, progress); return { rotation: -.16 * windup, lift: -3 * windup, scale: 1 - windup * .06 }; }
+  if (progress < .72) { const flight = Math.max(0, Math.min(1, (progress - .1) / .62)), arch = toolFlightArc(flight), turn = 1 - Math.pow(1 - flight, 1.65); return { rotation: -.16 + turn * (Math.PI * 2 + .16), lift: arch * profile.lift, scale: 1 + arch * profile.airScale }; }
+  if (progress < .84) return { rotation: Math.PI * 2, lift: 0, scale: profile.squash };
+  const settle = smoothstep(.84, 1, progress), rebound = Math.sin(settle * Math.PI); return { rotation: Math.PI * 2 - rebound * .06, lift: rebound * profile.rebound, scale: 1 + rebound * .05 };
+}
+
+function toolFlightArc(progress: number): number {
+  if (progress < .38) return Math.sin(progress / .38 * Math.PI / 2);
+  if (progress <= .58) return 1;
+  return Math.cos((progress - .58) / .42 * Math.PI / 2);
 }
 
 function drawTool(ctx: CanvasRenderingContext2D, field: Rect, tool: YardTool, state: { hovered: boolean; manualProgress?: number; workerStrike: number; drop: number; reduced: boolean }): void {
@@ -361,8 +377,8 @@ function drawTool(ctx: CanvasRenderingContext2D, field: Rect, tool: YardTool, st
   const scale = (state.hovered ? 1.1 : 1) * (state.drop > 0 ? .9 + (1 - state.drop) * .1 : 1) * motion.scale;
   ctx.save(); ctx.translate(Math.round(x), Math.round(baseY + 21)); ctx.scale(Math.max(.62, 1 - motion.lift / 25), Math.max(.74, 1 - motion.lift / 38)); ctx.globalAlpha = Math.max(.08, .28 - motion.lift / 62); pixelRect(ctx, -14, -4, 32, 7, "#271d16"); pixelRect(ctx, -9, 3, 22, 3, "rgba(39,29,22,.55)"); ctx.restore();
   if (state.manualProgress !== undefined && state.manualProgress > .18 && state.manualProgress < .92 && !state.reduced) {
-    const trailFade = state.manualProgress <= .68 ? 1 : Math.max(0, 1 - (state.manualProgress - .68) / .24), trailAnchor = Math.min(.68, state.manualProgress);
-    const trails = [{ offset: .07, alpha: .28 }, { offset: .14, alpha: .16 }, { offset: .21, alpha: .08 }];
+    const trailFade = state.manualProgress <= .72 ? 1 : Math.max(0, 1 - (state.manualProgress - .72) / .2), trailAnchor = Math.min(.72, state.manualProgress);
+    const trails = [{ offset: .06, alpha: .28 }, { offset: .12, alpha: .16 }, { offset: .18, alpha: .08 }];
     for (const trail of trails) { const ghost = toolMotionAt(Math.max(.14, trailAnchor - trail.offset), 0, false, tool.kind); ctx.save(); ctx.globalAlpha = trail.alpha * trailFade; ctx.translate(Math.round(x), Math.round(baseY - dropOffset - ghost.lift)); ctx.scale(scale / motion.scale * ghost.scale, scale / motion.scale * ghost.scale); ctx.rotate(tool.angle + ghost.rotation); drawToolShape(ctx, tool.kind); ctx.restore(); }
   }
   ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale); ctx.rotate(tool.angle + motion.rotation);
@@ -577,7 +593,7 @@ function drawDepthRibbon(ctx: CanvasRenderingContext2D, field: Rect, layer: type
 
 function drawPointer(ctx: CanvasRenderingContext2D, field: Rect, point: DrillPoint, tool: YardTool | undefined, time: number): void {
   const x = Math.round(field.x + point.x * field.w), y = Math.round(field.y + point.y * field.h), bob = Math.round(Math.sin(time * 8) * 1.5), glove = tool ? "#fff0bf" : "rgba(255,245,218,.82)"; ctx.save(); ctx.translate(x + 7, y + 7 + bob); ctx.scale(1.5, 1.5); pixelRect(ctx, -5, -13, 9, 17, "#352c24"); pixelRect(ctx, -3, -11, 5, 13, glove); pixelRect(ctx, 2, -8, 5, 12, "#352c24"); pixelRect(ctx, 3, -6, 3, 9, glove); pixelRect(ctx, 5, -4, 5, 10, "#352c24"); pixelRect(ctx, 6, -2, 3, 7, glove); pixelRect(ctx, -3, 2, 12, 7, "#352c24"); pixelRect(ctx, -1, 3, 8, 4, glove); ctx.scale(2 / 3, 2 / 3);
-  if (tool) { ctx.font = "700 11px system-ui"; ctx.textAlign = "left"; const label = `${toolName(tool.kind)} · 掠过翻土`; const measure = ctx.measureText(label).width; ctx.fillStyle = "rgba(49,37,25,.9)"; ctx.beginPath(); ctx.roundRect(18, -15, measure + 18, 26, 7); ctx.fill(); ctx.fillStyle = "#fff0c8"; ctx.fillText(label, 27, 3); }
+  if (tool) { ctx.font = "700 11px system-ui"; ctx.textAlign = "left"; const label = `${toolName(tool.kind)} · 点击翻土`; const measure = ctx.measureText(label).width; ctx.fillStyle = "rgba(49,37,25,.9)"; ctx.beginPath(); ctx.roundRect(18, -15, measure + 18, 26, 7); ctx.fill(); ctx.fillStyle = "#fff0c8"; ctx.fillText(label, 27, 3); }
   ctx.restore();
 }
 

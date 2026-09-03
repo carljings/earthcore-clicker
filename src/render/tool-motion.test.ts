@@ -1,21 +1,24 @@
 import { describe, expect, it } from "vitest";
-import { impactShakeStrength, toolImpactProfile, toolMotionAt } from "./scene";
+import { impactShakeStrength, toolImpactProfile, toolMotionAt, toolSwingDuration } from "./scene";
 
 describe("physical tool motion", () => {
   it("moves through windup, full swing, impact and rebound before settling", () => {
-    const windup = toolMotionAt(.05);
-    const apex = toolMotionAt(.4);
-    const impact = toolMotionAt(.68);
-    const impactHold = toolMotionAt(.75);
+    const windup = toolMotionAt(.06);
+    const apex = toolMotionAt(.38);
+    const apexHold = toolMotionAt(.45);
+    const impact = toolMotionAt(.72);
+    const impactHold = toolMotionAt(.78);
     const rebound = toolMotionAt(.9);
     const settled = toolMotionAt(1);
 
     expect(windup.rotation).toBeLessThan(0);
     expect(windup.lift).toBeLessThan(0);
-    expect(apex.lift).toBeGreaterThan(6);
-    expect(apex.lift).toBeLessThan(18);
+    expect(apex.lift).toBeGreaterThanOrEqual(28);
+    expect(apex.lift).toBeLessThanOrEqual(31);
+    expect(Math.abs(apexHold.lift - apex.lift)).toBeLessThan(1);
     expect(apex.rotation).toBeGreaterThan(1);
-    expect(impact.rotation).toBeGreaterThan(Math.PI * 2);
+    expect(apex.rotation).toBeLessThan(Math.PI * 2);
+    expect(impact.rotation).toBeCloseTo(Math.PI * 2, 5);
     expect(impact.lift).toBeCloseTo(0);
     expect(impactHold.lift).toBe(0);
     expect(impactHold.scale).toBeLessThan(.9);
@@ -34,8 +37,12 @@ describe("physical tool motion", () => {
 
   it("gives heavy tools stronger impact profiles and bounds camera shake", () => {
     const spoon = toolImpactProfile("striker"), breaker = toolImpactProfile("breaker"), extractor = toolImpactProfile("extractor");
-    expect(spoon.lift).toBeGreaterThanOrEqual(10);
-    expect(spoon.lift).toBeLessThanOrEqual(16);
+    expect(spoon.lift).toBeGreaterThanOrEqual(28);
+    expect(spoon.lift).toBeLessThanOrEqual(32);
+    expect(spoon.lift).toBeGreaterThan(extractor.lift);
+    expect(toolSwingDuration("striker")).toBeGreaterThan(toolSwingDuration("extractor"));
+    expect(toolSwingDuration("striker")).toBeGreaterThanOrEqual(.65);
+    expect(toolSwingDuration("striker")).toBeLessThanOrEqual(.72);
     expect(breaker.shake).toBeGreaterThan(spoon.shake);
     expect(extractor.shake).toBeGreaterThan(spoon.shake);
     expect(new Set([spoon.lift, breaker.lift, extractor.lift]).size).toBe(3);

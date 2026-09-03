@@ -57,7 +57,7 @@ function startGame(root: HTMLElement, control: TabControl): void {
     onCalibrate: (score) => { const reward = calibrateCache(state, score); if (reward) { audio.calibration(score); view.toast(reward); refresh(); } },
     onResolveEvent: (choice) => { const result = resolveEvent(state, choice); if (result) { audio.cache(); view.toast(result); refresh(); } },
     onBeginDecode: () => { state.eventSeconds = Math.max(state.eventSeconds, 30); refresh(); },
-    onAim: (point, triggerHoverDig) => { const enteredTool = scene.setAim(point); if (triggerHoverDig && enteredTool && holdTimer === null) drillOnce(enteredTool); },
+    onAim: (point) => scene.setAim(point),
     onDecodeEvent: (success) => { const result = decodeEvent(state, success); if (result) { audio.calibration(success ? 1 : 0); view.toast(result); refresh(); } },
     onContract: (id) => { if (claimContract(state, id)) { audio.purchase(); view.toast("远征合同已结算 · 奖励入库"); refresh(); } },
     onCommand: (id) => { if (activateFieldCommand(state, id)) { audio.cache(); view.toast("现场指令已执行 · 作业队进入强化状态"); refresh(); } },
@@ -91,7 +91,6 @@ function startGame(root: HTMLElement, control: TabControl): void {
   const scene = new DrillScene(view.canvas, state); scene.setReducedMotion(reducedMotion);
 
   function hitRock(): void { if (!lastTarget) return; const blocks = state.runStats.blocksBroken, items = state.discoveries.length, dirt = state.dirt, impact = scene.hit(lastTarget); if (!impact) return; manualDrill(state, Math.random, impact.multiplier * (impact.precision ? getStats(state).precisionMultiplier : 1), impact.tileIndex); const dirtGain = Math.max(0, Math.round(state.dirt - dirt)), animateGain = () => view.animateDirtGain(impact.point, dirtGain); if (dirtGain > 0) { if (impact.impactDelayMs) window.setTimeout(animateGain, impact.impactDelayMs); else animateGain(); } audio.hit(state.layerIndex, impact.precision, state.combo); if (state.runStats.blocksBroken > blocks) audio.block(); if (state.discoveries.length > items) audio.treasure(); }
-  function drillOnce(point?: DrillPoint): void { const target = scene.resolveDigTarget(point); if (!target) return; lastTarget = target; hitRock(); lastTarget = undefined; scene.clearDigTarget(); refresh(); }
   function drillToolOnce(toolId: string): void { const target = scene.resolveToolTarget(toolId); if (!target) return; lastTarget = target; hitRock(); lastTarget = undefined; scene.clearDigTarget(); refresh(); }
   function drill(point?: DrillPoint): void { const target = scene.resolveDigTarget(point); if (!target) return; lastTarget = target; hitRock(); if (holdTimer === null) holdTimer = window.setInterval(hitRock, HOLD_INTERVAL_MS); refresh(); }
   function stopDrilling(): void { if (holdTimer !== null) { clearInterval(holdTimer); holdTimer = null; } lastTarget = undefined; scene.clearDigTarget(); }
