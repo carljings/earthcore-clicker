@@ -1,0 +1,22 @@
+{
+  "retrievedAt": "2026-09-03",
+  "copyrightOwner": "Sailing Bears",
+  "usage": "Internal design study only; never ship these assets with Earthcore.",
+  "steamStore": "https://store.steampowered.com/app/4572120/Dirt_Clicker/",
+  "steamAppDetails": "https://store.steampowered.com/api/appdetails?appids=4572120&l=english",
+  "officialScreenshots": {
+    "official-skill-tree-overview.jpg": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4572120/e3665edc0e75c4d0c7d72e558133b575b954520e/ss_e3665edc0e75c4d0c7d72e558133b575b954520e.1920x1080.jpg?t=1788422002",
+    "official-field-early.jpg": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4572120/b6f8ac0ab6275b4da37d6df3bb686fd1ecbf8fe5/ss_b6f8ac0ab6275b4da37d6df3bb686fd1ecbf8fe5.1920x1080.jpg?t=1788422002",
+    "official-field-midgame.jpg": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4572120/07aa1dbb117fb575a544966acf3d2b8993ca29cd/ss_07aa1dbb117fb575a544966acf3d2b8993ca29cd.1920x1080.jpg?t=1788422002",
+    "official-field-lategame.jpg": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4572120/0cbc90b7de78fd44c9a4cf07399ff6be1e7083e3/ss_0cbc90b7de78fd44c9a4cf07399ff6be1e7083e3.1920x1080.jpg?t=1788422002"
+  },
+  "officialTrailer": {
+    "name": "Gameplay Trailer",
+    "hls": "https://video.akamai.steamstatic.com/store_trailers/4572120/1037959807/7ea546d74d4f3134d6e69cb77e72db16ccf16d19/1776434039/hls_264_master.m3u8?t=1776434492",
+    "frames": {
+      "trailer-04-tools-in-motion.jpg": "00:00:04",
+      "trailer-10-skill-tree-close.jpg": "00:00:10",
+      "trailer-14-skill-tree-wide.jpg": "00:00:14"
+    }
+  }
+}
