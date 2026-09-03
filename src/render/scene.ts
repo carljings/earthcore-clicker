@@ -1,7 +1,7 @@
 import { LAYERS, TREASURES } from "../game/content";
-import { comboFeedbackTier, getStats } from "../game/math";
+import { comboFeedbackTier, getAutoWorkerContributions, getStats } from "../game/math";
 import { TERRAIN_STAGE_HEALTH, isTerrainTileDepleted } from "../game/terrain";
-import type { DrillPoint, GameState, TerrainStage, TerrainTile, ToolId } from "../game/types";
+import type { AutoStrikeTarget, DrillPoint, GameState, TerrainStage, TerrainTile, ToolId } from "../game/types";
 import { ParticleField } from "./particles";
 import { drawPixelSprite, getPixelToolSprite } from "./pixel-sprites";
 import { terrainGridLayout, terrainTileCenter, terrainTileIndexAtPoint } from "./terrain-grid";
@@ -21,7 +21,7 @@ interface Rect { x: number; y: number; w: number; h: number; }
 interface WorkerPose { x: number; y: number; target: YardTool; striking: number; facing: number; step: number; }
 interface WorkerAgent { position: DrillPoint; from: DrillPoint; targetPoint: DrillPoint; targetId: string; phase: "walk" | "strike"; progress: number; didJump: boolean; }
 interface FloatingDirt extends DrillPoint { value: number; life: number; precision: boolean; combo: number; }
-interface ImpactPulse extends DrillPoint { age: number; burst: boolean; marked: boolean; precision: boolean; color: string; secondaryColor: string; power: number; combo: number; }
+interface ImpactPulse extends DrillPoint { age: number; burst: boolean; marked: boolean; precision: boolean; automatic: boolean; color: string; secondaryColor: string; power: number; combo: number; }
 interface ToolJump { from: DrillPoint; to: DrillPoint; }
 
 export class DrillScene {
@@ -44,7 +44,8 @@ export class DrillScene {
   private readonly workerAgents = new Map<number, WorkerAgent>();
   private activeToolId?: string;
   private activeContactPoint?: DrillPoint;
-  private autoTileIndex?: number;
+  private autoTargets: AutoStrikeTarget[] = [];
+  private readonly autoImpactTimes = new Map<number, number>();
   private knownToolIds = new Set<string>();
 
   constructor(private readonly canvas: HTMLCanvasElement, initialState: GameState) {
@@ -56,7 +57,7 @@ export class DrillScene {
 
   setState(state: GameState): void { this.state = state; }
   setReducedMotion(enabled: boolean): void { this.reducedMotion = enabled; }
-  getAutoTileIndex(): number | undefined { return this.autoTileIndex; }
+  getAutoTargets(): AutoStrikeTarget[] { return this.autoTargets.map((target) => ({ ...target })); }
 
   resolveDigTarget(point?: DrillPoint): DrillPoint | undefined {
     const tools = this.yardTools(), tool = point ? hitTestYardTool(tools, point, this.canvasAspect()) : tools[0];
@@ -83,14 +84,13 @@ export class DrillScene {
   }
 
   hit(point: DrillPoint): { precision: boolean; multiplier: number; point: DrillPoint; tileIndex: number; depleted: boolean; tool?: ToolId; impactDelayMs: number } | null {
-    const layer = LAYERS[Math.min(this.state.layerIndex, LAYERS.length - 1)];
     const tools = this.yardTools(), tool = this.activeToolId ? tools.find((entry) => entry.id === this.activeToolId) ?? null : hitTestYardTool(tools, point, this.canvasAspect());
     if (!tool) return null;
     const jump = this.startToolJump(tool, this.activeContactPoint);
     const tileIndex = terrainTileIndexAtPoint(jump.from, this.canvas.clientWidth, this.canvas.clientHeight), impact = terrainTileCenter(tileIndex, this.canvas.clientWidth, this.canvas.clientHeight), depleted = isTerrainTileDepleted(this.state, tileIndex);
     const precision = getVeins(this.state).some((vein) => Math.hypot(vein.x - impact.x, vein.y - impact.y) < .075);
-    const multiplier = tool?.power ?? 1, combo = Math.min(40, Math.floor(this.state.combo) + 1), impactPower = tool ? toolImpactProfile(tool.kind).shake : 1;
-    if (!depleted) { this.floatingText.push({ ...impact, value: Math.max(1, Math.round(getStats(this.state).dirtMultiplier * multiplier * (precision ? getStats(this.state).precisionMultiplier : 1))), life: 1, precision, combo }); this.impactPulses.push({ ...impact, age: 0, burst: this.reducedMotion, marked: false, precision, color: layer.accent, secondaryColor: precision ? "#fff1a8" : layer.color, power: impactPower, combo }); }
+    const multiplier = tool?.power ?? 1, combo = Math.min(40, Math.floor(this.state.combo) + 1), impactPower = tool ? toolImpactProfile(tool.kind).shake : 1, palette = terrainImpactPalette(this.state.terrain[tileIndex]?.stage ?? 0), showFeedback = !depleted || this.state.awaitingDescent;
+    if (showFeedback) { this.floatingText.push({ ...impact, value: Math.max(1, Math.round(getStats(this.state).dirtMultiplier * multiplier * (precision ? getStats(this.state).precisionMultiplier : 1))), life: 1, precision, combo }); this.impactPulses.push({ ...impact, age: 0, burst: this.reducedMotion, marked: false, precision, automatic: false, color: palette.primary, secondaryColor: precision ? "#fff1a8" : palette.secondary, power: impactPower, combo }); }
     if (this.impactPulses.length > 16) this.impactPulses.shift();
     return { precision, multiplier, point: impact, tileIndex, depleted, tool: tool?.kind, impactDelayMs: this.reducedMotion ? 0 : Math.round(TOOL_IMPACT_SECONDS * 1000) };
   }
@@ -103,7 +103,7 @@ export class DrillScene {
     this.time += delta;
     this.updateTransient(delta);
     ctx.clearRect(0, 0, w, h);
-    const shake = Math.max(0, ...this.impactPulses.map((pulse) => impactShakeStrength(pulse.age, pulse.power, pulse.combo, pulse.precision, this.reducedMotion)));
+    const shake = Math.max(0, ...this.impactPulses.map((pulse) => pulse.automatic ? 0 : impactShakeStrength(pulse.age, pulse.power, pulse.combo, pulse.precision, this.reducedMotion)));
     ctx.save(); if (shake > 0) ctx.translate(Math.round(Math.sin(this.time * 137) * shake), Math.round(Math.cos(this.time * 173) * shake * .62));
     drawGround(ctx, field, this.state, this.time, this.reducedMotion);
     drawEventAtmosphere(ctx, field, this.state.activeEvent, this.time, this.reducedMotion);
@@ -116,7 +116,14 @@ export class DrillScene {
     const workerPoses = this.updateWorkerAgents(tools, delta), badgerPoses = getBadgerPoses(this.state, tools, this.time, this.reducedMotion), sporelingPoses = getSporelingPoses(this.state, tools, this.time, this.reducedMotion), golemPoses = getGolemPoses(this.state, tools, this.time, this.reducedMotion), workerStrikes = new Map<string, number>();
     const allWorkerPoses = [...workerPoses, ...badgerPoses, ...sporelingPoses, ...golemPoses];
     for (const pose of allWorkerPoses) if (pose.striking > 0) workerStrikes.set(pose.target.id, Math.max(workerStrikes.get(pose.target.id) ?? 0, pose.striking));
-    const activeWorker = [...allWorkerPoses].sort((left, right) => right.striking - left.striking)[0]; if (activeWorker?.striking > 0) this.autoTileIndex = terrainTileIndexAtPoint(activeWorker.target, w, h);
+    const contributions = getAutoWorkerContributions(this.state), crawlerTiming = crawlerMotionTiming(this.state);
+    this.autoTargets = summarizeAutoStrikes([
+      { poses: workerPoses, contribution: contributions.crawler, duty: crawlerTiming.duty },
+      { poses: sporelingPoses, contribution: contributions.sporeling, duty: .32 },
+      { poses: golemPoses, contribution: contributions.golem, duty: .28 },
+      { poses: badgerPoses, contribution: contributions.badger, duty: .34 }
+    ], w, h);
+    this.emitAutomaticImpacts();
     for (const tool of [...tools].sort((a, b) => a.y - b.y)) drawTool(ctx, field, tool, {
       hovered: tool.id === this.hoveredToolId,
       manualProgress: this.toolSwings.get(tool.id),
@@ -138,6 +145,16 @@ export class DrillScene {
   }
 
   private canvasAspect(): number { return this.canvas.clientWidth / Math.max(1, this.canvas.clientHeight); }
+
+  private emitAutomaticImpacts(): void {
+    for (const target of this.autoTargets) {
+      const tile = this.state.terrain[target.tileIndex]; if (!tile || tile.stage === 4 && !this.state.awaitingDescent) continue;
+      const previous = this.autoImpactTimes.get(target.tileIndex) ?? Number.NEGATIVE_INFINITY; if (this.time - previous < .42) continue;
+      const palette = terrainImpactPalette(tile.stage); this.autoImpactTimes.set(target.tileIndex, this.time);
+      this.impactPulses.push({ x: target.x, y: target.y, age: 0, burst: this.reducedMotion, marked: false, precision: false, automatic: true, color: palette.primary, secondaryColor: palette.secondary, power: .8, combo: 0 });
+    }
+    if (this.impactPulses.length > 16) this.impactPulses.splice(0, this.impactPulses.length - 16);
+  }
 
   private updateTransient(delta: number): void {
     this.particles.update(delta);
@@ -173,22 +190,22 @@ export class DrillScene {
     const count = Math.min(12, Math.max(0, Math.floor(this.state.workers.crawler)));
     for (const index of this.workerAgents.keys()) if (index >= count) this.workerAgents.delete(index);
     if (tools.length === 0) { this.workerAgents.clear(); return []; }
-    const poses: WorkerPose[] = [], walkSeconds = Math.max(.58, 1.28 - this.state.skills.crew * .035 - this.state.workers.engineer * .015), strikeSeconds = Math.max(.3, .5 - this.state.skills.crew * .012), stepDelta = Math.min(.06, Math.max(0, delta));
+    const poses: WorkerPose[] = [], timing = crawlerMotionTiming(this.state), stepDelta = Math.min(.06, Math.max(0, delta));
     for (let index = 0; index < count; index += 1) {
       let agent = this.workerAgents.get(index), target = agent ? tools.find((tool) => tool.id === agent?.targetId) : undefined;
       if (!agent || !target) {
-        const start = tools[index % tools.length], next = chooseNearestOtherTool(tools, start, start.id) ?? start;
+        const start = workerSpawnPoint(index), next = chooseNearestOtherTool(tools, start) ?? tools[0];
         agent = { position: { x: start.x, y: start.y }, from: { x: start.x, y: start.y }, targetPoint: { x: next.x, y: next.y }, targetId: next.id, phase: "walk", progress: 0, didJump: false };
         this.workerAgents.set(index, agent); target = next;
       }
       if (agent.phase === "walk") {
-        agent.targetPoint = { x: target.x, y: target.y }; agent.progress = Math.min(1, agent.progress + stepDelta / walkSeconds);
+        agent.targetPoint = { x: target.x, y: target.y }; agent.progress = Math.min(1, agent.progress + stepDelta / timing.walkSeconds);
         const travel = smoothstep(0, 1, agent.progress), pathDistance = Math.hypot(agent.targetPoint.x - agent.from.x, agent.targetPoint.y - agent.from.y), walk = workerWalkPose(agent.from, agent.targetPoint, travel, false, workerGaitPhase(travel, pathDistance, index), index);
         agent.position = { x: walk.x, y: walk.y }; poses.push({ ...walk, target, striking: 0 });
         if (agent.progress >= 1) { agent.position = { ...agent.targetPoint }; agent.from = { ...agent.targetPoint }; agent.phase = "strike"; agent.progress = 0; agent.didJump = false; }
         continue;
       }
-      agent.progress = Math.min(1, agent.progress + stepDelta / strikeSeconds);
+      agent.progress = Math.min(1, agent.progress + stepDelta / timing.strikeSeconds);
       if (!agent.didJump && agent.progress >= .32) { this.startToolJump(target); agent.didJump = true; }
       const striking = this.reducedMotion ? .2 : Math.sin(agent.progress * Math.PI), facing = target.x >= agent.position.x ? 1 : -1;
       poses.push({ ...agent.position, target, striking, facing, step: 0 });
@@ -212,6 +229,32 @@ export class DrillScene {
 type GroundMaterial = "grass" | "dirt" | "brick" | "mantle" | "empty";
 
 export function terrainMaterial(stage: TerrainStage): GroundMaterial { return stage === 0 ? "grass" : stage === 1 ? "dirt" : stage === 2 ? "brick" : stage === 3 ? "mantle" : "empty"; }
+
+export function terrainImpactPalette(stage: TerrainStage): { primary: string; secondary: string } {
+  if (stage === 0) return { primary: "#82ad63", secondary: "#41653d" };
+  if (stage === 1) return { primary: "#c58a4e", secondary: "#7e5033" };
+  if (stage === 2) return { primary: "#d56f4d", secondary: "#803f3e" };
+  if (stage === 3) return { primary: "#ee7745", secondary: "#452b35" };
+  return { primary: "#efc96d", secondary: "#544231" };
+}
+
+export interface AutoStrikePose { target: DrillPoint; striking: number; }
+export interface AutoStrikeGroup { poses: readonly AutoStrikePose[]; contribution: number; duty: number; }
+
+export function summarizeAutoStrikes(groups: readonly AutoStrikeGroup[], width: number, height: number): AutoStrikeTarget[] {
+  const total = groups.reduce((sum, group) => sum + Math.max(0, group.contribution), 0); if (total <= 0) return [];
+  const byTile = new Map<number, AutoStrikeTarget>();
+  for (const group of groups) {
+    if (group.contribution <= 0 || group.poses.length === 0) continue;
+    const weight = group.contribution / total / group.poses.length / Math.max(.05, Math.min(1, group.duty));
+    for (const pose of group.poses) {
+      if (!(pose.striking > .02)) continue;
+      const tileIndex = terrainTileIndexAtPoint(pose.target, width, height), point = terrainTileCenter(tileIndex, width, height), existing = byTile.get(tileIndex);
+      if (existing) existing.weight += weight; else byTile.set(tileIndex, { ...point, tileIndex, weight });
+    }
+  }
+  return [...byTile.values()];
+}
 
 function drawGround(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, time: number, reduced: boolean): void {
   drawGrassBackdrop(ctx, field, time, reduced); drawSurfaceGrain(ctx, field);
@@ -341,6 +384,13 @@ export function workerWalkPose(home: DrillPoint, target: DrillPoint, travel: num
 }
 
 export function workerGaitPhase(travel: number, pathDistance: number, index: number): number { return fract(Math.max(0, travel) * Math.max(0, pathDistance) * 24 + index * .23); }
+
+export function workerSpawnPoint(index: number): DrillPoint { return { x: .44 + positiveModulo(index, 4) * .04, y: .91 + positiveModulo(index, 2) * .015 }; }
+
+function crawlerMotionTiming(state: GameState): { walkSeconds: number; strikeSeconds: number; duty: number } {
+  const walkSeconds = Math.max(.58, 1.28 - state.skills.crew * .035 - state.workers.engineer * .015), strikeSeconds = Math.max(.3, .5 - state.skills.crew * .012);
+  return { walkSeconds, strikeSeconds, duty: strikeSeconds / (walkSeconds + strikeSeconds) };
+}
 
 function getBadgerPoses(state: GameState, tools: YardTool[], time: number, reduced: boolean): WorkerPose[] {
   if (tools.length === 0) return [];

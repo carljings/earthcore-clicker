@@ -15,6 +15,7 @@ export type CacheChoice = "power" | "wealth" | "survey";
 export type EventChoice = "secure" | "push";
 export type RunModifier = "standard" | "abundant" | "fractured" | "volatile";
 export interface DrillPoint { x: number; y: number; }
+export interface AutoStrikeTarget extends DrillPoint { tileIndex: number; weight: number; }
 export type TerrainStage = 0 | 1 | 2 | 3 | 4;
 export interface TerrainTile { stage: TerrainStage; health: number; }
 export type TreasureRarity = "普通" | "精良" | "稀有" | "奇珍";

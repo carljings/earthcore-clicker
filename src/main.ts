@@ -8,7 +8,7 @@ import { normalizeGameSpeed, scaleGameDelta, type GameSpeed } from "./game/speed
 import { getStats } from "./game/math";
 import { createQaState } from "./game/qa-state";
 import { calibrateCache, decodeEvent, descend, manualDrill, advanceTime, openCache, resolveEvent, sellAll } from "./game/simulation";
-import { ENVELOPE_KEY, SAVE_KEY, exportPortableSave, importPortableSave, loadGame, readLocalEnvelope, saveGame, writeLocalEnvelope } from "./game/save";
+import { exportPortableSave, importPortableSave, loadGame, readLocalEnvelope, resetLocalSave, saveGame, writeLocalEnvelope } from "./game/save";
 import { acquireTabControl, type TabControl } from "./game/tab-control";
 import { DrillScene } from "./render/scene";
 import { createGameView } from "./ui/game-view";
@@ -70,7 +70,7 @@ function startGame(root: HTMLElement, control: TabControl): void {
     initialMusicEnabled: musicEnabled,
     initialGameSpeed: gameSpeed,
     onGameSpeedChange: (speed) => { gameSpeed = speed; localStorage.setItem(GAME_SPEED_STORAGE, String(speed)); },
-    onClearSave: () => { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(ENVELOPE_KEY); location.reload(); },
+    onClearSave: () => { state = resetLocalSave(); exiting = true; stopDrilling(); control.release(); location.reload(); },
     cloudConfigured: cloud.configured && memberAuth.configured,
     devLoginEnabled: memberAuth.localDevLogin,
     initialCloudUser: memberSession ? memberSession.nickname || `会员 ${memberSession.userId}` : null,
@@ -109,7 +109,7 @@ function startGame(root: HTMLElement, control: TabControl): void {
 
   if (loaded.offlineSeconds > 0 && (loaded.offlineDirt > 0 || loaded.offlineTreasures > 0)) view.toast(`离线挖土 ${Math.floor(loaded.offlineSeconds / 60)} 分钟 · +${loaded.offlineDirt} 泥土 · ${loaded.offlineTreasures} 件物品`);
   refresh();
-  function frame(now: number): void { const visualDelta = Math.max(0, (now - lastFrame) / 1000), gameDelta = scaleGameDelta(visualDelta, gameSpeed); lastFrame = now; advanceTime(state, gameDelta, Math.random, scene.getAutoTileIndex()); scene.setState(state); scene.draw(visualDelta); if (now - lastUi > 100) { if (settleProgress()) saveGame(state); view.render(state); lastUi = now; } requestAnimationFrame(frame); }
+  function frame(now: number): void { const visualDelta = Math.max(0, (now - lastFrame) / 1000), gameDelta = scaleGameDelta(visualDelta, gameSpeed); lastFrame = now; scene.setState(state); scene.draw(visualDelta); const autoTargets = scene.getAutoTargets(), dirt = state.dirt; advanceTime(state, gameDelta, Math.random, autoTargets); const dirtGain = Math.max(0, Math.round(state.dirt - dirt)); if (dirtGain > 0 && autoTargets.length) view.animateDirtGain(autoTargets[0], dirtGain); if (now - lastUi > 100) { if (settleProgress()) saveGame(state); view.render(state); lastUi = now; } requestAnimationFrame(frame); }
   requestAnimationFrame(frame); window.setInterval(() => saveGame(state), 10_000);
 
   const shutdown = () => { if (exiting) return; exiting = true; stopDrilling(); saveGame(state); control.release(); };

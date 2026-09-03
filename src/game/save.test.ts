@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ENVELOPE_KEY, SAVE_KEY, exportPortableSave, importPortableSave, loadGame, readLocalEnvelope, saveGame } from "./save";
+import { ENVELOPE_KEY, SAVE_KEY, exportPortableSave, importPortableSave, loadGame, readLocalEnvelope, resetLocalSave, saveGame } from "./save";
 import { createInitialState, SAVE_VERSION } from "./state";
 
 function storage(): Storage {
@@ -28,6 +28,17 @@ describe("saves and migration", () => {
     expect(saveGame(state, store, 2_000)).toBe(true);
     const loaded = loadGame(store, 2_000).state;
     expect(loaded.terrain[7]).toEqual({ stage: 2, health: 1234 }); expect(loaded.terrainCursor).toBe(7);
+  });
+
+  it("replaces the persisted run with an all-grass initial state before a reload can save again", () => {
+    const store = storage(), state = createInitialState(1_000);
+    state.dirt = 9_999; state.tools.striker = 3; state.workers.crawler = 2; state.terrain[0] = { stage: 4, health: 0 };
+    saveGame(state, store, 2_000);
+    const reset = resetLocalSave(store, 3_000);
+    saveGame(reset, store, 3_001);
+    const loaded = loadGame(store, 3_001).state;
+    expect(loaded.dirt).toBe(0); expect(loaded.tools.striker).toBe(0); expect(loaded.workers.crawler).toBe(0);
+    expect(loaded.terrain.every((tile) => tile.stage === 0 && tile.health === 12)).toBe(true);
   });
 
   it("safely ignores corrupt saves", () => {

@@ -144,10 +144,26 @@ describe("expanded gameplay loop", () => {
     expect(manualDrill(state, () => .99, 1, 3)).toBe(0); expect(state.dirt).toBe(dirtBefore); expect(state.blockHealth).toBe(healthBefore); expect(blockBefore).toBeGreaterThan(state.blockHealth);
   });
 
+  it("does not apply online automatic production while every worker is walking", () => {
+    const state = createInitialState(); state.workers.crawler = 1; const health = state.blockHealth;
+    advanceTime(state, 1, () => 1, []);
+    expect(state.blockHealth).toBe(health); expect(state.terrain.every((tile) => tile.health === 12)).toBe(true);
+  });
+
   it("routes automatic production into the crew-selected terrain tile", () => {
     const state = createInitialState(); state.workers.crawler = 1; const before = state.terrain[9].health;
-    advanceTime(state, 1, () => 1, 9);
+    advanceTime(state, 1, () => 1, [{ tileIndex: 9, weight: 1, x: .5, y: .5 }]);
     expect(state.terrain[9].health).toBeLessThan(before); expect(state.terrain[8].health).toBe(12);
+  });
+
+  it("splits simultaneous worker strikes across their own tiles without spilling overkill", () => {
+    const state = createInitialState(); state.workers.crawler = 2;
+    advanceTime(state, 1, () => 1, [
+      { tileIndex: 3, weight: .5, x: .2, y: .2 },
+      { tileIndex: 17, weight: .5, x: .7, y: .4 }
+    ]);
+    expect(state.terrain[3].health).toBeLessThan(12); expect(state.terrain[17].health).toBeLessThan(12);
+    expect(state.terrain[4].health).toBe(12); expect(state.terrain[18].health).toBe(12);
   });
 
   it("makes a stronger physical tool produce visibly more dirt", () => {

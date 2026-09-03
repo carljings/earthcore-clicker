@@ -1,6 +1,17 @@
 import { EARTH_DEPTH_KM, LAYERS, RESEARCH, TREASURES } from "./content";
 import type { GameState, GameStats, Layer, ResearchId } from "./types";
 
+export type AutoWorkerKind = "crawler" | "sporeling" | "golem" | "badger";
+
+export function getAutoWorkerContributions(state: GameState): Record<AutoWorkerKind, number> {
+  return {
+    crawler: state.workers.crawler * 3.6,
+    sporeling: state.workers.sporeling * 2.4 * (1 + state.skills.sporeTraining * .3),
+    golem: state.workers.golem * 12 * (1 + state.skills.golemAssembly * .3),
+    badger: state.workers.badger * 5.2 * (1 + state.skills.badgerBond * .3)
+  };
+}
+
 export const costAtLevel = (base: number, scale: number, level: number) => Math.ceil(base * Math.pow(scale, Math.max(0, level)));
 export const blockHealth = (layer: Layer, blockIndex: number) => Math.ceil(layer.baseHp * (layer.startKm === 0 ? 1 : 1.08) * Math.pow(1.115, blockIndex) * (blockIndex === layer.blocks - 1 ? 1.65 : 1));
 export const comboFeedbackTier = (combo: number): 0 | 1 | 2 | 3 => !Number.isFinite(combo) || combo < 5 ? 0 : combo < 12 ? 1 : combo < 20 ? 2 : 3;
@@ -40,7 +51,7 @@ export function getStats(state: GameState): GameStats {
   const workerKinds = Object.values(state.workers).filter((level) => level > 0).length;
   const coordination = 1 + workerKinds * state.skills.coordination * .035;
   const toolKinds = Object.values(state.tools).filter((level) => level > 0).length + 1;
-  const workerPower = state.workers.crawler * 3.6 + state.workers.sporeling * 2.4 * (1 + state.skills.sporeTraining * .3) + state.workers.golem * 12 * (1 + state.skills.golemAssembly * .3) + state.workers.badger * 5.2 * (1 + state.skills.badgerBond * .3);
+  const workerPower = Object.values(getAutoWorkerContributions(state)).reduce((sum, contribution) => sum + contribution, 0);
   const toolNetwork = 1 + toolKinds * state.skills.toolNetwork * .025;
   const rootAura = 1 + state.workers.rootkeeper * .08 * (1 + state.skills.rootChorus * .15);
   const autoDamage = workerPower * (1 + state.workers.engineer * .12) * (1 + state.skills.crew * .22 + state.skills.maintenance * .35 + state.skills.routePlanning * .15 + state.skills.nightShift * .25 + collection.auto) * (state.skills.autonomousSite ? 2 : 1) * (1 + state.research.automation * .2) * relicAuto * coordination * toolNetwork * rootAura * spellPower * eventDamage * boostDamage * modifierDamage;

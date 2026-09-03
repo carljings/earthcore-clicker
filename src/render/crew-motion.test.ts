@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { positiveModulo, workerGaitPhase, workerWalkPose } from "./scene";
+import { positiveModulo, workerGaitPhase, workerSpawnPoint, workerWalkPose } from "./scene";
 
 describe("crew walking motion", () => {
   it("follows a curved route instead of sliding on a straight line", () => {
@@ -24,5 +24,11 @@ describe("crew walking motion", () => {
     expect(workerGaitPhase(.4, .5, 0)).toBe(workerGaitPhase(.4, .5, 0));
     expect(workerGaitPhase(.5, .5, 0)).not.toBe(workerGaitPhase(.4, .5, 0));
     expect(workerGaitPhase(.4, 0, 0)).toBe(0);
+  });
+
+  it("brings newly hired crawlers in from a bottom staging area instead of spawning on a tool", () => {
+    expect(workerSpawnPoint(0).y).toBeGreaterThan(.88);
+    expect(workerSpawnPoint(0).x).toBeGreaterThan(.35);
+    expect(workerSpawnPoint(2)).not.toEqual(workerSpawnPoint(0));
   });
 });

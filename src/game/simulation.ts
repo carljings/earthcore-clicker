@@ -2,7 +2,7 @@ import { EVENTS, LAYERS, RELIC_FRAGMENTS, TREASURES } from "./content";
 import { blockHealth, getCollectionBonuses, getStats } from "./math";
 import { createInitialState } from "./state";
 import { damageTerrainAutomatically, damageTerrainTile, emptyTerrain, isTerrainTileDepleted, terrainTileRemainingHealth } from "./terrain";
-import type { CacheChoice, EventChoice, GameState, RelicFragmentDefinition, RunModifier, TreasureDefinition, TreasureId } from "./types";
+import type { AutoStrikeTarget, CacheChoice, EventChoice, GameState, RelicFragmentDefinition, RunModifier, TreasureDefinition, TreasureId } from "./types";
 
 type RandomSource = () => number;
 
@@ -29,12 +29,25 @@ export function manualDrill(state: GameState, random: RandomSource = Math.random
   return dealt;
 }
 
-export function advanceTime(state: GameState, seconds: number, random: RandomSource = Math.random, preferredTileIndex?: number): void {
+export function advanceTime(state: GameState, seconds: number, random: RandomSource = Math.random, strikeTargets?: readonly AutoStrikeTarget[]): void {
   if (!Number.isFinite(seconds) || seconds <= 0) return;
   state.combo = Math.max(0, state.combo - seconds * .85 * Math.max(.35, 1 - state.skills.comboGuard * .12)); state.eventSeconds = Math.max(0, state.eventSeconds - seconds);
   state.boosts.damage = Math.max(0, state.boosts.damage - seconds); state.boosts.yield = Math.max(0, state.boosts.yield - seconds); state.boosts.find = Math.max(0, state.boosts.find - seconds);
   if (state.eventSeconds === 0) state.activeEvent = null;
-  const mirrorTerrain = !state.awaitingDescent, dealt = dealDamage(state, getStats(state).autoDamage * seconds, false, random); if (mirrorTerrain) damageTerrainAutomatically(state, dealt, preferredTileIndex);
+  const automaticDamage = getStats(state).autoDamage * seconds;
+  if (strikeTargets === undefined) {
+    const mirrorTerrain = !state.awaitingDescent, dealt = dealDamage(state, automaticDamage, false, random); if (mirrorTerrain) damageTerrainAutomatically(state, dealt);
+  } else {
+    const startedAwaiting = state.awaitingDescent;
+    for (const target of strikeTargets) {
+      if (!Number.isFinite(target.weight) || target.weight <= 0 || state.layerIndex >= LAYERS.length) continue;
+      const mirrorTerrain = !state.awaitingDescent;
+      if (mirrorTerrain && isTerrainTileDepleted(state, target.tileIndex)) continue;
+      const requested = automaticDamage * target.weight, damage = mirrorTerrain ? Math.min(requested, terrainTileRemainingHealth(state.terrain[target.tileIndex])) : requested;
+      const dealt = dealDamage(state, damage, false, random); if (mirrorTerrain && dealt > 0) { damageTerrainTile(state, target.tileIndex, dealt); state.terrainCursor = target.tileIndex; }
+      if (!startedAwaiting && state.awaitingDescent) break;
+    }
+  }
   if (state.layerIndex >= LAYERS.length) emptyTerrain(state);
 }
 
