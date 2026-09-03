@@ -241,7 +241,7 @@ Each helper type must be readable as a distinct pixel silhouette without opening
 
 ### Connected Skill Tree and Field Commands
 
-Skills are grouped into three stacked, connected lanes that fit the narrow tool shed: manual breaking, automatic operations, and anomaly surveying. Locked downstream nodes remain visible as aspiration and state their prerequisites. The worker panel also offers three field commands—rally, hauling rush, and survey pulse—that trade dirt for short boosts. Active commands invert to signal gold and display truthful remaining time; unavailable commands name the worker required to unlock them.
+The skill tab expands into one spatial progression tree rather than a card catalogue. Its 48 upgrades use compact 58px icon points inside larger invisible hit targets; names and level costs stay beneath each point, while full descriptions and prerequisites move into one stable inspector. Manual breaking, automatic operations, and anomaly surveying grow upward from three roots, visibly fork and rejoin, then merge into the central geomancy trunk and its 10-billion-dirt endpoint. SVG dependency paths sit below native HTML buttons so the graph keeps semantic focus, purchase behavior, and keyboard access. Locked points remain inspectable instead of becoming unreachable disabled controls. The worker panel separately offers three field commands—rally, hauling rush, and survey pulse—that trade dirt for short boosts. Active commands invert to signal gold and display truthful remaining time; unavailable commands name the worker required to unlock them.
 
 ### Expedition Archive Wall
 

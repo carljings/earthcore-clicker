@@ -3,6 +3,7 @@ import { BADGES, CONTRACTS, FIELD_COMMANDS, LAYERS, RELIC_FRAGMENTS, RESEARCH, S
 import { costAtLevel, formatNumber, getStats, researchCost } from "../game/math";
 import type { ContractId, FieldCommandId, GameState, PurchaseDefinition, PurchaseId, ResearchId, SkillId, TreasureId, WorkerId } from "../game/types";
 import { createSkillMapController } from "./skill-map";
+import { buildSkillTreeLayout, SKILL_TREE_WORLD } from "./skill-tree-layout";
 
 const PURCHASE_UNLOCKS: Partial<Record<PurchaseId, number>> = { scanner: 1, breaker: 2, capacitor: 3, extractor: 4, hauler: 1, badger: 2, surveyor: 2, golem: 3, engineer: 3, rootkeeper: 4, archivist: 4 };
 
@@ -18,6 +19,7 @@ export interface StoreRefs {
   relicBonus: HTMLElement;
   skillReady: HTMLElement;
   skillNext: HTMLElement;
+  skillInspector: HTMLElement;
   prestige: HTMLButtonElement;
   discoveries: HTMLElement;
   onEquip: (id: TreasureId) => void;
@@ -29,7 +31,7 @@ export function createStore(onPurchase: (id: PurchaseId) => void, onResearch: (i
   const purchaseCards = new Map<PurchaseId, HTMLButtonElement>();
   addSection(element, "[data-tools]", "实体工具", "每次购买都会落到土地上", TOOLS, purchaseCards, onPurchase);
   addSection(element, "[data-workers]", "作业队", "工人与岩獾会寻找空闲工具", WORKERS, purchaseCards, onPurchase);
-  addSkillTree(element, purchaseCards, onPurchase);
+  const skillInspector = addSkillTree(element, purchaseCards, onPurchase);
   const workerPanel = mustFind(element, "[data-workers]"), crewLedger = document.createElement("section"); crewLedger.className = "crew-ledger"; crewLedger.innerHTML = `<div class="store-heading"><b>现场调度</b><span>谁在干活，一眼看清</span></div><div data-crew-ledger></div>`; workerPanel.append(crewLedger);
   const commandCards = new Map<FieldCommandId, HTMLButtonElement>(), commandZone = document.createElement("section"); commandZone.className = "command-zone"; commandZone.innerHTML = `<div class="store-heading"><b>现场指令</b><span>花泥土换短时爆发</span></div><div class="command-grid"></div>`; const commandGrid = mustFind(commandZone, ".command-grid");
   for (const command of FIELD_COMMANDS) { const card = document.createElement("button"); card.type = "button"; card.className = `command-card command-${command.id}`; card.innerHTML = `<span class="command-mark" aria-hidden="true"></span><span><b>${command.name}</b><small>${command.description}</small></span><em></em>`; card.addEventListener("click", () => onCommand(command.id)); commandCards.set(command.id, card); commandGrid.append(card); } workerPanel.append(commandZone);
@@ -41,7 +43,7 @@ export function createStore(onPurchase: (id: PurchaseId) => void, onResearch: (i
   const tabButtons = [...element.querySelectorAll<HTMLButtonElement>("[data-store-tab]")], storeScroll = mustFind<HTMLElement>(element, ".store-scroll"), panels: Record<string, HTMLElement> = { tools: mustFind(element, "[data-tools]"), workers: mustFind(element, "[data-workers]"), skills: mustFind(element, "[data-skills]"), archive: mustFind(element, "[data-archive]") };
   const selectTab = (name: string) => { for (const [key, panel] of Object.entries(panels)) panel.hidden = key !== name; for (const button of tabButtons) { const selected = button.dataset.storeTab === name; button.classList.toggle("active", selected); button.setAttribute("aria-selected", String(selected)); } element.classList.toggle("skill-mode", name === "skills"); storeScroll.scrollTop = 0; storeScroll.scrollLeft = 0; if (name === "skills") skillMap.activate(); };
   for (const button of tabButtons) button.addEventListener("click", () => selectTab(button.dataset.storeTab ?? "tools")); selectTab("tools");
-  return { element, purchaseCards, researchCards, contractCards, commandCards, crewLedger: mustFind(crewLedger, "[data-crew-ledger]"), badgeWall: mustFind(element, ".badge-wall"), relicMosaic: mustFind(element, ".relic-mosaic"), relicBonus: mustFind(element, ".relic-bonus"), skillReady: mustFind(element, "[data-skill-ready]"), skillNext: mustFind(element, "[data-skill-next]"), prestige, discoveries: mustFind(element, ".discoveries"), onEquip };
+  return { element, purchaseCards, researchCards, contractCards, commandCards, crewLedger: mustFind(crewLedger, "[data-crew-ledger]"), badgeWall: mustFind(element, ".badge-wall"), relicMosaic: mustFind(element, ".relic-mosaic"), relicBonus: mustFind(element, ".relic-bonus"), skillReady: mustFind(element, "[data-skill-ready]"), skillNext: mustFind(element, "[data-skill-next]"), skillInspector, prestige, discoveries: mustFind(element, ".discoveries"), onEquip };
 }
 
 function addSection(root: HTMLElement, selector: string, title: string, note: string, items: PurchaseDefinition[], cards: Map<PurchaseId, HTMLButtonElement>, onPurchase: (id: PurchaseId) => void): void {
@@ -49,14 +51,21 @@ function addSection(root: HTMLElement, selector: string, title: string, note: st
   for (const item of items) { const card = document.createElement("button"); card.className = `store-card branch-${item.tag}`; card.type = "button"; card.dataset.purchase = item.id; card.innerHTML = `<span class="card-mark" aria-hidden="true"></span><span class="card-copy"><b>${item.name}</b><small>${item.description}</small></span><em></em>`; card.addEventListener("click", () => onPurchase(item.id)); cards.set(item.id, card); grid.append(card); }
 }
 
-function addSkillTree(root: HTMLElement, cards: Map<PurchaseId, HTMLButtonElement>, onPurchase: (id: PurchaseId) => void): void {
-  const section = mustFind(root, "[data-skills]"); section.className = "store-section skill-tree-section"; section.innerHTML = `<div class="store-heading"><b>技能树画布 · 48 节点</b><span>拖动探索 · 滚轮缩放</span></div><div class="skill-focus" aria-live="polite"><span><b>现在可升级</b><strong data-skill-ready>0</strong></span><small data-skill-next>积累泥土，解锁第一项技能</small></div><div class="skill-map-shell"><div class="skill-map-toolbar" aria-label="技能画布控制"><button type="button" data-skill-locate>定位当前</button><button type="button" data-skill-fit>全图</button><button type="button" data-skill-zoom-out aria-label="缩小技能画布">−</button><output data-skill-zoom>100%</output><button type="button" data-skill-zoom-in aria-label="放大技能画布">＋</button></div><div class="skill-map-viewport" tabindex="0" aria-label="可拖动和缩放的技能树画布；方向键平移，加减键缩放，0键显示全图，F键定位当前技能"><div class="skill-map-canvas"><div class="skill-tree"></div></div></div></div>`; const tree = mustFind(section, ".skill-tree");
-  const branches = [{ tag: "手动树", name: "手动破岩", note: "工具、连击与暴击" }, { tag: "自动树", name: "自动经营", note: "工人与工具协同" }, { tag: "勘探树", name: "异常勘探", note: "宝物、容器与遗迹" }, { tag: "秘术树", name: "地脉秘术", note: "三线汇合 · 终点 100 亿" }];
-  for (const branch of branches) {
-    const lane = document.createElement("section"); lane.className = `skill-branch branch-${branch.tag}`; lane.innerHTML = `<header><span><b>${branch.name}</b><small>${branch.note}</small></span><em>12 节点</em></header><div></div>`; const nodes = mustFind(lane, ":scope > div");
-    for (const [index, item] of SKILLS.filter((skill) => skill.tag === branch.tag).entries()) { const card = document.createElement("button"); card.type = "button"; card.className = `store-card skill-node branch-${item.tag}`; card.dataset.purchase = item.id; card.dataset.nodeIndex = String(index + 1); card.innerHTML = `<span class="card-mark" aria-hidden="true"></span><span class="card-copy"><b>${item.name}</b><small>${item.description}</small></span><em></em>`; card.addEventListener("click", () => onPurchase(item.id)); cards.set(item.id, card); nodes.append(card); }
-    tree.append(lane);
+function addSkillTree(root: HTMLElement, cards: Map<PurchaseId, HTMLButtonElement>, onPurchase: (id: PurchaseId) => void): HTMLElement {
+  const section = mustFind(root, "[data-skills]"); section.className = "store-section skill-tree-section"; section.innerHTML = `<div class="store-heading"><b>技能树 · 48 节点</b><span>从下向上生长 · 三线汇合</span></div><div class="skill-focus" aria-live="polite"><span><b>现在可升级</b><strong data-skill-ready>0</strong></span><small data-skill-next>积累泥土，解锁第一项技能</small></div><div class="skill-map-shell"><div class="skill-map-toolbar" aria-label="技能画布控制"><button type="button" data-skill-locate>定位当前</button><button type="button" data-skill-fit>全图</button><button type="button" data-skill-zoom-out aria-label="缩小技能画布">−</button><output data-skill-zoom>100%</output><button type="button" data-skill-zoom-in aria-label="放大技能画布">＋</button></div><aside class="skill-inspector" data-skill-inspector aria-live="polite"><span data-skill-inspector-route>技能路线</span><b data-skill-inspector-name>选择技能点</b><small data-skill-inspector-effect>悬停、聚焦或点击节点查看效果</small><em data-skill-inspector-cost>拖动画布探索完整分支</em></aside><div class="skill-map-viewport" tabindex="0" aria-label="可拖动和缩放的分叉技能树；方向键平移，加减键缩放，0键显示全图，F键定位当前技能"><div class="skill-map-canvas"><svg class="skill-links" aria-hidden="true"></svg><div class="skill-tree"></div></div></div></div>`;
+  const graph = buildSkillTreeLayout(SKILLS), canvas = mustFind<HTMLElement>(section, ".skill-map-canvas"), tree = mustFind(section, ".skill-tree"), inspector = mustFind<HTMLElement>(section, "[data-skill-inspector]"), links = section.querySelector<SVGSVGElement>(".skill-links"); if (!links) throw new Error("Skill tree links missing");
+  canvas.style.width = `${SKILL_TREE_WORLD.width}px`; canvas.style.height = `${SKILL_TREE_WORLD.height}px`; links.setAttribute("viewBox", `0 0 ${SKILL_TREE_WORLD.width} ${SKILL_TREE_WORLD.height}`);
+  for (const link of graph.links) { const path = document.createElementNS("http://www.w3.org/2000/svg", "path"); path.classList.add("skill-link"); path.setAttribute("d", link.path); path.dataset.skillLinkTo = link.to; links.append(path); }
+  for (const region of graph.regions) { const label = document.createElement("div"); label.className = `skill-region-label branch-${region.tag}`; label.style.left = `${region.x}px`; label.style.top = `${region.y}px`; label.innerHTML = `<b>${region.name}</b><small>${region.note}</small>`; canvas.append(label); }
+  const nodePositions = new Map(graph.nodes.map((node) => [node.id, node]));
+  for (const [index, item] of SKILLS.entries()) {
+    const point = nodePositions.get(item.id); if (!point) continue;
+    const card = document.createElement("button"); card.type = "button"; card.className = `store-card skill-node branch-${item.tag}`; card.dataset.purchase = item.id; card.dataset.nodeIndex = String(index % 12 + 1); card.style.left = `${point.x}px`; card.style.top = `${point.y}px`; card.innerHTML = `<span class="card-mark" aria-hidden="true"></span><span class="card-copy"><b>${item.name}</b><small>${item.description}</small></span><em></em>`;
+    const inspect = () => { inspector.dataset.skillId = item.id; renderSkillInspector(inspector, item, card); };
+    card.addEventListener("pointerenter", inspect); card.addEventListener("focus", inspect); card.addEventListener("click", () => { onPurchase(item.id); window.queueMicrotask(inspect); }); cards.set(item.id, card); tree.append(card);
   }
+  inspector.dataset.skillId = SKILLS[0].id;
+  return inspector;
 }
 
 export type SkillVisualState = "ready" | "available" | "near" | "locked" | "maxed";
@@ -75,6 +84,16 @@ export function skillVisualState(state: GameState, item: PurchaseDefinition): Sk
   return near ? "near" : "locked";
 }
 
+function renderSkillInspector(inspector: HTMLElement, item: PurchaseDefinition, card: HTMLButtonElement): void {
+  const routes: Record<string, string> = { 手动树: "手动破岩", 自动树: "自动经营", 勘探树: "异常勘探", 秘术树: "地脉秘术" }, states: Record<string, string> = { ready: "可立即升级", available: "泥土不足", near: "下一层目标", locked: "尚未解锁", maxed: "已升满" };
+  const state = card.dataset.skillState ?? "locked", costText = card.querySelector("em")?.textContent ?? "", signature = `${item.id}|${state}|${costText}`; if (inspector.dataset.signature === signature) return; inspector.dataset.signature = signature; inspector.dataset.skillState = state;
+  const route = inspector.querySelector("[data-skill-inspector-route]"), name = inspector.querySelector("[data-skill-inspector-name]"), effect = inspector.querySelector("[data-skill-inspector-effect]"), cost = inspector.querySelector("[data-skill-inspector-cost]");
+  if (route) route.textContent = `${routes[item.tag] ?? item.tag} · ${states[state] ?? state}`;
+  if (name) name.textContent = item.name;
+  if (effect) effect.textContent = item.description;
+  if (cost) cost.textContent = costText;
+}
+
 export function renderStore(refs: StoreRefs, state: GameState): void {
   const readySkills: PurchaseDefinition[] = [], availableSkills: Array<{ item: PurchaseDefinition; cost: number }> = [], nearSkills: PurchaseDefinition[] = [];
   for (const item of [...TOOLS, ...WORKERS, ...SKILLS]) {
@@ -83,12 +102,14 @@ export function renderStore(refs: StoreRefs, state: GameState): void {
     const requirements = item.requires ? Array.isArray(item.requires) ? item.requires : [item.requires] : [], unmet = requirements.filter((requirement) => state.skills[requirement.id] < requirement.level), coreLocked = state.coresReached < (item.minCores ?? 0), locked = unmet.length > 0 || coreLocked;
     const isSkill = SKILLS.some((skill) => skill.id === item.id);
     card.hidden = state.coresReached === 0 && (state.layerIndex < (PURCHASE_UNLOCKS[item.id] ?? 0) || Boolean(!isSkill && unmet.length));
-    const purchasable = canPurchase(state, item.id), visualState = isSkill ? skillVisualState(state, item) : null; card.disabled = !purchasable; card.classList.toggle("locked", Boolean(locked)); card.classList.toggle("affordable", purchasable && !locked); card.classList.toggle("maxed", maxed); if (visualState) card.dataset.skillState = visualState;
+    const purchasable = canPurchase(state, item.id), visualState = isSkill ? skillVisualState(state, item) : null; card.disabled = !isSkill && !purchasable; if (isSkill) card.setAttribute("aria-disabled", String(!purchasable)); card.classList.toggle("locked", Boolean(locked)); card.classList.toggle("affordable", purchasable && !locked); card.classList.toggle("maxed", maxed); if (visualState) card.dataset.skillState = visualState;
     if (visualState === "ready") readySkills.push(item); else if (visualState === "available") availableSkills.push({ item, cost }); else if (visualState === "near") nearSkills.push(item);
     const previousLevel = Number(card.dataset.level ?? level); if (level > previousLevel) { card.classList.remove("just-added"); requestAnimationFrame(() => card.classList.add("just-added")); window.setTimeout(() => card.classList.remove("just-added"), 650); } card.dataset.level = String(level);
     const countLabel = item.id in state.tools ? `场上 ${level + (item.id === "striker" ? 1 : 0)}` : item.id in state.workers ? level ? `已雇 ${level}` : "待雇" : `L${level}`;
     const label = card.querySelector("em"); if (label) label.textContent = maxed ? `${countLabel} · 已满` : coreLocked ? `需抵达地心 ${item.minCores} 次` : unmet.length ? `需 ${unmet.map((requirement) => `${SKILLS.find((skill) => skill.id === requirement.id)?.name} L${requirement.level}`).join(" + ")}` : `${countLabel} · ${formatNumber(cost)}`;
   }
+  for (const link of refs.element.querySelectorAll<SVGPathElement>(".skill-link")) { const target = refs.purchaseCards.get(link.dataset.skillLinkTo as PurchaseId); link.dataset.skillState = target?.dataset.skillState ?? "locked"; }
+  const selectedSkill = SKILLS.find((item) => item.id === refs.skillInspector.dataset.skillId) ?? readySkills[0] ?? availableSkills[0]?.item ?? nearSkills[0] ?? SKILLS[0], selectedCard = refs.purchaseCards.get(selectedSkill.id); if (selectedCard) renderSkillInspector(refs.skillInspector, selectedSkill, selectedCard);
   const readyText = String(readySkills.length), nextText = readySkills.length ? `可升级：${readySkills.slice(0, 3).map((item) => item.name).join(" · ")}` : availableSkills.length ? (() => { const next = [...availableSkills].sort((left, right) => left.cost - right.cost)[0]; return `下一目标：${next.item.name} · ${formatNumber(next.cost)} 泥土`; })() : nearSkills.length ? `先解锁：${nearSkills.slice(0, 3).map((item) => item.name).join(" · ")}` : "继续推进当前路线";
   if (refs.skillReady.textContent !== readyText) refs.skillReady.textContent = readyText;
   if (refs.skillNext.textContent !== nextText) refs.skillNext.textContent = nextText;

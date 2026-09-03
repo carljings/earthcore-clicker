@@ -183,49 +183,58 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .skill-focus strong { display: grid; place-items: center; min-width: 24px; height: 24px; border-radius: 6px; color: var(--ink); background: var(--gold); font-size: .68rem; }
 .skill-focus small { overflow: hidden; color: #d8c98f; font-size: .56rem; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
 .skill-map-shell { position: relative; min-height: 0; overflow: hidden; border: 1px solid rgba(237, 207, 131, .16); border-radius: 12px; background: #0e2427; box-shadow: inset 0 0 40px rgba(4, 15, 17, .45); }
-.skill-map-toolbar { position: absolute; z-index: 9; top: 10px; right: 10px; display: flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid rgba(239, 215, 153, .2); border-radius: 9px; background: rgba(24, 42, 39, .9); box-shadow: 0 8px 22px rgba(3, 12, 14, .36); }
+.skill-map-toolbar { position: absolute; z-index: 9; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid rgba(239, 215, 153, .2); border-radius: 9px; background: rgba(24, 42, 39, .92); box-shadow: 0 8px 22px rgba(3, 12, 14, .36); }
 .skill-map-toolbar button { min-width: 38px; min-height: 36px; padding: 6px 9px; border: 0; border-radius: 7px; color: #e9ddb2; background: rgba(255, 241, 195, .07); font-size: .58rem; font-weight: 800; }
 .skill-map-toolbar button:hover { color: var(--ink); background: var(--gold); }
 .skill-map-toolbar output { min-width: 46px; color: #f4d98f; text-align: center; font-size: .58rem; font-variant-numeric: tabular-nums; }
+.skill-inspector { position: absolute; z-index: 9; top: 10px; left: 10px; display: grid; width: min(280px, calc(100% - 300px)); min-height: 82px; gap: 3px; padding: 10px 12px; border: 1px solid rgba(239, 215, 153, .18); border-radius: 9px; color: #f4e8bd; background: rgba(18, 43, 44, .94); box-shadow: 0 10px 25px rgba(3, 12, 14, .3); pointer-events: none; }
+.skill-inspector span { color: #b9cda8; font-size: .5rem; font-weight: 800; }
+.skill-inspector b { font: 400 .88rem/1.1 "Bree Serif", serif; }
+.skill-inspector small { color: #d6c99d; font-size: .55rem; line-height: 1.35; }
+.skill-inspector em { color: var(--gold); font-size: .52rem; font-style: normal; font-variant-numeric: tabular-nums; }
+.skill-inspector[data-skill-state="ready"] { border-color: rgba(239, 201, 109, .52); }
 .skill-map-viewport { position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none; }
 .skill-map-viewport.dragging { cursor: grabbing; }
 .skill-map-viewport:focus-visible { outline: 3px solid var(--cream); outline-offset: -4px; }
-.skill-map-canvas { position: absolute; top: 0; left: 0; width: 1680px; min-height: 980px; transform-origin: 0 0; background-color: #10282c; background-image: radial-gradient(circle, rgba(128, 166, 127, .2) 1px, transparent 1.5px), repeating-linear-gradient(0deg, transparent 0 47px, rgba(109, 145, 112, .045) 48px), repeating-linear-gradient(90deg, transparent 0 47px, rgba(109, 145, 112, .045) 48px); background-size: 24px 24px, 48px 48px, 48px 48px; }
-.skill-tree { position: relative; display: grid; grid-template-columns: repeat(4, 350px); gap: 48px; align-items: start; width: max-content; min-width: 0; padding: 72px 60px 120px; }
-.skill-tree::before { position: absolute; top: 492px; right: 120px; left: 120px; height: 4px; content: ""; background: linear-gradient(90deg, rgba(208, 123, 79, .36), rgba(121, 167, 101, .36), rgba(208, 184, 94, .36), rgba(119, 191, 192, .36)); box-shadow: 0 0 12px rgba(157, 194, 138, .12); }
-.skill-branch { --branch: #d07b4f; position: relative; padding: 14px; border: 1px solid color-mix(in srgb, var(--branch), transparent 82%); border-radius: 12px; background: rgba(9, 28, 29, .36); box-shadow: none; }
-.skill-branch:nth-child(2) { margin-top: 110px; }
-.skill-branch:nth-child(3) { margin-top: 45px; }
-.skill-branch:nth-child(4) { margin-top: 190px; }
-.skill-branch.branch-自动树 { --branch: #79a765; }
-.skill-branch.branch-勘探树 { --branch: #d0b85e; }
-.skill-branch.branch-秘术树 { --branch: #77bfc0; }
-.skill-branch > header { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 2px 5px 11px; border-bottom: 1px solid color-mix(in srgb, var(--branch), transparent 68%); }
-.skill-branch > header span { display: grid; gap: 2px; }
-.skill-branch > header b { color: #f6edc4; font-size: .72rem; }
-.skill-branch > header small { color: #aabf9f; font-size: .5rem; }
-.skill-branch > header em { color: var(--branch); font-size: .5rem; font-style: normal; white-space: nowrap; }
-.skill-branch > div { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; padding-top: 14px; }
-.skill-branch > div::before { position: absolute; z-index: 0; top: 35px; bottom: 35px; left: 50%; width: 3px; content: ""; background: color-mix(in srgb, var(--branch), transparent 58%); transform: translateX(-50%); }
-.store-card.skill-node { position: relative; z-index: 1; grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 4px 7px; min-height: 92px; padding: 9px; border: 1px solid color-mix(in srgb, var(--branch), transparent 66%); border-radius: 10px; background: #20383a; box-shadow: 0 6px 14px rgba(5, 16, 16, .26); }
-.skill-node::after { position: absolute; top: 50%; width: 12px; height: 2px; content: ""; background: color-mix(in srgb, var(--branch), transparent 58%); }
-.skill-node:nth-child(odd)::after { right: -12px; }
-.skill-node:nth-child(even)::after { left: -12px; }
-.skill-node .card-mark { grid-row: 1 / span 2; width: 32px; transform: scale(.68); transform-origin: center; }
-.skill-node .card-copy b { font-size: .68rem; }
-.skill-node .card-copy small { color: #cfcbad; font-size: .56rem; line-height: 1.35; white-space: normal; }
-.skill-node > em { grid-column: 2; font-size: .53rem; line-height: 1.3; white-space: normal; }
-.store-card.skill-node:hover:not(:disabled) { border-color: var(--branch); background: #294649; transform: translateY(-2px); }
-.store-card.skill-node.affordable { border-color: var(--branch); background: color-mix(in srgb, var(--branch), #193033 80%); box-shadow: 0 7px 18px color-mix(in srgb, var(--branch), transparent 80%); }
-.skill-node[data-level]:not([data-level="0"]) { border-color: color-mix(in srgb, var(--branch), #fff 18%); }
-.store-card.skill-node.maxed { color: #fff4c9; background: color-mix(in srgb, var(--branch), #173032 62%); }
-.store-card.skill-node[data-skill-state="ready"] { opacity: 1; border-color: var(--branch); background: color-mix(in srgb, var(--branch), #173032 72%); box-shadow: 0 0 0 2px color-mix(in srgb, var(--branch), transparent 62%), 0 10px 24px rgba(4, 18, 18, .32); filter: none; }
-.store-card.skill-node[data-skill-state="available"] { opacity: .92; filter: saturate(.9); }
-.store-card.skill-node[data-skill-state="near"] { opacity: .66; filter: saturate(.72); }
-.store-card.skill-node[data-skill-state="locked"] { opacity: .24; filter: saturate(.35); }
-.skill-node[data-skill-state="locked"] .card-copy small { max-height: 0; opacity: 0; }
-.skill-node[data-skill-state="maxed"] { opacity: 1; filter: none; }
-.skill-node.skill-target-pulse { animation: skill-target-pulse .7s cubic-bezier(.16, 1, .3, 1); }
+.skill-map-canvas { position: absolute; top: 0; left: 0; transform-origin: 0 0; background-color: #10282c; background-image: radial-gradient(circle, rgba(128, 166, 127, .2) 1px, transparent 1.5px); background-size: 24px 24px; }
+.skill-links, .skill-tree { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.skill-link { fill: none; stroke: #54706a; stroke-width: 5; stroke-linecap: round; opacity: .2; vector-effect: non-scaling-stroke; }
+.skill-link[data-skill-state="near"] { stroke: #81967c; opacity: .4; }
+.skill-link[data-skill-state="available"] { stroke: #a6b877; opacity: .58; }
+.skill-link[data-skill-state="ready"] { stroke: var(--gold); opacity: .88; }
+.skill-link[data-skill-state="maxed"] { stroke: #f5d775; opacity: 1; }
+.skill-region-label { position: absolute; z-index: 1; display: grid; gap: 3px; width: 240px; color: #f3e6b7; text-align: center; transform: translate(-50%, -50%); pointer-events: none; }
+.skill-region-label::before { position: absolute; top: -9px; right: 24px; left: 24px; height: 1px; content: ""; background: color-mix(in srgb, var(--branch), transparent 58%); }
+.skill-region-label b { font: 400 .9rem/1 "Bree Serif", serif; }
+.skill-region-label small { color: color-mix(in srgb, var(--branch), #e9ddb2 55%); font-size: .5rem; }
+.skill-node.branch-手动树, .skill-region-label.branch-手动树 { --branch: #d07b4f; }
+.skill-node.branch-自动树, .skill-region-label.branch-自动树 { --branch: #79a765; }
+.skill-node.branch-勘探树, .skill-region-label.branch-勘探树 { --branch: #d0b85e; }
+.skill-node.branch-秘术树, .skill-region-label.branch-秘术树 { --branch: #77bfc0; }
+.store-card.skill-node { position: absolute; z-index: 2; display: block; width: 84px; height: 96px; min-height: 0; padding: 0; overflow: visible; border: 0; border-radius: 0; color: #f3e8be; text-align: center; background: transparent; box-shadow: none; transform: translate(-50%, -50%); transform-origin: center 38px; }
+.store-card.skill-node::before { position: absolute; top: 6px; left: 13px; width: 58px; height: 58px; border: 3px solid #516965; border-radius: 50%; content: ""; background: #193133; box-shadow: 0 7px 16px rgba(3, 14, 15, .34); transition: border-color .16s, background-color .16s, box-shadow .16s, transform .16s cubic-bezier(.16, 1, .3, 1); }
+.store-card.skill-node::after { position: absolute; top: 11px; left: 18px; width: 48px; height: 48px; border: 1px solid rgba(255, 239, 194, .12); border-radius: 50%; content: ""; }
+.skill-node .card-mark { position: absolute; z-index: 1; top: 13px; left: 22px; width: 40px; transform: scale(.76); transform-origin: center; pointer-events: none; }
+.skill-node[data-node-index="2"] .card-mark, .skill-node[data-node-index="5"] .card-mark, .skill-node[data-node-index="8"] .card-mark, .skill-node[data-node-index="11"] .card-mark { transform: rotate(45deg) scale(.72); }
+.skill-node[data-node-index="3"] .card-mark, .skill-node[data-node-index="6"] .card-mark, .skill-node[data-node-index="9"] .card-mark, .skill-node[data-node-index="12"] .card-mark { transform: rotate(90deg) scale(.68); }
+.skill-node .card-copy { position: absolute; top: 68px; left: 50%; display: block; width: 126px; transform: translateX(-50%); pointer-events: none; }
+.skill-node .card-copy b { display: block; overflow: hidden; color: #f0e4b9; font-size: .59rem; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
+.skill-node .card-copy small { display: none; }
+.skill-node > em { position: absolute; top: 82px; left: 50%; width: 132px; overflow: hidden; color: #b9c59f; font-size: .46rem; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; transform: translateX(-50%); pointer-events: none; }
+.skill-tree .store-card.skill-node:hover, .skill-tree .store-card.skill-node:focus-visible { z-index: 5; background: transparent; transform: translate(-50%, -50%) scale(1.08); }
+.skill-tree .store-card.skill-node:hover::before, .skill-tree .store-card.skill-node:focus-visible::before { border-color: var(--branch); background: #244144; box-shadow: 0 9px 22px rgba(3, 14, 15, .4); }
+.store-card.skill-node:focus-visible { outline: 0; }
+.store-card.skill-node:focus-visible::after { border: 3px solid var(--cream); }
+.store-card.skill-node.affordable { background: transparent; box-shadow: none; }
+.store-card.skill-node[data-skill-state="ready"] { opacity: 1; filter: none; }
+.store-card.skill-node[data-skill-state="ready"]::before { border-color: var(--gold); background: color-mix(in srgb, var(--branch), #193133 62%); box-shadow: 0 0 0 4px rgba(239, 201, 109, .13), 0 9px 22px rgba(3, 14, 15, .4); }
+.store-card.skill-node[data-skill-state="available"] { opacity: .9; filter: saturate(.86); }
+.store-card.skill-node[data-skill-state="available"]::before { border-color: color-mix(in srgb, var(--branch), #d9d5b3 28%); }
+.store-card.skill-node[data-skill-state="near"] { opacity: .62; filter: saturate(.68); }
+.store-card.skill-node[data-skill-state="locked"] { opacity: .3; filter: saturate(.35); }
+.store-card.skill-node[data-skill-state="maxed"] { opacity: 1; filter: none; }
+.store-card.skill-node[data-skill-state="maxed"]::before { border-color: #f4d77d; background: color-mix(in srgb, var(--branch), #574426 48%); }
+.skill-node.skill-target-pulse::before { animation: skill-target-pulse .7s cubic-bezier(.16, 1, .3, 1); }
 .store-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 4px 3px 8px; }
 .store-heading b { color: #fff0bf; font-size: .68rem; }
 .store-heading span { color: #cbb485; text-align: right; font-size: .52rem; }
@@ -234,6 +243,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .store-card:hover:not(:disabled), .research-card:hover:not(:disabled) { background: rgba(255, 239, 195, .08); transform: translateX(-2px); }
 .store-card.affordable { background: rgba(239, 201, 109, .09); }
 .store-card.just-added { animation: purchased .62s cubic-bezier(.16, 1, .3, 1); }
+.store-card.skill-node.just-added { animation: none; }
+.store-card.skill-node.just-added::before { animation: skill-point-purchased .62s cubic-bezier(.16, 1, .3, 1); }
 .store-card.locked { opacity: .33; }
 .store-card[hidden] { display: none; }
 .card-copy { display: grid; min-width: 0; gap: 2px; }
@@ -249,7 +260,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 [data-purchase="capacitor"] .card-mark::after { bottom: 4px; left: 4px; width: 34px; height: 10px; border-radius: 1px; background: repeating-linear-gradient(90deg, #9ea6a0 0 4px, transparent 4px 7px); clip-path: none; }
 [data-purchase="extractor"] .card-mark::before { top: 7px; left: 9px; width: 26px; height: 22px; border-radius: 1px; background: #d28343; }
 [data-purchase="extractor"] .card-mark::after { bottom: 0; left: 17px; width: 8px; height: 17px; border-radius: 1px; background: #aeb4ae; clip-path: polygon(0 0, 100% 0, 100% 72%, 70% 72%, 70% 100%, 30% 100%, 30% 72%, 0 72%); }
-.branch-助手 .card-mark, .branch-动物 .card-mark, .branch-菌灵 .card-mark, .branch-构装 .card-mark, .branch-秘术助手 .card-mark, .branch-手动树 .card-mark, .branch-自动树 .card-mark, .branch-勘探树 .card-mark, .branch-秘术树 .card-mark { transform: none; }
+.branch-助手 .card-mark, .branch-动物 .card-mark, .branch-菌灵 .card-mark, .branch-构装 .card-mark, .branch-秘术助手 .card-mark { transform: none; }
 .branch-助手 .card-mark::before { top: 7px; left: 9px; width: 24px; height: 23px; border-radius: 1px; background: #e5b75b; clip-path: polygon(18% 0, 82% 0, 100% 22%, 100% 100%, 0 100%, 0 22%); }
 .branch-助手 .card-mark::after { bottom: 2px; left: 12px; width: 18px; height: 12px; border-radius: 1px; background: #6d8458; }
 .branch-动物 .card-mark::before { top: 12px; left: 3px; width: 33px; height: 19px; border-radius: 1px; background: linear-gradient(90deg, #6f543d 0 36%, #e3cfaa 37% 61%, #5a4334 62%); clip-path: polygon(9% 18%, 24% 0, 79% 0, 100% 24%, 100% 76%, 85% 100%, 15% 100%, 0 72%, 0 28%); }
@@ -263,7 +274,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .branch-手动树 .card-mark::before, .branch-自动树 .card-mark::before, .branch-勘探树 .card-mark::before, .branch-秘术树 .card-mark::before { top: 6px; left: 17px; width: 8px; height: 8px; border-radius: 50%; background: #efc86a; box-shadow: -11px 18px 0 #c86f48, 11px 18px 0 #71905e; }
 .branch-手动树 .card-mark::after, .branch-自动树 .card-mark::after, .branch-勘探树 .card-mark::after, .branch-秘术树 .card-mark::after { top: 17px; bottom: auto; left: 9px; width: 25px; height: 14px; border: 0; border-radius: 0; background: linear-gradient(28deg, transparent 45%, #e7d4a1 47% 53%, transparent 55%), linear-gradient(-28deg, transparent 45%, #e7d4a1 47% 53%, transparent 55%); }
 .branch-秘术树 .card-mark::before { background: #86d6cf; box-shadow: -11px 18px 0 #8c6eb0, 11px 18px 0 #efd074; }
-.skill-node[data-purchase="coreMastery"] { border: 1px solid rgba(255, 218, 113, .58); background: linear-gradient(135deg, rgba(125, 71, 45, .94), rgba(62, 46, 55, .94)); box-shadow: inset 0 0 18px rgba(255, 211, 94, .08); }
+.skill-node[data-purchase="coreMastery"]::before { border-color: rgba(255, 218, 113, .72); background: linear-gradient(135deg, #7d472d, #3e2e37); box-shadow: 0 0 0 5px rgba(255, 211, 94, .08), 0 9px 22px rgba(3, 14, 15, .42); }
 .research-zone { margin-top: 7px; padding: 9px; border-radius: 9px; background: rgba(40, 29, 22, .34); }
 .badge-zone, .relic-zone { margin-top: 7px; padding: 9px; border-radius: 9px; background: rgba(40, 29, 22, .34); }
 .badge-wall { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
@@ -390,6 +401,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 @keyframes combo-tier-up { 0% { transform: translateY(2px) scale(.88); filter: brightness(1.45); } 100% { transform: none; filter: none; } }
 @keyframes milestone-arrival { 0% { opacity: 0; transform: translate(-50%, -18px) scale(.96); filter: blur(4px); } 10%, 82% { opacity: 1; transform: translate(-50%, 0) scale(1); filter: none; } 100% { opacity: 0; transform: translate(-50%, -8px) scale(.98); } }
 @keyframes skill-target-pulse { 0% { filter: brightness(1.8); box-shadow: 0 0 0 0 var(--gold); } 45% { box-shadow: 0 0 0 8px rgba(239, 201, 109, .18); } 100% { filter: none; box-shadow: 0 0 0 0 transparent; } }
+@keyframes skill-point-purchased { 0% { transform: scale(.9); filter: brightness(1.8); } 55% { transform: scale(1.16); filter: brightness(1.25); } 100% { transform: none; filter: none; } }
 
 @media (max-width: 920px) {
   body { overflow: auto; }
@@ -443,15 +455,16 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
   .store-panel.skill-mode { inset: 116px 5px 5px; }
   .skill-focus { align-items: flex-start; flex-direction: column; gap: 4px; }
   .skill-focus small { width: 100%; text-align: left; }
-  .skill-map-toolbar { top: 7px; right: 7px; max-width: calc(100% - 14px); }
+  .skill-map-toolbar { top: auto; right: 7px; bottom: 7px; max-width: calc(100% - 14px); }
   .skill-map-toolbar button { min-width: 44px; min-height: 44px; padding-inline: 7px; }
   .skill-map-toolbar output { min-width: 40px; }
+  .skill-inspector { top: 7px; left: 7px; width: calc(100% - 14px); min-height: 76px; }
   .skill-node { min-height: 92px; }
   .station-footer span:first-child, .station-footer span:last-child { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .descend-button, .store-card.just-added, .speed-control button.active, .metrics span.combo-tier-up, .skill-node.skill-target-pulse { animation: none; }
+  .descend-button, .store-card.just-added, .speed-control button.active, .metrics span.combo-tier-up, .skill-node.skill-target-pulse::before { animation: none; }
   .toast, .store-card, .research-card { transition-duration: .01ms; }
   .dirt-flight-layer { display: none; }
   .dirt-counter.gain-pulse { animation: none; color: #fff7dd; }
@@ -459,7 +472,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
   .dirt-counter.gain-pulse strong { animation: none; }
   .milestone-ribbon.visible { animation: none; opacity: 1; transform: translate(-50%, 0); }
 }
-.station-shell.reduced-motion .descend-button, .station-shell.reduced-motion .store-card.just-added, .station-shell.reduced-motion .speed-control button.active, .station-shell.reduced-motion .metrics span.combo-tier-up, .station-shell.reduced-motion .skill-node.skill-target-pulse { animation: none; }
+.station-shell.reduced-motion .descend-button, .station-shell.reduced-motion .store-card.just-added, .station-shell.reduced-motion .speed-control button.active, .station-shell.reduced-motion .metrics span.combo-tier-up, .station-shell.reduced-motion .skill-node.skill-target-pulse::before { animation: none; }
 .station-shell.reduced-motion .toast, .station-shell.reduced-motion .store-card, .station-shell.reduced-motion .research-card { transition-duration: .01ms; }
 .station-shell.reduced-motion .dirt-flight-layer { display: none; }
 .station-shell.reduced-motion .dirt-counter.gain-pulse { animation: none; color: #fff7dd; }
