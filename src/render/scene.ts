@@ -41,6 +41,7 @@ export class DrillScene {
   private readonly toolJumpCounts = new Map<string, number>();
   private readonly toolDrops = new Map<string, number>();
   private readonly workerAgents = new Map<number, WorkerAgent>();
+  private readonly badgerAgents = new Map<number, WorkerAgent>();
   private activeToolId?: string;
   private activeContactPoint?: DrillPoint;
   private autoTargets: AutoStrikeTarget[] = [];
@@ -109,7 +110,7 @@ export class DrillScene {
 
     const tools = this.yardTools();
     this.registerNewTools(tools);
-    const workerPoses = this.updateWorkerAgents(tools, delta), badgerPoses = getBadgerPoses(this.state, tools, this.time, this.reducedMotion), sporelingPoses = getSporelingPoses(this.state, tools, this.time, this.reducedMotion), golemPoses = getGolemPoses(this.state, tools, this.time, this.reducedMotion), workerStrikes = new Map<string, number>();
+    const workerPoses = this.updateWorkerAgents(tools, delta), badgerPoses = this.updateBadgerAgents(tools, delta), sporelingPoses = getSporelingPoses(this.state, tools, this.time, this.reducedMotion), golemPoses = getGolemPoses(this.state, tools, this.time, this.reducedMotion), workerStrikes = new Map<string, number>();
     const allWorkerPoses = [...workerPoses, ...badgerPoses, ...sporelingPoses, ...golemPoses];
     for (const pose of allWorkerPoses) if (pose.striking > 0) workerStrikes.set(pose.target.id, Math.max(workerStrikes.get(pose.target.id) ?? 0, pose.striking));
     const contributions = getAutoWorkerContributions(this.state), crawlerTiming = crawlerMotionTiming(this.state);
@@ -198,10 +199,13 @@ export class DrillScene {
     const poses: WorkerPose[] = [], timing = crawlerMotionTiming(this.state), stepDelta = Math.min(.06, Math.max(0, delta));
     for (let index = 0; index < count; index += 1) {
       let agent = this.workerAgents.get(index), target = agent ? tools.find((tool) => tool.id === agent?.targetId) : undefined;
-      if (!agent || !target) {
+      if (!agent) {
         const start = workerSpawnPoint(index), next = chooseNearestOtherTool(tools, start) ?? tools[0];
         agent = { position: { x: start.x, y: start.y }, from: { x: start.x, y: start.y }, targetPoint: { x: next.x, y: next.y }, targetId: next.id, phase: "walk", progress: 0, didJump: false };
         this.workerAgents.set(index, agent); target = next;
+      } else if (!target) {
+        const route = continuousCrewRetarget(agent.position, tools, agent.targetId); if (!route) continue;
+        Object.assign(agent, route, { phase: "walk", progress: 0, didJump: false }); target = route.target;
       }
       if (agent.phase === "walk") {
         agent.targetPoint = { x: target.x, y: target.y }; agent.progress = Math.min(1, agent.progress + stepDelta / timing.walkSeconds);
@@ -215,8 +219,40 @@ export class DrillScene {
       const striking = this.reducedMotion ? .2 : Math.sin(agent.progress * Math.PI), facing = target.x >= agent.position.x ? 1 : -1;
       poses.push({ ...agent.position, target, striking, facing, step: 0 });
       if (agent.progress >= 1) {
-        const latestTools = this.yardTools(), next = chooseNearestOtherTool(latestTools, agent.position, agent.targetId) ?? latestTools[0];
-        if (next) { agent.from = { ...agent.position }; agent.targetPoint = { x: next.x, y: next.y }; agent.targetId = next.id; agent.phase = "walk"; agent.progress = 0; agent.didJump = false; }
+        const route = continuousCrewRetarget(agent.position, this.yardTools(), agent.targetId);
+        if (route) Object.assign(agent, route, { phase: "walk", progress: 0, didJump: false });
+      }
+    }
+    return poses;
+  }
+
+  private updateBadgerAgents(tools: YardTool[], delta: number): WorkerPose[] {
+    const count = visibleBadgerCount(this.state.workers.badger);
+    for (const index of this.badgerAgents.keys()) if (index >= count) this.badgerAgents.delete(index);
+    if (tools.length === 0) { this.badgerAgents.clear(); return []; }
+    const poses: WorkerPose[] = [], cycle = Math.max(1.05, 2.15 - this.state.skills.crew * .055 - this.state.workers.engineer * .018), walkSeconds = cycle * .66, strikeSeconds = cycle * .34, stepDelta = Math.min(.06, Math.max(0, delta));
+    for (let index = 0; index < count; index += 1) {
+      let agent = this.badgerAgents.get(index), target = agent ? tools.find((tool) => tool.id === agent?.targetId) : undefined;
+      if (!agent) {
+        const start = badgerSpawnPoint(index), route = continuousCrewRetarget(start, tools); if (!route) continue;
+        agent = { position: { ...start }, ...route, phase: "walk", progress: 0, didJump: false }; this.badgerAgents.set(index, agent); target = route.target;
+      } else if (!target) {
+        const route = continuousCrewRetarget(agent.position, tools, agent.targetId); if (!route) continue;
+        Object.assign(agent, route, { phase: "walk", progress: 0 }); target = route.target;
+      }
+      if (agent.phase === "walk") {
+        agent.targetPoint = { x: target.x, y: target.y }; agent.progress = Math.min(1, agent.progress + stepDelta / walkSeconds);
+        const travel = smoothstep(0, 1, agent.progress), distance = Math.hypot(agent.targetPoint.x - agent.from.x, agent.targetPoint.y - agent.from.y), walk = workerWalkPose(agent.from, agent.targetPoint, travel, false, workerGaitPhase(travel, distance, index + 7), index + 7);
+        agent.position = { x: walk.x, y: walk.y }; poses.push({ ...walk, target, striking: 0 });
+        if (agent.progress >= 1) { agent.position = { ...agent.targetPoint }; agent.from = { ...agent.targetPoint }; agent.phase = "strike"; agent.progress = 0; }
+        continue;
+      }
+      agent.progress = Math.min(1, agent.progress + stepDelta / strikeSeconds);
+      const striking = this.reducedMotion ? .2 : Math.sin(agent.progress * Math.PI), facing = target.x >= agent.position.x ? 1 : -1;
+      poses.push({ ...agent.position, target, striking, facing, step: 0 });
+      if (agent.progress >= 1) {
+        const route = continuousCrewRetarget(agent.position, this.yardTools(), agent.targetId);
+        if (route) Object.assign(agent, route, { phase: "walk", progress: 0 });
       }
     }
     return poses;
@@ -405,21 +441,16 @@ export function workerGaitPhase(travel: number, pathDistance: number, index: num
 
 export function workerSpawnPoint(index: number): DrillPoint { return { x: .44 + positiveModulo(index, 4) * .04, y: .91 + positiveModulo(index, 2) * .015 }; }
 
+export function badgerSpawnPoint(index: number): DrillPoint { return { x: index % 2 === 0 ? .035 : .965, y: .18 + fract(index * .37) * .64 }; }
+
+export function continuousCrewRetarget(position: DrillPoint, tools: YardTool[], previousTargetId?: string): { from: DrillPoint; targetPoint: DrillPoint; targetId: string; target: YardTool } | null {
+  const target = chooseNearestOtherTool(tools, position, previousTargetId) ?? tools[0];
+  return target ? { from: { ...position }, targetPoint: { x: target.x, y: target.y }, targetId: target.id, target } : null;
+}
+
 function crawlerMotionTiming(state: GameState): { walkSeconds: number; strikeSeconds: number; duty: number } {
   const walkSeconds = Math.max(.58, 1.28 - state.skills.crew * .035 - state.workers.engineer * .015), strikeSeconds = Math.max(.3, .5 - state.skills.crew * .012);
   return { walkSeconds, strikeSeconds, duty: strikeSeconds / (walkSeconds + strikeSeconds) };
-}
-
-function getBadgerPoses(state: GameState, tools: YardTool[], time: number, reduced: boolean): WorkerPose[] {
-  if (tools.length === 0) return [];
-  const badgers: WorkerPose[] = [], count = visibleBadgerCount(state.workers.badger), cycle = Math.max(1.05, 2.15 - state.skills.crew * .055 - state.workers.engineer * .018);
-  for (let index = 0; index < count; index += 1) {
-    const absolute = time / cycle + index * .43, turn = Math.floor(absolute), progress = fract(absolute), target = tools[positiveModulo(turn * 5 + index * 7 + 1, tools.length)];
-    const home = { x: index % 2 === 0 ? .035 : .965, y: .18 + fract(index * .37) * .64 }, arriving = smoothstep(.05, .48, progress), leaving = smoothstep(.82, .98, progress), travel = arriving * (1 - leaving), walk = workerWalkPose(home, target, travel, leaving > .01, fract(absolute * 5.2), index + 7);
-    const striking = progress >= .48 && progress < .82 ? (reduced ? .2 : Math.sin((progress - .48) / .34 * Math.PI * 2) * .5 + .5) : 0;
-    badgers.push({ ...walk, target, striking });
-  }
-  return badgers;
 }
 
 function getSporelingPoses(state: GameState, tools: YardTool[], time: number, reduced: boolean): WorkerPose[] {

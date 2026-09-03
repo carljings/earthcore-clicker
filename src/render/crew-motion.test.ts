@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { positiveModulo, workerGaitPhase, workerSpawnPoint, workerWalkPose } from "./scene";
+import { badgerSpawnPoint, continuousCrewRetarget, positiveModulo, workerGaitPhase, workerSpawnPoint, workerWalkPose } from "./scene";
 
 describe("crew walking motion", () => {
   it("follows a curved route instead of sliding on a straight line", () => {
@@ -30,5 +30,21 @@ describe("crew walking motion", () => {
     expect(workerSpawnPoint(0).y).toBeGreaterThan(.88);
     expect(workerSpawnPoint(0).x).toBeGreaterThan(.35);
     expect(workerSpawnPoint(2)).not.toEqual(workerSpawnPoint(0));
+  });
+
+  it("uses the badger's current position when retargeting instead of returning to the edge", () => {
+    const position = { x: .62, y: .5 }, tools = [
+      { id: "used", kind: "striker" as const, index: 0, x: .2, y: .2, angle: 0, power: 1, hitRadius: .06 },
+      { id: "near", kind: "resonator" as const, index: 0, x: .66, y: .54, angle: 0, power: 1, hitRadius: .06 },
+      { id: "far", kind: "scanner" as const, index: 0, x: .9, y: .8, angle: 0, power: 1, hitRadius: .06 }
+    ];
+    const route = continuousCrewRetarget(position, tools, "used");
+    expect(badgerSpawnPoint(1).x).toBeGreaterThan(.9);
+    expect(route?.from).toEqual(position);
+    expect(route?.targetId).toBe("near");
+    expect(route?.from).not.toEqual(badgerSpawnPoint(1));
+    const followingRoute = continuousCrewRetarget(route!.targetPoint, tools, route!.targetId);
+    expect(followingRoute?.from).toEqual(route?.targetPoint);
+    expect(followingRoute?.targetId).not.toBe(route?.targetId);
   });
 });

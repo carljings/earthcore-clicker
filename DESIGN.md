@@ -237,7 +237,7 @@ The playfield is the signature component. It fills most of the viewport and begi
 
 ### Crew Performances
 
-Each helper type must be readable as a distinct pixel silhouette without opening a stat sheet. Crawlers use gold hard hats and travel to shared tools; the original striped rock badger has a long low body, work hat, and visible implement; haulers push stepped carts; surveyors carry a teal coat and square detector; orange foremen hold clipboards; brown archivists stack outlined sample crates. Their ledger repeats those roles in plain language and reports the exact derived contribution. Reduced motion holds the same poses while removing travel bob and scanning pulses.
+Each helper type must be readable as a distinct pixel silhouette without opening a stat sheet. Crawlers use gold hard hats and travel to shared tools; the original striped rock badger has a long low body, work hat, and visible implement; haulers push stepped carts; surveyors carry a teal coat and square detector; orange foremen hold clipboards; brown archivists stack outlined sample crates. Crawlers and rock badgers may enter from a staging edge only when first hired; after that, their current field position is persistent and every new route begins there rather than replaying the entrance. Their ledger repeats those roles in plain language and reports the exact derived contribution. Reduced motion holds the same poses while removing travel bob and scanning pulses.
 
 ### Connected Skill Tree and Field Commands
 
