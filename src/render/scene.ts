@@ -21,7 +21,7 @@ interface Rect { x: number; y: number; w: number; h: number; }
 interface WorkerPose { x: number; y: number; target: YardTool; striking: number; facing: number; step: number; }
 interface WorkerAgent { position: DrillPoint; from: DrillPoint; targetPoint: DrillPoint; targetId: string; phase: "walk" | "strike"; progress: number; didJump: boolean; }
 interface FloatingDirt extends DrillPoint { value: number; life: number; precision: boolean; combo: number; }
-interface ImpactPulse extends DrillPoint { age: number; burst: boolean; marked: boolean; precision: boolean; automatic: boolean; color: string; secondaryColor: string; power: number; combo: number; }
+interface ImpactPulse extends DrillPoint { age: number; burst: boolean; marked: boolean; markGround: boolean; precision: boolean; automatic: boolean; color: string; secondaryColor: string; power: number; combo: number; }
 interface ToolJump { from: DrillPoint; to: DrillPoint; }
 
 export class DrillScene {
@@ -86,7 +86,7 @@ export class DrillScene {
     const tileIndex = terrainTileIndexAtPoint(jump.from, this.canvas.clientWidth, this.canvas.clientHeight), impact = terrainTileCenter(tileIndex, this.canvas.clientWidth, this.canvas.clientHeight), depleted = isTerrainTileDepleted(this.state, tileIndex);
     const precision = getVeins(this.state).some((vein) => Math.hypot(vein.x - impact.x, vein.y - impact.y) < .075);
     const multiplier = tool?.power ?? 1, combo = Math.min(40, Math.floor(this.state.combo) + 1), impactPower = tool ? toolImpactProfile(tool.kind).shake : 1, palette = terrainImpactPalette(this.state.terrain[tileIndex]?.stage ?? 0), showFeedback = !depleted || this.state.awaitingDescent;
-    if (showFeedback) { this.floatingText.push({ ...impact, value: Math.max(1, Math.round(getStats(this.state).dirtMultiplier * multiplier * (precision ? getStats(this.state).precisionMultiplier : 1))), life: 1, precision, combo }); this.impactPulses.push({ ...impact, age: 0, burst: this.reducedMotion, marked: false, precision, automatic: false, color: palette.primary, secondaryColor: precision ? "#fff1a8" : palette.secondary, power: impactPower, combo }); }
+    if (showFeedback) { this.floatingText.push({ ...impact, value: Math.max(1, Math.round(getStats(this.state).dirtMultiplier * multiplier * (precision ? getStats(this.state).precisionMultiplier : 1))), life: 1, precision, combo }); this.impactPulses.push({ ...impact, age: 0, burst: this.reducedMotion, marked: false, markGround: true, precision, automatic: false, color: palette.primary, secondaryColor: precision ? "#fff1a8" : palette.secondary, power: impactPower, combo }); }
     if (this.impactPulses.length > 16) this.impactPulses.shift();
     return { precision, multiplier, point: impact, tileIndex, depleted, tool: tool?.kind, impactDelayMs: this.reducedMotion ? 0 : Math.round(TOOL_IMPACT_SECONDS * 1000) };
   }
@@ -147,7 +147,7 @@ export class DrillScene {
       const tile = this.state.terrain[target.tileIndex]; if (!tile || tile.stage === 4 && !this.state.awaitingDescent) continue;
       const previous = this.autoImpactTimes.get(target.tileIndex) ?? Number.NEGATIVE_INFINITY; if (this.time - previous < .42) continue;
       const palette = terrainImpactPalette(tile.stage); this.autoImpactTimes.set(target.tileIndex, this.time);
-      this.impactPulses.push({ x: target.x, y: target.y, age: 0, burst: this.reducedMotion, marked: false, precision: false, automatic: true, color: palette.primary, secondaryColor: palette.secondary, power: .8, combo: 0 });
+      this.impactPulses.push({ x: target.x, y: target.y, age: 0, burst: this.reducedMotion, marked: false, markGround: true, precision: false, automatic: true, color: palette.primary, secondaryColor: palette.secondary, power: .8, combo: 0 });
     }
     if (this.impactPulses.length > 16) this.impactPulses.splice(0, this.impactPulses.length - 16);
   }
@@ -157,15 +157,17 @@ export class DrillScene {
     this.floatingText = this.floatingText.filter((item) => (item.life -= delta * 1.65) > 0);
     for (const pulse of this.impactPulses) {
       pulse.age += delta; const impactMoment = this.reducedMotion ? 0 : TOOL_IMPACT_SECONDS;
-      if (!pulse.marked && pulse.age >= impactMoment) { this.impactMarks.push({ x: pulse.x, y: pulse.y, precision: pulse.precision }); if (this.impactMarks.length > 48) this.impactMarks.shift(); pulse.marked = true; }
+      if (!pulse.marked && pulse.age >= impactMoment) { if (pulse.markGround) { this.impactMarks.push({ x: pulse.x, y: pulse.y, precision: pulse.precision }); if (this.impactMarks.length > 48) this.impactMarks.shift(); } pulse.marked = true; }
       if (!pulse.burst && pulse.age >= impactMoment) { this.particles.burst(pulse.x * this.canvas.clientWidth, pulse.y * this.canvas.clientHeight, pulse.color, pulse.secondaryColor, pulse.power * (1 + comboFeedbackTier(pulse.combo) * .12)); pulse.burst = true; }
     }
     this.impactPulses = this.impactPulses.filter((pulse) => pulse.age < (this.reducedMotion ? .4 : .62));
-    const toolKinds = new Map(layoutYardTools(this.state.tools).map((tool) => [tool.id, tool.kind]));
-    for (const [id, value] of this.toolSwings) {
-      const kind = toolKinds.get(id) ?? "striker", next = value + delta / (this.reducedMotion ? .08 : toolSwingDuration(kind));
-      if (next >= 1) { this.toolSwings.delete(id); const jump = this.toolJumps.get(id); if (jump) { this.toolPositions.set(id, jump.to); this.toolJumps.delete(id); if (!this.reducedMotion) this.emitToolLanding(jump.to, kind); } }
-      else this.toolSwings.set(id, next);
+    if (this.toolSwings.size > 0) {
+      const toolKinds = new Map(layoutYardTools(this.state.tools).map((tool) => [tool.id, tool.kind]));
+      for (const [id, value] of this.toolSwings) {
+        const kind = toolKinds.get(id) ?? "striker", next = value + delta / (this.reducedMotion ? .08 : toolSwingDuration(kind));
+        if (next >= 1) { this.toolSwings.delete(id); const jump = this.toolJumps.get(id); if (jump) { this.toolPositions.set(id, jump.to); this.toolJumps.delete(id); if (!this.reducedMotion) this.emitToolLanding(jump.to, kind); } }
+        else this.toolSwings.set(id, next);
+      }
     }
     for (const [id, value] of this.toolDrops) { const next = value - delta * (this.reducedMotion ? 8 : 1.8); if (next <= 0) this.toolDrops.delete(id); else this.toolDrops.set(id, next); }
   }
@@ -179,7 +181,7 @@ export class DrillScene {
 
   private emitToolLanding(point: DrillPoint, kind: ToolId): void {
     const tileIndex = terrainTileIndexAtPoint(point, this.canvas.clientWidth, this.canvas.clientHeight), impact = terrainTileCenter(tileIndex, this.canvas.clientWidth, this.canvas.clientHeight), tile = this.state.terrain[tileIndex], palette = terrainImpactPalette(tile?.stage ?? 0), profile = toolImpactProfile(kind);
-    this.impactPulses.push({ ...impact, age: 0, burst: false, marked: false, precision: false, automatic: true, color: palette.primary, secondaryColor: palette.secondary, power: .52 + profile.shake * .16, combo: 0 });
+    this.impactPulses.push({ ...impact, age: 0, burst: false, marked: false, markGround: false, precision: false, automatic: true, color: palette.primary, secondaryColor: palette.secondary, power: .52 + profile.shake * .16, combo: 0 });
     if (this.impactPulses.length > 16) this.impactPulses.shift();
   }
 

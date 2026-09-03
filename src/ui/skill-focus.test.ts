@@ -1,0 +1,31 @@
+import { describe, expect, it } from "vitest";
+import { SKILLS } from "../game/content";
+import { createInitialState } from "../game/state";
+import { skillVisualState } from "./upgrades";
+
+const skill = (id: string) => SKILLS.find((entry) => entry.id === id)!;
+
+describe("skill-tree progressive focus", () => {
+  it("separates available roots, near prerequisites, and distant locked nodes", () => {
+    const state = createInitialState();
+    expect(skillVisualState(state, skill("force"))).toBe("available");
+    expect(skillVisualState(state, skill("tempo"))).toBe("near");
+    expect(skillVisualState(state, skill("critical"))).toBe("locked");
+  });
+
+  it("promotes affordable nodes to ready and preserves unlocked-but-expensive nodes", () => {
+    const state = createInitialState(); state.dirt = 100;
+    expect(skillVisualState(state, skill("force"))).toBe("ready");
+    state.skills.force = 2; state.dirt = 0;
+    expect(skillVisualState(state, skill("tempo"))).toBe("available");
+    expect(skillVisualState(state, skill("critical"))).toBe("near");
+    state.dirt = 1_000;
+    expect(skillVisualState(state, skill("tempo"))).toBe("ready");
+  });
+
+  it("marks completed and core-gated goals distinctly", () => {
+    const state = createInitialState(); state.skills.force = 8;
+    expect(skillVisualState(state, skill("force"))).toBe("maxed");
+    expect(skillVisualState(state, skill("coreMastery"))).toBe("locked");
+  });
+});

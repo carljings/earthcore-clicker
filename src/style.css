@@ -28,6 +28,7 @@ body { min-height: 100vh; overflow: hidden; background: #263528; }
 button, input, textarea { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: .38; filter: saturate(.55); }
+.visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important; }
 button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible, .drill-canvas:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
 ::selection { color: var(--wood-deep); background: var(--gold); }
 * { scrollbar-width: thin; scrollbar-color: #997149 var(--wood-deep); }
@@ -175,7 +176,12 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .store-panel.skill-mode .store-scroll { padding: 0 14px 18px; background: radial-gradient(circle at 50% 0, rgba(80, 116, 94, .24), transparent 42%), #142a2d; }
 .skill-tree-section > .store-heading { position: sticky; z-index: 6; top: 0; padding: 12px 6px 8px; background: #142a2d; }
 .skill-tree-section > .store-heading b { font-size: .82rem; }
-.skill-map-hint { margin: 0 5px 12px; color: #b9cba8; font-size: .55rem; }
+.skill-focus { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 5px 8px; padding: 8px 10px; border: 1px solid rgba(239, 201, 109, .22); border-radius: 9px; color: #e9ddb2; background: rgba(22, 52, 52, .9); }
+.skill-focus span { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.skill-focus b { font-size: .58rem; }
+.skill-focus strong { display: grid; place-items: center; min-width: 24px; height: 24px; border-radius: 6px; color: var(--ink); background: var(--gold); font-size: .68rem; }
+.skill-focus small { overflow: hidden; color: #d8c98f; font-size: .56rem; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+.skill-map-hint { margin: 0 5px 12px; color: #b9cba8; font-size: .57rem; }
 .skill-tree { display: grid; grid-template-columns: repeat(4, minmax(250px, 1fr)); gap: 16px; min-width: 1080px; align-items: start; }
 .skill-branch { --branch: #d07b4f; position: relative; padding: 11px; border-radius: 12px; background: rgba(9, 28, 29, .72); box-shadow: inset 0 1px rgba(255, 245, 207, .07), 0 10px 24px rgba(7, 17, 16, .2); }
 .skill-branch.branch-自动树 { --branch: #79a765; }
@@ -188,18 +194,24 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .skill-branch > header em { color: var(--branch); font-size: .5rem; font-style: normal; white-space: nowrap; }
 .skill-branch > div { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; padding-top: 14px; }
 .skill-branch > div::before { position: absolute; z-index: 0; top: 35px; bottom: 35px; left: 50%; width: 3px; content: ""; background: color-mix(in srgb, var(--branch), transparent 58%); transform: translateX(-50%); }
-.store-card.skill-node { position: relative; z-index: 1; grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 4px 7px; min-height: 86px; padding: 8px; border: 1px solid color-mix(in srgb, var(--branch), transparent 66%); border-radius: 10px; background: #20383a; box-shadow: 0 6px 14px rgba(5, 16, 16, .26); }
+.store-card.skill-node { position: relative; z-index: 1; grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 4px 7px; min-height: 92px; padding: 9px; border: 1px solid color-mix(in srgb, var(--branch), transparent 66%); border-radius: 10px; background: #20383a; box-shadow: 0 6px 14px rgba(5, 16, 16, .26); }
 .skill-node::after { position: absolute; top: 50%; width: 12px; height: 2px; content: ""; background: color-mix(in srgb, var(--branch), transparent 58%); }
 .skill-node:nth-child(odd)::after { right: -12px; }
 .skill-node:nth-child(even)::after { left: -12px; }
 .skill-node .card-mark { grid-row: 1 / span 2; width: 32px; transform: scale(.68); transform-origin: center; }
-.skill-node .card-copy small { white-space: normal; }
-.skill-node > em { grid-column: 2; }
+.skill-node .card-copy b { font-size: .68rem; }
+.skill-node .card-copy small { color: #cfcbad; font-size: .56rem; line-height: 1.35; white-space: normal; }
+.skill-node > em { grid-column: 2; font-size: .53rem; line-height: 1.3; white-space: normal; }
 .store-card.skill-node:hover:not(:disabled) { border-color: var(--branch); background: #294649; transform: translateY(-2px); }
 .store-card.skill-node.affordable { border-color: var(--branch); background: color-mix(in srgb, var(--branch), #193033 80%); box-shadow: 0 7px 18px color-mix(in srgb, var(--branch), transparent 80%); }
 .skill-node[data-level]:not([data-level="0"]) { border-color: color-mix(in srgb, var(--branch), #fff 18%); }
 .store-card.skill-node.maxed { color: #fff4c9; background: color-mix(in srgb, var(--branch), #173032 62%); }
-.store-card.skill-node.locked { opacity: .42; filter: saturate(.55); }
+.store-card.skill-node[data-skill-state="ready"] { opacity: 1; border-color: var(--branch); background: color-mix(in srgb, var(--branch), #173032 72%); box-shadow: 0 0 0 2px color-mix(in srgb, var(--branch), transparent 62%), 0 10px 24px rgba(4, 18, 18, .32); filter: none; }
+.store-card.skill-node[data-skill-state="available"] { opacity: .92; filter: saturate(.9); }
+.store-card.skill-node[data-skill-state="near"] { opacity: .66; filter: saturate(.72); }
+.store-card.skill-node[data-skill-state="locked"] { opacity: .24; filter: saturate(.35); }
+.skill-node[data-skill-state="locked"] .card-copy small { max-height: 0; opacity: 0; }
+.skill-node[data-skill-state="maxed"] { opacity: 1; filter: none; }
 .store-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 4px 3px 8px; }
 .store-heading b { color: #fff0bf; font-size: .68rem; }
 .store-heading span { color: #cbb485; text-align: right; font-size: .52rem; }
@@ -414,8 +426,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
   .confirm-dialog menu { display: grid; grid-template-columns: 1fr 1fr; }
   .milestone-ribbon { top: 150px; }
   .store-panel.skill-mode { inset: 116px 5px 5px; }
+  .skill-focus { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .skill-focus small { width: 100%; text-align: left; }
   .skill-tree { grid-template-columns: repeat(4, 350px); min-width: 1450px; }
-  .skill-node { min-height: 82px; }
+  .skill-node { min-height: 92px; }
   .station-footer span:first-child, .station-footer span:last-child { display: none; }
 }
 
