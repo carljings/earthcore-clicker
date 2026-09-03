@@ -118,6 +118,7 @@ The composition stays direct and legible. The field owns most of the screen, the
 - Integer-grid pixel sprites with one shared ink outline across tools, crew, animals, props, ground marks, and the pointer.
 - One dominant playable field on the left; one narrow tool-and-progress dock on the right on desktop.
 - Canvas-driven tool, worker, dirt, and treasure feedback stays visible instead of being abstracted away.
+- The 48-node skill tree opens as a full-screen spatial canvas with drag panning, pointer-centered zoom, and progressive node emphasis.
 - Mobile uses `clamp()` plus `svh` to keep the field tall without losing the surrounding UI.
 - Keyboard access, reduced-motion handling, and a focus-revealed tool strip are part of the core surface, not an accessibility afterthought.
 
@@ -169,6 +170,8 @@ The palette is earthy and utilitarian: moss and shell carry the stage, wood fram
 The desktop layout is intentionally asymmetric: a top masthead, a full-height game row, and a footer strip. The game row uses a two-column grid with a wide playfield and a fixed-width right dock, which keeps the store legible without stealing the field's space. The HUD floats over the field on the upper-left so the player can read state without leaving the action.
 
 Responsive behavior is not a shrink-to-fit afterthought. At about `920px`, the interface stacks into a single column, the field gets an explicit `clamp()`-based height that uses `svh`, and the store becomes a scrollable section below the field. At about `600px`, controls tighten further, the header stacks, and the mobile quick readout replaces the desktop cargo drawer. The overall rhythm is a 4px-based micro-grid with a few exact surface exceptions for touch and signboard-like controls.
+
+The skill tab is the deliberate exception to the narrow dock: it expands into a bounded full-screen map surface. The first view focuses the nearest actionable node at a readable scale; dragging explores the branches, wheel or visible controls zoom, and a separate full-map action restores orientation.
 
 **The Field-First Rule.** On every viewport, the first glance should land on the dirt field before it lands on the shop.
 
