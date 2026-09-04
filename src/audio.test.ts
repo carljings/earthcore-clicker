@@ -31,13 +31,13 @@ describe("sale audio feedback", () => {
   it("plays a short coin tick and two-note receipt for a single item", () => {
     const { engine, oscillators } = setup(); engine.sell(1);
     expect(oscillators).toHaveLength(3);
-    expect(oscillators.at(-1)!.start).toHaveBeenCalledWith(1.48);
-    for (const voice of oscillators) { expect(voice.stop.mock.calls[0][0]).toBeLessThanOrEqual(1.71); voice.onended?.(); expect(voice.disconnect).toHaveBeenCalled(); }
+    expect(oscillators.at(-1)!.start).toHaveBeenCalledWith(2.4);
+    for (const voice of oscillators) { expect(voice.stop.mock.calls[0][0]).toBeLessThanOrEqual(2.63); voice.onended?.(); expect(voice.disconnect).toHaveBeenCalled(); }
   });
 
   it("keeps bulk-sale voices bounded and limits overlapping rapid clicks", () => {
     const { engine, context, oscillators } = setup(); engine.sell(100_000);
-    expect(oscillators).toHaveLength(5); engine.sell(1); expect(oscillators).toHaveLength(5);
+    expect(oscillators).toHaveLength(5); expect(oscillators.at(-1)!.start).toHaveBeenCalledWith(2.8); engine.sell(1); expect(oscillators).toHaveLength(5);
     context.currentTime += .1; engine.sell(1); expect(oscillators).toHaveLength(8);
   });
 

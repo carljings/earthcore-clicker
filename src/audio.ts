@@ -42,7 +42,7 @@ export class AudioEngine {
     this.lastSaleTime = this.context.currentTime;
     const notes = quantity > 1 ? [523.25, 659.25, 783.99, 1046.5] : [739.99, 1108.73];
     this.tone(170, 85, .07, "triangle", 0, .018);
-    notes.forEach((frequency, index) => this.tone(frequency, frequency * 1.008, index === notes.length - 1 ? .2 : .12, "sine", index === notes.length - 1 ? .48 : index * .065, .032));
+    notes.forEach((frequency, index) => this.tone(frequency, frequency * 1.008, index === notes.length - 1 ? .2 : .12, "sine", index === notes.length - 1 ? quantity > 1 ? 1.8 : 1.4 : index * .065, .032));
   }
   cache(): void { this.unlock(); this.tone(180, 680, .25, "sawtooth"); }
   calibration(score: number): void { this.unlock(); const accuracy = Math.max(0, Math.min(1, score)); this.tone(240 + accuracy * 360, 320 + accuracy * 760, .28, accuracy > .8 ? "sine" : "triangle"); }
