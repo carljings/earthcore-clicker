@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Bree+Serif&family=Nunito+Sans:wght@400;600;700;800&display=swap');
+@font-face { font-family: "Bree Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("./assets/fonts/bree-serif-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("./assets/fonts/nunito-sans-latin-wght-normal.woff2") format("woff2"); }
 
 :root {
   --cream: #fff1c7;
@@ -518,17 +519,7 @@ button.treasure-slot:hover { border-color: var(--treasure); background: #392d20;
   .station-footer span:first-child, .station-footer span:last-child { display: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sale-flight-layer [data-spatial="true"] { display: none; }
-  .descend-button, .store-card.just-added, .speed-control button.active, .metrics span.combo-tier-up, .skill-node.skill-target-pulse::before, .skill-node.skill-sprout, .skill-node.skill-ready-pop::before, .cache-console.cache-arrival { animation: none; }
-  .skill-link { transition: none; }
-  .toast, .store-card, .research-card { transition-duration: .01ms; }
-  .dirt-flight-layer { display: none; }
-  .dirt-counter.gain-pulse { animation: none; color: #fff7dd; }
-  .dirt-counter.gain-pulse::after { display: none; }
-  .dirt-counter.gain-pulse strong { animation: none; }
-  .milestone-ribbon.visible { animation: none; opacity: 1; transform: translate(-50%, 0); }
-}
+/* The saved motion choice (or system default on first visit) drives this shared class. */
 .station-shell.reduced-motion .descend-button, .station-shell.reduced-motion .store-card.just-added, .station-shell.reduced-motion .speed-control button.active, .station-shell.reduced-motion .metrics span.combo-tier-up, .station-shell.reduced-motion .skill-node.skill-target-pulse::before, .station-shell.reduced-motion .skill-node.skill-sprout, .station-shell.reduced-motion .skill-node.skill-ready-pop::before, .station-shell.reduced-motion .cache-console.cache-arrival { animation: none; }
 .station-shell.reduced-motion .skill-link { transition: none; }
 .station-shell.reduced-motion .toast, .station-shell.reduced-motion .store-card, .station-shell.reduced-motion .research-card { transition-duration: .01ms; }

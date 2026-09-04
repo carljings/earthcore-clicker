@@ -111,8 +111,12 @@ export function openCache(state: GameState, choice: CacheChoice, random: RandomS
 export function calibrateCache(state: GameState, score: number, random: RandomSource = Math.random): string | null {
   if (state.sealedCaches <= 0) return null;
   state.sealedCaches -= 1; state.runStats.cachesOpened += 1; const accuracy = Math.max(0, Math.min(1, score));
-  if (accuracy >= .85) { const first = chooseTreasure(state, random, .38), second = chooseTreasure(state, random, .3); storeTreasure(state, first); const storedSecond = storeTreasure(state, second); state.boosts.damage = Math.max(state.boosts.damage, 90); state.boosts.find = Math.max(state.boosts.find, 90); return storedSecond ? `完美校准：获得 L${first.tier} ${first.name}、L${second.tier} ${second.name}，90 秒超载与勘探强化` : `完美校准：获得 L${first.tier} ${first.name}；背包随后装满，第二件未能收入`; }
-  if (accuracy >= .55) { const treasure = chooseTreasure(state, random, .2); storeTreasure(state, treasure); state.boosts.find = Math.max(state.boosts.find, 60); return `校准成功：获得 L${treasure.tier} ${treasure.name}，60 秒寻宝强化`; }
+  if (accuracy >= .85) {
+    const treasures = [chooseTreasure(state, random, .38), chooseTreasure(state, random, .3)], stored = treasures.filter((treasure) => storeTreasure(state, treasure)), missed = treasures.length - stored.length;
+    state.boosts.damage = Math.max(state.boosts.damage, 90); state.boosts.find = Math.max(state.boosts.find, 90);
+    return `完美校准：${stored.length ? `获得 ${stored.map((treasure) => `L${treasure.tier} ${treasure.name}`).join("、")}；` : ""}${missed ? `背包已满，${missed} 件宝物未收入；` : ""}90 秒超载与勘探强化`;
+  }
+  if (accuracy >= .55) { const treasure = chooseTreasure(state, random, .2), stored = storeTreasure(state, treasure); state.boosts.find = Math.max(state.boosts.find, 60); return `校准成功：${stored ? `获得 L${treasure.tier} ${treasure.name}` : "背包已满，宝物未收入"}；60 秒寻宝强化`; }
   const layer = LAYERS[Math.min(state.layerIndex, LAYERS.length - 1)], fallback = Math.round(layer.dirt * 8); state.dirt += fallback; return `校准偏移：回收 ${fallback.toLocaleString("zh-CN")} 泥土`;
 }
 

@@ -112,6 +112,24 @@ describe("expanded gameplay loop", () => {
     expect(miss.dirt).toBeGreaterThan(0);
   });
 
+  it("reports calibration boosts without claiming unreceived treasures when the bag is full", () => {
+    const state = createInitialState(); state.layerIndex = 6; state.sealedCaches = 2;
+    for (const item of TREASURES.slice(0, 10)) storeTreasure(state, item);
+    const perfect = calibrateCache(state, .95, () => .999)!;
+    expect(perfect).toContain("宝物未收入"); expect(perfect).not.toContain("获得 L"); expect(perfect).toContain("90 秒");
+    expect(getStats(state).inventoryCount).toBe(10); expect(state.boosts.damage).toBe(90);
+    const normal = calibrateCache(state, .65, () => .999)!;
+    expect(normal).toContain("宝物未收入"); expect(normal).not.toContain("获得 L"); expect(normal).toContain("60 秒");
+  });
+
+  it("names only stored calibration treasures when one slot remains", () => {
+    const state = createInitialState(); state.layerIndex = 6; state.sealedCaches = 1;
+    for (const item of TREASURES.slice(0, 9)) storeTreasure(state, item);
+    const rolls = [.8, 0, .999, 0]; const message = calibrateCache(state, .95, () => rolls.shift() ?? .999)!;
+    expect(state.inventory.gravityEye).toBe(1); expect(state.inventory.earthHeart).toBe(0);
+    expect(message).toContain("获得 L3 引力之眼"); expect(message).toContain("1 件宝物未收入"); expect(message).toContain("90 秒");
+  });
+
   it("makes contracts claimable only after their goals", () => {
     const state = createInitialState();
     expect(claimContract(state, "firstSale")).toBe(false);

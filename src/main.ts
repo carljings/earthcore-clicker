@@ -6,6 +6,7 @@ import { RELIC_FRAGMENTS, TREASURES } from "./game/content";
 import { MemberAuthClient, type MemberSession } from "./game/member-auth";
 import { normalizeGameSpeed, scaleGameDelta, type GameSpeed } from "./game/speed";
 import { getStats } from "./game/math";
+import { loadPresentationPreferences, savePresentationPreference } from "./game/preferences";
 import { createQaState } from "./game/qa-state";
 import { calibrateCache, decodeEvent, descend, manualDrill, advanceTime, openCache, resolveEvent, sellAll, sellTreasure } from "./game/simulation";
 import { exportPortableSave, importPortableSave, loadGame, readLocalEnvelope, resetLocalSave, saveGame, writeLocalEnvelope } from "./game/save";
@@ -40,10 +41,10 @@ function waitForTabControl(root: HTMLElement): void {
 }
 
 function startGame(root: HTMLElement, control: TabControl): void {
-  const loaded = loadGame();
-  let state = import.meta.env.DEV ? createQaState(new URLSearchParams(location.search).get("qaStage")) ?? loaded.state : loaded.state, reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches, gameSpeed: GameSpeed = normalizeGameSpeed(localStorage.getItem(GAME_SPEED_STORAGE)), musicEnabled = localStorage.getItem(MUSIC_STORAGE) !== "false", holdTimer: number | null = null, lastTarget: DrillPoint | undefined, lastFrame = performance.now(), lastUi = 0, exiting = false;
+  const loaded = loadGame(), preferences = loadPresentationPreferences(localStorage, matchMedia("(prefers-reduced-motion: reduce)").matches);
+  let state = import.meta.env.DEV ? createQaState(new URLSearchParams(location.search).get("qaStage")) ?? loaded.state : loaded.state, reducedMotion = preferences.reducedMotion, gameSpeed: GameSpeed = normalizeGameSpeed(localStorage.getItem(GAME_SPEED_STORAGE)), musicEnabled = localStorage.getItem(MUSIC_STORAGE) !== "false", holdTimer: number | null = null, lastTarget: DrillPoint | undefined, lastFrame = performance.now(), lastUi = 0, exiting = false;
   const knownRelics = new Set(state.relicFragments);
-  const audio = new AudioEngine();
+  const audio = new AudioEngine(); audio.setEnabled(preferences.soundEnabled);
   audio.setMusicEnabled(musicEnabled);
   const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.DEV ? "http://127.0.0.1:48080/app-api" : `${location.origin}/app-api`);
   const cloud = new CloudSaveClient(apiBaseUrl), memberAuth = new MemberAuthClient(apiBaseUrl); let memberSession = restoreMemberSession();
@@ -65,10 +66,12 @@ function startGame(root: HTMLElement, control: TabControl): void {
     onEquip: (id) => { if (toggleEquippedTreasure(state, id)) { audio.purchase(); view.toast("地质陈列架已更新 · 装配藏品效果翻倍"); refresh(); } },
     onDescend: () => { if (descend(state)) { audio.descend(); view.toast("竖井闸门开启 · 新地层与限时事件已发现"); refresh(); } },
     onPrestige: () => { const result = performPrestige(state); if (result) { audio.descend(); state = result.state; view.toast(`地核数据上传完成 · +${result.earned} 数据`); refresh(); } },
-    onReducedMotion: (enabled) => { reducedMotion = enabled; scene.setReducedMotion(enabled); },
-    onSound: (enabled) => audio.setEnabled(enabled),
+    onReducedMotion: (enabled) => { savePresentationPreference(localStorage, "reducedMotion", enabled); reducedMotion = enabled; scene.setReducedMotion(enabled); },
+    onSound: (enabled) => { savePresentationPreference(localStorage, "soundEnabled", enabled); audio.setEnabled(enabled); },
     onMusic: (enabled) => { musicEnabled = enabled; localStorage.setItem(MUSIC_STORAGE, String(enabled)); audio.setMusicEnabled(enabled); },
     initialMusicEnabled: musicEnabled,
+    initialSoundEnabled: preferences.soundEnabled,
+    initialReducedMotion: preferences.reducedMotion,
     initialGameSpeed: gameSpeed,
     onGameSpeedChange: (speed) => { gameSpeed = speed; localStorage.setItem(GAME_SPEED_STORAGE, String(speed)); },
     onClearSave: () => { state = resetLocalSave(); exiting = true; stopDrilling(); control.release(); location.reload(); },

@@ -12,6 +12,8 @@ export interface GameViewActions {
   onSound: (enabled: boolean) => void;
   onMusic: (enabled: boolean) => void;
   initialMusicEnabled: boolean;
+  initialSoundEnabled: boolean;
+  initialReducedMotion: boolean;
   initialGameSpeed: GameSpeed;
   onGameSpeedChange: (speed: GameSpeed) => void;
   onResolveEvent: (choice: EventChoice) => void;
@@ -57,8 +59,9 @@ export function createGameView(root: HTMLElement, actions: GameViewActions): Gam
   window.addEventListener("keydown", (event) => { const active = document.activeElement; if (event.code !== "Space" || event.repeat || active === instruction || active instanceof HTMLInputElement || active instanceof HTMLButtonElement) return; start(event); });
   window.addEventListener("keyup", (event) => { if (event.code === "Space") actions.onDrillEnd(); });
   descend.addEventListener("click", actions.onDescend);
-  const reducedMotion = mustFind<HTMLInputElement>(shell, "#reduced-motion"); reducedMotion.checked = matchMedia("(prefers-reduced-motion: reduce)").matches; shell.classList.toggle("reduced-motion", reducedMotion.checked);
+  const reducedMotion = mustFind<HTMLInputElement>(shell, "#reduced-motion"); reducedMotion.checked = actions.initialReducedMotion; shell.classList.toggle("reduced-motion", reducedMotion.checked);
   reducedMotion.addEventListener("change", (event) => { const enabled = (event.target as HTMLInputElement).checked; shell.classList.toggle("reduced-motion", enabled); actions.onReducedMotion(enabled); });
+  mustFind<HTMLInputElement>(shell, "#sound-enabled").checked = actions.initialSoundEnabled;
   mustFind<HTMLInputElement>(shell, "#sound-enabled").addEventListener("change", (event) => actions.onSound((event.target as HTMLInputElement).checked));
   const music = mustFind<HTMLInputElement>(shell, "#music-enabled"); music.checked = actions.initialMusicEnabled; music.addEventListener("change", (event) => actions.onMusic((event.target as HTMLInputElement).checked));
   let selectedSpeed = actions.initialGameSpeed; const speedButtons = [...shell.querySelectorAll<HTMLButtonElement>("[data-game-speed]")];
@@ -88,7 +91,7 @@ export function createGameView(root: HTMLElement, actions: GameViewActions): Gam
   mustFind<HTMLButtonElement>(shell, "[data-save-import]").addEventListener("click", () => { void (async () => { if (!saveCode.value.trim() || !await askConfirmation("导入迁移码？", "迁移码里的进度会覆盖当前浏览器存档。", "导入并覆盖")) return; const result = actions.onImportSave(saveCode.value); saveStatus.textContent = result.message; })(); });
   const toast = mustFind(shell, ".toast"), quickDirt = mustFind(shell, "[data-quick-dirt]"), quickCargo = mustFind(shell, "[data-quick-cargo]"), quickAuto = mustFind(shell, "[data-quick-auto]"), dirtFlightLayer = mustFind(shell, ".dirt-flight-layer"), dirtCounter = mustFind(shell, ".dirt-counter"), milestone = mustFind(shell, ".milestone-ribbon"), milestoneKind = mustFind(milestone, "span"), milestoneTitle = mustFind(milestone, "b"), milestoneDetail = mustFind(milestone, "small");
   let counterPulseTimer = 0, milestoneTimer = 0;
-  const saleFeedback = createSaleFeedback(shell, mustFind(dirtCounter, "strong"), backpackDirt, () => reducedMotion.checked || matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const saleFeedback = createSaleFeedback(shell, mustFind(dirtCounter, "strong"), backpackDirt, () => reducedMotion.checked);
   const animateSale = (value: number, quantity: number, id?: TreasureId) => saleFeedback(value, quantity, id ? storeRefs.backpackGrid.querySelector<HTMLElement>(`[data-treasure-id="${id}"]`) ?? storeRefs.sellAll : storeRefs.sellAll);
   const pulseDirtCounter = () => { dirtCounter.classList.remove("gain-pulse"); void dirtCounter.offsetWidth; dirtCounter.classList.add("gain-pulse"); window.clearTimeout(counterPulseTimer); counterPulseTimer = window.setTimeout(() => dirtCounter.classList.remove("gain-pulse"), 650); };
   const animateDirtGain = (point: DrillPoint, value: number) => {

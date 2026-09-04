@@ -155,6 +155,8 @@ The palette is earthy and utilitarian: moss and shell carry the stage, wood fram
 **Display Font:** Bree Serif, Georgia, serif
 **Body Font:** Nunito Sans, sans-serif
 
+Both Latin fonts are bundled as same-origin WOFF2 assets with OFL notices. Chinese glyphs use the system CJK fallback. No Google Fonts request or production CSP exception is needed.
+
 **Character:** Bree Serif gives the UI a hand-painted signboard quality; Nunito Sans keeps the dense game text readable and calm. The pairing feels practical, playful, and slightly old-fashioned without becoming ornate.
 
 ### Hierarchy
@@ -262,6 +264,8 @@ The shortcut strip is intentionally hidden until focus enters it. When revealed,
 The `×1 / ×2 / ×4` selector is a compact mechanical detent inside the masthead controls. It uses the same deep-walnut track and signal-gold active state as the tool-shed tabs, exposes `aria-pressed`, and keeps 44px-high targets on mobile. Switching speed receives one short 180ms compression-and-release response; reduced-motion modes keep the color change but remove that spatial feedback. `×1` remains the standard balancing baseline, while higher speeds visibly multiply the HUD's automatic output rate.
 
 ### Member and Cloud-Save Drawer
+
+Sound and reduced-motion choices are browser-local preferences, separate from game progression and cloud-save data. An unset motion choice follows the operating system on startup; an explicit user choice wins and survives refresh and game reset.
 
 The save drawer keeps anonymous local play as the default and makes cloud state explicit. Logged-out players see the formal member login fields; a nickname-or-member-ID test login appears only while the API points at localhost. Logged-in players see the confirmed display name plus three deliberate actions: smart sync, download cloud, and upload local. Destructive download/upload paths require confirmation, all network states report through the drawer's live status line, and access tokens never appear in DOM copy or the saved game envelope. The production identity is always the Yudao member token; a nickname is display text, never authentication.
 
