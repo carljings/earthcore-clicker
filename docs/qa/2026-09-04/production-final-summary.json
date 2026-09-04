@@ -1,0 +1,15 @@
+{
+  "release": "20260904_144512",
+  "implementationCommit": "266643e",
+  "browser": "Microsoft Edge, isolated automated contexts",
+  "evidenceType": "Summary of per-scenario stdout, not the raw runner export",
+  "scenariosPassed": 16,
+  "scenarioFailures": 0,
+  "pageErrors": [],
+  "consoleErrors": [],
+  "fonts": ["Bree Serif loaded", "Nunito Sans loaded"],
+  "separateFinalEdgeFixtures": {"desktop1280": "reached core", "portrait390": "reached core"},
+  "performance": {"sampleFrames": 595, "meanMs": 17.002, "p95Ms": 16.8, "over50ms": 3},
+  "harnessNote": "All scenario PASS messages were received. Edge browser.close did not return promptly; the test process was terminated after scenario completion. This summary does not claim a clean runner exit.",
+  "earlierNetworkNote": "An earlier Chrome for Testing production pass had three connection-closed errors and one navigation timeout before page load. Those failed scenarios passed when retested in Edge. Root cause of the earlier transport failures was not established."
+}

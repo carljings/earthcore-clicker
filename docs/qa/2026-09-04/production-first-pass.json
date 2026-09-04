@@ -1,0 +1,243 @@
+{
+  "base": "https://carljings.top/earthcore/?release=20260904_143248",
+  "results": [
+    {
+      "name": "self-hosted fonts and saved preferences",
+      "status": "FAIL",
+      "error": "page.goto: net::ERR_CONNECTION_CLOSED at https://carljings.top/earthcore/?release=20260904_143248\nCall log:\n\u001b[2m  - navigating to \"https://carljings.top/earthcore/?release=20260904_143248\", waiting until \"networkidle\"\u001b[22m\n"
+    },
+    {
+      "name": "system reduced motion and explicit full-motion override",
+      "status": "FAIL",
+      "error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://carljings.top/earthcore/?release=20260904_143248\", waiting until \"networkidle\"\u001b[22m\n"
+    },
+    {
+      "name": "fresh start, hover/empty-ground guard, tool relocation and first purchase",
+      "status": "PASS",
+      "seconds": 5.518,
+      "evidence": {
+        "firstPurchaseInputs": 4,
+        "grassStart": true,
+        "hoverDoesNotDig": true,
+        "oldPositionNoLongerHits": true
+      }
+    },
+    {
+      "name": "live skill affordability, branching, zoom and Escape",
+      "status": "PASS",
+      "seconds": 6.238,
+      "evidence": {
+        "initialDisabled": "true",
+        "liveReady": true,
+        "level": 1,
+        "zoom": "92%",
+        "escapeWorks": true
+      }
+    },
+    {
+      "name": "48-node late tree and ten-billion final purchase",
+      "status": "PASS",
+      "seconds": 3.687,
+      "evidence": {
+        "nodes": 48,
+        "cost": 10000000000,
+        "maxed": true,
+        "levelLabel": {
+          "font": "10.8px",
+          "background": "rgba(73, 46, 8, 0.94)"
+        }
+      }
+    },
+    {
+      "name": "helpers, commands, speeds and frame performance",
+      "status": "PASS",
+      "seconds": 15.187,
+      "evidence": {
+        "workerKinds": 9,
+        "dps1": 78.3,
+        "dps4": 313.3,
+        "commandActive": true,
+        "blocksBefore": 110,
+        "blocksAfter": 110,
+        "frame": {
+          "frames": 595,
+          "mean": 16.671764705882342,
+          "p95": 17.399999999999636,
+          "over50": 0
+        }
+      }
+    },
+    {
+      "name": "42-item backpack, single/stack/all sales and saved balance",
+      "status": "FAIL",
+      "error": "page.goto: net::ERR_CONNECTION_CLOSED at https://carljings.top/earthcore/?release=20260904_143248\nCall log:\n\u001b[2m  - navigating to \"https://carljings.top/earthcore/?release=20260904_143248\", waiting until \"networkidle\"\u001b[22m\n"
+    },
+    {
+      "name": "cache choices and calibration with available space",
+      "status": "PASS",
+      "seconds": 12.706,
+      "evidence": {
+        "opened": 3,
+        "message": "完美校准：获得 L1 树脂琥珀、L1 树脂琥珀；90 秒超载与勘探强化"
+      }
+    },
+    {
+      "name": "full backpack survey guard and calibration truthfulness",
+      "status": "PASS",
+      "seconds": 3.933,
+      "evidence": {
+        "survey": "背包新格不足，L4 行星心脏 未收入，宝箱没有消耗",
+        "calibration": "完美校准：背包已满，2 件宝物未收入；90 秒超载与勘探强化",
+        "inventoryCount": 10
+      }
+    },
+    {
+      "name": "event choice, contracts, collections and prestige",
+      "status": "PASS",
+      "seconds": 12.137,
+      "evidence": {
+        "eventResolved": true,
+        "contractOnce": true,
+        "prestigeKeepsArchive": true
+      }
+    },
+    {
+      "name": "reset cancel/confirm and refresh restore grass",
+      "status": "PASS",
+      "seconds": 5.219,
+      "evidence": {
+        "freshAfterSecondReload": true,
+        "preferencesKept": true
+      }
+    },
+    {
+      "name": "multi-tab ownership and separate first-visitor storage",
+      "status": "PASS",
+      "seconds": 12.162,
+      "evidence": {
+        "secondTabWaits": true,
+        "takesOver": true,
+        "newVisitorStartsAtZero": true
+      }
+    },
+    {
+      "name": "portable save roundtrip and invalid import",
+      "status": "PASS",
+      "seconds": 9.591,
+      "evidence": {
+        "invalidDoesNotOverwrite": true,
+        "importedDiscoveries": 42
+      }
+    },
+    {
+      "name": "responsive UI 320px",
+      "status": "PASS",
+      "seconds": 4.131,
+      "evidence": {
+        "overflow": 0,
+        "targets": [
+          {
+            "text": "登录/存档",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "重开",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "背包 0/10",
+            "w": 71.25,
+            "h": 44
+          },
+          {
+            "text": "工具",
+            "w": 52.796875,
+            "h": 44
+          },
+          {
+            "text": "工人",
+            "w": 52.796875,
+            "h": 44
+          },
+          {
+            "text": "技能",
+            "w": 52.796875,
+            "h": 44
+          },
+          {
+            "text": "背包",
+            "w": 52.796875,
+            "h": 44
+          },
+          {
+            "text": "收藏",
+            "w": 52.796875,
+            "h": 44
+          }
+        ],
+        "smallestBody": "8.4px"
+      }
+    },
+    {
+      "name": "responsive UI 390px",
+      "status": "PASS",
+      "seconds": 3.65,
+      "evidence": {
+        "overflow": 0,
+        "targets": [
+          {
+            "text": "登录/存档",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "重开",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "背包 0/10",
+            "w": 71.25,
+            "h": 44
+          },
+          {
+            "text": "工具",
+            "w": 66.796875,
+            "h": 44
+          },
+          {
+            "text": "工人",
+            "w": 66.796875,
+            "h": 44
+          },
+          {
+            "text": "技能",
+            "w": 66.796875,
+            "h": 44
+          },
+          {
+            "text": "背包",
+            "w": 66.796875,
+            "h": 44
+          },
+          {
+            "text": "收藏",
+            "w": 66.8125,
+            "h": 44
+          }
+        ],
+        "smallestBody": "8.4px"
+      }
+    },
+    {
+      "name": "responsive UI 768px",
+      "status": "FAIL",
+      "error": "page.goto: net::ERR_CONNECTION_CLOSED at https://carljings.top/earthcore/?release=20260904_143248\nCall log:\n\u001b[2m  - navigating to \"https://carljings.top/earthcore/?release=20260904_143248\", waiting until \"networkidle\"\u001b[22m\n"
+    }
+  ],
+  "issues": [],
+  "pageErrors": [],
+  "consoleErrors": []
+}

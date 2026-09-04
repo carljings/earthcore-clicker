@@ -1,0 +1,36 @@
+[
+  {
+    "test": "force L2 grows two branches; no recurring target flash",
+    "pass": true
+  },
+  {
+    "test": "maxing prerequisite grows next mastery branch",
+    "pass": true
+  },
+  {
+    "test": "appraisal raises real bag capacity 10 to 13",
+    "pass": true
+  },
+  {
+    "test": "spectrum success path",
+    "pass": true,
+    "message": "频谱解码成功：获得 L3 旧站铜扣、2 个异常容器和 75 秒产量强化"
+  },
+  {
+    "test": "spectrum failure path",
+    "pass": true,
+    "message": "频谱错位：磁暴前兆 消散，当前岩块耐久提高 10%"
+  },
+  {
+    "test": "treasure price transparency",
+    "title": "L1 普通 · 树脂琥珀\n基础权重 60% · 单件可售 41 泥土（基础 18）\n永久手动伤害 +1.2%\n点击出售 1 件 · 按住出售整叠",
+    "actualSingleSale": 41,
+    "basePrice": 18,
+    "mismatch": false
+  },
+  {
+    "test": "mocked unavailable login",
+    "requests": 1,
+    "message": "会员接口返回了无法解析的响应（503）"
+  }
+]

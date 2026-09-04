@@ -1,0 +1,22 @@
+[
+  {
+    "width": 1280,
+    "layer": 7,
+    "blockHealth": 0,
+    "lastTile": {
+      "stage": 4,
+      "health": 0
+    },
+    "completed": true
+  },
+  {
+    "width": 390,
+    "layer": 7,
+    "blockHealth": 0,
+    "lastTile": {
+      "stage": 4,
+      "health": 0
+    },
+    "completed": true
+  }
+]
