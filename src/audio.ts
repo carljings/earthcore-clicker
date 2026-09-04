@@ -15,6 +15,7 @@ export class AudioEngine {
   private musicTimer: number | null = null;
   private musicStep = 0;
   private nextMusicTime = 0;
+  private lastSaleTime = -1;
 
   setEnabled(enabled: boolean): void {
     this.enabled = enabled;
@@ -35,17 +36,25 @@ export class AudioEngine {
   block(): void { this.tone(115, 48, .13, "sawtooth"); this.tone(62, 42, .17, "square", .04); }
   treasure(): void { this.tone(520, 880, .18, "sine"); }
   purchase(): void { this.unlock(); this.tone(260, 410, .11, "triangle"); }
-  sell(): void { this.unlock(); this.tone(430, 720, .15, "sine"); }
+  sell(quantity = 1): void {
+    if (!Number.isFinite(quantity) || quantity <= 0 || !this.enabled || !this.pageVisible) return;
+    this.unlock(); if (!this.context || this.context.currentTime - this.lastSaleTime < .09) return;
+    this.lastSaleTime = this.context.currentTime;
+    const notes = quantity > 1 ? [523.25, 659.25, 783.99, 1046.5] : [739.99, 1108.73];
+    this.tone(170, 85, .07, "triangle", 0, .018);
+    notes.forEach((frequency, index) => this.tone(frequency, frequency * 1.008, index === notes.length - 1 ? .2 : .12, "sine", index === notes.length - 1 ? .48 : index * .065, .032));
+  }
   cache(): void { this.unlock(); this.tone(180, 680, .25, "sawtooth"); }
   calibration(score: number): void { this.unlock(); const accuracy = Math.max(0, Math.min(1, score)); this.tone(240 + accuracy * 360, 320 + accuracy * 760, .28, accuracy > .8 ? "sine" : "triangle"); }
   descend(): void { this.unlock(); this.tone(150, 48, .35, "triangle"); }
 
-  private tone(from: number, to: number, duration: number, type: OscillatorType, delay = 0): void {
+  private tone(from: number, to: number, duration: number, type: OscillatorType, delay = 0, volume = .055): void {
     if (!this.enabled || !this.context) return;
     const now = this.context.currentTime + delay, oscillator = this.context.createOscillator(), gain = this.context.createGain();
     oscillator.type = type; oscillator.frequency.setValueAtTime(from, now); oscillator.frequency.exponentialRampToValueAtTime(Math.max(1, to), now + duration);
-    gain.gain.setValueAtTime(.0001, now); gain.gain.exponentialRampToValueAtTime(.055, now + .01); gain.gain.exponentialRampToValueAtTime(.0001, now + duration);
+    gain.gain.setValueAtTime(.0001, now); gain.gain.exponentialRampToValueAtTime(volume, now + .01); gain.gain.exponentialRampToValueAtTime(.0001, now + duration);
     oscillator.connect(gain); gain.connect(this.context.destination); oscillator.start(now); oscillator.stop(now + duration + .02);
+    oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
   }
 
   private ensureMusic(): void {

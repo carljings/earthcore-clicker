@@ -1,4 +1,5 @@
 import { createHud, renderHud, type HudRefs } from "./hud";
+import { createSaleFeedback } from "./sale-feedback";
 import { createStore, renderStore, type StoreRefs } from "./upgrades";
 import { comboFeedbackTier, formatNumber, getStats } from "../game/math";
 import { GAME_SPEEDS, type GameSpeed } from "../game/speed";
@@ -33,7 +34,7 @@ export interface GameViewActions {
   onCloudUpload: () => Promise<string>;
 }
 
-export interface GameView { canvas: HTMLCanvasElement; render(state: GameState): void; toast(message: string): void; animateDirtGain(point: DrillPoint, value: number): void; celebrate(kind: "badge" | "relic", title: string, detail: string): void; }
+export interface GameView { canvas: HTMLCanvasElement; render(state: GameState): void; toast(message: string): void; animateDirtGain(point: DrillPoint, value: number): void; animateSale(value: number, quantity: number, id?: TreasureId): void; celebrate(kind: "badge" | "relic", title: string, detail: string): void; }
 
 export function createGameView(root: HTMLElement, actions: GameViewActions): GameView {
   root.innerHTML = ""; const shell = document.createElement("main"); shell.className = "station-shell";
@@ -41,6 +42,8 @@ export function createGameView(root: HTMLElement, actions: GameViewActions): Gam
   mustFind(shell, ".sound-toggle").insertAdjacentHTML("afterend", `<label class="music-toggle" title="开关背景音乐"><input type="checkbox" id="music-enabled" /><span>音乐</span></label>`);
   root.append(shell);
   const storeRefs = createStore(actions.onPurchase, actions.onResearch, actions.onContract, actions.onCommand, actions.onEquip, actions.onSell, actions.onSellItem, actions.onPrestige); const { element: hud, refs: hudRefs } = createHud(storeRefs.openBackpack, actions.onOpenCache, actions.onCalibrate, actions.onResolveEvent, actions.onBeginDecode, actions.onDecodeEvent);
+  const saleBalance = document.createElement("span"); saleBalance.className = "backpack-balance"; saleBalance.innerHTML = `泥土 <b data-backpack-dirt>0</b>`; mustFind(storeRefs.element, ".backpack-summary").prepend(saleBalance);
+  const backpackDirt = mustFind(saleBalance, "b");
   mustFind(shell, ".left-column").append(hud); mustFind(shell, ".right-column").append(storeRefs.element);
   const drillBay = mustFind(shell, ".drill-bay"), stageActions = document.createElement("div"); stageActions.className = "stage-actions"; stageActions.append(hudRefs.cacheConsole, hudRefs.eventLine); drillBay.append(stageActions);
   const canvas = mustFind<HTMLCanvasElement>(shell, ".drill-canvas"), instruction = mustFind<HTMLButtonElement>(shell, ".drill-instruction"), descend = mustFind<HTMLButtonElement>(shell, ".descend-button"), toolAccess = mustFind<HTMLElement>(shell, ".tool-access-list");
@@ -85,6 +88,8 @@ export function createGameView(root: HTMLElement, actions: GameViewActions): Gam
   mustFind<HTMLButtonElement>(shell, "[data-save-import]").addEventListener("click", () => { void (async () => { if (!saveCode.value.trim() || !await askConfirmation("导入迁移码？", "迁移码里的进度会覆盖当前浏览器存档。", "导入并覆盖")) return; const result = actions.onImportSave(saveCode.value); saveStatus.textContent = result.message; })(); });
   const toast = mustFind(shell, ".toast"), quickDirt = mustFind(shell, "[data-quick-dirt]"), quickCargo = mustFind(shell, "[data-quick-cargo]"), quickAuto = mustFind(shell, "[data-quick-auto]"), dirtFlightLayer = mustFind(shell, ".dirt-flight-layer"), dirtCounter = mustFind(shell, ".dirt-counter"), milestone = mustFind(shell, ".milestone-ribbon"), milestoneKind = mustFind(milestone, "span"), milestoneTitle = mustFind(milestone, "b"), milestoneDetail = mustFind(milestone, "small");
   let counterPulseTimer = 0, milestoneTimer = 0;
+  const saleFeedback = createSaleFeedback(shell, mustFind(dirtCounter, "strong"), backpackDirt, () => reducedMotion.checked || matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const animateSale = (value: number, quantity: number, id?: TreasureId) => saleFeedback(value, quantity, id ? storeRefs.backpackGrid.querySelector<HTMLElement>(`[data-treasure-id="${id}"]`) ?? storeRefs.sellAll : storeRefs.sellAll);
   const pulseDirtCounter = () => { dirtCounter.classList.remove("gain-pulse"); void dirtCounter.offsetWidth; dirtCounter.classList.add("gain-pulse"); window.clearTimeout(counterPulseTimer); counterPulseTimer = window.setTimeout(() => dirtCounter.classList.remove("gain-pulse"), 650); };
   const animateDirtGain = (point: DrillPoint, value: number) => {
     if (value <= 0) return;
@@ -108,7 +113,7 @@ export function createGameView(root: HTMLElement, actions: GameViewActions): Gam
   };
   const celebrate = (kind: "badge" | "relic", title: string, detail: string) => { window.clearTimeout(milestoneTimer); milestone.dataset.kind = kind; milestoneKind.textContent = kind === "badge" ? "徽章解锁" : "遗迹入库"; milestoneTitle.textContent = title; milestoneDetail.textContent = detail; milestone.hidden = false; milestone.classList.remove("visible"); void milestone.offsetWidth; milestone.classList.add("visible"); milestoneTimer = window.setTimeout(() => { milestone.classList.remove("visible"); milestone.hidden = true; }, 3_800); };
   const renderToolAccess = (state: GameState) => { const tools = layoutYardTools(state.tools), signature = tools.map((tool) => tool.id).join("|"); if (toolAccess.dataset.signature === signature) return; toolAccess.dataset.signature = signature; toolAccess.replaceChildren(); for (const tool of tools) { const button = document.createElement("button"); button.type = "button"; button.textContent = `${toolName(tool.kind)} ${tool.index + 1}`; button.addEventListener("click", () => actions.onDrillTool(tool.id)); toolAccess.append(button); } };
-  return { canvas, animateDirtGain, celebrate, render: (state) => { renderHud(hudRefs as HudRefs, state, selectedSpeed); renderStore(storeRefs as StoreRefs, state); renderToolAccess(state); const stats = getStats(state); shell.dataset.comboTier = String(comboFeedbackTier(state.combo)); descend.hidden = !state.awaitingDescent; quickDirt.textContent = formatNumber(state.dirt); quickCargo.textContent = `${stats.inventorySlotsUsed}/${stats.inventoryCapacity}`; quickAuto.textContent = `${(stats.autoDamage * selectedSpeed).toFixed(1)}力/s`; }, toast: (message) => { toast.textContent = message; toast.classList.add("visible"); window.setTimeout(() => toast.classList.remove("visible"), 3500); } };
+  return { canvas, animateDirtGain, animateSale, celebrate, render: (state) => { renderHud(hudRefs as HudRefs, state, selectedSpeed); renderStore(storeRefs as StoreRefs, state); renderToolAccess(state); const stats = getStats(state); shell.dataset.comboTier = String(comboFeedbackTier(state.combo)); descend.hidden = !state.awaitingDescent; quickDirt.textContent = formatNumber(state.dirt); backpackDirt.textContent = formatNumber(state.dirt); quickCargo.textContent = `${stats.inventorySlotsUsed}/${stats.inventoryCapacity}`; quickAuto.textContent = `${(stats.autoDamage * selectedSpeed).toFixed(1)}力/s`; }, toast: (message) => { toast.textContent = message; toast.classList.add("visible"); window.setTimeout(() => toast.classList.remove("visible"), 3500); } };
 }
 
 function mustFind<T extends HTMLElement = HTMLElement>(element: ParentNode, selector: string): T { const found = element.querySelector<T>(selector); if (!found) throw new Error(`View element missing: ${selector}`); return found; }
