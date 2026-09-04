@@ -1,4 +1,4 @@
-import type { DrillPoint } from "../game/types";
+import type { DrillPoint, TerrainTile } from "../game/types";
 
 export interface TerrainGridLayout { columns: number; rows: number; cell: number; startX: number; startY: number; }
 
@@ -15,4 +15,16 @@ export function terrainTileIndexAtPoint(point: DrillPoint, width: number, height
 export function terrainTileCenter(index: number, width: number, height: number): DrillPoint {
   const layout = terrainGridLayout(width, height), safe = Math.max(0, Math.min(layout.columns * layout.rows - 1, Math.floor(index))), column = safe % layout.columns, row = Math.floor(safe / layout.columns);
   return { x: (layout.startX + (column + .5) * layout.cell) / width, y: (layout.startY + (row + .5) * layout.cell) / height };
+}
+
+/** Keep the authored bounce unless it would land in an empty hole; edge cells remain reachable. */
+export function diggableToolLanding(proposed: DrillPoint, terrain: readonly TerrainTile[], width: number, height: number): DrillPoint {
+  if (terrain[terrainTileIndexAtPoint(proposed, width, height)]?.stage !== 4) return proposed;
+  let nearest = proposed, distance = Number.POSITIVE_INFINITY;
+  for (const [index, tile] of terrain.entries()) {
+    if (tile.stage === 4) continue;
+    const center = terrainTileCenter(index, width, height), next = Math.hypot((center.x - proposed.x) * width, (center.y - proposed.y) * height);
+    if (next < distance) { nearest = center; distance = next; }
+  }
+  return nearest;
 }

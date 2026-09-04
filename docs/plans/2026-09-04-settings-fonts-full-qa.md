@@ -19,3 +19,9 @@
 ## Historical rubric (latest earlier full evaluation: 8.2/10)
 
 Digging feel 8.7; growth content 8.5; automation 8.3; skill tree 8.1; visual finish 8.0; retention potential 8.1; operational clarity 7.9. Reuse these categories, not the older 20-point technical score or the 9.5 aspiration as a result.
+
+## Defects discovered during full QA
+
+- Calibration at full capacity claimed treasures that were rejected; now names only stored rewards and still reports the boost actually granted.
+- Inventory unit prices showed only the base value despite skill multipliers; now show live sale value separately from base price.
+- The runtime playthrough stalled in the last layer. Fixed central landing bounds and repeated targeting of empty tiles made edge cleanup unreliable; the final-edge fixture reproduced the stall on both desktop and portrait layouts. Terrain-aware landing plus empty-tile relocation now lets both fixtures reach the core, with 420 last-tile reachability assertions across three layouts.

@@ -5,7 +5,7 @@ import { TERRAIN_STAGE_HEALTH, isTerrainTileDepleted } from "../game/terrain";
 import type { AutoStrikeTarget, DrillPoint, GameState, TerrainStage, TerrainTile, ToolId } from "../game/types";
 import { ParticleField } from "./particles";
 import { drawPixelSprite, getPixelToolSprite } from "./pixel-sprites";
-import { terrainGridLayout, terrainTileCenter, terrainTileIndexAtPoint } from "./terrain-grid";
+import { diggableToolLanding, terrainGridLayout, terrainTileCenter, terrainTileIndexAtPoint } from "./terrain-grid";
 import { chooseNearestOtherTool, hitTestYardTool, interpolateToolJump, layoutYardTools, nextToolJumpPoint, toolName, type YardTool } from "./tool-yard";
 
 /**
@@ -111,6 +111,9 @@ export class DrillScene {
 
     const tools = this.yardTools();
     this.registerNewTools(tools);
+    if (!this.state.awaitingDescent && this.state.layerIndex < LAYERS.length && this.state.terrain.some((tile) => tile.stage < 4)) {
+      for (const tool of tools) if (!this.toolJumps.has(tool.id) && isTerrainTileDepleted(this.state, terrainTileIndexAtPoint(tool, w, h))) this.startToolJump(tool);
+    }
     const workerPoses = this.updateWorkerAgents(tools, delta), badgerPoses = this.updateBadgerAgents(tools, delta), sporelingPoses = getSporelingPoses(this.state, tools, this.time, this.reducedMotion), golemPoses = getGolemPoses(this.state, tools, this.time, this.reducedMotion), workerStrikes = new Map<string, number>();
     const allWorkerPoses = [...workerPoses, ...badgerPoses, ...sporelingPoses, ...golemPoses];
     for (const pose of allWorkerPoses) if (pose.striking > 0) workerStrikes.set(pose.target.id, Math.max(workerStrikes.get(pose.target.id) ?? 0, pose.striking));
@@ -189,7 +192,7 @@ export class DrillScene {
 
   private startToolJump(tool: YardTool, contact?: DrillPoint): ToolJump {
     const existing = this.toolJumps.get(tool.id); if (existing) return existing;
-    const jumpCount = (this.toolJumpCounts.get(tool.id) ?? 0) + 1, jump = { from: { x: tool.x, y: tool.y }, to: nextToolJumpPoint(tool, jumpCount, contact) };
+    const jumpCount = (this.toolJumpCounts.get(tool.id) ?? 0) + 1, proposed = nextToolJumpPoint(tool, jumpCount, contact), destination = this.state.awaitingDescent ? proposed : diggableToolLanding(proposed, this.state.terrain, this.canvas.clientWidth, this.canvas.clientHeight), jump = { from: { x: tool.x, y: tool.y }, to: destination };
     this.toolJumps.set(tool.id, jump); this.toolJumpCounts.set(tool.id, jumpCount); this.toolSwings.set(tool.id, 0); return jump;
   }
 
