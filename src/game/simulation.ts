@@ -36,7 +36,7 @@ export function advanceTime(state: GameState, seconds: number, random: RandomSou
   if (state.eventSeconds === 0) state.activeEvent = null;
   const automaticStats = getStats(state), automaticDamage = automaticStats.autoDamage * seconds;
   const workingCrew = state.workers.crawler + state.workers.sporeling + state.workers.golem + state.workers.badger;
-  const workingIncome = state.runRules === 2 ? DEEP_EXPEDITION.workerDirtPerSecond * seconds * automaticStats.dirtMultiplier * workingCrew : 0;
+  const workingIncome = (state.runRules === 2 ? DEEP_EXPEDITION.workerDirtPerSecond : 1) * seconds * automaticStats.dirtMultiplier * workingCrew;
   if (strikeTargets === undefined) {
     const mirrorTerrain = !state.awaitingDescent, dealt = dealDamage(state, automaticDamage, false, random); if (automaticDamage > 0) state.dirt += workingIncome * Math.min(1, dealt / automaticDamage); if (mirrorTerrain) damageTerrainAutomatically(state, dealt);
   } else {

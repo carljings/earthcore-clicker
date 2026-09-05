@@ -59,7 +59,7 @@ export function nextToolJumpPoint(tool: YardTool, jumpCount: number, contact?: D
   const kindIndex = TOOL_ORDER.indexOf(tool.kind), step = Math.max(1, Math.floor(jumpCount)), fallbackAngle = fract(step * .61803398875 + tool.index * .173 + kindIndex * .219) * Math.PI * 2;
   let dx = tool.x - (contact?.x ?? tool.x), dy = tool.y - (contact?.y ?? tool.y), length = Math.hypot(dx, dy);
   if (length < .015) { dx = Math.cos(fallbackAngle); dy = Math.sin(fallbackAngle); length = 1; }
-  let vx = dx / length, vy = dy / length; const distance = .19 + fract(step * .41421356237 + kindIndex * .137) * .08;
+  let vx = dx / length, vy = dy / length; const distance = (tool.kind === "striker" ? .29 : .19) + fract(step * .41421356237 + kindIndex * .137) * (tool.kind === "striker" ? .1 : .08);
   if (tool.x + vx * distance < .1 || tool.x + vx * distance > .9) vx *= -1;
   if (tool.y + vy * distance < .14 || tool.y + vy * distance > .86) vy *= -1;
   let x = Math.max(.1, Math.min(.9, tool.x + vx * distance)), y = Math.max(.14, Math.min(.86, tool.y + vy * distance));

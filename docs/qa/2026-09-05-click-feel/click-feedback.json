@@ -1,0 +1,28 @@
+[
+  {
+    "width": 1280,
+    "initialFullMotionUnderSystemReduce": true,
+    "sound": [
+      {
+        "delay": 0.07,
+        "duration": 0.15,
+        "rate": 1
+      }
+    ],
+    "mutedCreatesNoContact": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "initialFullMotionUnderSystemReduce": true,
+    "sound": [
+      {
+        "delay": 0.07,
+        "duration": 0.15,
+        "rate": 1
+      }
+    ],
+    "mutedCreatesNoContact": true,
+    "errors": []
+  }
+]

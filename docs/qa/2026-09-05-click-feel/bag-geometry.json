@@ -1,0 +1,206 @@
+[
+  {
+    "width": 320,
+    "grid": {
+      "x": 19,
+      "y": 187.203125,
+      "width": 282,
+      "height": 345.609375,
+      "top": 187.203125,
+      "right": 301,
+      "bottom": 532.8125,
+      "left": 19
+    },
+    "rows": "49.6094px 49.6094px 49.6094px 49.6094px 49.6094px 49.6094px 49.6094px 49.6094px 49.6094px",
+    "slotSize": {
+      "id": "amber",
+      "x": 26,
+      "y": 194.203125,
+      "width": 49.59375,
+      "height": 49.59375,
+      "top": 194.203125,
+      "right": 75.59375,
+      "bottom": 243.796875,
+      "left": 26
+    },
+    "rowGap": 5.015625,
+    "overlaps": [],
+    "slots": 43,
+    "details": {
+      "x": 19,
+      "y": 562.203125,
+      "width": 282,
+      "height": 169,
+      "top": 562.203125,
+      "right": 301,
+      "bottom": 731.203125,
+      "left": 19
+    },
+    "wallet": {
+      "x": 260.96875,
+      "y": 572.203125,
+      "width": 38.03125,
+      "height": 24,
+      "top": 572.203125,
+      "right": 299,
+      "bottom": 596.203125,
+      "left": 260.96875
+    },
+    "selected": "earthHeart",
+    "gridScroll": 154,
+    "firstAndLastTapInspectOnly": true
+  },
+  {
+    "width": 390,
+    "grid": {
+      "x": 19,
+      "y": 187.203125,
+      "width": 352,
+      "height": 345.609375,
+      "top": 187.203125,
+      "right": 371,
+      "bottom": 532.8125,
+      "left": 19
+    },
+    "rows": "63.6094px 63.6094px 63.6094px 63.6094px 63.6094px 63.6094px 63.6094px 63.6094px 63.6094px",
+    "slotSize": {
+      "id": "amber",
+      "x": 26,
+      "y": 194.203125,
+      "width": 63.59375,
+      "height": 63.59375,
+      "top": 194.203125,
+      "right": 89.59375,
+      "bottom": 257.796875,
+      "left": 26
+    },
+    "rowGap": 5.015625,
+    "overlaps": [],
+    "slots": 43,
+    "details": {
+      "x": 19,
+      "y": 562.203125,
+      "width": 352,
+      "height": 169,
+      "top": 562.203125,
+      "right": 371,
+      "bottom": 731.203125,
+      "left": 19
+    },
+    "wallet": {
+      "x": 330.96875,
+      "y": 572.203125,
+      "width": 38.03125,
+      "height": 24,
+      "top": 572.203125,
+      "right": 369,
+      "bottom": 596.203125,
+      "left": 330.96875
+    },
+    "selected": "earthHeart",
+    "gridScroll": 280,
+    "firstAndLastTapInspectOnly": true
+  },
+  {
+    "width": 768,
+    "grid": {
+      "x": 19,
+      "y": 186.921875,
+      "width": 730,
+      "height": 345.609375,
+      "top": 186.921875,
+      "right": 749,
+      "bottom": 532.53125,
+      "left": 19
+    },
+    "rows": "139.203px 139.203px 139.203px 139.203px 139.203px 139.203px 139.203px 139.203px 139.203px",
+    "slotSize": {
+      "id": "amber",
+      "x": 26,
+      "y": 193.921875,
+      "width": 139.1875,
+      "height": 139.1875,
+      "top": 193.921875,
+      "right": 165.1875,
+      "bottom": 333.109375,
+      "left": 26
+    },
+    "rowGap": 5.015625,
+    "overlaps": [],
+    "slots": 43,
+    "details": {
+      "x": 19,
+      "y": 561.921875,
+      "width": 730,
+      "height": 169,
+      "top": 561.921875,
+      "right": 749,
+      "bottom": 730.921875,
+      "left": 19
+    },
+    "wallet": {
+      "x": 708.96875,
+      "y": 571.921875,
+      "width": 38.03125,
+      "height": 24,
+      "top": 571.921875,
+      "right": 747,
+      "bottom": 595.921875,
+      "left": 708.96875
+    },
+    "selected": "earthHeart",
+    "gridScroll": 961,
+    "firstAndLastTapInspectOnly": true
+  },
+  {
+    "width": 1280,
+    "grid": {
+      "x": 956,
+      "y": 263.203125,
+      "width": 304,
+      "height": 337.40625,
+      "top": 263.203125,
+      "right": 1260,
+      "bottom": 600.609375,
+      "left": 956
+    },
+    "rows": "54px 54px 54px 54px 54px 54px 54px 54px 54px",
+    "slotSize": {
+      "id": "amber",
+      "x": 963,
+      "y": 270.203125,
+      "width": 54,
+      "height": 54,
+      "top": 270.203125,
+      "right": 1017,
+      "bottom": 324.203125,
+      "left": 963
+    },
+    "rowGap": 5,
+    "overlaps": [],
+    "slots": 43,
+    "details": {
+      "x": 956,
+      "y": 630,
+      "width": 304,
+      "height": 169,
+      "top": 630,
+      "right": 1260,
+      "bottom": 799,
+      "left": 956
+    },
+    "wallet": {
+      "x": 1219.96875,
+      "y": 640,
+      "width": 38.03125,
+      "height": 24,
+      "top": 640,
+      "right": 1258,
+      "bottom": 664,
+      "left": 1219.96875
+    },
+    "selected": "earthHeart",
+    "gridScroll": 203,
+    "firstAndLastTapInspectOnly": true
+  }
+]

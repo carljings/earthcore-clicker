@@ -1,0 +1,489 @@
+{
+  "base": "https://carljings.top/earthcore/?release=20260905_175714",
+  "results": [
+    {
+      "name": "self-hosted fonts and saved preferences",
+      "status": "FAIL",
+      "error": "page.goto: net::ERR_CONNECTION_CLOSED at https://carljings.top/earthcore/?release=20260905_175714\nCall log:\n\u001b[2m  - navigating to \"https://carljings.top/earthcore/?release=20260905_175714\", waiting until \"networkidle\"\u001b[22m\n"
+    },
+    {
+      "name": "full motion by default with system reduce; explicit preference persists",
+      "status": "PASS",
+      "seconds": 6.116,
+      "evidence": {
+        "initialFullMotion": true,
+        "explicitFalseSurvives": true,
+        "visibleParticles": 8
+      }
+    },
+    {
+      "name": "fresh start, hover/empty-ground guard, tool relocation and first purchase",
+      "status": "PASS",
+      "seconds": 6.061,
+      "evidence": {
+        "firstPurchaseInputs": 4,
+        "grassStart": true,
+        "hoverDoesNotDig": true,
+        "oldPositionNoLongerHits": true
+      }
+    },
+    {
+      "name": "live skill affordability, branching, zoom and Escape",
+      "status": "PASS",
+      "seconds": 4.801,
+      "evidence": {
+        "initialDisabled": "true",
+        "liveReady": true,
+        "level": 1,
+        "zoom": "86%",
+        "escapeWorks": true
+      }
+    },
+    {
+      "name": "48-node late tree and ten-billion final purchase",
+      "status": "PASS",
+      "seconds": 4.152,
+      "evidence": {
+        "nodes": 48,
+        "cost": 10000000000,
+        "maxed": true,
+        "levelLabel": {
+          "font": "23.4px",
+          "background": "rgba(12, 21, 17, 0.94)"
+        }
+      }
+    },
+    {
+      "name": "helpers, commands, speeds and frame performance",
+      "status": "PASS",
+      "seconds": 16.431,
+      "evidence": {
+        "workerKinds": 9,
+        "dps1": 3915.8,
+        "dps4": 15663.2,
+        "commandActive": true,
+        "blocksBefore": 110,
+        "blocksAfter": 111,
+        "frame": {
+          "frames": 595,
+          "mean": 16.671596638655465,
+          "p95": 17.5,
+          "over50": 0
+        }
+      }
+    },
+    {
+      "name": "42-item backpack, single/stack/all sales and saved balance",
+      "status": "PASS",
+      "seconds": 9.641,
+      "evidence": {
+        "icons": 42,
+        "slots": 43,
+        "saleModes": 3,
+        "savePersists": true
+      }
+    },
+    {
+      "name": "cache choices and calibration with available space",
+      "status": "PASS",
+      "seconds": 3.611,
+      "evidence": {
+        "opened": 3,
+        "message": "完美校准：获得 L1 树脂琥珀、L3 旧站铜扣；90 秒超载与勘探强化"
+      }
+    },
+    {
+      "name": "full backpack survey guard and calibration truthfulness",
+      "status": "PASS",
+      "seconds": 5.455,
+      "evidence": {
+        "survey": "背包新格不足，L3 引力之眼 未收入，宝箱没有消耗",
+        "calibration": "完美校准：背包已满，2 件宝物未收入；90 秒超载与勘探强化",
+        "inventoryCount": 10
+      }
+    },
+    {
+      "name": "event choice, contracts, collections and prestige",
+      "status": "PASS",
+      "seconds": 7.827,
+      "evidence": {
+        "eventResolved": true,
+        "contractOnce": true,
+        "prestigeKeepsArchive": true
+      }
+    },
+    {
+      "name": "reset cancel/confirm and refresh restore grass",
+      "status": "PASS",
+      "seconds": 5.642,
+      "evidence": {
+        "freshAfterSecondReload": true,
+        "preferencesKept": true
+      }
+    },
+    {
+      "name": "multi-tab ownership and separate first-visitor storage",
+      "status": "PASS",
+      "seconds": 11.183,
+      "evidence": {
+        "secondTabWaits": true,
+        "takesOver": true,
+        "newVisitorStartsAtZero": true
+      }
+    },
+    {
+      "name": "portable save roundtrip and invalid import",
+      "status": "PASS",
+      "seconds": 10.511,
+      "evidence": {
+        "invalidDoesNotOverwrite": true,
+        "importedDiscoveries": 42
+      }
+    },
+    {
+      "name": "responsive UI 320px",
+      "status": "PASS",
+      "seconds": 8.598,
+      "evidence": {
+        "overflow": 0,
+        "targets": [
+          {
+            "text": "登录/存档",
+            "w": 86,
+            "h": 44
+          },
+          {
+            "text": "重开",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "背包 0/10",
+            "w": 87.125,
+            "h": 44
+          },
+          {
+            "text": "工具",
+            "w": 52.796875,
+            "h": 44
+          },
+          {
+            "text": "工人",
+            "w": 52.796875,
+            "h": 44
+          },
+          {
+            "text": "技能",
+            "w": 52.796875,
+            "h": 44
+          },
+          {
+            "text": "背包",
+            "w": 52.796875,
+            "h": 44
+          },
+          {
+            "text": "收藏",
+            "w": 52.796875,
+            "h": 44
+          }
+        ],
+        "smallestBody": "12px"
+      }
+    },
+    {
+      "name": "responsive UI 390px",
+      "status": "PASS",
+      "seconds": 7.766,
+      "evidence": {
+        "overflow": 0,
+        "targets": [
+          {
+            "text": "登录/存档",
+            "w": 86,
+            "h": 44
+          },
+          {
+            "text": "重开",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "背包 0/10",
+            "w": 87.125,
+            "h": 44
+          },
+          {
+            "text": "工具",
+            "w": 66.796875,
+            "h": 44
+          },
+          {
+            "text": "工人",
+            "w": 66.796875,
+            "h": 44
+          },
+          {
+            "text": "技能",
+            "w": 66.796875,
+            "h": 44
+          },
+          {
+            "text": "背包",
+            "w": 66.796875,
+            "h": 44
+          },
+          {
+            "text": "收藏",
+            "w": 66.8125,
+            "h": 44
+          }
+        ],
+        "smallestBody": "12px"
+      }
+    },
+    {
+      "name": "responsive UI 768px",
+      "status": "PASS",
+      "seconds": 4.088,
+      "evidence": {
+        "overflow": 0,
+        "targets": [
+          {
+            "text": "登录/存档",
+            "w": 69.515625,
+            "h": 54
+          },
+          {
+            "text": "重开",
+            "w": 46.328125,
+            "h": 54
+          },
+          {
+            "text": "背包 0/10",
+            "w": 83.125,
+            "h": 44
+          },
+          {
+            "text": "工具",
+            "w": 142.390625,
+            "h": 44
+          },
+          {
+            "text": "工人",
+            "w": 142.40625,
+            "h": 44
+          },
+          {
+            "text": "技能",
+            "w": 142.390625,
+            "h": 44
+          },
+          {
+            "text": "背包",
+            "w": 142.40625,
+            "h": 44
+          },
+          {
+            "text": "收藏",
+            "w": 142.390625,
+            "h": 44
+          }
+        ],
+        "smallestBody": "12px"
+      }
+    },
+    {
+      "name": "touch inspection and explicit sales 390px",
+      "status": "PASS",
+      "seconds": 6.342,
+      "evidence": {
+        "tapDoesNotSell": true,
+        "touchHoldDoesNotSell": true,
+        "explicitSales": true,
+        "selected": "earthHeart",
+        "stickyDetails": {
+          "x": 19,
+          "y": 545.203125,
+          "width": 352,
+          "height": 169
+        },
+        "buttons": [
+          {
+            "w": 112,
+            "h": 48
+          },
+          {
+            "w": 112,
+            "h": 48
+          },
+          {
+            "w": 112,
+            "h": 48
+          }
+        ]
+      }
+    },
+    {
+      "name": "touch inspection and explicit sales 768px",
+      "status": "PASS",
+      "seconds": 6.704,
+      "evidence": {
+        "tapDoesNotSell": true,
+        "touchHoldDoesNotSell": true,
+        "explicitSales": true,
+        "selected": "earthHeart",
+        "stickyDetails": {
+          "x": 19,
+          "y": 544.921875,
+          "width": 730,
+          "height": 169
+        },
+        "buttons": [
+          {
+            "w": 238,
+            "h": 48
+          },
+          {
+            "w": 238,
+            "h": 48
+          },
+          {
+            "w": 238,
+            "h": 48
+          }
+        ]
+      }
+    },
+    {
+      "name": "inventory refresh preserves inspected treasure",
+      "status": "PASS",
+      "seconds": 3.516,
+      "evidence": {
+        "focusedTreasure": "amber",
+        "inspectedTreasure": "seedLocket",
+        "selectionSurvivesReward": true,
+        "correctItemSold": true
+      }
+    },
+    {
+      "name": "keyboard inspection and truthful ownership",
+      "status": "PASS",
+      "seconds": 3.327,
+      "evidence": {
+        "owns": 21,
+        "renders": 16,
+        "keyboardInspectSafe": true
+      }
+    },
+    {
+      "name": "readable default skill labels 1280px",
+      "status": "PASS",
+      "seconds": 3.949,
+      "evidence": {
+        "scale": 0.718182,
+        "effectiveFont": 13.0000278366,
+        "label": "80 泥土"
+      }
+    },
+    {
+      "name": "readable default skill labels 390px",
+      "status": "PASS",
+      "seconds": 7.323,
+      "evidence": {
+        "scale": 0.82,
+        "effectiveFont": 13.000034,
+        "label": "80 泥土"
+      }
+    },
+    {
+      "name": "completion stays saved and leads to next expedition 1280px",
+      "status": "PASS",
+      "seconds": 5.018,
+      "evidence": {
+        "persistentCompletion": true,
+        "opensArchive": true,
+        "explicitPrestige": true,
+        "grassRestored": true
+      }
+    },
+    {
+      "name": "completion stays saved and leads to next expedition 390px",
+      "status": "PASS",
+      "seconds": 6.059,
+      "evidence": {
+        "persistentCompletion": true,
+        "opensArchive": true,
+        "explicitPrestige": true,
+        "grassRestored": true
+      }
+    },
+    {
+      "name": "completed mobile expedition can open remaining caches",
+      "status": "PASS",
+      "seconds": 3.377,
+      "evidence": {
+        "pendingCachesReachable": true,
+        "canReopenCompletion": true
+      }
+    },
+    {
+      "name": "mobile navigation and safe skill preview 320px",
+      "status": "PASS",
+      "seconds": 5.062,
+      "evidence": {
+        "dockVisible": true,
+        "tapSelectsBeforeBuying": true,
+        "inspectorOutsideMap": true,
+        "mapHeight": 312.15625,
+        "digDoesNotCoverProgress": true
+      }
+    },
+    {
+      "name": "mobile navigation and safe skill preview 390px",
+      "status": "PASS",
+      "seconds": 4.807,
+      "evidence": {
+        "dockVisible": true,
+        "tapSelectsBeforeBuying": true,
+        "inspectorOutsideMap": true,
+        "mapHeight": 349.15625,
+        "digDoesNotCoverProgress": true
+      }
+    },
+    {
+      "name": "classic helper strikes add visible dirt without a broken block",
+      "status": "PASS",
+      "seconds": 11.19,
+      "evidence": {
+        "gain": 2.033175599994138,
+        "withoutBreakingBlock": true,
+        "unabbreviatedCounter": true
+      }
+    },
+    {
+      "name": "legacy browser save migrates without old-tab overwrite",
+      "status": "PASS",
+      "seconds": 6.285,
+      "evidence": {
+        "oldInventoryPreserved": true,
+        "oldDamagePreserved": true,
+        "oldTabCannotOverwriteNew": true,
+        "newRunAfterReset": true
+      }
+    },
+    {
+      "name": "continuous material surfaces retain 140 saved cells",
+      "status": "PASS",
+      "seconds": 4.143,
+      "evidence": {
+        "logicalCells": 140,
+        "durabilityAndStagesPreserved": true,
+        "visualFixtureNotNaturalRun": true
+      }
+    }
+  ],
+  "issues": [],
+  "pageErrors": [],
+  "consoleErrors": []
+}

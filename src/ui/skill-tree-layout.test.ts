@@ -12,7 +12,7 @@ describe("compact branching skill-tree layout", () => {
   });
 
   it("places every dependent upgrade above its prerequisite", () => {
-    for (const link of layout.links) expect(byId.get(link.to)!.y).toBeLessThan(byId.get(link.from)!.y);
+    for (const link of layout.links) expect(byId.get(link.from)!.y - byId.get(link.to)!.y).toBeGreaterThanOrEqual(140);
   });
 
   it("merges the three production masteries into the mystic tree", () => {

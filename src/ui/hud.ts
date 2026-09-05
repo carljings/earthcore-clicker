@@ -48,7 +48,7 @@ export function renderHud(refs: HudRefs, state: GameState, gameSpeed: GameSpeed 
   const modifier = RUN_MODIFIERS[state.runModifier];
   refs.layer.textContent = stats.atCore ? "内核接触 · 上传窗口已开启" : state.awaitingDescent ? `${layer.name} · 已勘通 · ${modifier.name}` : `${layer.name} · ${layer.material} · ${modifier.name}`;
   refs.layer.title = modifier.description;
-  refs.dirt.textContent = formatNumber(state.dirt); refs.coreData.textContent = String(state.coreData);
+  refs.dirt.textContent = state.dirt < 1e12 ? Math.floor(state.dirt).toLocaleString("zh-CN") : formatNumber(state.dirt); refs.coreData.textContent = String(state.coreData);
   refs.tiles.textContent = `${state.terrain.filter((tile) => tile.stage === 4).length}/140`;
   const capacityText = `${stats.inventorySlotsUsed}/${stats.inventoryCapacity}`; refs.cargoCount.textContent = `${capacityText} 格`; refs.cargoShortcutCount.textContent = capacityText; refs.cargoValue.textContent = formatNumber(stats.inventoryValue);
   refs.click.textContent = stats.clickDamage.toFixed(1); refs.dps.textContent = (stats.autoDamage * gameSpeed).toFixed(1); refs.find.textContent = `${Math.round(stats.findChance * 100)}%`;

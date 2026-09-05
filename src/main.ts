@@ -41,7 +41,7 @@ function waitForTabControl(root: HTMLElement): void {
 }
 
 function startGame(root: HTMLElement, control: TabControl): void {
-  const loaded = loadGame(), preferences = loadPresentationPreferences(localStorage, matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const loaded = loadGame(), preferences = loadPresentationPreferences(localStorage);
   let state = import.meta.env.DEV ? createQaState(new URLSearchParams(location.search).get("qaStage")) ?? loaded.state : loaded.state, reducedMotion = preferences.reducedMotion, gameSpeed: GameSpeed = normalizeGameSpeed(localStorage.getItem(GAME_SPEED_STORAGE)), musicEnabled = localStorage.getItem(MUSIC_STORAGE) !== "false", holdTimer: number | null = null, lastTarget: DrillPoint | undefined, lastFrame = performance.now(), lastUi = 0, exiting = false;
   const knownRelics = new Set(state.relicFragments);
   let autoFlightDirt = 0, lastAutoFlight = 0;
@@ -98,9 +98,11 @@ function startGame(root: HTMLElement, control: TabControl): void {
   function hitRock(): void {
     if (!lastTarget) return;
     const blocks = state.runStats.blocksBroken, inventoryBefore = TREASURES.map((entry) => state.inventory[entry.id]), dirt = state.dirt, impact = scene.hit(lastTarget); if (!impact) return;
+    const material = state.terrain[impact.tileIndex]?.stage ?? 0;
     manualDrill(state, Math.random, impact.multiplier * (impact.precision ? getStats(state).precisionMultiplier : 1), impact.tileIndex);
     const dirtGain = Math.max(0, Math.round(state.dirt - dirt)), animateGain = () => view.animateDirtGain(impact.point, dirtGain); if (dirtGain > 0) { if (impact.impactDelayMs) window.setTimeout(animateGain, impact.impactDelayMs); else animateGain(); }
-    audio.hit(state.layerIndex, impact.precision, state.combo); if (state.runStats.blocksBroken > blocks) audio.block();
+    if (!impact.depleted || state.awaitingDescent) audio.hit(material, impact.precision, state.combo, impact.tool, impact.impactDelayMs / 1000);
+    if (state.runStats.blocksBroken > blocks) audio.block(material, impact.impactDelayMs / 1000 + .025);
     const found = TREASURES.filter((entry, index) => state.inventory[entry.id] > inventoryBefore[index]); if (found.length) { audio.treasure(); const label = found.map((entry) => `L${entry.tier} ${entry.name}`).join("、"), stats = getStats(state); view.toast(`发现宝物 · ${label} · 背包 ${stats.inventorySlotsUsed}/${stats.inventoryCapacity}`); }
   }
   function drillToolOnce(toolId: string): void { const target = scene.resolveToolTarget(toolId); if (!target) return; lastTarget = target; hitRock(); lastTarget = undefined; scene.clearDigTarget(); refresh(); }

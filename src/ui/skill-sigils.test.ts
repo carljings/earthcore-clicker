@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SKILLS } from "../game/content";
 import type { SkillId } from "../game/types";
-import { SKILL_SIGILS, skillSigil } from "./skill-sigils";
+import { SKILL_SIGILS, skillSigil, skillSigilSvg } from "./skill-sigils";
 
 describe("skill sigils", () => {
   it("covers every skill with a compact two-character mark", () => {
@@ -14,5 +14,11 @@ describe("skill sigils", () => {
       const marks = SKILLS.filter((item) => item.tag === tag).map((item) => skillSigil(item.id as SkillId));
       expect(new Set(marks).size).toBe(marks.length);
     }
+  });
+
+  it("provides distinct original pictograms for all skill points", () => {
+    const icons = SKILLS.map((item) => skillSigilSvg(item.id as SkillId));
+    expect(new Set(icons).size).toBe(SKILLS.length);
+    expect(icons.every((icon) => icon.startsWith('<svg viewBox="0 0 28 28"') && !icon.includes("undefined"))).toBe(true);
   });
 });

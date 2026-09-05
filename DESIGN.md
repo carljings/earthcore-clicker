@@ -118,7 +118,7 @@ Terrain textures are clipped as continuous materials. Neighboring cells of the s
 
 ## Shapes
 
-Controls use small rounded rectangles, typically 4–8px; drawers use 12px. Pixel objects keep stepped silhouettes and dark outlines. Skill points are circular 48px marks inside larger interactive nodes, with rectangular name and level/price labels.
+Controls use small rounded rectangles, typically 4–8px; drawers use 12px. Pixel objects keep stepped silhouettes and dark outlines. Skill points are compact 56px squares with original graphic symbols and an inset current/max badge; names and complete prices sit below.
 
 ## Components
 
@@ -134,7 +134,7 @@ Mouse and keyboard can purchase a focused eligible node. A touch tap inspects fi
 
 ### Backpack
 
-A five-column grid shows original pixel treasure icons, rarity and stack count. The bag begins at 10 slots and can reach 43. The sticky detail area keeps the selected item, actual sale value and explicit sale buttons visible.
+A five-column independently scrolling grid gives original pixel treasure icons, rarity and stack count the main area. The bag begins at 10 slots and can reach 43. Explicit content-sized rows keep square cells from overlapping on tablets. A compact bottom detail area keeps the wallet, selected icon, actual unit/stack value and three sale actions visible. Collection descriptions expand on request.
 
 Mouse click sells one item and holding sells a stack. Touch and keyboard select for inspection, then use the sale buttons. A sale updates the actual balance immediately; a bounded particle receipt travels to the visible balance. Reduced motion retains a stationary receipt and removes spatial flight.
 
@@ -142,13 +142,13 @@ Mouse click sells one item and holding sells a stack. Touch and keyboard select 
 
 The same 140 saved cells rearrange as 14×10 or 10×14 without changing identity. Each passes through grass, dirt, brick, mantle and empty. Clicking an owned tool hits its current cell; hovering and empty ground do not dig.
 
-At normal speed the spoon's authored sequence lasts 680ms: brief compression, impact timing at 70ms, a single full turn with a 64px peak lift, landing compression and a small settling rebound. Heavier tools use lower, faster arcs. Dirt feedback starts at the contact point; relocation alone neither damages nor pays out.
+At normal speed the spoon's authored sequence lasts 780ms: brief compression, impact timing at 70ms, a single full turn with a 104px peak lift, landing compression and a small settling rebound. The nominal relocation is 0.29–0.39 in normalized field distance; a whole-arc headroom limit keeps top-edge jumps visible. Heavier tools keep their lower, faster arcs. Dirt feedback starts at the contact point; relocation alone neither damages nor pays out. A quick click keeps its independent 156ms hand press/release after pointer-up.
 
-The four digging crew types follow continuous routes from their current positions to tools. Automatic work is released at contact using the measured route timing; walking does not damage another cell. Other helper roles remain visually distinct. Scene counts may be capped without reducing owned production; tools on exhausted cells relocate to remaining terrain, including the edges.
+The four digging crew types follow continuous routes from their current positions to tools. Shared reservations favor free tools with distance-weighted variety among nearby candidates. Arms grasp the real handle at contact and retract after release. Automatic work is released at contact using measured route timing; walking does not damage another cell. Other helper roles remain visually distinct. Scene counts may be capped without reducing owned production; tools on exhausted cells relocate to remaining terrain, including the edges.
 
 ### Settings and save drawer
 
-Settings, inputs and confirmations use the same graphite controls and visible focus treatment. Login status and save actions stay explicit. Reduced motion follows the system on first visit unless the player saves a preference; sound, music and motion choices survive a game reset.
+Settings, inputs and confirmations use the same graphite controls and visible focus treatment. Login status and save actions stay explicit. First visits use full animation as requested by the player; an explicitly saved reduced-motion choice takes precedence on later visits. Sound, music and motion choices survive a game reset.
 
 ## Do's and Don'ts
 

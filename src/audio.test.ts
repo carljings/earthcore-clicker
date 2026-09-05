@@ -46,3 +46,29 @@ describe("sale audio feedback", () => {
     engine.setEnabled(true); engine.setPageVisible(false); engine.sell(1); expect(oscillators).toHaveLength(0);
   });
 });
+
+describe("tool contact audio", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  function setup() {
+    const sources: Array<{ start: ReturnType<typeof vi.fn>; stop: ReturnType<typeof vi.fn>; disconnect: ReturnType<typeof vi.fn>; onended?: () => void; buffer?: AudioBuffer; playbackRate: { setValueAtTime: ReturnType<typeof vi.fn> } }> = [];
+    const createBuffer = vi.fn((_channels, length, sampleRate) => ({ length, sampleRate, copyToChannel: vi.fn() }));
+    const context = { currentTime: 1, sampleRate: 48000, state: "running", destination: {}, resume: vi.fn().mockResolvedValue(undefined), suspend: vi.fn().mockResolvedValue(undefined), createBuffer,
+      createBufferSource: () => { const source = { start: vi.fn(), stop: vi.fn(), connect: vi.fn(), disconnect: vi.fn(), playbackRate: { setValueAtTime: vi.fn() } }; sources.push(source); return source; },
+      createGain: () => ({ gain: { setValueAtTime: vi.fn() }, connect: vi.fn(), disconnect: vi.fn() }) };
+    vi.stubGlobal("AudioContext", function () { return context; }); const engine = new AudioEngine(); engine.setMusicEnabled(false);
+    return { engine, context, sources, createBuffer };
+  }
+  it("schedules contact at the impact time, reuses samples and bounds rapid voices", () => {
+    const { engine, context, sources, createBuffer } = setup();
+    for (let i = 0; i < 20; i++) { context.currentTime = 1 + i * .1; engine.hit(0, false, 0, "striker", .07); }
+    expect(sources[0].start).toHaveBeenCalledWith(1.07); expect(createBuffer).toHaveBeenCalledTimes(4);
+    expect(sources.filter(source => !source.stop.mock.calls.length)).toHaveLength(6);
+    engine.hit(0); expect(sources).toHaveLength(20);
+    sources[19].onended?.(); expect(sources[19].disconnect).toHaveBeenCalled();
+  });
+  it("honors sound and page visibility and cancels pending contacts on mute", () => {
+    const { engine, sources } = setup();engine.setEnabled(false);engine.hit(0);expect(sources).toHaveLength(0);
+    engine.setEnabled(true);engine.setPageVisible(false);engine.hit(0);expect(sources).toHaveLength(0);
+    engine.setPageVisible(true);engine.hit(0);engine.setEnabled(false);expect(sources[0].stop).toHaveBeenCalled();
+  });
+});

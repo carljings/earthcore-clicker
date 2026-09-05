@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { impactShakeStrength, toolImpactProfile, toolMotionAt, toolSwingDuration } from "./scene";
+import { impactShakeStrength, toolFlightLiftLimit, toolImpactProfile, toolMotionAt, toolSwingDuration } from "./scene";
+import { interpolateToolJump } from "./tool-yard";
 
 describe("physical tool motion", () => {
-  it("launches into a 64 px parabolic arc, completes one turn, then compresses and settles", () => {
+  it("launches into a 104 px parabolic arc, completes one turn, then compresses and settles", () => {
     const windup = toolMotionAt(.06);
     const apex = toolMotionAt(.43);
     const beforeApex = toolMotionAt(.33);
@@ -14,7 +15,7 @@ describe("physical tool motion", () => {
 
     expect(windup.rotation).toBeLessThan(0);
     expect(windup.lift).toBeLessThan(0);
-    expect(apex.lift).toBeCloseTo(64);
+    expect(apex.lift).toBeCloseTo(104);
     expect(beforeApex.lift).toBeLessThan(apex.lift);
     expect(afterApex.lift).toBeCloseTo(beforeApex.lift);
     expect(apex.rotation).toBeGreaterThan(1);
@@ -52,14 +53,25 @@ describe("physical tool motion", () => {
     expect(toolMotionAt(.4, 0, true)).toEqual({ rotation: 0, lift: 0, scale: 1 });
   });
 
+  it("fits a smooth full arc near the top edge while retaining full lift on open ground", () => {
+    for (const [fromY, toY] of [[.14, .2], [.2, .14], [.14, .14], [.4, .7]]) {
+      const jump = { from: { x: .3, y: fromY }, to: { x: .65, y: toY } }, limit = toolFlightLiftLimit(jump, 600);
+      for (let step = 0; step <= 100; step += 1) {
+        const progress = .1 + .66 * step / 100, point = interpolateToolJump(jump.from, jump.to, progress);
+        expect(point.y * 600 - toolMotionAt(progress, 0, false, "striker", limit).lift).toBeGreaterThanOrEqual(42 - .0001);
+      }
+      if (fromY === .4) expect(toolMotionAt(.43, 0, false, "striker", limit).lift).toBe(104);
+    }
+  });
+
   it("gives heavy tools stronger impact profiles and bounds camera shake", () => {
     const spoon = toolImpactProfile("striker"), breaker = toolImpactProfile("breaker"), extractor = toolImpactProfile("extractor");
-    expect(spoon.lift).toBeGreaterThanOrEqual(60);
-    expect(spoon.lift).toBeLessThanOrEqual(68);
+    expect(spoon.lift).toBeGreaterThanOrEqual(100);
+    expect(spoon.lift).toBeLessThanOrEqual(110);
     expect(spoon.lift).toBeGreaterThan(extractor.lift);
     expect(toolSwingDuration("striker")).toBeGreaterThan(toolSwingDuration("extractor"));
-    expect(toolSwingDuration("striker")).toBeGreaterThanOrEqual(.65);
-    expect(toolSwingDuration("striker")).toBeLessThanOrEqual(.72);
+    expect(toolSwingDuration("striker")).toBeGreaterThanOrEqual(.76);
+    expect(toolSwingDuration("striker")).toBeLessThanOrEqual(.8);
     expect(breaker.shake).toBeGreaterThan(spoon.shake);
     expect(extractor.shake).toBeGreaterThan(spoon.shake);
     expect(new Set([spoon.lift, breaker.lift, extractor.lift]).size).toBe(3);

@@ -54,6 +54,20 @@ describe("physical tool yard", () => {
     expect(fromAbove.y).toBeGreaterThan(tool.y);
   });
 
+  it("sends the spoon farther over successive landings without enlarging heavy-tool travel", () => {
+    for (const kind of ["striker", "extractor"] as const) {
+      let tool = { ...layoutYardTools(levels())[0], kind };
+      for (let jump = 1; jump <= 200; jump += 1) {
+        const point = nextToolJumpPoint(tool, jump), distance = Math.hypot(point.x - tool.x, point.y - tool.y);
+        expect(distance).toBeGreaterThanOrEqual(kind === "striker" ? .2899 : .1899);
+        expect(distance).toBeLessThanOrEqual(kind === "striker" ? .3901 : .2701);
+        expect(point.x).toBeGreaterThanOrEqual(.1); expect(point.x).toBeLessThanOrEqual(.9);
+        expect(point.y).toBeGreaterThanOrEqual(.14); expect(point.y).toBeLessThanOrEqual(.86);
+        tool = { ...tool, ...point };
+      }
+    }
+  });
+
   it("interpolates a jump from the old location to the new landing point", () => {
     const from = { x: .2, y: .3 }, to = { x: .8, y: .7 };
     expect(interpolateToolJump(from, to, 0)).toEqual(from);

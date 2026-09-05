@@ -173,7 +173,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .store-tabs button.active { color: var(--ink); background: var(--gold); box-shadow: 0 5px 12px rgba(12,21,17,.25); }
 .store-scroll { min-height: 0; padding: 0 10px 12px; overflow: auto; }
 .store-panel [data-tools][hidden], .store-panel [data-workers][hidden], .store-panel [data-skills][hidden], .store-panel [data-backpack][hidden], .store-panel [data-archive][hidden] { display: none; }
-.backpack-panel { padding-bottom: 8px; }
+.store-panel.backpack-mode { grid-template-rows: auto auto minmax(0, 1fr); }
+.backpack-mode .next-goal, .backpack-mode .store-scroll > .contract-zone { display: none; }
+.backpack-mode .store-scroll { overflow: hidden; }
+.backpack-panel { display: flex; flex-direction: column; height: 100%; min-height: 0; padding-bottom: 0; }
 .store-balance { display: block; color: var(--gold); font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .next-goal { margin: 0 14px 12px; color: #b8c6ba; font-size: 12px; line-height: 1.6; }
 .card-mark.shared-tool-mark { width: 48px; height: 58px; transform: rotate(-14deg); }
@@ -194,14 +197,25 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .store-card:not(.skill-node).affordable:hover { background: #40523f; }
 .store-panel.skill-mode { grid-template-rows: auto auto minmax(0, 1fr); }
 .store-panel.skill-mode .store-balance, .store-panel.skill-mode .next-goal { display: none; }
-.treasure-details { position: sticky; top: 0; z-index: 3; display: grid; background: var(--wood); gap: 6px; margin-top: 12px; padding: 12px 0; border-block: 1px solid #607468; color: #f1f4ea; }
-.treasure-details > b { font-size: 1rem; }
-.treasure-details > span, .treasure-details p, .treasure-details > strong { margin: 0; font-size: .8rem; line-height: 1.5; }
-.treasure-details p { color: #b8c6ba; }
-.treasure-details > div { display: flex; gap: 8px; margin-top: 3px; }
-.treasure-details button { flex: 1; min-height: 44px; padding: 8px; border: 1px solid var(--gold); border-radius: 6px; color: var(--cream); background: var(--wood-deep); font-size: .8rem; font-weight: 800; }
-.treasure-details button:first-child { color: var(--ink); background: var(--gold); }
-.treasure-slot.selected { outline: 2px solid var(--cream); outline-offset: 1px; }
+.treasure-details { position: sticky; bottom: 0; z-index: 3; display: grid; flex: none; gap: 8px; padding: 9px 2px 0; border-top: 1px solid #607468; color: #f1f4ea; background: var(--wood); }
+.treasure-detail-heading { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.treasure-detail-heading > div { display: grid; min-width: 0; gap: 2px; }
+.treasure-detail-heading b { overflow: hidden; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.treasure-detail-heading [data-treasure-info] { color: #b8c6ba; font-size: 12px; }
+.treasure-detail-heading [data-treasure-price] { max-width: 90px; color: var(--gold); text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; }
+.treasure-detail-icon { display: grid; place-items: center; min-height: 36px; }
+.treasure-details .backpack-balance { display: flex; justify-content: space-between; align-items: baseline; color: #b8c6ba; font-size: 12px; }
+.treasure-details .backpack-balance b { color: var(--gold); font-size: 18px; }
+.treasure-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.treasure-actions button { min-height: 48px; padding: 5px 3px; border: 1px solid #607468; border-radius: 5px; color: var(--cream); background: var(--wood-deep); font-size: 12px; font-weight: 800; }
+.treasure-actions button > b { display: block; margin-top: 2px; color: var(--gold); font-size: 12px; font-variant-numeric: tabular-nums; }
+.treasure-actions button:first-child { border-color: var(--gold); }
+.treasure-actions .backpack-sell-all { color: var(--ink); background: var(--gold); box-shadow: none; }
+.treasure-actions .backpack-sell-all > b { color: var(--ink); font-size: 11px; }
+.treasure-lore { color: #b8c6ba; font-size: 12px; }
+.treasure-lore summary { min-height: 24px; cursor: pointer; line-height: 24px; }
+.treasure-lore p { max-height: 72px; margin: 5px 0; overflow: auto; line-height: 1.5; }
+.treasure-slot.selected { outline: 2px solid var(--cream); outline-offset: -3px; background: #344a3c; }
 .core-completion { position: absolute; z-index: 14; inset: 50% auto auto 50%; width: min(450px, calc(100% - 40px)); padding: 26px; transform: translate(-50%, -50%); color: var(--cream); text-align: center; background: #20252b; }
 .core-completion[hidden] { display: none; }
 .core-completion > span { color: var(--gold); font-size: .85rem; font-weight: 800; }
@@ -214,22 +228,23 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .completion-toggle[hidden] { display: none; }
 .core-complete .drill-instruction, .core-complete .tool-access-list, .core-complete .scene-label { display: none; }
 .core-complete .drill-canvas { cursor: default; }
-.backpack-summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 8px 0; padding: 8px 9px; border-radius: 7px; color: #b8c6ba; background: rgba(12,21,17,.72); font-size: .8rem; }
+.backpack-summary { display: flex; flex-wrap: wrap; flex: none; justify-content: space-between; gap: 4px 8px; margin: 0 0 8px; padding: 4px 3px; color: #b8c6ba; font-size: 12px; }
 .backpack-summary b { color: #f1f4ea; font-variant-numeric: tabular-nums; }
 .backpack-summary .backpack-balance { flex-basis: 100%; font-size: .8rem; }
 .backpack-balance b { display: inline-block; margin-left: 5px; font-size: 1.08rem; transform-origin: center; }
 .backpack-sell-all { width: 100%; min-height: 44px; border: 0; border-radius: 9px; color: var(--ink); background: var(--gold); font-size: .8rem; font-weight: 900; box-shadow: 0 6px 15px rgba(12,21,17,.3); }
 .backpack-sell-all b { display: block; margin-top: 2px; font-size: .8rem; }
-.backpack-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 9px; }
-.treasure-slot { position: relative; display: grid; place-items: center; aspect-ratio: 1; min-height: 48px; padding: 0; overflow: hidden; border: 1px solid color-mix(in srgb, var(--treasure, #607468), #101615 38%); border-radius: 5px; color: var(--treasure, #607468); background: #101615; box-shadow: inset 0 0 0 1px rgba(255, 240, 198, .05); }
+.backpack-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: max-content; align-content: start; flex: 1; min-height: 112px; gap: 5px; padding: 6px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; border: 1px solid #45584b; border-radius: 5px; background: #101615; }
+.treasure-slot { position: relative; display: grid; place-items: center; aspect-ratio: 1; min-height: 48px; padding: 0; overflow: hidden; border: 1px solid color-mix(in srgb, var(--treasure, #607468), #101615 38%); border-radius: 3px; color: var(--treasure, #607468); background: #202c25; box-shadow: inset 0 1px 0 rgba(241,244,234,.12), inset 0 -3px 0 rgba(0,0,0,.16); }
 button.treasure-slot:hover { border-color: var(--treasure); background: #28342f; transform: translateY(-1px); }
-.treasure-slot.empty { border-color: rgba(255, 236, 187, .09); background: rgba(12,21,17,.42); box-shadow: none; }
+.treasure-slot.empty { border-color: #27392f; background: #19231d; box-shadow: inset 0 2px 4px rgba(0,0,0,.14); }
 .treasure-slot.tier-3, .treasure-slot.tier-4 { background: color-mix(in srgb, var(--treasure), #101615 78%); }
-.treasure-slot small { position: absolute; top: 3px; left: 4px; color: #f6e6bd; font-size: .8rem; font-weight: 900; text-shadow: 0 1px 2px #101615; }
-.treasure-slot > b { position: absolute; right: 4px; bottom: 2px; color: #fff3c9; font-size: .8rem; font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px #101615; }
+.treasure-slot small { position: absolute; top: 2px; left: 3px; padding-inline: 2px; border-radius: 2px; color: #f6e6bd; background: #101615; font-size: 11px; font-weight: 900; }
+.treasure-slot > b { position: absolute; right: 3px; bottom: 1px; padding-inline: 2px; border-radius: 2px; color: #f1f4ea; background: #101615; font-size: 13px; font-variant-numeric: tabular-nums; }
+.treasure-slot .treasure-icon { transform: scale(1.35); }
 .treasure-icon { position: relative; display: block; width: 24px; height: 24px; filter: drop-shadow(1px 2px 0 #101615); }
 .treasure-icon i { position: absolute; top: 2px; left: 2px; width: 4px; height: 4px; background: transparent; }
-.backpack-hint { display: block; margin-top: 8px; color: #b8c6ba; font-size: .8rem; line-height: 1.45; text-align: center; }
+.backpack-hint { display: block; flex: none; margin: 6px 0; color: #b8c6ba; font-size: 12px; line-height: 1.45; text-align: center; }
 .backpack-panel.full [data-backpack-capacity], .backpack-panel.full .backpack-hint { color: #ffb26f; }
 .store-section { padding: 7px 2px 0; }
 .store-panel.skill-mode { --skill-canvas: #101615; --skill-surface: #171e1d; --skill-raised: #28342f; --skill-text: #f1f4ea; --skill-muted: #a9bcae; --skill-line: #9eafb1; --skill-locked: #2e3d35; --skill-locked-border: #607468; --skill-ready: #f2a72b; --skill-ready-bright: #ffe69b; position: fixed; z-index: 45; inset: 72px 12px 24px; height: auto; border: 1px solid rgba(170, 195, 194, .36); background: var(--skill-surface); box-shadow: 0 24px 70px rgba(3, 12, 18, .68); }
@@ -288,20 +303,25 @@ button.treasure-slot:hover { border-color: var(--treasure); background: #28342f;
 .skill-node.branch-自动树, .skill-region-label.branch-自动树 { --branch: #79a765; }
 .skill-node.branch-勘探树, .skill-region-label.branch-勘探树 { --branch: #d0b85e; }
 .skill-node.branch-秘术树, .skill-region-label.branch-秘术树 { --branch: #77bfc0; }
-.store-card.skill-node { position: absolute; z-index: 2; display: block; width: 72px; height: 84px; min-height: 0; padding: 0; overflow: visible; border: 0; border-radius: 0; color: var(--skill-text); text-align: center; background: transparent; box-shadow: none; transform: translate(-50%, -50%); transform-origin: center 30px; }
-.store-card.skill-node::before { position: absolute; top: 4px; left: 12px; width: 48px; height: 48px; border: 2px solid var(--skill-locked-border); border-radius: 50%; content: ""; background: var(--skill-locked); box-shadow: 0 6px 14px rgba(1, 8, 13, .42); transition: border-color .16s, background-color .16s, box-shadow .16s, transform .16s cubic-bezier(.16, 1, .3, 1); }
-.store-card.skill-node::after { position: absolute; top: 8px; left: 16px; width: 40px; height: 40px; border: 1px solid rgba(255, 239, 194, .1); border-radius: 50%; content: ""; }
-.skill-sigil { position: absolute; z-index: 1; top: 8px; left: 14px; display: grid; place-items: center; width: 44px; height: 40px; color: #f4f3e7; font-size: calc(12px * var(--skill-label-scale, 1)); font-weight: 900; letter-spacing: -.08em; line-height: 1; text-shadow: 0 1px 2px rgba(1, 8, 13, .72); pointer-events: none; transition: color .16s, opacity .16s, filter .16s; }
-.skill-lock { position: absolute; z-index: 3; top: 17px; left: 44px; width: 14px; height: 12px; border: 2px solid #17232a; border-radius: 2px; background: #edf1e8; box-shadow: 0 2px 5px rgba(1, 8, 13, .5); opacity: 0; pointer-events: none; transition: opacity .16s, transform .16s cubic-bezier(.16, 1, .3, 1); }
+.store-card.skill-node { position: absolute; z-index: 2; display: block; width: 76px; height: 84px; min-height: 0; padding: 0; overflow: visible; border: 0; border-radius: 0; color: var(--skill-text); text-align: center; background: transparent; box-shadow: none; transform: translate(-50%, -50%); transform-origin: center 30px; }
+.store-card.skill-node::before { position: absolute; top: 0; left: 10px; width: 56px; height: 56px; border: 2px solid var(--skill-locked-border); border-radius: 7px; content: ""; background: var(--skill-locked); box-shadow: 0 6px 14px rgba(1, 8, 13, .42); transition: border-color .16s, background-color .16s, box-shadow .16s, transform .16s cubic-bezier(.16, 1, .3, 1); }
+.store-card.skill-node::after { position: absolute; top: 4px; left: 14px; width: 48px; height: 48px; border: 1px solid rgba(255, 239, 194, .15); border-radius: 4px; content: ""; }
+.skill-sigil { position: absolute; z-index: 1; top: 3px; left: 17px; display: grid; place-items: center; width: 38px; height: 38px; color: #f4f3e7; pointer-events: none; transition: color .16s, opacity .16s, filter .16s; }
+.skill-sigil svg { display: block; width: 100%; height: 100%; }
+.skill-sigil-modifier { stroke-width: 2.1; }
+.skill-level { position: absolute; z-index: 4; top: 41px; left: 50%; min-width: 50px; padding: 2px 4px; border: 1px solid #607468; border-radius: 3px; color: #f1f4ea; background: #101615; font-size: calc(13px * var(--skill-label-scale, 1)); line-height: 1; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; transform: translateX(-50%); pointer-events: none; }
+.skill-node[data-skill-state="ready"] .skill-level { border-color: var(--gold); color: var(--skill-ready-bright); }
+.skill-node[data-skill-state="maxed"] .skill-level { border-color: #b5edbe; color: #18221d; background: #9fd5a6; }
+.skill-node.selected::after { border: 2px solid var(--cream); }
+.skill-lock { position: absolute; z-index: 3; top: 7px; left: 54px; width: 14px; height: 12px; border: 2px solid #17232a; border-radius: 2px; background: #edf1e8; box-shadow: 0 2px 5px rgba(1, 8, 13, .5); opacity: 0; pointer-events: none; transition: opacity .16s, transform .16s cubic-bezier(.16, 1, .3, 1); }
 .skill-lock::before { position: absolute; top: -9px; left: 2px; width: 7px; height: 9px; border: 2px solid #17232a; border-bottom: 0; border-radius: 7px 7px 0 0; content: ""; }
 .skill-lock::after { position: absolute; top: 4px; left: 4px; width: 3px; height: 4px; content: ""; background: #2e3d35; }
 .skill-node[aria-disabled="true"] .skill-lock { opacity: 1; }
 .skill-node[data-skill-state="ready"] .skill-lock, .skill-node[data-skill-state="maxed"] .skill-lock { opacity: 0; transform: scale(.6); }
-.skill-node .card-copy { position: absolute; z-index: 4; top: 56px; left: 50%; display: block; width: max-content; min-width: 82px; max-width: 156px; padding: 2px 6px; overflow: hidden; border-radius: 4px; background: rgba(5, 24, 32, .94); box-shadow: 0 2px 7px rgba(1, 8, 13, .42); text-overflow: ellipsis; transform: translateX(-50%); pointer-events: none; }
+.skill-node .card-copy { position: absolute; z-index: 4; top: calc(45px + 13px * var(--skill-label-scale, 1)); left: 50%; display: block; width: max-content; min-width: 82px; max-width: 156px; padding: 2px 6px; overflow: hidden; border-radius: 4px; background: #101615; text-overflow: ellipsis; transform: translateX(-50%); pointer-events: none; }
 .skill-node .card-copy b { display: block; overflow: hidden; color: var(--skill-text); font-size: calc(15px * var(--skill-label-scale, 1)); line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
 .skill-node .card-copy small { display: none; }
-.skill-node > em > span { display: block; }
-.store-card.skill-node > em { position: absolute; z-index: 4; top: calc(63px + 17.25px * var(--skill-label-scale, 1)); left: 50%; width: max-content; min-width: 72px; max-width: none; padding: 2px 6px; overflow: hidden; border: 1px solid rgba(127, 154, 157, .56); border-radius: 4px; color: #e2e9e5; background: rgba(5, 24, 32, .94); box-shadow: 0 2px 7px rgba(1, 8, 13, .42); font-size: calc(14px * var(--skill-label-scale, 1)); line-height: 1.2; text-overflow: clip; white-space: nowrap; transform: translateX(-50%); pointer-events: none; }
+.store-card.skill-node > em { position: absolute; z-index: 4; top: calc(51px + 30.25px * var(--skill-label-scale, 1)); left: 50%; width: max-content; min-width: 72px; max-width: none; padding: 2px 6px; overflow: hidden; border: 0; border-radius: 4px; color: #e2e9e5; background: #101615; font-size: calc(13px * var(--skill-label-scale, 1)); line-height: 1.2; text-overflow: clip; white-space: nowrap; transform: translateX(-50%); pointer-events: none; }
 .skill-tree .store-card.skill-node:hover, .skill-tree .store-card.skill-node:focus-visible { z-index: 5; background: transparent; transform: translate(-50%, -50%) scale(1.08); }
 .skill-tree .store-card.skill-node:hover::before, .skill-tree .store-card.skill-node:focus-visible::before { border-color: #d8e1dd; background: #2e3d35; box-shadow: 0 9px 22px rgba(1, 8, 13, .48); }
 .store-card.skill-node:focus-visible { outline: 0; }
@@ -326,8 +346,8 @@ button.treasure-slot:hover { border-color: var(--treasure); background: #28342f;
 .store-card.skill-node[data-level]:not([data-level="0"])[data-skill-state="ready"]::before { border-color: var(--skill-ready-bright); background: var(--skill-ready); box-shadow: 0 0 0 5px rgba(242, 167, 43, .28), 0 0 24px rgba(242, 167, 43, .46), 0 9px 22px rgba(1, 8, 13, .48); }
 .store-card.skill-node[data-level]:not([data-level="0"])[data-skill-state="ready"] .skill-sigil { color: #18221d; text-shadow: 0 1px 0 rgba(255, 240, 173, .48); }
 .store-card.skill-node[data-skill-state="maxed"] { opacity: 1; filter: none; }
-.store-card.skill-node[data-skill-state="maxed"]::before { border-color: #ddf5df; background: #9fd5a6; box-shadow: 0 0 0 4px rgba(159,213,166,.19), 0 7px 18px rgba(2,12,8,.45); }
-.store-card.skill-node[data-skill-state="maxed"] .skill-sigil { color: #18221d; opacity: 1; text-shadow: 0 1px 0 rgba(255, 240, 173, .52); }
+.store-card.skill-node[data-skill-state="maxed"][data-level]::before { border-color: #ddf5df; background: #9fd5a6; box-shadow: 0 0 0 4px rgba(159,213,166,.19), 0 7px 18px rgba(2,12,8,.45); }
+.store-card.skill-node[data-skill-state="maxed"][data-level] .skill-sigil { color: #18221d; opacity: 1; text-shadow: 0 1px 0 rgba(255, 240, 173, .52); }
 .store-card.skill-node[data-skill-state="maxed"] .card-copy b, .store-card.skill-node[data-skill-state="maxed"] > em { color: #b5edbe; opacity: 1; }
 .store-card.skill-node.skill-sprout { animation: skill-sprout .72s cubic-bezier(.16, 1, .3, 1); }
 .store-card.skill-node.skill-ready-pop::before { animation: skill-ready-pop .62s cubic-bezier(.16, 1, .3, 1); }
@@ -512,6 +532,7 @@ button.treasure-slot:hover { border-color: var(--treasure); background: #28342f;
   .drill-bay { height: clamp(500px, calc(100svh - 150px), 680px); min-height: 500px; }
   .right-column { padding: 9px; }
   .store-panel { height: auto; max-height: 720px; }
+  .store-panel.backpack-mode { height: calc(100svh - 90px); max-height: 760px; }
   .store-scroll { max-height: 620px; }
   .save-drawer { right: 16px; }
   .store-panel.skill-mode { inset: 8px 8px 74px; max-height: none; }
@@ -547,7 +568,7 @@ button.treasure-slot:hover { border-color: var(--treasure); background: #28342f;
   .cargo-toggle { min-height: 44px; padding-inline: 9px; font-size: .8rem; }
   .hud-detail-card { top: 48px; width: calc(100vw - 24px); }
   .field-status, .resource-strip { width: 100%; }
-  .scene-label { top: 13px; right: 12px; left: auto; max-width: 42vw; transform: none; text-align: center; }
+  .scene-label { top: 64px; right: 12px; left: auto; max-width: 42vw; transform: none; text-align: center; }
   .stage-actions { top: 145px; right: 10px; width: calc(100% - 20px); }
   .drill-instruction { right: 12px; bottom: 51px; min-height: 44px; }
   .drill-instruction kbd { display: none; }

@@ -193,7 +193,7 @@
       },
       {
         "name": "spoon-turn",
-        "value": "680ms; impact at 70ms; peak lift 64px; one full turn",
+        "value": "780ms; impact at 70ms; peak lift 104px with top clearance; one full turn; normalized travel 0.29–0.39",
         "purpose": "Normal-speed manual spoon compression, flight, landing and settle."
       },
       {
@@ -262,8 +262,8 @@
       "name": "Skill State Labels",
       "kind": "custom",
       "description": "Ready amber and completed mint; name and level/price stay separate from dependency lines.",
-      "html": "<div class=\"ds-skills\"><button class=\"ds-control ds-skill\"><i>冲击</i><b>冲击工程</b><em>等级 2/8<span>· 265</span></em></button><button class=\"ds-control ds-skill ds-maxed\"><i>提柄</i><b>节奏提柄</b><em>等级 5/5<span>已满级</span></em></button></div>",
-      "css": ".ds-skills{display:flex;gap:28px;padding:20px;background:var(--wood-deep,#101615)}.ds-skill{display:grid;justify-items:center;gap:4px;min-width:96px;padding:0;border:0;background:transparent;color:#ffe69b;font-family:\"Nunito Sans\",sans-serif;cursor:pointer}.ds-skill i{display:grid;place-items:center;width:48px;height:48px;border:2px solid #ffe69b;border-radius:50%;background:#f2a72b;color:#18221d;font:900 12px \"Nunito Sans\",sans-serif;box-shadow:0 0 0 5px rgba(242,167,43,.28)}.ds-skill b{padding:2px 6px;border-radius:4px;background:rgba(5,24,32,.94);font-size:15px}.ds-skill em{padding:2px 6px;border:1px solid rgba(255,222,136,.72);border-radius:4px;background:rgba(12,21,17,.94);font-size:14px;font-style:normal;line-height:1.2}.ds-skill em span{display:block}.ds-maxed{color:#b5edbe}.ds-maxed i{border-color:#ddf5df;background:#9fd5a6;box-shadow:0 0 0 4px rgba(159,213,166,.19)}.ds-skill:hover i{transform:scale(1.08)}.ds-control:focus-visible{outline:3px solid var(--cream,#f1f4ea);outline-offset:3px}"
+      "html": "<div class=\"ds-skills\"><button class=\"ds-skill ds-control\"><i><svg viewBox=\"0 0 28 28\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m7 19 7-13 6 3-7 13Z M14 6l2-3 6 3-2 3 M3 16l4 3-3 6-3-2Z\"/></svg><span>2/8</span></i><b>冲击工程</b><em>265 泥土</em></button><button class=\"ds-skill ds-maxed ds-control\"><i><svg viewBox=\"0 0 28 28\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m7 19 7-13 6 3-7 13Z M14 6l2-3 6 3-2 3 M3 16l4 3-3 6-3-2Z\"/></svg><span>8/8</span></i><b>冲击工程</b><em>已升满</em></button></div>",
+      "css": ".ds-skills{display:flex;gap:28px;padding:20px;background:var(--wood-deep,#101615)}.ds-skill{display:grid;justify-items:center;gap:4px;min-width:96px;padding:0;border:0;background:transparent;color:#ffe69b;font-family:\"Nunito Sans\",sans-serif;cursor:pointer}.ds-skill i{position:relative;display:grid;place-items:center;width:56px;height:56px;border:2px solid #ffe69b;border-radius:7px;background:#f2a72b;color:#18221d}.ds-skill svg{width:30px;height:30px;margin-bottom:10px}.ds-skill i span{position:absolute;bottom:2px;background:#18221d;color:#fff1c7;font:bold 12px sans-serif;padding:1px 4px;border-radius:2px}.ds-skill b{font-size:15px}.ds-skill em{font-size:13px;font-style:normal}.ds-maxed{color:#b5edbe}.ds-maxed i{background:#9fd5a6;border-color:#ddf5df}.ds-skill:hover i{transform:scale(1.05)}.ds-control:focus-visible{outline:3px solid #fff1c7;outline-offset:3px}"
     }
   ],
   "narrative": {

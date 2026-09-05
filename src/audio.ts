@@ -1,3 +1,6 @@
+import { synthesizeDigImpact } from "./dig-sound";
+import type { ToolId } from "./game/types";
+
 const MELODY_MIDI: Array<number | null> = [64, 67, 69, 67, 62, 64, 67, null, 60, 64, 67, 69, 67, 64, 62, null];
 const BASS_MIDI: Array<number | null> = [40, null, null, null, 36, null, null, null, 33, null, null, null, 35, null, null, null];
 const midiFrequency = (note: number) => 440 * Math.pow(2, (note - 69) / 12);
@@ -16,15 +19,19 @@ export class AudioEngine {
   private musicStep = 0;
   private nextMusicTime = 0;
   private lastSaleTime = -1;
+  private lastHitTime = -1;
+  private hitVariant = 0;
+  private readonly digBuffers = new Map<string, AudioBuffer>();
+  private readonly impacts = new Set<AudioBufferSourceNode>();
 
   setEnabled(enabled: boolean): void {
     this.enabled = enabled;
-    if (!enabled) { this.stopMusic(); this.context?.suspend().catch(() => undefined); }
+    if (!enabled) { this.stopMusic(); this.stopImpacts(); this.context?.suspend().catch(() => undefined); }
     else if (this.context) void this.context.resume().then(() => this.ensureMusic()).catch(() => undefined);
   }
 
   setMusicEnabled(enabled: boolean): void { this.musicEnabled = enabled; if (!enabled) this.stopMusic(); else this.ensureMusic(); }
-  setPageVisible(visible: boolean): void { this.pageVisible = visible; if (!visible) this.stopMusic(); else this.ensureMusic(); }
+  setPageVisible(visible: boolean): void { this.pageVisible = visible; if (!visible) { this.stopMusic(); this.stopImpacts(); } else this.ensureMusic(); }
 
   unlock(): void {
     if (!this.enabled) return;
@@ -32,8 +39,14 @@ export class AudioEngine {
     catch { this.context = null; }
   }
 
-  hit(layer = 0, precision = false, combo = 0): void { this.unlock(); const base = 82 - Math.min(6, layer) * 6, heat = 1 + Math.min(25, Math.max(0, combo)) * .012; this.tone((precision ? base * 2.2 : base) * heat, (precision ? base * 3.4 : base * .65) * heat, precision ? .09 : .045, precision ? "triangle" : "square"); }
-  block(): void { this.tone(115, 48, .13, "sawtooth"); this.tone(62, 42, .17, "square", .04); }
+  hit(material = 0, precision = false, combo = 0, tool: ToolId = "striker", delay = 0): void {
+    if (!this.enabled || !this.pageVisible) return;
+    this.unlock(); if (!this.context || this.context.currentTime - this.lastHitTime < .04) return;
+    this.lastHitTime = this.context.currentTime;
+    const weight = ({ striker: 1.12, resonator: 1, scanner: 1.16, breaker: .86, capacitor: .95, extractor: .8 })[tool];
+    this.digImpact(material, false, weight * (1 + Math.min(25, Math.max(0, combo)) * .003) * (precision ? 1.08 : 1), delay);
+  }
+  block(material = 1, delay = 0): void { if (this.enabled && this.pageVisible) this.digImpact(material, true, .92, delay); }
   treasure(): void { this.tone(520, 880, .18, "sine"); }
   purchase(): void { this.unlock(); this.tone(260, 410, .11, "triangle"); }
   sell(quantity = 1): void {
@@ -47,6 +60,20 @@ export class AudioEngine {
   cache(): void { this.unlock(); this.tone(180, 680, .25, "sawtooth"); }
   calibration(score: number): void { this.unlock(); const accuracy = Math.max(0, Math.min(1, score)); this.tone(240 + accuracy * 360, 320 + accuracy * 760, .28, accuracy > .8 ? "sine" : "triangle"); }
   descend(): void { this.unlock(); this.tone(150, 48, .35, "triangle"); }
+
+  private stopImpacts(): void { for (const source of this.impacts) source.stop(); this.impacts.clear(); }
+
+  private digImpact(material: number, broken: boolean, rate: number, delay: number): void {
+    const context = this.context; if (!context) return;
+    const variant = this.hitVariant++ % 4, stage = Math.max(0, Math.min(3, Math.floor(material))), key = `${stage}:${variant}:${broken}`;
+    let buffer = this.digBuffers.get(key);
+    if (!buffer) { const samples = synthesizeDigImpact(context.sampleRate, stage, variant, broken); buffer = context.createBuffer(1, samples.length, context.sampleRate); buffer.copyToChannel(samples, 0); this.digBuffers.set(key, buffer); }
+    while (this.impacts.size >= 6) { const oldest = this.impacts.values().next().value!; oldest.stop(); this.impacts.delete(oldest); }
+    const source = context.createBufferSource(), gain = context.createGain(), at = context.currentTime + Math.max(0, Math.min(.15, delay));
+    source.buffer = buffer; source.playbackRate.setValueAtTime(rate, at); gain.gain.setValueAtTime(broken ? .15 : .2, at);
+    source.connect(gain); gain.connect(context.destination); this.impacts.add(source); source.start(at);
+    source.onended = () => { source.disconnect(); gain.disconnect(); this.impacts.delete(source); };
+  }
 
   private tone(from: number, to: number, duration: number, type: OscillatorType, delay = 0, volume = .055): void {
     if (!this.enabled || !this.context) return;

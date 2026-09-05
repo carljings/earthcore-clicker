@@ -1,6 +1,6 @@
 import type { PurchaseDefinition, PurchaseId, SkillId } from "../game/types";
 
-export const SKILL_TREE_WORLD = { width: 2100, height: 1900 } as const;
+export const SKILL_TREE_WORLD = { width: 2100, height: 2540 } as const;
 
 interface BranchLayout {
   tag: string;
@@ -14,10 +14,10 @@ interface BranchLayout {
 }
 
 const BRANCHES: BranchLayout[] = [
-  { tag: "手动树", name: "手动破岩", note: "工具 · 连击 · 暴击", centerX: 500, rootY: 1720, stepY: 140, width: 540, labelY: 1885 },
-  { tag: "自动树", name: "自动经营", note: "工人 · 工具 · 离线", centerX: 1050, rootY: 1720, stepY: 140, width: 540, labelY: 1885 },
-  { tag: "勘探树", name: "异常勘探", note: "宝物 · 容器 · 遗迹", centerX: 1600, rootY: 1720, stepY: 140, width: 540, labelY: 1885 },
-  { tag: "秘术树", name: "地脉秘术", note: "三线汇合 · 终点 100 亿", centerX: 1050, rootY: 820, stepY: 80, width: 600, labelY: 900 },
+  { tag: "手动树", name: "手动破岩", note: "工具 · 连击 · 暴击", centerX: 500, rootY: 2360, stepY: 140, width: 540, labelY: 2525 },
+  { tag: "自动树", name: "自动经营", note: "工人 · 工具 · 离线", centerX: 1050, rootY: 2360, stepY: 140, width: 540, labelY: 2525 },
+  { tag: "勘探树", name: "异常勘探", note: "宝物 · 容器 · 遗迹", centerX: 1600, rootY: 2360, stepY: 140, width: 540, labelY: 2525 },
+  { tag: "秘术树", name: "地脉秘术", note: "三线汇合 · 终点 100 亿", centerX: 1050, rootY: 1380, stepY: 140, width: 600, labelY: 1480 },
 ];
 
 export interface SkillTreeNodeLayout { id: PurchaseId; tag: string; x: number; y: number; depth: number; }

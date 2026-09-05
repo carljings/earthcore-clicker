@@ -20,14 +20,15 @@ interface SceneSnapshot {
 }
 
 // Exercise the real scene state machine in Node; only the browser's paint commands are inert.
-function createScene(state: GameState, width = 1_000, height = 700) {
-  const strokes: string[] = [], surfaceCount = { value: 0 }, noPaint = () => undefined;
+function createScene(state: GameState, width = 1_000, height = 700, recordRotations = false) {
+  const strokes: string[] = [], rotations: number[] = [], surfaceCount = { value: 0 }, noPaint = () => undefined;
   const paintContext = (record = false) => new Proxy({ strokeStyle: "", globalAlpha: 1 }, {
     get(target, key) {
       if (key in target) return target[key as keyof typeof target];
       if (key === "measureText") return (value: string) => ({ width: value.length * 8 });
       if (key === "createLinearGradient" || key === "createRadialGradient") return () => ({ addColorStop: noPaint });
       if (key === "stroke" && record) return () => { if (target.strokeStyle === "rgba(49,35,29,.38)") strokes.push(target.strokeStyle); };
+      if (key === "rotate" && record && recordRotations) return (value: number) => rotations.push(value);
       return noPaint;
     }
   });
@@ -40,7 +41,7 @@ function createScene(state: GameState, width = 1_000, height = 700) {
   };
   vi.stubGlobal("window", { devicePixelRatio: 1 });
   const scene = new DrillScene(canvas as unknown as HTMLCanvasElement, state);
-  return { scene, snapshot: scene as unknown as SceneSnapshot, canvas, strokes, surfaceCount };
+  return { scene, snapshot: scene as unknown as SceneSnapshot, canvas, strokes, rotations, surfaceCount };
 }
 
 afterEach(() => vi.unstubAllGlobals());
@@ -84,15 +85,30 @@ describe("actual scene continuity and contact", () => {
     expect(average).toBeLessThan(1.03);
   }, 15_000);
 
-  it("retargets the nearest settled alternative from the last position when its tool is clicked", () => {
+  it("retargets a nearby settled alternative from the last position when its tool is clicked", () => {
     const state = createInitialState(0); state.tools.striker = 3; state.workers.crawler = 1;
     const { scene, snapshot } = createScene(state);
     scene.draw(1 / 60);
     const agent = snapshot.workerAgents.get(0)!, previous = { ...agent.position }, oldTarget = agent.targetId;
     const expected = chooseNearestOtherTool(snapshot.yardTools(), previous, oldTarget)!;
     const point = scene.resolveToolTarget(oldTarget)!; scene.hit(point); scene.draw(1 / 60);
-    expect(agent.targetId).toBe(expected.id);
+    const selected = snapshot.yardTools().find((tool) => tool.id === agent.targetId)!;
+    expect(agent.targetId).not.toBe(oldTarget);
+    expect(Math.hypot(selected.x - previous.x, selected.y - previous.y)).toBeLessThanOrEqual(Math.hypot(expected.x - previous.x, expected.y - previous.y) + .18);
     expect(Math.hypot(agent.position.x - previous.x, agent.position.y - previous.y)).toBeLessThan(.012);
+  });
+
+  it("reserves different tools across all four crews when enough nearby tools are available", () => {
+    const state = createInitialState(0);
+    Object.assign(state.tools, { striker: 15, resonator: 10, scanner: 8 });
+    Object.assign(state.workers, { crawler: 6, badger: 3, sporeling: 3, golem: 2 });
+    const { scene, snapshot } = createScene(state);
+    for (let frame = 0; frame < 360; frame += 1) {
+      scene.draw(1 / 60);
+      const agents = [snapshot.workerAgents, snapshot.badgerAgents, snapshot.sporelingAgents, snapshot.golemAgents].flatMap((group) => [...group.values()]);
+      expect(agents).toHaveLength(14);
+      expect(new Set(agents.map((agent) => agent.targetId)).size).toBe(14);
+    }
   });
 
   it("keeps automatic damage at the contact cell as the struck tool crosses into another cell", () => {
@@ -118,6 +134,17 @@ describe("actual scene continuity and contact", () => {
     scene.draw(toolSwingDuration("striker") * .43);
     const airborne = snapshot.yardTools()[0], lift = toolMotionAt(snapshot.toolSwings.get(spoon.id)).lift;
     expect(scene.resolveDigTarget({ x: airborne.x, y: airborne.y - lift / 700 })).toEqual({ x: airborne.x, y: airborne.y });
+  });
+
+  it("finishes the pointer press after a quick release and suppresses it in reduced motion", () => {
+    const { scene, snapshot, rotations } = createScene(createInitialState(0), 1_000, 700, true);
+    scene.draw(1);
+    const spoon = snapshot.yardTools()[0]; scene.setAim(spoon);
+    scene.hit(scene.resolveToolTarget(spoon.id)!); scene.clearDigTarget(); scene.draw(.04);
+    expect(rotations.at(-1)).toBeLessThan(-.05);
+    scene.draw(.16); expect(rotations.at(-1)).toBeCloseTo(0);
+    scene.setReducedMotion(true); scene.hit(scene.resolveToolTarget(spoon.id)!); scene.clearDigTarget(); scene.draw(.04);
+    expect(rotations.at(-1)).toBeCloseTo(0);
   });
 
   it("does not re-launch a tool from an obsolete crew contact after a reduced-motion click", () => {
@@ -158,8 +185,17 @@ describe("actual scene continuity and contact", () => {
     for (const [width, height] of [[1_000, 700], [390, 600]]) for (let index = 0; index < 140; index += 1) {
       const terrain = createTerrain(); for (const tile of terrain) { tile.stage = 4; tile.health = 0; }
       terrain[index] = { stage: 3, health: 1 };
-      const point = spacedToolLanding(proposed, terrain, occupied, [{ x: 0, y: 0, w: width, h: height }], width, height);
+      const point = spacedToolLanding(proposed, terrain, occupied, [{ x: 0, y: 0, w: width, h: height }], width, height, { x: .4, y: .5 });
       expect(terrainTileIndexAtPoint(point, width, height)).toBe(index);
     }
+  });
+
+  it.each([[1_000, 700], [390, 600]])("keeps the longer jump when routing around an occupied landing at %s x %s", (width, height) => {
+    const state = createInitialState(0), from = { x: .4, y: .55 }, proposed = { x: .74, y: .55 };
+    const obstacle = { x: proposed.x * width - 25, y: proposed.y * height - 25, w: 50, h: 50 };
+    const landing = spacedToolLanding(proposed, state.terrain, [proposed], [obstacle], width, height, from);
+    expect(Math.hypot((landing.x - from.x) * width, (landing.y - from.y) * height)).toBeGreaterThanOrEqual(width * .34 * .85);
+    expect(Math.hypot((landing.x - proposed.x) * width, (landing.y - proposed.y) * height)).toBeGreaterThan(44);
+    expect(state.terrain[terrainTileIndexAtPoint(landing, width, height)].stage).toBe(0);
   });
 });
