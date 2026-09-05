@@ -37,7 +37,7 @@ export function createSkillMapController(root: HTMLElement): SkillMapController 
   const sizes = () => ({ viewport: { width: viewport.clientWidth, height: viewport.clientHeight }, world: { width: Math.max(1, canvas.scrollWidth), height: Math.max(1, canvas.scrollHeight) } });
   const apply = (candidate = view) => {
     const size = sizes(); if (size.viewport.width <= 0 || size.viewport.height <= 0) return;
-    view = clampSkillMapView(candidate, size.viewport, size.world); canvas.style.transform = `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`; zoomOutput.value = `${Math.round(view.scale * 100)}%`; zoomOutput.textContent = zoomOutput.value;
+    view = clampSkillMapView(candidate, size.viewport, size.world); canvas.style.transform = `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`; canvas.style.setProperty("--skill-label-scale", String(Math.max(1, Math.min(1.8, 1 / view.scale)))); zoomOutput.value = `${Math.round(view.scale * 100)}%`; zoomOutput.textContent = zoomOutput.value;
   };
   const fit = () => { const size = sizes(); if (size.viewport.width <= 0 || size.viewport.height <= 0) return; view = fitSkillMap(size.viewport, size.world); initialized = true; userMoved = true; apply(); };
   const zoomBy = (factor: number, anchor: SkillMapPoint = { x: viewport.clientWidth / 2, y: viewport.clientHeight / 2 }) => { userMoved = true; apply(zoomSkillMapAt(view, view.scale * factor, anchor)); };

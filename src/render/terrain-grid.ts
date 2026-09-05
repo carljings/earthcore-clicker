@@ -2,6 +2,13 @@ import type { DrillPoint, TerrainTile } from "../game/types";
 
 export interface TerrainGridLayout { columns: number; rows: number; cell: number; startX: number; startY: number; }
 
+/** Shade only the deeper side of a material boundary, never a same-material seam. */
+export function terrainBoundaryEdges(terrain: readonly TerrainTile[], index: number, columns: number): { top: boolean; right: boolean; bottom: boolean; left: boolean } {
+  const stage = terrain[index].stage, column = index % columns;
+  const higher = (neighbor: number | null) => (neighbor === null ? 0 : terrain[neighbor]?.stage ?? 0) < stage;
+  return { top: higher(index - columns), right: higher(column === columns - 1 ? null : index + 1), bottom: higher(index + columns), left: higher(column === 0 ? null : index - 1) };
+}
+
 export function terrainGridLayout(width: number, height: number): TerrainGridLayout {
   const landscape = width >= height, columns = landscape ? 14 : 10, rows = landscape ? 10 : 14, cell = Math.max(1, Math.min((Math.max(1, width) - 16) / columns, (Math.max(1, height) - 16) / rows));
   return { columns, rows, cell, startX: (width - columns * cell) / 2, startY: (height - rows * cell) / 2 };

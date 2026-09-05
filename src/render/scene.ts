@@ -2,10 +2,10 @@ import { LAYERS, TREASURES } from "../game/content";
 import { comboFeedbackTier, getAutoWorkerContributions, getStats } from "../game/math";
 import { TREASURE_ICON_PATTERNS } from "../game/treasure-icons";
 import { TERRAIN_STAGE_HEALTH, isTerrainTileDepleted } from "../game/terrain";
-import type { AutoStrikeTarget, DrillPoint, GameState, TerrainStage, TerrainTile, ToolId } from "../game/types";
+import type { AutoStrikeTarget, DrillPoint, GameState, TerrainStage, ToolId } from "../game/types";
 import { ParticleField } from "./particles";
 import { drawPixelSprite, getPixelToolSprite } from "./pixel-sprites";
-import { diggableToolLanding, terrainGridLayout, terrainTileCenter, terrainTileIndexAtPoint } from "./terrain-grid";
+import { diggableToolLanding, terrainBoundaryEdges, terrainGridLayout, terrainTileCenter, terrainTileIndexAtPoint } from "./terrain-grid";
 import { chooseNearestOtherTool, hitTestYardTool, interpolateToolJump, layoutYardTools, nextToolJumpPoint, toolName, type YardTool } from "./tool-yard";
 
 /**
@@ -13,7 +13,7 @@ import { chooseNearestOtherTool, hitTestYardTool, interpolateToolJump, layoutYar
  * THESIS: The same physical tools belong to the player and the crew; the field, not the dashboard, is the game.
  * OWN-WORLD: A well-used community garden workbench enlarged into a playable soil yard—warm loam, moss cloth, painted wood, enamel labels, confident outlined tools.
  * STORY: Start with one spoon, fill the yard with tools, then watch a small crew turn the player's manual ritual into a living machine.
- * FIRST VIEWPORT: At least three quarters of the screen is active soil. Dirt sits at the upper-left edge of play; the shop is one narrow right-hand dock; every owned tool is immediately visible.
+ * FIRST VIEWPORT: Most of the screen is active soil. Dirt sits at the upper-left edge of play; the shop is one narrow right-hand dock; owned upgrades all contribute while sprites are capped for readability.
  * FORM: A tactile activity board, chosen from the pinned physical-tool direction; seed 15571856.
  * FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
  */
@@ -104,6 +104,11 @@ export class DrillScene {
     const shake = Math.max(0, ...this.impactPulses.map((pulse) => pulse.automatic ? 0 : impactShakeStrength(pulse.age, pulse.power, pulse.combo, pulse.precision, this.reducedMotion)));
     ctx.save(); if (shake > 0) ctx.translate(Math.round(Math.sin(this.time * 137) * shake), Math.round(Math.cos(this.time * 173) * shake * .62));
     drawGround(ctx, field, this.state, this.time, this.reducedMotion);
+    if (stats.atCore) {
+      this.autoTargets = [];
+      drawDepthRibbon(ctx, field, layer, this.state, 0, stats.depthKm, false);
+      ctx.restore(); return;
+    }
     drawEventAtmosphere(ctx, field, this.state.activeEvent, this.time, this.reducedMotion);
     drawImpactMarks(ctx, field, this.impactMarks);
     drawImpactPulses(ctx, field, this.impactPulses, this.reducedMotion);
@@ -302,21 +307,42 @@ export function summarizeAutoStrikes(groups: readonly AutoStrikeGroup[], width: 
 }
 
 function drawGround(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, time: number, reduced: boolean): void {
-  drawGrassBackdrop(ctx, field, time, reduced); drawSurfaceGrain(ctx, field);
+  drawGrassBackdrop(ctx, field, time, reduced);
   const layout = terrainGridLayout(field.w, field.h);
+  // Each material is one clipped surface. Texture never restarts at logical cells.
+  for (const stage of [1, 2, 3, 4] as const) {
+    if (!state.terrain.some((tile) => tile.stage === stage)) continue;
+    ctx.save(); ctx.beginPath();
+    for (const [index, tile] of state.terrain.entries()) if (tile.stage === stage) {
+      const x = Math.round(layout.startX + index % layout.columns * layout.cell), y = Math.round(layout.startY + Math.floor(index / layout.columns) * layout.cell);
+      ctx.rect(x, y, Math.round(layout.startX + (index % layout.columns + 1) * layout.cell) - x, Math.round(layout.startY + (Math.floor(index / layout.columns) + 1) * layout.cell) - y);
+    }
+    ctx.clip(); drawGroundMaterial(ctx, field, stage); ctx.restore();
+  }
+  drawSurfaceGrain(ctx, field);
   for (const [index, tile] of state.terrain.entries()) {
     const column = index % layout.columns, row = Math.floor(index / layout.columns), maxHealth = TERRAIN_STAGE_HEALTH[tile.stage] || 1, damageProgress = tile.stage === 4 ? 1 : Math.max(0, Math.min(1, 1 - tile.health / maxHealth));
-    drawTerrainTile(ctx, layout.startX + column * layout.cell, layout.startY + row * layout.cell, layout.cell, tile, terrainMaterial(tile.stage), index, damageProgress);
+    const x = Math.round(layout.startX + column * layout.cell), y = Math.round(layout.startY + row * layout.cell), side = Math.ceil(layout.cell), edge = terrainBoundaryEdges(state.terrain, index, layout.columns);
+    ctx.fillStyle = tile.stage === 4 ? "rgba(9,14,20,.48)" : "rgba(49,35,26,.25)";
+    if (edge.top) ctx.fillRect(x, y, side, 4);
+    if (edge.left) ctx.fillRect(x, y, 2, side);
+    ctx.fillStyle = tile.stage === 4 ? "rgba(140,151,157,.12)" : "rgba(251,222,156,.2)";
+    if (edge.bottom) ctx.fillRect(x, y + side - 2, side, 2);
+    if (edge.right) ctx.fillRect(x + side - 1, y, 1, side);
+    if (tile.stage < 4 && damageProgress > .08) {
+      ctx.save(); ctx.beginPath(); ctx.rect(x, y, side, side); ctx.clip();
+      drawTileCracks(ctx, x, y, side, index, damageProgress, tile.stage === 3 ? "rgba(216,129,80,.48)" : "rgba(49,35,29,.38)"); ctx.restore();
+    }
   }
   ctx.strokeStyle = "rgba(40,33,25,.46)"; ctx.lineWidth = 6; ctx.strokeRect(3, 3, field.w - 6, field.h - 6);
   ctx.strokeStyle = "rgba(255,242,200,.16)"; ctx.lineWidth = 1.5; ctx.strokeRect(8, 8, field.w - 16, field.h - 16);
 }
 
 function drawGrassBackdrop(ctx: CanvasRenderingContext2D, field: Rect, time: number, reduced: boolean): void {
-  ctx.fillStyle = "#78aa62"; ctx.fillRect(0, 0, field.w, field.h);
-  drawOrganicPatch(ctx, field.w * .06, field.h * .05, field.w * .58, field.h * .48, "rgba(91,145,78,.34)", 3);
-  drawOrganicPatch(ctx, field.w * .42, field.h * .34, field.w * .56, field.h * .54, "rgba(139,183,104,.25)", 11);
-  drawOrganicPatch(ctx, field.w * .12, field.h * .62, field.w * .42, field.h * .32, "rgba(80,132,72,.22)", 19);
+  ctx.fillStyle = "#72a66a"; ctx.fillRect(0, 0, field.w, field.h);
+  drawOrganicPatch(ctx, field.w * .06, field.h * .05, field.w * .58, field.h * .48, "rgba(75,135,79,.16)", 3);
+  drawOrganicPatch(ctx, field.w * .42, field.h * .34, field.w * .56, field.h * .54, "rgba(125,177,106,.12)", 11);
+  drawOrganicPatch(ctx, field.w * .12, field.h * .62, field.w * .42, field.h * .32, "rgba(75,135,79,.12)", 19);
   drawFieldDebris(ctx, field);
   const sway = reduced ? 0 : Math.sin(time * 1.7) * 1.1;
   for (let index = 0; index < 84; index += 1) {
@@ -345,26 +371,29 @@ function drawOrganicPatch(ctx: CanvasRenderingContext2D, x: number, y: number, w
   }
 }
 
-function drawTerrainTile(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, tile: TerrainTile, material: GroundMaterial, seed: number, damageProgress: number): void {
-  const px = x, py = y, side = size, variation = tileNoise(seed, 3);
-  ctx.save(); ctx.beginPath(); ctx.rect(px, py, side, side); ctx.clip();
-  if (material === "grass") {
-    const grass = variation > .7 ? "#83b36b" : variation < .2 ? "#6f9f5d" : "#78aa62"; ctx.fillStyle = grass; ctx.fillRect(px, py, side, side); ctx.fillStyle = "rgba(199,226,146,.12)"; ctx.fillRect(px, py, side, 3);
-    for (let blade = 0; blade < 4; blade += 1) { const bx = px + 7 + fract(seed * .31 + blade * .27) * Math.max(4, side - 14), by = py + 8 + fract(seed * .53 + blade * .19) * Math.max(4, side - 16); pixelRect(ctx, bx, by, 2, 5, "rgba(45,103,48,.48)"); pixelRect(ctx, bx + 2, by + 2, 3, 2, "rgba(45,103,48,.38)"); }
-  } else if (material === "dirt") {
-    const dirt = variation > .72 ? "#bd8750" : variation < .18 ? "#98633c" : "#aa7445"; ctx.fillStyle = dirt; ctx.fillRect(px, py, side, side); ctx.fillStyle = "rgba(255,229,174,.09)"; ctx.fillRect(px, py, side, 3);
-    for (let pebble = 0; pebble < 3; pebble += 1) { const tx = px + 7 + fract(seed * .51 + pebble * .28) * Math.max(6, side - 14), ty = py + 8 + fract(seed * .23 + pebble * .41) * Math.max(6, side - 16); pixelRect(ctx, tx, ty, 3 + pebble % 2, 2, seed % 3 === 0 ? "#d2a163" : "#70472f"); }
-  } else if (material === "brick") {
-    const swatches = ["#bd7049", "#c5824e", "#9e5d43"], brick = swatches[Math.floor(tileNoise(seed, 30) * swatches.length)], brickHeight = side / 3; ctx.fillStyle = lighten(brick, -12); ctx.fillRect(px, py, side, side);
-    for (let row = 0; row < 3; row += 1) { const offset = row % 2 ? -side * .25 : 0; for (let column = -1; column < 3; column += 1) { const bx = px + offset + column * side * .5 + 1, by = py + row * brickHeight + 1; ctx.fillStyle = brick; ctx.fillRect(bx, by, side * .5 - 2, brickHeight - 2); ctx.fillStyle = "rgba(255,232,185,.1)"; ctx.fillRect(bx, by, side * .5 - 2, 2); } }
-  } else if (material === "mantle") {
-    const stone = variation > .55 ? "#57484f" : "#443c49"; ctx.fillStyle = stone; ctx.fillRect(px, py, side, side); ctx.fillStyle = "rgba(213,103,63,.16)"; ctx.fillRect(px, py, side, 3);
-    pixelLine(ctx, px + side * .12, py + side * (.2 + variation * .2), px + side * .48, py + side * .54, "#d26748", 2); pixelLine(ctx, px + side * .48, py + side * .54, px + side * .86, py + side * (.32 + variation * .3), "#f0a15c", 2); pixelRect(ctx, px + side * .46, py + side * .5, 4, 4, "#ffd17a");
+function drawGroundMaterial(ctx: CanvasRenderingContext2D, field: Rect, stage: 1 | 2 | 3 | 4): void {
+  ctx.fillStyle = ({ 1: "#a7754d", 2: "#a86e50", 3: "#48434a", 4: "#20252b" })[stage];
+  ctx.fillRect(0, 0, field.w, field.h);
+  if (stage === 4) return;
+  drawOrganicPatch(ctx, field.w * .12, field.h * .08, field.w * .65, field.h * .72, "rgba(31,30,26,.065)", 7);
+  if (stage === 2) {
+    const height = 17, width = 38;
+    for (let row = 0; row < field.h / height; row += 1) for (let column = -1; column < field.w / width; column += 1) {
+      const x = column * width + row % 2 * width / 2, y = row * height, noise = tileNoise(row * 71 + column, 30);
+      ctx.fillStyle = noise > .6 ? "#af7858" : "#a46c4e"; ctx.fillRect(x + 1, y + 1, width - 1, height - 1);
+      ctx.fillStyle = "rgba(242,203,143,.13)"; ctx.fillRect(x + 2, y + 1, width - 3, 1);
+    }
   } else {
-    ctx.fillStyle = "#20232a"; ctx.fillRect(px, py, side, side); ctx.fillStyle = "#303039"; ctx.fillRect(px + 3, py + 3, side - 6, side - 6); ctx.fillStyle = "#161a20"; ctx.fillRect(px + 7, py + 7, side - 14, side - 14); ctx.fillStyle = "rgba(133,151,162,.18)"; ctx.fillRect(px + 7, py + 7, side - 14, 3);
+    const count = Math.round(field.w * field.h / (stage === 1 ? 2200 : 4200));
+    for (let index = 0; index < count; index += 1) {
+      const x = fract((index + 3) * .618033989) * field.w, y = fract((index + 7) * .414213562) * field.h;
+      pixelRect(ctx, x, y, 3 + index % 5, 2, stage === 1 ? "rgba(66,43,30,.22)" : "rgba(187,160,135,.16)");
+      if (stage === 3 && index % 7 === 0) {
+        pixelLine(ctx, x, y, x + 9, y + 5, "rgba(202,117,76,.44)", 1);
+        pixelLine(ctx, x + 9, y + 5, x + 15, y + 3, "rgba(202,117,76,.44)", 1);
+      }
+    }
   }
-  if (tile.stage < 4 && damageProgress > .08) drawTileCracks(ctx, px, py, side, seed, damageProgress, material === "mantle" ? "#f0a15c" : "rgba(49,35,29,.52)");
-  ctx.restore(); ctx.strokeStyle = material === "grass" ? "rgba(45,83,43,.13)" : material === "empty" ? "rgba(8,12,16,.74)" : "rgba(58,40,29,.28)"; ctx.lineWidth = 1; ctx.strokeRect(px + .5, py + .5, side - 1, side - 1);
 }
 
 function drawTileCracks(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, seed: number, progress: number, color: string): void {

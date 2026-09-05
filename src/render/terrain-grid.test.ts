@@ -1,8 +1,23 @@
 import { describe, expect, it } from "vitest";
 import { createTerrain, TERRAIN_TILE_COUNT } from "../game/terrain";
-import { diggableToolLanding, terrainGridLayout, terrainTileCenter, terrainTileIndexAtPoint } from "./terrain-grid";
+import { diggableToolLanding, terrainBoundaryEdges, terrainGridLayout, terrainTileCenter, terrainTileIndexAtPoint } from "./terrain-grid";
 
 describe("fixed per-tile terrain layout", () => {
+  it("joins same-material cells and shades each depth boundary only once", () => {
+    for (const columns of [10, 14]) {
+      const terrain = createTerrain();
+      expect(terrainBoundaryEdges(terrain, 0, columns)).toEqual({ top: false, right: false, bottom: false, left: false });
+      terrain[columns + 1] = { stage: 4, health: 0 };
+      terrain[columns + 2] = { stage: 4, health: 0 };
+      expect(terrainBoundaryEdges(terrain, columns + 1, columns)).toEqual({ top: true, right: false, bottom: true, left: true });
+      expect(terrainBoundaryEdges(terrain, columns + 2, columns).left).toBe(false);
+      expect(terrainBoundaryEdges(terrain, 1, columns).bottom).toBe(false);
+      for (const tile of terrain) { tile.stage = 4; tile.health = 0; }
+      expect(terrainBoundaryEdges(terrain, columns + 1, columns)).toEqual({ top: false, right: false, bottom: false, left: false });
+      expect(terrainBoundaryEdges(terrain, columns, columns).left).toBe(true);
+      expect(terrainBoundaryEdges(terrain, columns - 1, columns).right).toBe(true);
+    }
+  });
   it("uses 14x10 on landscape and 10x14 on portrait", () => {
     expect(terrainGridLayout(1000, 600)).toMatchObject({ columns: 14, rows: 10 });
     expect(terrainGridLayout(390, 600)).toMatchObject({ columns: 10, rows: 14 });

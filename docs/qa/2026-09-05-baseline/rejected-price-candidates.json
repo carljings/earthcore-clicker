@@ -1,0 +1,415 @@
+[
+  {
+    "config": {
+      "id": "baseline"
+    },
+    "profiles": [
+      {
+        "name": "relaxed",
+        "minutes": 29.233333333333334,
+        "firstPurchase": 20,
+        "firstWorker": 100
+      },
+      {
+        "name": "active",
+        "minutes": 7.233333333333333,
+        "firstPurchase": 10,
+        "firstWorker": 40
+      },
+      {
+        "name": "continuous",
+        "minutes": 3.2,
+        "firstPurchase": 0,
+        "firstWorker": 24
+      }
+    ],
+    "manualFractions": [
+      {
+        "profile": "relaxed",
+        "manualFraction": 0.1519803252349732
+      },
+      {
+        "profile": "active",
+        "manualFraction": 0.7287217473398944
+      },
+      {
+        "profile": "continuous",
+        "manualFraction": 0.8126145974304594
+      }
+    ]
+  },
+  {
+    "config": {
+      "id": "tool3_worker1_skill1",
+      "QA_TOOL_SCALE": 3
+    },
+    "profiles": [
+      {
+        "name": "relaxed",
+        "minutes": 33.65,
+        "firstPurchase": 20,
+        "firstWorker": 60
+      },
+      {
+        "name": "active",
+        "minutes": 11.05,
+        "firstPurchase": 10,
+        "firstWorker": 30
+      },
+      {
+        "name": "continuous",
+        "minutes": 5.866666666666666,
+        "firstPurchase": 0,
+        "firstWorker": 18
+      }
+    ],
+    "manualFractions": [
+      {
+        "profile": "relaxed",
+        "manualFraction": 0.023829585845376876
+      },
+      {
+        "profile": "active",
+        "manualFraction": 0.06126248588100904
+      },
+      {
+        "profile": "continuous",
+        "manualFraction": 0.20837893326740503
+      }
+    ]
+  },
+  {
+    "config": {
+      "id": "tool3_worker1.5_skill1.3",
+      "QA_TOOL_SCALE": 3,
+      "QA_WORKER_SCALE": 1.5,
+      "QA_SKILL_SCALE": 1.3
+    },
+    "profiles": [
+      {
+        "name": "relaxed",
+        "minutes": 111.41666666666667,
+        "firstPurchase": 20,
+        "firstWorker": 60
+      },
+      {
+        "name": "active",
+        "minutes": 18.616666666666667,
+        "firstPurchase": 10,
+        "firstWorker": 30
+      },
+      {
+        "name": "continuous",
+        "minutes": 9.1,
+        "firstPurchase": 0,
+        "firstWorker": 18
+      }
+    ],
+    "manualFractions": [
+      {
+        "profile": "relaxed",
+        "manualFraction": 0.1258120138912542
+      },
+      {
+        "profile": "active",
+        "manualFraction": 0.4209931411298433
+      },
+      {
+        "profile": "continuous",
+        "manualFraction": 0.5753484810730116
+      }
+    ]
+  },
+  {
+    "config": {
+      "id": "tool5_worker1.5_skill1.3",
+      "QA_TOOL_SCALE": 5,
+      "QA_WORKER_SCALE": 1.5,
+      "QA_SKILL_SCALE": 1.3
+    },
+    "profiles": [
+      {
+        "name": "relaxed",
+        "minutes": 51.53333333333333,
+        "firstPurchase": 20,
+        "firstWorker": 60
+      },
+      {
+        "name": "active",
+        "minutes": 24.066666666666666,
+        "firstPurchase": 10,
+        "firstWorker": 50
+      },
+      {
+        "name": "continuous",
+        "minutes": 11.9,
+        "firstPurchase": 0,
+        "firstWorker": 24
+      }
+    ],
+    "manualFractions": [
+      {
+        "profile": "relaxed",
+        "manualFraction": 0.04534565705100658
+      },
+      {
+        "profile": "active",
+        "manualFraction": 0.17200059033636783
+      },
+      {
+        "profile": "continuous",
+        "manualFraction": 0.3166011824061633
+      }
+    ]
+  },
+  {
+    "config": {
+      "id": "tool5_worker1.8_skill1.5",
+      "QA_TOOL_SCALE": 5,
+      "QA_WORKER_SCALE": 1.8,
+      "QA_SKILL_SCALE": 1.5
+    },
+    "profiles": [
+      {
+        "name": "relaxed",
+        "minutes": 116.51666666666667,
+        "firstPurchase": 20,
+        "firstWorker": 60
+      },
+      {
+        "name": "active",
+        "minutes": 25.866666666666667,
+        "firstPurchase": 10,
+        "firstWorker": 50
+      },
+      {
+        "name": "continuous",
+        "minutes": 11.55,
+        "firstPurchase": 0,
+        "firstWorker": 21
+      }
+    ],
+    "manualFractions": [
+      {
+        "profile": "relaxed",
+        "manualFraction": 0.10201514053822722
+      },
+      {
+        "profile": "active",
+        "manualFraction": 0.21332357965320917
+      },
+      {
+        "profile": "continuous",
+        "manualFraction": 0.504634875482702
+      }
+    ]
+  },
+  {
+    "config": {
+      "id": "tool5_worker2_skill2",
+      "QA_TOOL_SCALE": 5,
+      "QA_WORKER_SCALE": 2,
+      "QA_SKILL_SCALE": 2
+    },
+    "profiles": [
+      {
+        "name": "relaxed",
+        "minutes": ">120"
+      },
+      {
+        "name": "active",
+        "minutes": 48.166666666666664,
+        "firstPurchase": 10,
+        "firstWorker": 50
+      },
+      {
+        "name": "continuous",
+        "minutes": 15.616666666666667,
+        "firstPurchase": 0,
+        "firstWorker": 21
+      }
+    ],
+    "manualFractions": [
+      {
+        "profile": "relaxed",
+        "layer": 6
+      },
+      {
+        "profile": "active",
+        "manualFraction": 0.29665244903217114
+      },
+      {
+        "profile": "continuous",
+        "manualFraction": 0.394380544036537
+      }
+    ]
+  },
+  {
+    "config": {
+      "id": "tool8_worker1.7_skill1.7_manual4",
+      "QA_TOOL_SCALE": 8,
+      "QA_WORKER_SCALE": 1.7,
+      "QA_SKILL_SCALE": 1.7,
+      "MANUAL_BASE": 4
+    },
+    "profiles": [
+      {
+        "name": "relaxed",
+        "minutes": 119.15,
+        "firstPurchase": 20,
+        "firstWorker": 60
+      },
+      {
+        "name": "active",
+        "minutes": 60.333333333333336,
+        "firstPurchase": 10,
+        "firstWorker": 30
+      },
+      {
+        "name": "continuous",
+        "minutes": 21.416666666666668,
+        "firstPurchase": 0,
+        "firstWorker": 18
+      }
+    ],
+    "manualFractions": [
+      {
+        "profile": "relaxed",
+        "manualFraction": 0.08250950431341676
+      },
+      {
+        "profile": "active",
+        "manualFraction": 0.15418838462153223
+      },
+      {
+        "profile": "continuous",
+        "manualFraction": 0.27157578701463986
+      }
+    ]
+  },
+  {
+    "config": {
+      "id": "tool8_worker2_skill2_manual8",
+      "QA_TOOL_SCALE": 8,
+      "QA_WORKER_SCALE": 2,
+      "QA_SKILL_SCALE": 2,
+      "MANUAL_BASE": 8
+    },
+    "profiles": [
+      {
+        "name": "relaxed",
+        "minutes": ">120"
+      },
+      {
+        "name": "active",
+        "minutes": 71.43333333333334,
+        "firstPurchase": 10,
+        "firstWorker": 30
+      },
+      {
+        "name": "continuous",
+        "minutes": 45.833333333333336,
+        "firstPurchase": 0,
+        "firstWorker": 18
+      }
+    ],
+    "manualFractions": [
+      {
+        "profile": "relaxed",
+        "layer": 6
+      },
+      {
+        "profile": "active",
+        "manualFraction": 0.1921773843842803
+      },
+      {
+        "profile": "continuous",
+        "manualFraction": 0.28437658021553197
+      }
+    ]
+  },
+  {
+    "config": {
+      "id": "tool8_worker2.5_skill2.5_manual16_auto.5",
+      "QA_TOOL_SCALE": 8,
+      "QA_WORKER_SCALE": 2.5,
+      "QA_SKILL_SCALE": 2.5,
+      "MANUAL_BASE": 16,
+      "AUTO_BASE": 0.5
+    },
+    "profiles": [
+      {
+        "name": "relaxed",
+        "minutes": ">120"
+      },
+      {
+        "name": "active",
+        "minutes": 88.55,
+        "firstPurchase": 10,
+        "firstWorker": 30
+      },
+      {
+        "name": "continuous",
+        "minutes": 57.38333333333333,
+        "firstPurchase": 0,
+        "firstWorker": 18
+      }
+    ],
+    "manualFractions": [
+      {
+        "profile": "relaxed",
+        "layer": 6
+      },
+      {
+        "profile": "active",
+        "manualFraction": 0.14607753010363214
+      },
+      {
+        "profile": "continuous",
+        "manualFraction": 0.2606743412589652
+      }
+    ]
+  },
+  {
+    "config": {
+      "id": "tool20_worker2.5_skill2_manual16_auto.5",
+      "QA_TOOL_SCALE": 20,
+      "QA_WORKER_SCALE": 2.5,
+      "QA_SKILL_SCALE": 2,
+      "MANUAL_BASE": 16,
+      "AUTO_BASE": 0.5
+    },
+    "profiles": [
+      {
+        "name": "relaxed",
+        "minutes": ">120"
+      },
+      {
+        "name": "active",
+        "minutes": 79.55,
+        "firstPurchase": 10,
+        "firstWorker": 30
+      },
+      {
+        "name": "continuous",
+        "minutes": 47.71666666666667,
+        "firstPurchase": 0,
+        "firstWorker": 18
+      }
+    ],
+    "manualFractions": [
+      {
+        "profile": "relaxed",
+        "layer": 6
+      },
+      {
+        "profile": "active",
+        "manualFraction": 0.09929364180938301
+      },
+      {
+        "profile": "continuous",
+        "manualFraction": 0.2240012390897688
+      }
+    ]
+  }
+]

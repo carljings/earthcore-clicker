@@ -108,7 +108,7 @@ components:
 
 **Creative North Star: "The Pixel Community Workbench"**
 
-This interface reads like a well-used garden workbench rebuilt as a low-resolution playable dig yard. Warm loam, moss cloth, enamel labels, painted wood, limited colors, and chunky dark outlines do the branding work; the game never slips into a polished dashboard or a sci-fi control room. The canvas is the stage, not decoration. Owned pixel tools begin on an unbroken lawn; a square-edged excavation opens from the center later. The player and the crew use the same physical tool set, and every purchase changes what the field looks like before it changes a number.
+This interface reads like a well-used garden workbench rebuilt as a low-resolution playable dig yard. Warm loam, moss cloth, enamel labels, painted wood, limited colors, and chunky dark outlines do the branding work; the game never slips into a polished dashboard or a sci-fi control room. The canvas is the stage, not decoration. Owned pixel tools begin on an unbroken lawn; a square-edged excavation opens from the center later. The player and the crew use the same physical tool set, and every purchase increases effective ownership; scene sprites are capped and the shop says so. Same-material cells share a continuous surface rather than individual beveled tiles.
 
 The composition stays direct and legible. The field owns most of the screen, the tool shed stays narrow, and the left-side HUD floats as a compact overlay instead of becoming a second layout. On mobile, the layout stacks but keeps the same character: the field still arrives first, the dock still feels like a shop, and the controls stay touchable. The typography pairing keeps the tone grounded and handmade rather than generic or corporate.
 
@@ -163,7 +163,7 @@ Both Latin fonts are bundled as same-origin WOFF2 assets with OFL notices. Chine
 - **Display** (400, 1.42rem, 1): used for the masthead title and the biggest on-screen numerals.
 - **Headline** (400, 1.2rem, 1): used for section intros and compact shelf labels.
 - **Body** (400, 15px, 1.5): used for explanatory copy, drawer text, and general interface content.
-- **Label** (800, 0.62rem, 0.01em): used for tabs, pills, counters, and short action text.
+- **Label** (800, minimum 12px): used for tabs, counters, descriptions and action text. Skill labels compensate normal canvas zoom independently of the small node; full-map overview intentionally shrinks text.
 
 **The Serif-Signboard Rule.** Bree Serif is for identity and emphasis, not for paragraphs. The moment the copy turns informational, Nunito Sans takes over.
 

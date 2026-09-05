@@ -13,7 +13,7 @@ export const LAYERS: Layer[] = [
 ];
 
 export const TOOLS: PurchaseDefinition[] = [
-  { id: "striker", name: "旧餐勺", tag: "工具", description: "点击挖土 +3 力量，购买后铺到场上", baseCost: 24, scale: 1.52 },
+  { id: "striker", name: "旧餐勺", tag: "工具", description: "每次购买，点击挖土 +3 力量", baseCost: 24, scale: 1.52 },
   { id: "resonator", name: "短柄铲", tag: "工具", description: "更快翻土并强化连击", baseCost: 110, scale: 1.58 },
   { id: "scanner", name: "地质镐", tag: "工具", description: "敲开硬土并提高宝物发现率", baseCost: 240, scale: 1.62 },
   { id: "breaker", name: "重型铁锹", tag: "工具", description: "增加三倍暴击概率", baseCost: 720, scale: 1.68 },
