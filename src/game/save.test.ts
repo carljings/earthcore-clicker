@@ -2,6 +2,14 @@ import { describe, expect, it } from "vitest";
 import { ENVELOPE_KEY, SAVE_KEY, exportPortableSave, importPortableSave, loadGame, readLocalEnvelope, resetLocalSave, saveGame } from "./save";
 import { createInitialState, SAVE_VERSION } from "./state";
 
+const LEGACY_SAVE_KEY = "earthcore-clicker-save-v1", LEGACY_ENVELOPE_KEY = "earthcore-clicker-envelope-v1";
+
+function legacySave() {
+  const state = { ...createInitialState(1_000), version: 6, runRules: undefined, dirt: 321, blockHealth: 10, terrain: Array.from({ length: 140 }, () => ({ stage: 0, health: 12 })) };
+  state.terrain[7] = { stage: 2, health: 1_234 }; state.tools.striker = 3; state.workers.crawler = 2; state.inventory.amber = 4; state.discoveries = ["amber"]; state.skills.force = 2;
+  return { envelopeVersion: 1, playerId: "legacy-player-1234", revision: 17, updatedAt: 1_000, state };
+}
+
 function storage(): Storage {
   const map = new Map<string, string>();
   return { get length() { return map.size; }, clear: () => map.clear(), getItem: (key) => map.get(key) ?? null, key: (index) => [...map.keys()][index] ?? null, removeItem: (key) => void map.delete(key), setItem: (key, value) => void map.set(key, value) };
@@ -11,9 +19,11 @@ describe("saves and migration", () => {
   it("starts independent empty browser stores from a clean all-grass run", () => {
     const first = storage(), second = storage(), firstLoad = loadGame(first, 1_000), secondLoad = loadGame(second, 1_000);
     expect(firstLoad.state.dirt).toBe(0); expect(secondLoad.state.dirt).toBe(0);
-    expect(firstLoad.state.terrain.every((tile) => tile.stage === 0 && tile.health === 12)).toBe(true);
-    expect(secondLoad.state.terrain.every((tile) => tile.stage === 0 && tile.health === 12)).toBe(true);
+    expect(firstLoad.state.runRules).toBe(2); expect(secondLoad.state.runRules).toBe(2);
+    expect(firstLoad.state.terrain.every((tile) => tile.stage === 0 && tile.health === 480)).toBe(true);
+    expect(secondLoad.state.terrain.every((tile) => tile.stage === 0 && tile.health === 480)).toBe(true);
     expect(firstLoad.envelope.playerId).not.toBe(secondLoad.envelope.playerId);
+    expect(first.getItem(SAVE_KEY)).not.toBeNull(); expect(first.getItem(ENVELOPE_KEY)).not.toBeNull();
     firstLoad.state.dirt = 500; saveGame(firstLoad.state, first, 2_000);
     expect(loadGame(second, 2_000).state.dirt).toBe(0);
   });
@@ -33,6 +43,57 @@ describe("saves and migration", () => {
     expect(readLocalEnvelope(store, 3_000)?.revision).toBe(2);
   });
 
+  it("migrates the legacy envelope once while preserving identity and classic progress", () => {
+    const store = storage(), legacy = legacySave(), original = JSON.stringify(legacy);
+    store.setItem(LEGACY_ENVELOPE_KEY, original); store.setItem(LEGACY_SAVE_KEY, JSON.stringify(legacy.state));
+    const loaded = loadGame(store, 1_000);
+    expect(loaded.envelope).toMatchObject({ playerId: legacy.playerId, revision: 17 });
+    expect(loaded.state).toMatchObject({ version: SAVE_VERSION, runRules: 1, dirt: 321, blockHealth: 10, tools: { striker: 3 }, workers: { crawler: 2 }, skills: { force: 2 }, inventory: { amber: 4 }, discoveries: ["amber"] });
+    expect(loaded.state.terrain).toEqual(legacy.state.terrain);
+    expect(readLocalEnvelope(store, 1_000)?.state).toEqual(loaded.state);
+    expect(store.getItem(LEGACY_ENVELOPE_KEY)).toBe(original);
+  });
+
+  it("migrates a raw legacy save when its envelope is missing", () => {
+    const store = storage(), legacy = legacySave(); store.setItem(LEGACY_SAVE_KEY, JSON.stringify(legacy.state));
+    const loaded = loadGame(store, 1_000);
+    expect(loaded.state).toMatchObject({ runRules: 1, dirt: 321, inventory: { amber: 4 } });
+    expect(loaded.state.terrain).toEqual(legacy.state.terrain);
+    expect(readLocalEnvelope(store, 1_000)?.state).toEqual(loaded.state);
+  });
+
+  it("ignores subsequent writes by an old open client without clamping the new terrain", () => {
+    const store = storage(), state = createInitialState(1_000); state.dirt = 777; state.terrain[7] = { stage: 1, health: 50_000 };
+    saveGame(state, store, 1_000);
+    const legacy = legacySave(); legacy.revision = 99; legacy.updatedAt = 2_000;
+    store.setItem(LEGACY_ENVELOPE_KEY, JSON.stringify(legacy)); store.setItem(LEGACY_SAVE_KEY, JSON.stringify(legacy.state));
+    const loaded = loadGame(store, 2_000).state;
+    expect(loaded.runRules).toBe(2); expect(loaded.dirt).toBe(777); expect(loaded.terrain[7]).toEqual({ stage: 1, health: 50_000 });
+    expect(loadGame(store, 2_000).state.terrain[7]).toEqual(loaded.terrain[7]);
+  });
+
+  it("never resurrects a legacy run after reset and two reloads", () => {
+    const store = storage(), legacy = legacySave(), oldRaw = JSON.stringify(legacy.state);
+    store.setItem(LEGACY_ENVELOPE_KEY, JSON.stringify(legacy)); store.setItem(LEGACY_SAVE_KEY, oldRaw);
+    loadGame(store, 1_000); resetLocalSave(store, 2_000);
+    for (const now of [2_000, 3_000]) {
+      const loaded = loadGame(store, now).state;
+      expect(loaded.runRules).toBe(2); expect(loaded.dirt).toBe(0); expect(loaded.tools.striker).toBe(0);
+      expect(loaded.terrain.every((tile) => tile.stage === 0 && tile.health === 480)).toBe(true);
+    }
+    expect(store.getItem(LEGACY_SAVE_KEY)).toBe(oldRaw);
+  });
+
+  it("does not fall back to legacy when a current namespace entry is damaged", () => {
+    const store = storage(); store.setItem(LEGACY_SAVE_KEY, JSON.stringify(legacySave().state)); store.setItem(ENVELOPE_KEY, "damaged");
+    expect(loadGame(store, 1_000).state).toMatchObject({ runRules: 2, dirt: 0 });
+  });
+
+  it("keeps a migrated run available if writing the new namespace is denied", () => {
+    const store = storage(); store.setItem(LEGACY_SAVE_KEY, JSON.stringify(legacySave().state)); store.setItem = () => { throw new Error("quota"); };
+    expect(loadGame(store, 1_000).state).toMatchObject({ runRules: 1, dirt: 321 });
+  });
+
   it("round trips independent terrain stage and health", () => {
     const store = storage(), state = createInitialState(1_000); state.terrain[7] = { stage: 2, health: 1234 }; state.terrainCursor = 7;
     expect(saveGame(state, store, 2_000)).toBe(true);
@@ -48,7 +109,7 @@ describe("saves and migration", () => {
     saveGame(reset, store, 3_001);
     const loaded = loadGame(store, 3_001).state;
     expect(loaded.dirt).toBe(0); expect(loaded.tools.striker).toBe(0); expect(loaded.workers.crawler).toBe(0);
-    expect(loaded.terrain.every((tile) => tile.stage === 0 && tile.health === 12)).toBe(true);
+    expect(loaded.terrain.every((tile) => tile.stage === 0 && tile.health === 480)).toBe(true);
   });
 
   it("safely ignores corrupt saves", () => {

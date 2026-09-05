@@ -2,29 +2,46 @@ import { describe, expect, it } from "vitest";
 import { impactShakeStrength, toolImpactProfile, toolMotionAt, toolSwingDuration } from "./scene";
 
 describe("physical tool motion", () => {
-  it("moves through windup, full swing, impact and rebound before settling", () => {
+  it("launches into a 64 px parabolic arc, completes one turn, then compresses and settles", () => {
     const windup = toolMotionAt(.06);
-    const apex = toolMotionAt(.38);
-    const apexHold = toolMotionAt(.45);
-    const impact = toolMotionAt(.72);
-    const impactHold = toolMotionAt(.78);
+    const apex = toolMotionAt(.43);
+    const beforeApex = toolMotionAt(.33);
+    const afterApex = toolMotionAt(.53);
+    const impact = toolMotionAt(.76);
+    const compression = toolMotionAt(.8);
     const rebound = toolMotionAt(.9);
     const settled = toolMotionAt(1);
 
     expect(windup.rotation).toBeLessThan(0);
     expect(windup.lift).toBeLessThan(0);
-    expect(apex.lift).toBeGreaterThanOrEqual(28);
-    expect(apex.lift).toBeLessThanOrEqual(31);
-    expect(Math.abs(apexHold.lift - apex.lift)).toBeLessThan(1);
+    expect(apex.lift).toBeCloseTo(64);
+    expect(beforeApex.lift).toBeLessThan(apex.lift);
+    expect(afterApex.lift).toBeCloseTo(beforeApex.lift);
     expect(apex.rotation).toBeGreaterThan(1);
     expect(apex.rotation).toBeLessThan(Math.PI * 2);
     expect(impact.rotation).toBeCloseTo(Math.PI * 2, 5);
     expect(impact.lift).toBeCloseTo(0);
-    expect(impactHold.lift).toBe(0);
-    expect(impactHold.scale).toBeLessThan(.9);
-    expect(impact.scale).toBeLessThan(.9);
+    expect(compression.lift).toBe(0);
+    expect(compression.scale).toBeCloseTo(.86);
+    expect(impact.scale).toBe(1);
     expect(rebound.lift).toBeGreaterThan(0);
     expect(settled).toEqual({ rotation: 0, lift: 0, scale: 1 });
+  });
+
+  it("joins launch, touchdown and rebound without position or scale snaps", () => {
+    for (const boundary of [.1, .76, .84, 1]) {
+      const before = toolMotionAt(boundary - .000001), after = toolMotionAt(boundary);
+      expect(Math.abs(before.lift - after.lift)).toBeLessThan(.001);
+      expect(Math.abs(before.scale - after.scale)).toBeLessThan(.001);
+      expect(Math.abs(Math.sin(before.rotation - after.rotation))).toBeLessThan(.001);
+    }
+    let previousRotation = -.16;
+    for (let step = 0; step <= 100; step += 1) {
+      const motion = toolMotionAt(.1 + .66 * step / 100);
+      expect(motion.rotation).toBeGreaterThanOrEqual(previousRotation);
+      expect(motion.rotation).toBeLessThanOrEqual(Math.PI * 2);
+      previousRotation = motion.rotation;
+    }
   });
 
   it("keeps worker motion smaller and removes spatial movement in reduced motion", () => {
@@ -37,8 +54,8 @@ describe("physical tool motion", () => {
 
   it("gives heavy tools stronger impact profiles and bounds camera shake", () => {
     const spoon = toolImpactProfile("striker"), breaker = toolImpactProfile("breaker"), extractor = toolImpactProfile("extractor");
-    expect(spoon.lift).toBeGreaterThanOrEqual(28);
-    expect(spoon.lift).toBeLessThanOrEqual(32);
+    expect(spoon.lift).toBeGreaterThanOrEqual(60);
+    expect(spoon.lift).toBeLessThanOrEqual(68);
     expect(spoon.lift).toBeGreaterThan(extractor.lift);
     expect(toolSwingDuration("striker")).toBeGreaterThan(toolSwingDuration("extractor"));
     expect(toolSwingDuration("striker")).toBeGreaterThanOrEqual(.65);

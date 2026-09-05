@@ -1,425 +1,293 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-09-01T11:11:53Z",
+  "generatedAt": "2026-09-05T08:52:44Z",
   "title": "Design System: Earthcore Clicker",
   "extensions": {
     "colorMeta": {
-      "shell": {
+      "graphite": {
         "role": "neutral",
-        "displayName": "Moss Shell",
-        "canonical": "#263528",
+        "displayName": "Graphite",
         "tonalRamp": [
-          "hsl(128 16% 14%)",
-          "hsl(128 16% 24%)",
-          "hsl(128 16% 34%)",
-          "hsl(128 16% 44%)",
-          "hsl(128 16% 56%)",
-          "hsl(128 16% 68%)",
-          "hsl(128 16% 80%)",
-          "hsl(128 16% 92%)"
+          "oklch(15% 0.012 160)",
+          "oklch(26% 0.012 160)",
+          "oklch(38% 0.012 160)",
+          "oklch(49% 0.012 160)",
+          "oklch(61% 0.012 160)",
+          "oklch(72% 0.012 160)",
+          "oklch(84% 0.012 160)",
+          "oklch(95% 0.012 160)"
         ]
       },
-      "cream": {
+      "graphite-deep": {
         "role": "neutral",
-        "displayName": "Workbench Cream",
-        "canonical": "#fff1c7",
+        "displayName": "Deep Graphite",
         "tonalRamp": [
-          "hsl(45 100% 14%)",
-          "hsl(45 100% 24%)",
-          "hsl(45 100% 34%)",
-          "hsl(45 100% 44%)",
-          "hsl(45 100% 56%)",
-          "hsl(45 100% 68%)",
-          "hsl(45 100% 80%)",
-          "hsl(45 100% 92%)"
+          "oklch(15% 0.009 160)",
+          "oklch(26% 0.009 160)",
+          "oklch(38% 0.009 160)",
+          "oklch(49% 0.009 160)",
+          "oklch(61% 0.009 160)",
+          "oklch(72% 0.009 160)",
+          "oklch(84% 0.009 160)",
+          "oklch(95% 0.009 160)"
         ]
       },
-      "wood": {
+      "graphite-raised": {
         "role": "neutral",
-        "displayName": "Workbench Wood",
-        "canonical": "#4b3323",
+        "displayName": "Raised Graphite",
         "tonalRamp": [
-          "hsl(24 36% 14%)",
-          "hsl(24 36% 24%)",
-          "hsl(24 36% 34%)",
-          "hsl(24 36% 44%)",
-          "hsl(24 36% 56%)",
-          "hsl(24 36% 68%)",
-          "hsl(24 36% 80%)",
-          "hsl(24 36% 92%)"
+          "oklch(15% 0.024 158)",
+          "oklch(26% 0.024 158)",
+          "oklch(38% 0.024 158)",
+          "oklch(49% 0.024 158)",
+          "oklch(61% 0.024 158)",
+          "oklch(72% 0.024 158)",
+          "oklch(84% 0.024 158)",
+          "oklch(95% 0.024 158)"
         ]
       },
-      "wood-deep": {
+      "ivory": {
         "role": "neutral",
-        "displayName": "Deep Walnut",
-        "canonical": "#2e2119",
+        "displayName": "Ivory",
         "tonalRamp": [
-          "hsl(23 30% 14%)",
-          "hsl(23 30% 24%)",
-          "hsl(23 30% 34%)",
-          "hsl(23 30% 44%)",
-          "hsl(23 30% 56%)",
-          "hsl(23 30% 68%)",
-          "hsl(23 30% 80%)",
-          "hsl(23 30% 92%)"
+          "oklch(15% 0.018 120)",
+          "oklch(26% 0.018 120)",
+          "oklch(38% 0.018 120)",
+          "oklch(49% 0.018 120)",
+          "oklch(61% 0.018 120)",
+          "oklch(72% 0.018 120)",
+          "oklch(84% 0.018 120)",
+          "oklch(95% 0.018 120)"
         ]
       },
-      "wood-soft": {
+      "text-muted": {
         "role": "neutral",
-        "displayName": "Soft Timber",
-        "canonical": "#6d4a2e",
+        "displayName": "Muted Text",
         "tonalRamp": [
-          "hsl(27 41% 14%)",
-          "hsl(27 41% 24%)",
-          "hsl(27 41% 34%)",
-          "hsl(27 41% 44%)",
-          "hsl(27 41% 56%)",
-          "hsl(27 41% 68%)",
-          "hsl(27 41% 80%)",
-          "hsl(27 41% 92%)"
+          "oklch(15% 0.022 145)",
+          "oklch(26% 0.022 145)",
+          "oklch(38% 0.022 145)",
+          "oklch(49% 0.022 145)",
+          "oklch(61% 0.022 145)",
+          "oklch(72% 0.022 145)",
+          "oklch(84% 0.022 145)",
+          "oklch(95% 0.022 145)"
         ]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Inkline",
-        "canonical": "#2d271f",
+        "displayName": "Ink",
         "tonalRamp": [
-          "hsl(34 18% 14%)",
-          "hsl(34 18% 24%)",
-          "hsl(34 18% 34%)",
-          "hsl(34 18% 44%)",
-          "hsl(34 18% 56%)",
-          "hsl(34 18% 68%)",
-          "hsl(34 18% 80%)",
-          "hsl(34 18% 92%)"
+          "oklch(15% 0.018 155)",
+          "oklch(26% 0.018 155)",
+          "oklch(38% 0.018 155)",
+          "oklch(49% 0.018 155)",
+          "oklch(61% 0.018 155)",
+          "oklch(72% 0.018 155)",
+          "oklch(84% 0.018 155)",
+          "oklch(95% 0.018 155)"
         ]
       },
-      "moss": {
+      "grass": {
         "role": "secondary",
-        "displayName": "Moss Green",
-        "canonical": "#4f6645",
+        "displayName": "Fresh Grass",
         "tonalRamp": [
-          "hsl(102 19% 14%)",
-          "hsl(102 19% 24%)",
-          "hsl(102 19% 34%)",
-          "hsl(102 19% 44%)",
-          "hsl(102 19% 56%)",
-          "hsl(102 19% 68%)",
-          "hsl(102 19% 80%)",
-          "hsl(102 19% 92%)"
-        ]
-      },
-      "moss-deep": {
-        "role": "secondary",
-        "displayName": "Pine Shadow",
-        "canonical": "#304533",
-        "tonalRamp": [
-          "hsl(129 18% 14%)",
-          "hsl(129 18% 24%)",
-          "hsl(129 18% 34%)",
-          "hsl(129 18% 44%)",
-          "hsl(129 18% 56%)",
-          "hsl(129 18% 68%)",
-          "hsl(129 18% 80%)",
-          "hsl(129 18% 92%)"
-        ]
-      },
-      "moss-light": {
-        "role": "secondary",
-        "displayName": "New Growth",
-        "canonical": "#75905e",
-        "tonalRamp": [
-          "hsl(92 21% 14%)",
-          "hsl(92 21% 24%)",
-          "hsl(92 21% 34%)",
-          "hsl(92 21% 44%)",
-          "hsl(92 21% 56%)",
-          "hsl(92 21% 68%)",
-          "hsl(92 21% 80%)",
-          "hsl(92 21% 92%)"
-        ]
-      },
-      "clay": {
-        "role": "tertiary",
-        "displayName": "Kiln Clay",
-        "canonical": "#c86f48",
-        "tonalRamp": [
-          "hsl(18 54% 14%)",
-          "hsl(18 54% 24%)",
-          "hsl(18 54% 34%)",
-          "hsl(18 54% 44%)",
-          "hsl(18 54% 56%)",
-          "hsl(18 54% 68%)",
-          "hsl(18 54% 80%)",
-          "hsl(18 54% 92%)"
+          "oklch(15% 0.096 137)",
+          "oklch(26% 0.096 137)",
+          "oklch(38% 0.096 137)",
+          "oklch(49% 0.096 137)",
+          "oklch(61% 0.096 137)",
+          "oklch(72% 0.096 137)",
+          "oklch(84% 0.096 137)",
+          "oklch(95% 0.096 137)"
         ]
       },
       "gold": {
         "role": "primary",
         "displayName": "Signal Gold",
-        "canonical": "#efc96d",
         "tonalRamp": [
-          "hsl(42 80% 14%)",
-          "hsl(42 80% 24%)",
-          "hsl(42 80% 34%)",
-          "hsl(42 80% 44%)",
-          "hsl(42 80% 56%)",
-          "hsl(42 80% 68%)",
-          "hsl(42 80% 80%)",
-          "hsl(42 80% 92%)"
+          "oklch(15% 0.12 86)",
+          "oklch(26% 0.12 86)",
+          "oklch(38% 0.12 86)",
+          "oklch(49% 0.12 86)",
+          "oklch(61% 0.12 86)",
+          "oklch(72% 0.12 86)",
+          "oklch(84% 0.12 86)",
+          "oklch(95% 0.12 86)"
         ]
       },
-      "line": {
-        "role": "neutral",
-        "displayName": "Dust Line",
-        "canonical": "rgba(255, 238, 188, 0.2)",
+      "skill-ready": {
+        "role": "primary",
+        "displayName": "Ready Amber",
         "tonalRamp": [
-          "rgba(255, 238, 188, 0.06)",
-          "rgba(255, 238, 188, 0.09)",
-          "rgba(255, 238, 188, 0.12)",
-          "rgba(255, 238, 188, 0.16)",
-          "rgba(255, 238, 188, 0.2)",
-          "rgba(255, 238, 188, 0.24)",
-          "rgba(255, 238, 188, 0.28)",
-          "rgba(255, 238, 188, 0.34)"
+          "oklch(15% 0.16 75)",
+          "oklch(26% 0.16 75)",
+          "oklch(38% 0.16 75)",
+          "oklch(49% 0.16 75)",
+          "oklch(61% 0.16 75)",
+          "oklch(72% 0.16 75)",
+          "oklch(84% 0.16 75)",
+          "oklch(95% 0.16 75)"
+        ]
+      },
+      "mint": {
+        "role": "secondary",
+        "displayName": "Completed Mint",
+        "tonalRamp": [
+          "oklch(15% 0.08 145)",
+          "oklch(26% 0.08 145)",
+          "oklch(38% 0.08 145)",
+          "oklch(49% 0.08 145)",
+          "oklch(61% 0.08 145)",
+          "oklch(72% 0.08 145)",
+          "oklch(84% 0.08 145)",
+          "oklch(95% 0.08 145)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Quiet Border",
+        "tonalRamp": [
+          "oklch(15% 0.028 153)",
+          "oklch(26% 0.028 153)",
+          "oklch(38% 0.028 153)",
+          "oklch(49% 0.028 153)",
+          "oklch(61% 0.028 153)",
+          "oklch(72% 0.028 153)",
+          "oklch(84% 0.028 153)",
+          "oklch(95% 0.028 153)"
         ]
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Display",
-        "purpose": "Masthead title and the largest totals."
-      },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Shelf labels and compact section intros."
+        "displayName": "Identity and headings",
+        "purpose": "Bree Serif for the title, counters and compact headings."
       },
       "body": {
-        "displayName": "Body",
-        "purpose": "Readable interface copy and drawer text."
+        "displayName": "Reading text",
+        "purpose": "Nunito Sans with system CJK fallback; same-origin Latin font files."
       },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Tabs, chips, counters, and action text."
+      "skill-label": {
+        "displayName": "Skill level and price",
+        "purpose": "Separate opaque lines, 14px base and normal-view zoom compensation."
       }
     },
     "shadows": [
       {
-        "name": "masthead-lip",
-        "value": "0 5px 18px rgba(33, 22, 13, .34)",
-        "purpose": "Separates the masthead from the field."
+        "name": "shop-shell",
+        "value": "0 18px 42px rgba(12,21,17,.34)",
+        "purpose": "Green-black shadow for principal panels."
       },
       {
-        "name": "hud-panel",
-        "value": "0 8px 20px rgba(40, 28, 18, .25)",
-        "purpose": "Lifts the dirt counter and other floating readouts."
-      },
-      {
-        "name": "utility-panel",
-        "value": "0 12px 28px rgba(44, 29, 17, .32)",
-        "purpose": "Brown cache, event, and other compact overlays."
-      },
-      {
-        "name": "store-shell",
-        "value": "0 18px 42px rgba(32, 22, 14, .34)",
-        "purpose": "The main right-hand tool dock."
-      },
-      {
-        "name": "cta-lift",
-        "value": "0 15px 34px rgba(44, 28, 16, .38)",
-        "purpose": "Gold readiness buttons and descent prompts."
-      },
-      {
-        "name": "drawer-shadow",
-        "value": "0 22px 55px rgba(31, 21, 14, .45)",
-        "purpose": "The save drawer overlay."
-      },
-      {
-        "name": "inset-field-edge",
-        "value": "inset -10px 0 24px rgba(28, 20, 13, .2)",
-        "purpose": "The carved edge around the playfield."
+        "name": "save-drawer",
+        "value": "0 22px 55px rgba(12,21,17,.45)",
+        "purpose": "Temporary save drawer elevation."
       }
     ],
     "motion": [
       {
-        "name": "ready-bob",
-        "value": "1.4s cubic-bezier(.2, .8, .2, 1) infinite alternate",
-        "purpose": "The descend button pulses while a layer is ready."
+        "name": "ui-transition",
+        "value": "160ms cubic-bezier(.2,.8,.2,1)",
+        "purpose": "Shop hover and state transitions."
       },
       {
-        "name": "purchase-pop",
-        "value": ".62s cubic-bezier(.16, 1, .3, 1)",
-        "purpose": "Newly bought store rows flash once."
-      },
-      {
-        "name": "hover-slide",
-        "value": "background .16s ease, transform .16s cubic-bezier(.2, .8, .2, 1)",
-        "purpose": "Store rows lift a few pixels on hover."
-      },
-      {
-        "name": "toast-fade",
-        "value": "opacity .22s ease, transform .22s cubic-bezier(.2, .8, .2, 1)",
-        "purpose": "The bottom toast enters and exits softly."
-      },
-      {
-        "name": "speed-shift",
-        "value": ".18s cubic-bezier(.16, 1, .3, 1)",
-        "purpose": "The selected work-speed detent compresses and releases once when the user changes time scale."
+        "name": "spoon-turn",
+        "value": "680ms; impact at 70ms; peak lift 64px; one full turn",
+        "purpose": "Normal-speed manual spoon compression, flight, landing and settle."
       },
       {
         "name": "reduced-motion",
-        "value": "state-preserving",
-        "purpose": "Reduced-motion modes remove spatial purchase, descent, and speed-shift motion while keeping color and state feedback."
+        "value": "No tool rotation/lift, screen shake or spatial resource flight",
+        "purpose": "Keep state, contact and stationary receipt feedback; respect saved preference."
       }
     ],
     "breakpoints": [
       {
-        "name": "tablet-stack",
+        "name": "stacked-field-and-mobile-dock",
         "value": "920px"
       },
       {
-        "name": "phone-stack",
+        "name": "touch-controls",
+        "value": "900px or pointer: coarse"
+      },
+      {
+        "name": "compact-header-and-skill-inspector-row",
         "value": "600px"
       }
     ]
   },
   "components": [
     {
-      "name": "Primary Action Button",
+      "name": "Upgrade Action",
       "kind": "button",
-      "refersTo": "button-primary",
-      "description": "High-priority gold action used for sell, descend, and ready states.",
-      "html": "<button class='ds-btn-primary'>全部出售</button>",
-      "css": ".ds-btn-primary{min-height:54px;padding:9px 15px;border:0;border-radius:12px;color:#2d271f;background:#efc96d;box-shadow:0 15px 34px rgba(44,28,16,.38);font-weight:800;transition:background .16s ease,transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s cubic-bezier(.2,.8,.2,1)}.ds-btn-primary:hover{background:#f4d98f;transform:translateY(-1px)}.ds-btn-primary:focus-visible{outline:3px solid #fff1c7;outline-offset:3px}"
+      "refersTo": "button-upgrade",
+      "description": "Explicit purchase after touch inspection; disabled when unavailable.",
+      "html": "<button class=\"ds-control ds-upgrade\">升级 · 265 泥土</button>",
+      "css": ".ds-upgrade{min-height:44px;padding:9px;border:0;border-radius:5px;background:var(--gold,#efc96d);color:var(--ink,#18221d);font:800 14px \"Nunito Sans\",sans-serif;cursor:pointer}.ds-upgrade:hover{filter:brightness(1.08)}.ds-upgrade:active{transform:translateY(1px)}.ds-upgrade:disabled{opacity:.7;cursor:not-allowed}.ds-control:focus-visible{outline:3px solid var(--cream,#f1f4ea);outline-offset:3px}"
     },
     {
-      "name": "Secondary Utility Button",
+      "name": "Map Control",
       "kind": "button",
-      "refersTo": "button-secondary",
-      "description": "Brown utility action used for save, clear, cache, and event controls.",
-      "html": "<button class='ds-btn-secondary'>存档</button>",
-      "css": ".ds-btn-secondary{min-height:38px;padding:7px 12px;border:1px solid rgba(255,236,184,.28);border-radius:9px;color:#fff1c7;background:rgba(38,27,20,.42);font-weight:800;transition:background .16s ease}.ds-btn-secondary:hover{background:rgba(255,240,195,.12)}.ds-btn-secondary:focus-visible{outline:3px solid #fff1c7;outline-offset:3px}"
+      "refersTo": "button-map",
+      "description": "Compact control in the independent map toolbar; grows to 44px for touch.",
+      "html": "<button class=\"ds-control ds-map\" aria-label=\"放大技能画布\">＋</button>",
+      "css": ".ds-map{min-width:38px;min-height:36px;padding:6px 5px;border:0;border-radius:7px;background:var(--wood-soft,#28342f);color:var(--cream,#f1f4ea);font:800 13px \"Nunito Sans\",sans-serif;cursor:pointer}.ds-map:hover{background:var(--gold,#efc96d);color:var(--wood-deep,#101615)}.ds-map:active{transform:translateY(1px)}@media(pointer:coarse){.ds-map{min-width:44px;min-height:44px}}.ds-control:focus-visible{outline:3px solid var(--cream,#f1f4ea);outline-offset:3px}"
     },
     {
-      "name": "Store Tabs",
+      "name": "Shop Navigation",
       "kind": "nav",
-      "refersTo": "button-tab",
-      "description": "Four-up shelf index that swaps between tools, workers, skills, and archive.",
-      "html": "<nav class='ds-store-tabs' aria-label='工具棚分类'><button type='button' aria-selected='true'>工具</button><button type='button'>工人</button><button type='button'>技能</button><button type='button'>收藏</button></nav>",
-      "css": ".ds-store-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:3px;border-radius:9px;background:#2e2119}.ds-store-tabs button{min-height:39px;border:0;border-radius:7px;color:#d6c193;background:transparent;font-weight:800}.ds-store-tabs button:hover{color:#fff1c7;background:rgba(255,239,194,.08)}.ds-store-tabs button[aria-selected='true'],.ds-store-tabs button.is-active{color:#2d271f;background:#efc96d;box-shadow:0 5px 12px rgba(35,24,16,.25)}"
+      "refersTo": "navigation-active",
+      "description": "Five shop categories; selected gold stays distinct from hover.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"工具棚分类\"><button class=\"ds-control\" aria-pressed=\"true\">工具</button><button class=\"ds-control\">工人</button><button class=\"ds-control\">技能</button><button class=\"ds-control\">背包</button><button class=\"ds-control\">收藏</button></nav>",
+      "css": ".ds-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:3px;border-radius:9px;background:var(--wood-deep,#101615)}.ds-tabs button{min-height:44px;padding:5px;border:0;border-radius:7px;color:#b8c6ba;background:transparent;font:800 13px \"Nunito Sans\",sans-serif;cursor:pointer}.ds-tabs button:hover{color:var(--cream,#f1f4ea);background:rgba(255,239,194,.08)}.ds-tabs button[aria-pressed=\"true\"]{color:var(--ink,#18221d);background:var(--gold,#efc96d)}.ds-control:focus-visible{outline:3px solid var(--cream,#f1f4ea);outline-offset:3px}"
     },
     {
-      "name": "Store Row Card",
-      "kind": "card",
-      "refersTo": "card-row",
-      "description": "One-row purchase card with icon, copy, and right-aligned price or status.",
-      "html": "<button class='ds-card-row'><span class='ds-card-mark' aria-hidden='true'></span><span class='ds-card-copy'><b>短柄铲</b><small>更快翻土并强化连击</small></span><em>场上 0 · 110</em></button>",
-      "css": ".ds-card-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:62px;padding:8px 7px;border:0;border-bottom:1px solid rgba(255,236,186,.14);color:#f9e7ba;text-align:left;background:transparent;transition:background .16s ease,transform .16s cubic-bezier(.2,.8,.2,1)}.ds-card-row:hover{background:rgba(255,239,195,.08);transform:translateX(-2px)}.ds-card-row small{overflow:hidden;color:#d1bc8e;font-size:.53rem;line-height:1.35;text-overflow:ellipsis}.ds-card-row em{color:#f2d27e;font-size:.53rem;font-style:normal;white-space:nowrap}"
-    },
-    {
-      "name": "Status Chip",
-      "kind": "chip",
-      "refersTo": "chip-status",
-      "description": "Small pill for scene labels, live flags, and equipped discovery state.",
-      "html": "<span class='ds-chip-status'>直接点击场上的工具</span>",
-      "css": ".ds-chip-status{min-height:31px;padding:4px 7px;border:1px solid rgba(255,236,187,.18);border-radius:7px;color:#ead8a9;background:#3b2b20;font-weight:800}.ds-chip-status.is-active{color:#2d271f;border-color:#efc96d;background:#efc96d}"
-    },
-    {
-      "name": "Input Field",
+      "name": "Member Input",
       "kind": "input",
-      "refersTo": "input-field",
-      "description": "Dark wood text field for save codes and sync keys.",
-      "html": "<input class='ds-input-field' type='text' value='Q7QX-2026' />",
-      "css": ".ds-input-field{width:100%;min-height:36px;padding:7px 10px;border:1px solid rgba(255,237,188,.22);border-radius:8px;color:#fff0c2;background:#2e2119;font-weight:400}.ds-input-field:focus-visible{outline:3px solid #fff1c7;outline-offset:3px}"
+      "refersTo": "input-member",
+      "description": "Same graphite form controls used by the save drawer.",
+      "html": "<label class=\"ds-field\">手机号<input class=\"ds-control\" inputmode=\"tel\" placeholder=\"手机号\"></label>",
+      "css": ".ds-field{display:grid;gap:6px;color:var(--cream,#f1f4ea);font:13px \"Nunito Sans\",sans-serif}.ds-field input{min-width:0;min-height:38px;padding:7px 9px;border:1px solid rgba(255,237,188,.22);border-radius:7px;background:var(--wood-deep,#101615);color:var(--cream,#f1f4ea);font:16px \"Nunito Sans\",sans-serif}.ds-field input:hover{border-color:#607468}@media(max-width:600px){.ds-field input{min-height:44px}}.ds-control:focus-visible{outline:3px solid var(--cream,#f1f4ea);outline-offset:3px}"
     },
     {
-      "name": "Tool Access Strip",
-      "kind": "custom",
-      "refersTo": "tool-access-strip",
-      "description": "Hidden-on-rest keyboard tool list that expands when focus enters it.",
-      "html": "<div class='ds-tool-access-strip'><button type='button'>旧餐勺 1</button><button type='button'>短柄铲 1</button><button type='button'>地质镐 1</button></div>",
-      "css": ".ds-tool-access-strip{position:absolute;z-index:12;bottom:52px;left:18px;display:flex;width:1px;height:1px;gap:5px;padding:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}.ds-tool-access-strip:focus-within{width:min(620px,calc(100% - 36px));height:auto;padding:8px;overflow-x:auto;clip-path:none;border-radius:9px;background:rgba(55,40,27,.94);box-shadow:0 12px 28px rgba(41,27,17,.35);pointer-events:auto}.ds-tool-access-strip button{flex:none;min-height:40px;padding:7px 9px;border:1px solid rgba(255,238,193,.28);border-radius:7px;color:#fff0c1;background:#68482f;font-weight:800}.ds-tool-access-strip button:focus{background:#efc96d;color:#2d271f}"
+      "name": "Affordable Store Row",
+      "kind": "card",
+      "refersTo": "store-row-ready",
+      "description": "Original shared tool sprite, readable effect, owned count and gold price.",
+      "html": "<button class=\"ds-control ds-row\"><svg viewBox=\"-13 -23 26 48\" aria-hidden=\"true\"><rect x=\"-2\" y=\"-14\" width=\"4\" height=\"19\" fill=\"#24221f\"/><rect x=\"-1\" y=\"-13\" width=\"2\" height=\"18\" fill=\"#b9b8b0\"/><rect x=\"-1\" y=\"-12\" width=\"1\" height=\"13\" fill=\"#e0ddd1\"/><rect x=\"-4\" y=\"4\" width=\"8\" height=\"2\" fill=\"#24221f\"/><rect x=\"-6\" y=\"6\" width=\"12\" height=\"6\" fill=\"#24221f\"/><rect x=\"-4\" y=\"12\" width=\"8\" height=\"3\" fill=\"#24221f\"/><rect x=\"-4\" y=\"6\" width=\"8\" height=\"5\" fill=\"#b9b8b0\"/><rect x=\"-3\" y=\"11\" width=\"6\" height=\"2\" fill=\"#b9b8b0\"/><rect x=\"-3\" y=\"6\" width=\"3\" height=\"4\" fill=\"#e0ddd1\"/></svg><span><b>旧餐勺</b><small>每次购买，点击挖土 +3 力量</small><em><span>拥有 1</span><strong>24 泥土</strong></em></span></button>",
+      "css": ".ds-row{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;width:100%;min-height:112px;padding:14px 10px;border:0;border-radius:5px;background:#324239;color:var(--cream,#f1f4ea);box-shadow:inset 0 0 0 1px #6e885f;text-align:left;font-family:\"Nunito Sans\",sans-serif;cursor:pointer}.ds-row svg{width:48px;height:58px;align-self:center;shape-rendering:crispEdges;transform:rotate(-14deg)}.ds-row b{font-size:17px;font-weight:850}.ds-row small{display:block;margin-top:4px;color:#b8c6ba;font-size:13px;line-height:1.55}.ds-row em{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;color:#a8cab0;font-size:13px;font-style:normal}.ds-row strong{padding:4px 7px;border-radius:4px;background:var(--gold,#efc96d);color:var(--ink,#18221d);font-size:15px}.ds-row:hover{background:#40523f}.ds-row:active{transform:translateY(1px)}.ds-control:focus-visible{outline:3px solid var(--cream,#f1f4ea);outline-offset:3px}"
     },
     {
-      "name": "Work Speed Selector",
+      "name": "Skill State Labels",
       "kind": "custom",
-      "refersTo": "button-tab",
-      "description": "Three-detent ×1, ×2, and ×4 time-scale selector with a deep-walnut track and signal-gold active state.",
-      "html": "<div class='ds-speed-control' role='group' aria-label='作业速度'><button type='button' aria-pressed='false'>×1</button><button type='button' aria-pressed='false'>×2</button><button type='button' aria-pressed='true'>×4</button></div>",
-      "css": ".ds-speed-control{display:flex;align-items:center;gap:2px;padding:3px;border-radius:9px;background:#2e2119}.ds-speed-control button{min-width:34px;min-height:32px;padding:4px 6px;border:0;border-radius:7px;color:#d6c193;background:transparent;font-weight:800}.ds-speed-control button[aria-pressed='true']{color:#2d271f;background:#efc96d;box-shadow:0 4px 10px rgba(35,24,16,.24)}@media(max-width:600px){.ds-speed-control button{min-width:42px;min-height:44px}}"
-    },
-    {
-      "name": "Member Cloud-Save Drawer",
-      "kind": "custom",
-      "refersTo": "surface-panel",
-      "description": "Authenticated save drawer with formal member login, localhost-only test login, explicit sync direction, and live status feedback.",
-      "html": "<section class='ds-cloud-account'><div class='ds-account-head'><b>已登录 · 玩家</b><button type='button'>退出登录</button></div><div class='ds-cloud-actions'><button type='button'>智能同步</button><button type='button'>下载云端</button><button type='button'>上传本地</button></div><small aria-live='polite'>本地与云端已经一致</small></section>",
-      "css": ".ds-cloud-account{padding:10px;border-radius:9px;color:#fff1c7;background:rgba(40,29,22,.34)}.ds-account-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.ds-cloud-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}.ds-cloud-actions button{min-height:38px;padding:7px 10px;border:1px solid rgba(255,237,188,.25);border-radius:7px;color:#f8e1aa;background:#62432b}.ds-cloud-actions button:first-child{color:#2d271f;border-color:#efc96d;background:#efc96d;font-weight:800}@media(max-width:600px){.ds-cloud-actions{grid-template-columns:1fr}.ds-cloud-actions button{min-height:44px}}"
-    },
-    {
-      "name": "Playfield Stage",
-      "kind": "custom",
-      "refersTo": "canvas-stage",
-      "description": "The large soil canvas where tools, workers, dirt bursts, and depth feedback live together.",
-      "html": "<section class='ds-playfield-stage'><canvas class='ds-playfield-canvas' aria-label='可点击工具的俯视挖土场'></canvas><div class='ds-stage-annotation'>直接点击场上的工具</div></section>",
-      "css": ".ds-playfield-stage{position:relative;overflow:hidden;background:#304533;box-shadow:inset -10px 0 24px rgba(28,20,13,.2)}.ds-playfield-stage .ds-stage-annotation{position:absolute;top:18px;left:50%;transform:translateX(-50%);padding:7px 10px;border-radius:8px;color:#fff0c2;background:rgba(58,42,28,.76);box-shadow:0 7px 18px rgba(43,29,18,.2);font-weight:800}.ds-playfield-stage canvas{display:block;width:100%;height:100%;touch-action:none}"
+      "description": "Ready amber and completed mint; name and level/price stay separate from dependency lines.",
+      "html": "<div class=\"ds-skills\"><button class=\"ds-control ds-skill\"><i>冲击</i><b>冲击工程</b><em>等级 2/8<span>· 265</span></em></button><button class=\"ds-control ds-skill ds-maxed\"><i>提柄</i><b>节奏提柄</b><em>等级 5/5<span>已满级</span></em></button></div>",
+      "css": ".ds-skills{display:flex;gap:28px;padding:20px;background:var(--wood-deep,#101615)}.ds-skill{display:grid;justify-items:center;gap:4px;min-width:96px;padding:0;border:0;background:transparent;color:#ffe69b;font-family:\"Nunito Sans\",sans-serif;cursor:pointer}.ds-skill i{display:grid;place-items:center;width:48px;height:48px;border:2px solid #ffe69b;border-radius:50%;background:#f2a72b;color:#18221d;font:900 12px \"Nunito Sans\",sans-serif;box-shadow:0 0 0 5px rgba(242,167,43,.28)}.ds-skill b{padding:2px 6px;border-radius:4px;background:rgba(5,24,32,.94);font-size:15px}.ds-skill em{padding:2px 6px;border:1px solid rgba(255,222,136,.72);border-radius:4px;background:rgba(12,21,17,.94);font-size:14px;font-style:normal;line-height:1.2}.ds-skill em span{display:block}.ds-maxed{color:#b5edbe}.ds-maxed i{border-color:#ddf5df;background:#9fd5a6;box-shadow:0 0 0 4px rgba(159,213,166,.19)}.ds-skill:hover i{transform:scale(1.08)}.ds-control:focus-visible{outline:3px solid var(--cream,#f1f4ea);outline-offset:3px}"
     }
   ],
   "narrative": {
-    "northStar": "The Community Workbench",
-    "overview": "This interface reads like a well-used garden workbench enlarged into a playable soil yard. Warm loam, moss cloth, enamel labels, and painted wood do the branding work; the game never slips into a polished dashboard or a sci-fi control room. The canvas is the stage, not decoration. Owned tools sit in the dirt, the player and the crew use the same physical set, and every purchase changes what the field looks like before it changes a number.\n\nThe composition stays direct and legible. The field owns most of the screen, the tool shed stays narrow, and the left-side HUD floats as a compact overlay instead of becoming a second layout. On mobile, the layout stacks but keeps the same character: the field still arrives first, the dock still feels like a shop, and the controls stay touchable. The typography pairing keeps the tone grounded and handmade rather than generic or corporate.",
+    "northStar": "The Living Dig Field",
+    "overview": "A continuous green pixel field carries the game. Original tools, crews and soil reactions make progress visible; compact graphite panels hold the decisions around it. Ivory text stays readable, gold identifies purchases and rewards, and mint distinguishes completed skills.\n\nThis replaces the former warm wooden workbench direction. It implements the user-pinned interaction direction recorded in `index.html` and `docs/plans/2026-09-05-dirt-inspired-rebuild.md` (direction seed `08365aef`), using original game assets.",
     "keyCharacteristics": [
-      "Warm earth palette with moss green, wood brown, cream, gold, and clay accents.",
-      "One dominant playable field on the left; one narrow tool-and-progress dock on the right on desktop.",
-      "Canvas-driven tool, worker, dirt, and treasure feedback stays visible instead of being abstracted away.",
-      "Mobile uses clamp() plus svh to keep the field tall without losing the surrounding UI.",
-      "Keyboard access, reduced-motion handling, and a focus-revealed tool strip are part of the core surface, not an accessibility afterthought."
+      "One dominant field with continuous materials and integer-grid pixel objects.",
+      "Graphite panels, ivory text, gold readiness and mint completion.",
+      "Physical tool relocation and crew routes connect visible contact to game state.",
+      "A spatial skill tree, explicit touch actions and persistent mobile navigation."
     ],
-    "rules": [
-      {
-        "name": "The Gold-Is-Reserved Rule",
-        "body": "Gold is a status color, not a wallpaper color. Use it for readiness, action, and rewards; let wood and moss carry the rest.",
-        "section": "colors"
-      },
-      {
-        "name": "The Field-First Rule",
-        "body": "The playable soil stays the largest and clearest surface. Panels can frame it, but they do not compete with it.",
-        "section": "colors"
-      },
-      {
-        "name": "The Serif-Signboard Rule",
-        "body": "Bree Serif is for identity and emphasis, not for paragraphs. The moment the copy turns informational, Nunito Sans takes over.",
-        "section": "typography"
-      },
-      {
-        "name": "The Narrow-Dock Rule",
-        "body": "On every viewport, the first glance should land on the dirt field before it lands on the shop.",
-        "section": "layout"
-      },
-      {
-        "name": "The Flat-By-Default Rule",
-        "body": "Surfaces stay flat until a role, state, or overlay makes depth useful.",
-        "section": "elevation"
-      },
-      {
-        "name": "The Tactile Radius Rule",
-        "body": "Corners should feel like painted shop fixtures or stitched labels, not soft mobile genericism.",
-        "section": "shapes"
-      }
-    ],
+    "rules": [],
     "dos": [
-      "Do keep the soil field as the dominant first viewport.",
-      "Do let bought tools live on the field so the player and workers share the same objects.",
-      "Do use gold sparingly for readiness, action, and rewards.",
-      "Do keep Bree Serif for titles, counters, and signboard-like emphasis only.",
-      "Do preserve reduced-motion behavior and the focus-revealed keyboard tool strip.",
-      "Do keep the mobile field height constrained with clamp() and svh so the main stage stays usable."
+      "Do keep the field visually dominant and the shop balance beside purchases.",
+      "Do distinguish gold readiness from mint completion with text and state labels.",
+      "Do preserve current-cell hits, continuous crew routes and terrain identity.",
+      "Do keep touch inspection separate from upgrade or sale actions.",
+      "Do keep reduced motion, keyboard access and visible focus states."
     ],
     "donts": [
-      "Don't turn the surface into a generic dashboard or a glassmorphism shell.",
-      "Don't hide the tool identities behind abstract icons or detached menus.",
-      "Don't replace the warm wood-and-moss palette with cooler corporate neutrals.",
-      "Don't drop the single-field / narrow-dock composition that gives the game its identity."
+      "Don't restore brown panel fills or yellow body text as the main interface palette.",
+      "Don't let skill inspectors or connection lines cover node labels.",
+      "Don't turn same-material terrain cells into separate raised tiles.",
+      "Don't make animation completion responsible for currency or persistence."
     ]
   }
 }

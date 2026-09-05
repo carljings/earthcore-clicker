@@ -1,19 +1,29 @@
-import { EARTH_DEPTH_KM, LAYERS, RESEARCH, TREASURES } from "./content";
-import type { GameState, GameStats, Layer, ResearchId } from "./types";
+import { DEEP_EXPEDITION, EARTH_DEPTH_KM, LAYERS, RESEARCH, TREASURES } from "./content";
+import type { GameState, GameStats, Layer, ResearchId, RunRules, WorkerId } from "./types";
 
 export type AutoWorkerKind = "crawler" | "sporeling" | "golem" | "badger";
 
+export function getWorkerBasePower(state: Pick<GameState, "runRules">, id: WorkerId): number {
+  const base = { crawler: 3.6, sporeling: 2.4, golem: 12, badger: 5.2 }[id as AutoWorkerKind] ?? 0;
+  return base * (state.runRules === 2 ? DEEP_EXPEDITION.workerPower : 1);
+}
+
+export function getLayerDirt(state: Pick<GameState, "runRules" | "layerIndex">): number {
+  const layer = LAYERS[Math.min(state.layerIndex, LAYERS.length - 1)];
+  return layer.dirt * (state.runRules === 2 && state.layerIndex > 0 ? DEEP_EXPEDITION.layerYield : 1);
+}
+
 export function getAutoWorkerContributions(state: GameState): Record<AutoWorkerKind, number> {
   return {
-    crawler: state.workers.crawler * 3.6,
-    sporeling: state.workers.sporeling * 2.4 * (1 + state.skills.sporeTraining * .3),
-    golem: state.workers.golem * 12 * (1 + state.skills.golemAssembly * .3),
-    badger: state.workers.badger * 5.2 * (1 + state.skills.badgerBond * .3)
+    crawler: state.workers.crawler * getWorkerBasePower(state, "crawler"),
+    sporeling: state.workers.sporeling * getWorkerBasePower(state, "sporeling") * (1 + state.skills.sporeTraining * .3),
+    golem: state.workers.golem * getWorkerBasePower(state, "golem") * (1 + state.skills.golemAssembly * .3),
+    badger: state.workers.badger * getWorkerBasePower(state, "badger") * (1 + state.skills.badgerBond * .3)
   };
 }
 
 export const costAtLevel = (base: number, scale: number, level: number) => Math.ceil(base * Math.pow(scale, Math.max(0, level)));
-export const blockHealth = (layer: Layer, blockIndex: number) => Math.ceil(layer.baseHp * (layer.startKm === 0 ? 1 : 1.08) * Math.pow(1.115, blockIndex) * (blockIndex === layer.blocks - 1 ? 1.65 : 1));
+export const blockHealth = (layer: Layer, blockIndex: number, runRules: RunRules = 2) => Math.ceil(layer.baseHp * (runRules === 2 ? DEEP_EXPEDITION.layerHealth[LAYERS.indexOf(layer)] ?? 1 : 1) * (layer.startKm === 0 ? 1 : 1.08) * Math.pow(1.115, blockIndex) * (blockIndex === layer.blocks - 1 ? 1.65 : 1));
 export const comboFeedbackTier = (combo: number): 0 | 1 | 2 | 3 => !Number.isFinite(combo) || combo < 5 ? 0 : combo < 12 ? 1 : combo < 20 ? 2 : 3;
 
 export function researchCost(id: ResearchId, level: number): number {
@@ -24,7 +34,7 @@ export function researchCost(id: ResearchId, level: number): number {
 export function getDepthKm(state: GameState): number {
   if (state.layerIndex >= LAYERS.length) return EARTH_DEPTH_KM;
   const layer = LAYERS[state.layerIndex]; if (state.awaitingDescent) return layer.endKm;
-  const maxHp = blockHealth(layer, state.blockIndex), withinBlock = 1 - state.blockHealth / maxHp, local = (state.blockIndex + Math.max(0, withinBlock)) / layer.blocks;
+  const maxHp = blockHealth(layer, state.blockIndex, state.runRules), withinBlock = 1 - state.blockHealth / maxHp, local = (state.blockIndex + Math.max(0, withinBlock)) / layer.blocks;
   return Math.round(layer.startKm + (layer.endKm - layer.startKm) * local);
 }
 
@@ -51,7 +61,8 @@ export function getStats(state: GameState): GameStats {
   const boostDamage = state.boosts.damage > 0 ? 2 + state.skills.commandAmplifier * .15 : 1;
   const globalMystic = (1 + state.skills.planetPulse * .6) * (state.skills.deepRitual ? 2 : 1) * (state.skills.earthSong ? 2 : 1) * (state.skills.coreMastery ? 5 : 1);
   const spellPower = (1 + state.skills.quake * .2 + state.skills.faultStorm * .35) * globalMystic;
-  const clickDamage = (3 + state.tools.striker * 3 * toolEfficiency) * (1 + state.skills.force * .15 + state.skills.tempo * .1 + state.skills.spoonBalance * .08 + state.skills.earthbreaker * .3 + collection.click) * (state.skills.manualMastery ? 2 : 1) * (1 + state.research.drive * .18) * relicClick * comboMultiplier * overdrive * spellPower * eventDamage * boostDamage * modifierDamage;
+  const manualTraining = (1 + state.skills.force * .15 + state.skills.tempo * .1 + state.skills.spoonBalance * .08 + state.skills.earthbreaker * .3 + collection.click) * (state.skills.manualMastery ? 2 : 1) * (1 + state.research.drive * .18) * relicClick;
+  const directClickDamage = (3 + state.tools.striker * 3 * toolEfficiency) * manualTraining * comboMultiplier * overdrive * spellPower * eventDamage * boostDamage * modifierDamage;
   const workerKinds = Object.values(state.workers).filter((level) => level > 0).length;
   const coordination = 1 + workerKinds * state.skills.coordination * .035;
   const toolKinds = Object.values(state.tools).filter((level) => level > 0).length + 1;
@@ -59,6 +70,8 @@ export function getStats(state: GameState): GameStats {
   const toolNetwork = 1 + toolKinds * state.skills.toolNetwork * .025;
   const rootAura = 1 + state.workers.rootkeeper * .08 * (1 + state.skills.rootChorus * .15);
   const autoDamage = workerPower * (1 + state.workers.engineer * .12) * (1 + state.skills.crew * .22 + state.skills.maintenance * .35 + state.skills.routePlanning * .15 + state.skills.nightShift * .25 + collection.auto) * (state.skills.autonomousSite ? 2 : 1) * (1 + state.research.automation * .2) * relicAuto * coordination * toolNetwork * rootAura * spellPower * eventDamage * boostDamage * modifierDamage;
+  const teamStrikeDamage = state.runRules === 2 ? autoDamage * DEEP_EXPEDITION.teamStrike * manualTraining * (1 + (comboMultiplier - 1) * .25) * (1 + (overdrive - 1) * .25) : 0;
+  const clickDamage = directClickDamage + teamStrikeDamage;
   const eventYield = state.activeEvent === "热脉喷涌" ? 1.6 : 1;
   const boostYield = state.boosts.yield > 0 ? 1.75 + state.skills.commandAmplifier * .1 : 1;
   const modifierYield = state.runModifier === "abundant" ? 1.2 : 1;
@@ -76,8 +89,8 @@ export function getStats(state: GameState): GameStats {
   let inventoryCount = 0, inventorySlotsUsed = 0, inventoryValue = 0;
   for (const entry of TREASURES) { const count = state.inventory[entry.id]; inventoryCount += count; inventorySlotsUsed += count > 0 ? 1 : 0; inventoryValue += count * entry.value; }
   const inventoryCapacity = getInventoryCapacity(state);
-  const normalMax = state.layerIndex >= LAYERS.length ? 0 : blockHealth(layer, state.blockIndex), expectedMax = state.awaitingDescent ? Math.ceil(normalMax * 1.25) : normalMax;
-  return { depthKm: getDepthKm(state), blockMaxHealth: Math.max(expectedMax, state.blockHealth), clickDamage, autoDamage, dirtMultiplier, findChance, cacheChance, critChance, criticalMultiplier, precisionMultiplier, saleMultiplier, inventoryCount, inventorySlotsUsed, inventoryCapacity, inventoryValue: Math.floor(inventoryValue * saleMultiplier), atCore: state.layerIndex >= LAYERS.length };
+  const normalMax = state.layerIndex >= LAYERS.length ? 0 : blockHealth(layer, state.blockIndex, state.runRules), expectedMax = state.awaitingDescent ? Math.ceil(normalMax * 1.25) : normalMax;
+  return { depthKm: getDepthKm(state), blockMaxHealth: Math.max(expectedMax, state.blockHealth), clickDamage, teamStrikeDamage, autoDamage, dirtMultiplier, findChance, cacheChance, critChance, criticalMultiplier, precisionMultiplier, saleMultiplier, inventoryCount, inventorySlotsUsed, inventoryCapacity, inventoryValue: Math.floor(inventoryValue * saleMultiplier), atCore: state.layerIndex >= LAYERS.length };
 }
 
 export function formatNumber(value: number): string {

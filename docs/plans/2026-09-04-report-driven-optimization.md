@@ -21,3 +21,7 @@
 ## Acceptance scope
 
 Completed old saves remain completed. Existing inventories and levels remain intact. Changes to future purchase costs apply without retroactively charging or refunding purchases. If timing evidence is only simulated, state that explicitly and leave the real-player timing gate open.
+
+## 2026-09-05 outcome
+
+Price-only candidates were rejected because they produced long idle tails. The user then explicitly authorized a major refactor; see `2026-09-05-dirt-inspired-rebuild.md`. Checkpoint `5daab0d` preserves this bounded iteration. The succeeding version uses versioned new-run rules while preserving existing classic runs, and the fixed rubric remains authoritative.

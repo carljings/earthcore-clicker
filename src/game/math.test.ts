@@ -32,6 +32,8 @@ describe("game math", () => {
     const before = getStats(state).autoDamage;
     state.workers.badger = 1;
     expect(getStats(state).autoDamage).toBeGreaterThan(before);
+    expect(getStats(state).autoDamage).toBeCloseTo(260);
+    state.runRules = 1;
     expect(getStats(state).autoDamage).toBeCloseTo(5.2);
   });
 

@@ -44,6 +44,7 @@ function startGame(root: HTMLElement, control: TabControl): void {
   const loaded = loadGame(), preferences = loadPresentationPreferences(localStorage, matchMedia("(prefers-reduced-motion: reduce)").matches);
   let state = import.meta.env.DEV ? createQaState(new URLSearchParams(location.search).get("qaStage")) ?? loaded.state : loaded.state, reducedMotion = preferences.reducedMotion, gameSpeed: GameSpeed = normalizeGameSpeed(localStorage.getItem(GAME_SPEED_STORAGE)), musicEnabled = localStorage.getItem(MUSIC_STORAGE) !== "false", holdTimer: number | null = null, lastTarget: DrillPoint | undefined, lastFrame = performance.now(), lastUi = 0, exiting = false;
   const knownRelics = new Set(state.relicFragments);
+  let autoFlightDirt = 0, lastAutoFlight = 0;
   const audio = new AudioEngine(); audio.setEnabled(preferences.soundEnabled);
   audio.setMusicEnabled(musicEnabled);
   const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.DEV ? "http://127.0.0.1:48080/app-api" : `${location.origin}/app-api`);
@@ -105,7 +106,7 @@ function startGame(root: HTMLElement, control: TabControl): void {
   function drillToolOnce(toolId: string): void { const target = scene.resolveToolTarget(toolId); if (!target) return; lastTarget = target; hitRock(); lastTarget = undefined; scene.clearDigTarget(); refresh(); }
   function drill(point?: DrillPoint): void { const target = scene.resolveDigTarget(point); if (!target) return; lastTarget = target; hitRock(); if (holdTimer === null) holdTimer = window.setInterval(hitRock, HOLD_INTERVAL_MS); refresh(); }
   function stopDrilling(): void { if (holdTimer !== null) { clearInterval(holdTimer); holdTimer = null; } lastTarget = undefined; scene.clearDigTarget(); }
-  function refresh(): void { settleProgress(); scene.setState(state); view.render(state); saveGame(state); }
+  function refresh(): void { autoFlightDirt = 0; settleProgress(); scene.setState(state); view.render(state); saveGame(state); }
   function settleProgress(): boolean {
     const newRelicIds = state.relicFragments.filter((id) => !knownRelics.has(id)); for (const id of newRelicIds) knownRelics.add(id); const newBadges = unlockBadges(state);
     if (!newRelicIds.length && !newBadges.length) return false;
@@ -119,7 +120,13 @@ function startGame(root: HTMLElement, control: TabControl): void {
 
   if (loaded.offlineSeconds > 0 && (loaded.offlineDirt > 0 || loaded.offlineTreasures > 0)) view.toast(`离线挖土 ${Math.floor(loaded.offlineSeconds / 60)} 分钟 · +${loaded.offlineDirt} 泥土 · ${loaded.offlineTreasures} 件物品`);
   refresh();
-  function frame(now: number): void { const visualDelta = Math.max(0, (now - lastFrame) / 1000), gameDelta = scaleGameDelta(visualDelta, gameSpeed); lastFrame = now; scene.setState(state); scene.draw(visualDelta); const autoTargets = scene.getAutoTargets(), dirt = state.dirt; advanceTime(state, gameDelta, Math.random, autoTargets); const dirtGain = Math.max(0, Math.round(state.dirt - dirt)); if (dirtGain > 0 && autoTargets.length) view.animateDirtGain(autoTargets[0], dirtGain); if (now - lastUi > 100) { if (settleProgress()) saveGame(state); view.render(state); lastUi = now; } requestAnimationFrame(frame); }
+  function frame(now: number): void {
+    const visualDelta = Math.max(0, (now - lastFrame) / 1000), gameDelta = scaleGameDelta(visualDelta, gameSpeed); lastFrame = now; scene.setState(state); scene.draw(visualDelta);
+    const autoTargets = scene.getAutoTargets(), origin = autoTargets.find((target) => state.terrain[target.tileIndex]?.stage < 4), dirt = state.dirt;
+    advanceTime(state, gameDelta, Math.random, autoTargets); autoFlightDirt += Math.max(0, state.dirt - dirt);
+    if (origin && autoFlightDirt >= 1 && now - lastAutoFlight >= 200) { const value = Math.floor(autoFlightDirt); autoFlightDirt -= value; lastAutoFlight = now; view.animateDirtGain(origin, value); }
+    if (now - lastUi > 100) { if (settleProgress()) saveGame(state); view.render(state); lastUi = now; } requestAnimationFrame(frame);
+  }
   requestAnimationFrame(frame); window.setInterval(() => saveGame(state), 10_000);
 
   const shutdown = () => { if (exiting) return; exiting = true; stopDrilling(); saveGame(state); control.release(); };

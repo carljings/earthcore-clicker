@@ -1,11 +1,13 @@
 import { canActivateFieldCommand, canPurchase, contractProgress, fieldCommandCost, getPurchaseLevel, isContractReady } from "../game/actions";
 import { BADGES, CONTRACTS, FIELD_COMMANDS, LAYERS, RELIC_FRAGMENTS, RESEARCH, SKILLS, TOOLS, TREASURES, WORKERS } from "../game/content";
-import { costAtLevel, formatNumber, getStats, researchCost } from "../game/math";
+import { costAtLevel, formatNumber, getStats, getWorkerBasePower, researchCost } from "../game/math";
 import type { ContractId, FieldCommandId, GameState, PurchaseDefinition, PurchaseId, ResearchId, SkillId, TreasureId, WorkerId } from "../game/types";
 import { createSkillMapController } from "./skill-map";
 import { skillSigil } from "./skill-sigils";
 import { buildSkillTreeLayout, SKILL_TREE_WORLD } from "./skill-tree-layout";
 import { createTreasureIcon } from "./treasure-icons";
+import { getPixelToolSprite } from "../render/pixel-sprites";
+import type { ToolId } from "../game/types";
 
 const PURCHASE_UNLOCKS: Partial<Record<PurchaseId, number>> = { scanner: 1, breaker: 2, capacitor: 3, extractor: 4, hauler: 1, badger: 2, surveyor: 2, golem: 3, engineer: 3, rootkeeper: 4, archivist: 4 };
 
@@ -22,6 +24,8 @@ export interface StoreRefs {
   skillReady: HTMLElement;
   skillNext: HTMLElement;
   skillDirt: HTMLElement;
+  storeDirt: HTMLElement;
+  nextGoal: HTMLElement;
   skillInspector: HTMLElement;
   prestige: HTMLButtonElement;
   backpackGrid: HTMLElement;
@@ -37,12 +41,15 @@ export interface StoreRefs {
   onSellItem: (id: TreasureId, all?: boolean) => void;
   openBackpack: () => void;
   openArchive: () => void;
+  openTab: (name: "tools" | "workers" | "skills" | "backpack" | "archive") => void;
 }
 
 export function createStore(onPurchase: (id: PurchaseId) => void, onResearch: (id: ResearchId) => void, onContract: (id: ContractId) => void, onCommand: (id: FieldCommandId) => void, onEquip: (id: TreasureId) => void, onSellAll: () => void, onSellItem: (id: TreasureId, all?: boolean) => void, onPrestige: () => void): StoreRefs {
   const element = document.createElement("aside"); element.className = "store-panel panel";
   element.innerHTML = `<div class="store-intro"><div><b>工具棚</b><span>泥土可以换来更多会动的东西</span></div><small class="shop-live">现场采购</small><button type="button" class="skill-close" data-skill-close title="返回挖土场（Esc）">返回挖土场 <span aria-hidden="true">×</span></button></div><nav class="store-tabs" aria-label="工具棚分类"><button type="button" data-store-tab="tools">工具</button><button type="button" data-store-tab="workers">工人</button><button type="button" data-store-tab="skills">技能</button><button type="button" data-store-tab="backpack">背包</button><button type="button" data-store-tab="archive">收藏</button></nav><div class="store-scroll"><div data-tools></div><div data-workers></div><div data-skills></div><div data-backpack class="backpack-panel"><div class="store-heading"><b>勘探背包</b><span data-backpack-capacity>0 / 10 格</span></div><div class="backpack-summary"><span>物品 <b data-backpack-items>0</b> 件</span><span>估值 <b data-backpack-value>0</b> 泥土</span></div><button type="button" class="backpack-sell-all">全部出售 <b>+0 泥土</b></button><div class="backpack-grid" aria-label="宝物背包格子"></div><small class="backpack-hint">点击有物品的格子出售 1 件 · 同种宝物自动堆叠</small></div><div data-archive><section class="badge-zone"><div class="store-heading"><b>远征徽章</b><span data-badge-count>0 / 8</span></div><div class="badge-wall"></div></section><section class="relic-zone"><div class="store-heading"><b>七层遗迹壁画</b><span data-relic-count>0 / 7</span></div><div class="relic-mosaic"></div><small class="relic-bonus"></small></section><div class="research-zone"><div class="store-heading"><b>永久研究</b><span>下个周目继续生效</span></div><div data-research></div></div><div class="discovery-head">物品陈列架 <span>0 / 42</span></div><small class="loadout-hint">选择 3 件藏品装配，永久效果翻倍</small><div class="discoveries"></div><button class="prestige-button" type="button">抵达地核后重开远征 <small>保留研究与发现记录</small></button></div><details class="contract-zone"><summary>挖土目标 <span>完成后领取奖励</span></summary><div data-contracts></div></details></div>`;
   const purchaseCards = new Map<PurchaseId, HTMLButtonElement>();
+  const storeDirt = document.createElement("strong"); storeDirt.className = "store-balance"; storeDirt.setAttribute("data-store-dirt", ""); mustFind(element, ".shop-live").replaceWith(storeDirt);
+  const nextGoal = document.createElement("div"); nextGoal.className = "next-goal"; nextGoal.setAttribute("data-next-goal", ""); mustFind(element, ".store-intro").after(nextGoal);
   addSection(element, "[data-tools]", "实体工具", "拥有数量全额生效 · 场景限量展示", TOOLS, purchaseCards, onPurchase);
   addSection(element, "[data-workers]", "作业队", "全员产能生效 · 场景限量展示", WORKERS, purchaseCards, onPurchase);
   const skillInspector = addSkillTree(element, purchaseCards, onPurchase);
@@ -55,25 +62,33 @@ export function createStore(onPurchase: (id: PurchaseId) => void, onResearch: (i
   for (const contract of CONTRACTS) { const card = document.createElement("button"); card.className = "contract-card"; card.type = "button"; card.innerHTML = `<b>${contract.name}</b><small>${contract.description}</small><em>${contract.reward}</em>`; card.addEventListener("click", () => onContract(contract.id)); contractCards.set(contract.id, card); contractList.append(card); }
   const prestige = mustFind<HTMLButtonElement>(element, ".prestige-button"); prestige.addEventListener("click", onPrestige); const sellAll = mustFind<HTMLButtonElement>(element, ".backpack-sell-all"); sellAll.addEventListener("click", onSellAll); const skillMap = createSkillMapController(element);
   const tabButtons = [...element.querySelectorAll<HTMLButtonElement>("[data-store-tab]")], skillClose = mustFind<HTMLButtonElement>(element, "[data-skill-close]"), storeScroll = mustFind<HTMLElement>(element, ".store-scroll"), panels: Record<string, HTMLElement> = { tools: mustFind(element, "[data-tools]"), workers: mustFind(element, "[data-workers]"), skills: mustFind(element, "[data-skills]"), backpack: mustFind(element, "[data-backpack]"), archive: mustFind(element, "[data-archive]") }; let lastNonSkillTab = "tools";
-  const selectTab = (name: string) => { if (name !== "skills") lastNonSkillTab = name; for (const [key, panel] of Object.entries(panels)) panel.hidden = key !== name; for (const button of tabButtons) { const selected = button.dataset.storeTab === name; button.classList.toggle("active", selected); button.setAttribute("aria-selected", String(selected)); } element.classList.toggle("skill-mode", name === "skills"); storeScroll.scrollTop = 0; storeScroll.scrollLeft = 0; if (name === "skills") skillMap.activate(); };
+  const selectTab = (name: string) => { if (name !== "skills") lastNonSkillTab = name; for (const [key, panel] of Object.entries(panels)) panel.hidden = key !== name; for (const button of tabButtons) { const selected = button.dataset.storeTab === name; button.classList.toggle("active", selected); button.setAttribute("aria-selected", String(selected)); } element.classList.toggle("skill-mode", name === "skills"); storeScroll.scrollTop = 0; storeScroll.scrollLeft = 0; if (name === "skills") skillMap.activate(); element.dispatchEvent(new CustomEvent("store-tab-change", { detail: name })); };
   const closeSkills = () => { if (!element.classList.contains("skill-mode")) return; selectTab(lastNonSkillTab); tabButtons.find((button) => button.dataset.storeTab === lastNonSkillTab)?.focus(); };
   for (const button of tabButtons) button.addEventListener("click", () => selectTab(button.dataset.storeTab ?? "tools")); skillClose.addEventListener("click", closeSkills); element.addEventListener("keydown", (event) => { if (event.key !== "Escape" || !element.classList.contains("skill-mode")) return; event.preventDefault(); closeSkills(); }); selectTab("tools");
   const treasureDetails = document.createElement("section"); treasureDetails.className = "treasure-details"; treasureDetails.setAttribute("aria-label", "选中宝物详情");
   treasureDetails.innerHTML = `<b data-treasure-name>背包还是空的</b><span data-treasure-info></span><p data-treasure-effect>挖到宝物后，在这里查看详情和出售。</p><strong data-treasure-price></strong><div><button type="button" data-sell-one>出售 1 件</button><button type="button" data-sell-stack>出售整叠</button></div>`;
   mustFind(element, ".backpack-grid").before(treasureDetails);
-  const refs: StoreRefs = { element, purchaseCards, researchCards, contractCards, commandCards, crewLedger: mustFind(crewLedger, "[data-crew-ledger]"), badgeWall: mustFind(element, ".badge-wall"), relicMosaic: mustFind(element, ".relic-mosaic"), relicBonus: mustFind(element, ".relic-bonus"), skillReady: mustFind(element, "[data-skill-ready]"), skillNext: mustFind(element, "[data-skill-next]"), skillDirt: mustFind(element, "[data-skill-dirt]"), skillInspector, prestige, backpackGrid: mustFind(element, ".backpack-grid"), backpackCapacity: mustFind(element, "[data-backpack-capacity]"), backpackItems: mustFind(element, "[data-backpack-items]"), backpackValue: mustFind(element, "[data-backpack-value]"), backpackHint: mustFind(element, ".backpack-hint"), treasureDetails, sellAll, discoveries: mustFind(element, ".discoveries"), onEquip, onSellItem, openBackpack: () => selectTab("backpack"), openArchive: () => { selectTab("archive"); element.scrollIntoView({ block: "nearest" }); } };
+  const refs: StoreRefs = { element, openTab: (name) => { selectTab(name); if (name !== "skills") element.scrollIntoView({ block: "start" }); }, storeDirt, nextGoal, purchaseCards, researchCards, contractCards, commandCards, crewLedger: mustFind(crewLedger, "[data-crew-ledger]"), badgeWall: mustFind(element, ".badge-wall"), relicMosaic: mustFind(element, ".relic-mosaic"), relicBonus: mustFind(element, ".relic-bonus"), skillReady: mustFind(element, "[data-skill-ready]"), skillNext: mustFind(element, "[data-skill-next]"), skillDirt: mustFind(element, "[data-skill-dirt]"), skillInspector, prestige, backpackGrid: mustFind(element, ".backpack-grid"), backpackCapacity: mustFind(element, "[data-backpack-capacity]"), backpackItems: mustFind(element, "[data-backpack-items]"), backpackValue: mustFind(element, "[data-backpack-value]"), backpackHint: mustFind(element, ".backpack-hint"), treasureDetails, sellAll, discoveries: mustFind(element, ".discoveries"), onEquip, onSellItem, openBackpack: () => { selectTab("backpack"); element.scrollIntoView({ block: "nearest" }); }, openArchive: () => { selectTab("archive"); element.scrollIntoView({ block: "nearest" }); } };
   for (const [selector, all] of [["[data-sell-one]", false], ["[data-sell-stack]", true]] as const) mustFind(treasureDetails, selector).addEventListener("click", () => { if (refs.selectedTreasure) refs.onSellItem(refs.selectedTreasure, all); });
   return refs;
 }
 
 function addSection(root: HTMLElement, selector: string, title: string, note: string, items: PurchaseDefinition[], cards: Map<PurchaseId, HTMLButtonElement>, onPurchase: (id: PurchaseId) => void): void {
   const section = mustFind(root, selector); section.className = "store-section"; section.innerHTML = `<div class="store-heading"><b>${title}</b><span>${note}</span></div><div class="card-grid"></div>`; const grid = mustFind(section, ".card-grid");
-  for (const item of items) { const card = document.createElement("button"); card.className = `store-card branch-${item.tag}`; card.type = "button"; card.dataset.purchase = item.id; card.innerHTML = `<span class="card-mark" aria-hidden="true"></span><span class="card-copy"><b>${item.name}</b><small>${item.description}</small></span><em></em>`; card.addEventListener("click", () => onPurchase(item.id)); cards.set(item.id, card); grid.append(card); }
+  for (const item of items) { const card = document.createElement("button"); card.className = `store-card branch-${item.tag}`; card.type = "button"; card.dataset.purchase = item.id; card.innerHTML = `<span class="card-mark" aria-hidden="true"></span><span class="card-copy"><b>${item.name}</b><small>${item.description}</small></span><em></em>`;
+    if (TOOLS.some((tool) => tool.id === item.id)) {
+      const mark = mustFind(card, ".card-mark"); mark.classList.add("shared-tool-mark");
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("viewBox", "-13 -23 26 48"); svg.setAttribute("aria-hidden", "true");
+      for (const pixel of getPixelToolSprite(item.id as ToolId)) { const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect"); for (const key of ["x", "y", "width", "height"] as const) rect.setAttribute(key, String(pixel[key])); rect.setAttribute("fill", pixel.color); svg.append(rect); } mark.append(svg);
+    }
+    card.addEventListener("click", () => onPurchase(item.id)); cards.set(item.id, card); grid.append(card); }
 }
 
 function addSkillTree(root: HTMLElement, cards: Map<PurchaseId, HTMLButtonElement>, onPurchase: (id: PurchaseId) => void): HTMLElement {
-  const section = mustFind(root, "[data-skills]"); section.className = "store-section skill-tree-section"; section.innerHTML = `<div class="store-heading skill-heading"><div><b>技能树 · 48 节点</b><strong class="skill-balance">泥土 <span data-skill-dirt>0</span></strong></div><span>从下向上生长 · 三线汇合</span></div><div class="skill-focus" aria-live="polite"><span><b>现在可升级</b><strong data-skill-ready>0</strong></span><small data-skill-next>积累泥土，解锁第一项技能</small></div><div class="skill-map-shell"><div class="skill-map-toolbar" aria-label="技能画布控制"><button type="button" data-skill-locate>定位当前</button><button type="button" data-skill-fit>全图</button><button type="button" data-skill-zoom-out aria-label="缩小技能画布">−</button><output data-skill-zoom>100%</output><button type="button" data-skill-zoom-in aria-label="放大技能画布">＋</button></div><aside class="skill-inspector" data-skill-inspector><span data-skill-inspector-route>技能路线</span><b data-skill-inspector-name>选择技能点</b><small data-skill-inspector-effect>悬停、聚焦或点击节点查看效果</small><em data-skill-inspector-cost>拖动画布探索完整分支</em></aside><div class="skill-map-viewport" tabindex="0" aria-label="可拖动和缩放的分叉技能树；方向键平移，加减键缩放，0键显示全图，F键定位当前技能"><div class="skill-map-canvas"><svg class="skill-links" aria-hidden="true"></svg><div class="skill-tree"></div></div></div></div>`;
+  const section = mustFind(root, "[data-skills]"); section.className = "store-section skill-tree-section"; section.innerHTML = `<div class="store-heading skill-heading"><div><b>技能树 · 48 节点</b><strong class="skill-balance">泥土 <span data-skill-dirt>0</span></strong></div><span>拖动找分支 · + / − 缩放</span></div><div class="skill-focus" aria-live="polite"><span><b>现在可升级</b><strong data-skill-ready>0</strong></span><small data-skill-next>积累泥土，解锁第一项技能</small></div><div class="skill-map-shell"><div class="skill-map-toolbar" aria-label="技能画布控制"><button type="button" data-skill-locate>定位当前</button><button type="button" data-skill-fit>全图</button><button type="button" data-skill-zoom-out aria-label="缩小技能画布">−</button><output data-skill-zoom>100%</output><button type="button" data-skill-zoom-in aria-label="放大技能画布">＋</button></div><aside class="skill-inspector" data-skill-inspector><span data-skill-inspector-route>技能路线</span><b data-skill-inspector-name>选择技能点</b><small data-skill-inspector-effect>悬停、聚焦或点击节点查看效果</small><em data-skill-inspector-cost>拖动画布探索完整分支</em></aside><div class="skill-map-viewport" tabindex="0" aria-label="可拖动和缩放的分叉技能树；方向键平移，加减键缩放，0键显示全图，F键定位当前技能"><div class="skill-map-canvas"><svg class="skill-links" aria-hidden="true"></svg><div class="skill-tree"></div></div></div></div>`;
   const graph = buildSkillTreeLayout(SKILLS), canvas = mustFind<HTMLElement>(section, ".skill-map-canvas"), tree = mustFind(section, ".skill-tree"), inspector = mustFind<HTMLElement>(section, "[data-skill-inspector]"), links = section.querySelector<SVGSVGElement>(".skill-links"); if (!links) throw new Error("Skill tree links missing");
+  const upgrade = document.createElement("button"); upgrade.type = "button"; upgrade.setAttribute("data-skill-upgrade", ""); upgrade.textContent = "选择技能"; inspector.append(upgrade);
+  upgrade.addEventListener("click", () => { const id = inspector.dataset.skillId as SkillId; if (id && !upgrade.disabled) onPurchase(id); });
   canvas.style.width = `${SKILL_TREE_WORLD.width}px`; canvas.style.height = `${SKILL_TREE_WORLD.height}px`; links.setAttribute("viewBox", `0 0 ${SKILL_TREE_WORLD.width} ${SKILL_TREE_WORLD.height}`);
   for (const link of graph.links) { const path = document.createElementNS("http://www.w3.org/2000/svg", "path"); path.classList.add("skill-link"); path.setAttribute("d", link.path); path.setAttribute("pathLength", "1"); path.dataset.skillLinkTo = link.to; links.append(path); }
   for (const region of graph.regions) { const label = document.createElement("div"); label.className = `skill-region-label branch-${region.tag}`; label.dataset.skillRegion = region.tag; label.style.left = `${region.x}px`; label.style.top = `${region.y}px`; label.innerHTML = `<b>${region.name}</b><small>${region.note}</small>`; canvas.append(label); }
@@ -82,7 +97,10 @@ function addSkillTree(root: HTMLElement, cards: Map<PurchaseId, HTMLButtonElemen
     const point = nodePositions.get(item.id); if (!point) continue;
     const card = document.createElement("button"); card.type = "button"; card.className = `store-card skill-node branch-${item.tag}`; card.dataset.purchase = item.id; card.dataset.nodeIndex = String(index % 12 + 1); card.style.left = `${point.x}px`; card.style.top = `${point.y}px`; card.innerHTML = `<span class="skill-sigil" aria-hidden="true">${skillSigil(item.id as SkillId)}</span><span class="skill-lock" aria-hidden="true"></span><span class="card-copy"><b>${item.name}</b><small>${item.description}</small></span><em></em>`;
     const inspect = () => { inspector.dataset.skillId = item.id; renderSkillInspector(inspector, item, card); };
-    card.addEventListener("pointerenter", inspect); card.addEventListener("focus", inspect); card.addEventListener("click", () => { onPurchase(item.id); window.queueMicrotask(inspect); }); cards.set(item.id, card); tree.append(card);
+    let touch = false;
+    card.addEventListener("pointerdown", (event) => { touch = event.pointerType !== "mouse"; });
+    card.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") inspect(); }); card.addEventListener("focus", inspect);
+    card.addEventListener("click", (event) => { inspect(); if (!touch || event.detail === 0) { onPurchase(item.id); window.queueMicrotask(inspect); } }); cards.set(item.id, card); tree.append(card);
   }
   inspector.dataset.skillId = SKILLS[0].id;
   return inspector;
@@ -117,13 +135,23 @@ function renderSkillInspector(inspector: HTMLElement, item: PurchaseDefinition, 
   if (name) name.textContent = item.name;
   if (effect) effect.textContent = item.description;
   if (cost) cost.textContent = costText;
+  const upgrade = inspector.querySelector<HTMLButtonElement>("[data-skill-upgrade]");
+  if (upgrade) { upgrade.disabled = state !== "ready"; upgrade.textContent = state === "ready" ? `升级 · ${card.dataset.cost ?? ""} 泥土` : states[state] ?? "尚未解锁"; }
 }
 
 export function renderStore(refs: StoreRefs, state: GameState): void {
+  refs.storeDirt.textContent = `泥土 ${formatNumber(state.dirt)}`;
+  const rulesLabel = state.runRules === 1 ? "经典远征 · 本轮规则保留" : "深层远征";
+  refs.storeDirt.title = `${rulesLabel} · 当前 ${state.dirt.toLocaleString("zh-CN", { maximumFractionDigits: 0 })} 泥土`;
+  const ownedTools = Object.values(state.tools).reduce((sum, level) => sum + level, 1), ownedWorkers = Object.values(state.workers).reduce((sum, level) => sum + level, 0);
+  const goal = state.layerIndex >= 7 ? "已抵达地心 · 永久研究与下一轮在收藏页" : ownedTools < 2 ? state.dirt >= 24 ? "现在可以添一把餐勺" : "积累 24 泥土，添一把餐勺" : ownedWorkers === 0 ? "雇一位助手，让它接手工具" : state.awaitingDescent ? "本层已清通 · 返回场地继续下潜" : `${LAYERS[state.layerIndex].name} · 工具 ${ownedTools} · 助手 ${ownedWorkers}`;
+  refs.nextGoal.textContent = `${state.runRules === 1 ? "经典远征" : "深层远征"} · ${goal}`;
+  refs.nextGoal.title = `${rulesLabel}。${state.runRules === 2 ? "工人有效作业持续带回泥土，手动技能同步增强协作力量。" : "当前轮保持原耐久与产能；重开或下一轮采用新版成长。"}`;
   const readySkills: PurchaseDefinition[] = [], availableSkills: Array<{ item: PurchaseDefinition; cost: number }> = [], nearSkills: PurchaseDefinition[] = [];
   for (const item of [...TOOLS, ...WORKERS, ...SKILLS]) {
     const card = refs.purchaseCards.get(item.id); if (!card) continue;
     const level = getPurchaseLevel(state, item.id), cost = costAtLevel(item.baseCost, item.scale, level), maxed = item.maxLevel !== undefined && level >= item.maxLevel;
+    card.dataset.cost = formatNumber(cost);
     const requirements = item.requires ? Array.isArray(item.requires) ? item.requires : [item.requires] : [], unmet = requirements.filter((requirement) => state.skills[requirement.id] < requirement.level), coreLocked = state.coresReached < (item.minCores ?? 0), locked = unmet.length > 0 || coreLocked;
     const isSkill = SKILLS.some((skill) => skill.id === item.id), revealed = !isSkill || isSkillRevealed(state, item), wasRevealed = card.dataset.revealed === "true";
     const shouldHide = isSkill ? !revealed : state.coresReached === 0 && (state.layerIndex < (PURCHASE_UNLOCKS[item.id] ?? 0) || Boolean(unmet.length)); if (card.hidden !== shouldHide) card.hidden = shouldHide;
@@ -132,7 +160,20 @@ export function renderStore(refs: StoreRefs, state: GameState): void {
     if (revealed && visualState === "ready") readySkills.push(item); else if (revealed && visualState === "available") availableSkills.push({ item, cost }); else if (revealed && visualState === "near") nearSkills.push(item);
     const previousLevel = Number(card.dataset.level ?? level); if (level > previousLevel) { card.classList.remove("just-added"); requestAnimationFrame(() => card.classList.add("just-added")); window.setTimeout(() => card.classList.remove("just-added"), 650); } card.dataset.level = String(level);
     const countLabel = item.id in state.tools ? `拥有 ${level + (item.id === "striker" ? 1 : 0)}` : item.id in state.workers ? level ? `已雇 ${level}` : "待雇" : `等级 ${level}/${item.maxLevel ?? "∞"}`;
-    const shortfall = isSkill && !locked && !maxed && !purchasable ? Math.max(0, cost - state.dirt) : 0, label = card.querySelector("em"); if (label) label.textContent = maxed ? `${countLabel} · 已满` : coreLocked ? `需抵达地心 ${item.minCores} 次` : unmet.length ? `需 ${unmet.map((requirement) => `${SKILLS.find((skill) => skill.id === requirement.id)?.name} L${requirement.level}`).join(" + ")}` : shortfall > 0 ? `${countLabel} · 差 ${formatNumber(shortfall)}` : `${countLabel} · ${formatNumber(cost)}`;
+    const shortfall = isSkill && !locked && !maxed && !purchasable ? Math.max(0, cost - state.dirt) : 0, label = card.querySelector("em"); if (label && isSkill) label.textContent = maxed ? `${countLabel} · 已满` : coreLocked ? `需抵达地心 ${item.minCores} 次` : unmet.length ? `需 ${unmet.map((requirement) => `${SKILLS.find((skill) => skill.id === requirement.id)?.name} L${requirement.level}`).join(" + ")}` : shortfall > 0 ? `${countLabel} · 差 ${formatNumber(shortfall)}` : `${countLabel} · ${formatNumber(cost)}`;
+    if (isSkill && label) {
+      const parts = label.textContent?.split(" · ") ?? [];
+      if (parts.length > 1) { const levelLine = document.createElement("span"), costLine = document.createElement("span"); levelLine.textContent = parts[0]; costLine.textContent = ` · ${parts.slice(1).join(" · ")}`; label.replaceChildren(levelLine, costLine); }
+    }
+    if (!isSkill && label) {
+      if (!label.querySelector(".card-owned")) label.innerHTML = `<span class="card-owned"></span><strong class="card-price"></strong>`;
+      mustFind(label, ".card-owned").textContent = countLabel;
+      mustFind(label, ".card-price").textContent = `${formatNumber(cost)} 泥土`;
+      const basePower = item.id in state.workers ? getWorkerBasePower(state, item.id as WorkerId) : 0;
+      const description = basePower > 0 ? `${item.description.split("，")[0].replace(/\s*\+[\d.]+\s*力\/秒/u, "")} · 基础 ${basePower.toLocaleString("zh-CN")} 力/秒` : item.description;
+      mustFind(card, ".card-copy small").textContent = description;
+      card.title = `${item.name} · ${description}\n${countLabel} · 价格 ${cost.toLocaleString("zh-CN")} 泥土${purchasable ? "" : ` · 还差 ${Math.ceil(cost - state.dirt).toLocaleString("zh-CN")}`}`;
+    }
   }
   for (const link of refs.element.querySelectorAll<SVGPathElement>(".skill-link")) { const target = refs.purchaseCards.get(link.dataset.skillLinkTo as PurchaseId); link.dataset.skillState = target?.dataset.skillState ?? "locked"; link.dataset.skillRevealed = String(target?.dataset.revealed === "true"); }
   for (const label of refs.element.querySelectorAll<HTMLElement>("[data-skill-region]")) label.hidden = !SKILLS.some((item) => item.tag === label.dataset.skillRegion && refs.purchaseCards.get(item.id)?.dataset.revealed === "true");

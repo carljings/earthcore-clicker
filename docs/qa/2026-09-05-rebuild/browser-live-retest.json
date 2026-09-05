@@ -1,0 +1,17 @@
+{
+  "base": "https://carljings.top/earthcore/?release=20260905_164753",
+  "results": [
+    {
+      "name": "reset cancel/confirm and refresh restore grass",
+      "status": "PASS",
+      "seconds": 6.419,
+      "evidence": {
+        "freshAfterSecondReload": true,
+        "preferencesKept": true
+      }
+    }
+  ],
+  "issues": [],
+  "pageErrors": [],
+  "consoleErrors": []
+}

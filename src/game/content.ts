@@ -2,6 +2,14 @@ import type { BadgeDefinition, ContractDefinition, FieldCommandDefinition, Layer
 
 export const EARTH_DEPTH_KM = 6371;
 
+export const DEEP_EXPEDITION = {
+  layerHealth: [1, 200, 160, 240, 500, 500, 500],
+  workerPower: 50,
+  layerYield: 3,
+  workerDirtPerSecond: 3,
+  teamStrike: .001
+} as const;
+
 export const LAYERS: Layer[] = [
   { name: "表土层", shortName: "SURFACE", startKm: 0, endKm: 2, blocks: 12, baseHp: 12, dirt: 8, color: "#9a6942", accent: "#d9b16c", material: "根系与碎石" },
   { name: "沉积层", shortName: "SEDIMENT", startKm: 2, endKm: 35, blocks: 16, baseHp: 70, dirt: 28, color: "#c38a4a", accent: "#efd18a", material: "石灰岩与化石" },

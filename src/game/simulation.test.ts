@@ -175,7 +175,7 @@ describe("expanded gameplay loop", () => {
   it("binds a manual hit to one terrain tile and grants nothing on an empty tile", () => {
     const state = createInitialState(), other = { ...state.terrain[4] }, blockBefore = state.blockHealth;
     expect(manualDrill(state, () => .99, 1, 3)).toBeGreaterThan(0);
-    expect(state.terrain[3].health).toBeLessThan(12); expect(state.terrain[4]).toEqual(other);
+    expect(state.terrain[3].health).toBeLessThan(other.health); expect(state.terrain[4]).toEqual(other);
     state.terrain[3] = { stage: 4, health: 0 }; const dirtBefore = state.dirt, healthBefore = state.blockHealth;
     expect(manualDrill(state, () => .99, 1, 3)).toBe(0); expect(state.dirt).toBe(dirtBefore); expect(state.blockHealth).toBe(healthBefore); expect(blockBefore).toBeGreaterThan(state.blockHealth);
   });
@@ -183,13 +183,13 @@ describe("expanded gameplay loop", () => {
   it("does not apply online automatic production while every worker is walking", () => {
     const state = createInitialState(); state.workers.crawler = 1; const health = state.blockHealth;
     advanceTime(state, 1, () => 1, []);
-    expect(state.blockHealth).toBe(health); expect(state.terrain.every((tile) => tile.health === 12)).toBe(true);
+    expect(state.blockHealth).toBe(health); expect(state.terrain.every((tile) => tile.health === 480)).toBe(true); expect(state.dirt).toBe(0);
   });
 
   it("routes automatic production into the crew-selected terrain tile", () => {
     const state = createInitialState(); state.workers.crawler = 1; const before = state.terrain[9].health;
     advanceTime(state, 1, () => 1, [{ tileIndex: 9, weight: 1, x: .5, y: .5 }]);
-    expect(state.terrain[9].health).toBeLessThan(before); expect(state.terrain[8].health).toBe(12);
+    expect(state.terrain[9].health).toBeLessThan(before); expect(state.terrain[8].health).toBe(before);
   });
 
   it("splits simultaneous worker strikes across their own tiles without spilling overkill", () => {
@@ -198,8 +198,8 @@ describe("expanded gameplay loop", () => {
       { tileIndex: 3, weight: .5, x: .2, y: .2 },
       { tileIndex: 17, weight: .5, x: .7, y: .4 }
     ]);
-    expect(state.terrain[3].health).toBeLessThan(12); expect(state.terrain[17].health).toBeLessThan(12);
-    expect(state.terrain[4].health).toBe(12); expect(state.terrain[18].health).toBe(12);
+    expect(state.terrain[3].health).toBeLessThan(480); expect(state.terrain[17].health).toBeLessThan(480);
+    expect(state.terrain[4].health).toBe(480); expect(state.terrain[18].health).toBe(480);
   });
 
   it("makes a stronger physical tool produce visibly more dirt", () => {

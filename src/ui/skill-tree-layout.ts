@@ -14,9 +14,9 @@ interface BranchLayout {
 }
 
 const BRANCHES: BranchLayout[] = [
-  { tag: "手动树", name: "手动破岩", note: "工具 · 连击 · 暴击", centerX: 360, rootY: 1720, stepY: 130, width: 540, labelY: 1825 },
-  { tag: "自动树", name: "自动经营", note: "工人 · 工具 · 离线", centerX: 1050, rootY: 1720, stepY: 130, width: 540, labelY: 1825 },
-  { tag: "勘探树", name: "异常勘探", note: "宝物 · 容器 · 遗迹", centerX: 1740, rootY: 1720, stepY: 130, width: 540, labelY: 1825 },
+  { tag: "手动树", name: "手动破岩", note: "工具 · 连击 · 暴击", centerX: 500, rootY: 1720, stepY: 140, width: 540, labelY: 1885 },
+  { tag: "自动树", name: "自动经营", note: "工人 · 工具 · 离线", centerX: 1050, rootY: 1720, stepY: 140, width: 540, labelY: 1885 },
+  { tag: "勘探树", name: "异常勘探", note: "宝物 · 容器 · 遗迹", centerX: 1600, rootY: 1720, stepY: 140, width: 540, labelY: 1885 },
   { tag: "秘术树", name: "地脉秘术", note: "三线汇合 · 终点 100 亿", centerX: 1050, rootY: 820, stepY: 80, width: 600, labelY: 900 },
 ];
 

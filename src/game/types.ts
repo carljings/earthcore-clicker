@@ -14,6 +14,7 @@ export type RelicFragmentId = "surfaceRelic" | "sedimentRelic" | "mantleRelic" |
 export type CacheChoice = "power" | "wealth" | "survey";
 export type EventChoice = "secure" | "push";
 export type RunModifier = "standard" | "abundant" | "fractured" | "volatile";
+export type RunRules = 1 | 2;
 export interface DrillPoint { x: number; y: number; }
 export interface AutoStrikeTarget extends DrillPoint { tileIndex: number; weight: number; }
 export type TerrainStage = 0 | 1 | 2 | 3 | 4;
@@ -35,6 +36,7 @@ export interface Boosts { damage: number; yield: number; find: number; }
 
 export interface GameState {
   version: number;
+  runRules: RunRules;
   dirt: number;
   coreData: number;
   layerIndex: number;
@@ -68,6 +70,7 @@ export interface GameStats {
   depthKm: number;
   blockMaxHealth: number;
   clickDamage: number;
+  teamStrikeDamage: number;
   autoDamage: number;
   dirtMultiplier: number;
   findChance: number;

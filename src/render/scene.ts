@@ -1,26 +1,27 @@
 import { LAYERS, TREASURES } from "../game/content";
 import { comboFeedbackTier, getAutoWorkerContributions, getStats } from "../game/math";
 import { TREASURE_ICON_PATTERNS } from "../game/treasure-icons";
-import { TERRAIN_STAGE_HEALTH, isTerrainTileDepleted } from "../game/terrain";
-import type { AutoStrikeTarget, DrillPoint, GameState, TerrainStage, ToolId } from "../game/types";
+import { getTerrainStageHealth, isTerrainTileDepleted } from "../game/terrain";
+import type { AutoStrikeTarget, DrillPoint, GameState, TerrainStage, TerrainTile, ToolId } from "../game/types";
 import { ParticleField } from "./particles";
 import { drawPixelSprite, getPixelToolSprite } from "./pixel-sprites";
 import { diggableToolLanding, terrainBoundaryEdges, terrainGridLayout, terrainTileCenter, terrainTileIndexAtPoint } from "./terrain-grid";
 import { chooseNearestOtherTool, hitTestYardTool, interpolateToolJump, layoutYardTools, nextToolJumpPoint, toolName, type YardTool } from "./tool-yard";
 
 /**
- * DIRECTION CONTRACT — seed 15571856
+ * DIRECTION CONTRACT — user-pinned direction, seed 08365aef
  * THESIS: The same physical tools belong to the player and the crew; the field, not the dashboard, is the game.
- * OWN-WORLD: A well-used community garden workbench enlarged into a playable soil yard—warm loam, moss cloth, painted wood, enamel labels, confident outlined tools.
+ * OWN-WORLD: Fresh pixel grass, continuous earth, graphite equipment panels, ivory labels, gold readiness and mint completion.
  * STORY: Start with one spoon, fill the yard with tools, then watch a small crew turn the player's manual ritual into a living machine.
  * FIRST VIEWPORT: Most of the screen is active soil. Dirt sits at the upper-left edge of play; the shop is one narrow right-hand dock; owned upgrades all contribute while sprites are capped for readability.
- * FORM: A tactile activity board, chosen from the pinned physical-tool direction; seed 15571856.
+ * FORM: A continuous shared-tool field with a compact equipment dock; seed 08365aef.
  * FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
  */
 
 interface Rect { x: number; y: number; w: number; h: number; }
-interface WorkerPose { x: number; y: number; target: YardTool; striking: number; facing: number; step: number; }
-interface WorkerAgent { position: DrillPoint; from: DrillPoint; targetPoint: DrillPoint; targetId: string; phase: "walk" | "strike"; progress: number; didJump: boolean; }
+interface WorkerPose { x: number; y: number; target: YardTool; striking: number; facing: number; step: number; duty?: number; }
+interface WorkerAgent { position: DrillPoint; from: DrillPoint; targetPoint: DrillPoint; targetId: string; phase: "walk" | "strike"; progress: number; didJump: boolean; distanceWalked: number; walkElapsed: number; contact?: YardTool; }
+type DiggingCrew = "crawler" | "badger" | "sporeling" | "golem";
 interface FloatingDirt extends DrillPoint { value: number; life: number; precision: boolean; combo: number; }
 interface ImpactPulse extends DrillPoint { age: number; burst: boolean; marked: boolean; markGround: boolean; precision: boolean; automatic: boolean; color: string; secondaryColor: string; power: number; combo: number; }
 interface ToolJump { from: DrillPoint; to: DrillPoint; }
@@ -43,11 +44,14 @@ export class DrillScene {
   private readonly toolDrops = new Map<string, number>();
   private readonly workerAgents = new Map<number, WorkerAgent>();
   private readonly badgerAgents = new Map<number, WorkerAgent>();
+  private readonly sporelingAgents = new Map<number, WorkerAgent>();
+  private readonly golemAgents = new Map<number, WorkerAgent>();
   private activeToolId?: string;
   private activeContactPoint?: DrillPoint;
   private autoTargets: AutoStrikeTarget[] = [];
   private readonly autoImpactTimes = new Map<number, number>();
   private knownToolIds = new Set<string>();
+  private readonly groundSurfaces = new Map<TerrainStage, HTMLCanvasElement>();
 
   constructor(private readonly canvas: HTMLCanvasElement, initialState: GameState) {
     const context = canvas.getContext("2d");
@@ -61,7 +65,7 @@ export class DrillScene {
   getAutoTargets(): AutoStrikeTarget[] { return this.autoTargets.map((target) => ({ ...target })); }
 
   resolveDigTarget(point?: DrillPoint): DrillPoint | undefined {
-    const tools = this.yardTools(), tool = point ? hitTestYardTool(tools, point, this.canvasAspect()) : tools[0];
+    const tools = this.yardTools(), tool = point ? this.hitToolAt(tools, point) : tools[0];
     this.activeToolId = tool?.id; this.activeContactPoint = point;
     return tool ? { x: tool.x, y: tool.y } : undefined;
   }
@@ -77,12 +81,12 @@ export class DrillScene {
   setAim(point?: DrillPoint): void {
     this.aimPoint = point;
     if (!point) { this.hoveredToolId = undefined; return; }
-    const tool = hitTestYardTool(this.yardTools(), point, this.canvasAspect());
+    const tool = this.hitToolAt(this.yardTools(), point);
     this.hoveredToolId = tool?.id;
   }
 
   hit(point: DrillPoint): { precision: boolean; multiplier: number; point: DrillPoint; tileIndex: number; depleted: boolean; tool?: ToolId; impactDelayMs: number } | null {
-    const tools = this.yardTools(), tool = this.activeToolId ? tools.find((entry) => entry.id === this.activeToolId) ?? null : hitTestYardTool(tools, point, this.canvasAspect());
+    const tools = this.yardTools(), tool = this.activeToolId ? tools.find((entry) => entry.id === this.activeToolId) ?? null : this.hitToolAt(tools, point);
     if (!tool) return null;
     const jump = this.startToolJump(tool, this.activeContactPoint);
     const tileIndex = terrainTileIndexAtPoint(jump.from, this.canvas.clientWidth, this.canvas.clientHeight), impact = terrainTileCenter(tileIndex, this.canvas.clientWidth, this.canvas.clientHeight), depleted = isTerrainTileDepleted(this.state, tileIndex);
@@ -95,7 +99,7 @@ export class DrillScene {
 
   draw(delta: number): void {
     const rect = this.canvas.getBoundingClientRect(), ratio = window.devicePixelRatio || 1, width = Math.max(1, Math.floor(rect.width * ratio)), height = Math.max(1, Math.floor(rect.height * ratio));
-    if (this.canvas.width !== width || this.canvas.height !== height) { this.canvas.width = width; this.canvas.height = height; }
+    if (this.canvas.width !== width || this.canvas.height !== height) { this.canvas.width = width; this.canvas.height = height; this.groundSurfaces.clear(); }
     const ctx = this.context, w = rect.width, h = rect.height, field = { x: 0, y: 0, w, h }, layer = LAYERS[Math.min(this.state.layerIndex, LAYERS.length - 1)], stats = getStats(this.state);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     this.time += delta;
@@ -103,7 +107,7 @@ export class DrillScene {
     ctx.clearRect(0, 0, w, h);
     const shake = Math.max(0, ...this.impactPulses.map((pulse) => pulse.automatic ? 0 : impactShakeStrength(pulse.age, pulse.power, pulse.combo, pulse.precision, this.reducedMotion)));
     ctx.save(); if (shake > 0) ctx.translate(Math.round(Math.sin(this.time * 137) * shake), Math.round(Math.cos(this.time * 173) * shake * .62));
-    drawGround(ctx, field, this.state, this.time, this.reducedMotion);
+    drawGround(ctx, field, this.state, (stage) => this.groundSurface(stage, field));
     if (stats.atCore) {
       this.autoTargets = [];
       drawDepthRibbon(ctx, field, layer, this.state, 0, stats.depthKm, false);
@@ -119,7 +123,7 @@ export class DrillScene {
     if (!this.state.awaitingDescent && this.state.layerIndex < LAYERS.length && this.state.terrain.some((tile) => tile.stage < 4)) {
       for (const tool of tools) if (!this.toolJumps.has(tool.id) && isTerrainTileDepleted(this.state, terrainTileIndexAtPoint(tool, w, h))) this.startToolJump(tool);
     }
-    const workerPoses = this.updateWorkerAgents(tools, delta), badgerPoses = this.updateBadgerAgents(tools, delta), sporelingPoses = getSporelingPoses(this.state, tools, this.time, this.reducedMotion), golemPoses = getGolemPoses(this.state, tools, this.time, this.reducedMotion), workerStrikes = new Map<string, number>();
+    const workerPoses = this.updateCrewAgents(tools, delta, "crawler"), badgerPoses = this.updateCrewAgents(tools, delta, "badger"), sporelingPoses = this.updateCrewAgents(tools, delta, "sporeling"), golemPoses = this.updateCrewAgents(tools, delta, "golem"), workerStrikes = new Map<string, number>();
     const allWorkerPoses = [...workerPoses, ...badgerPoses, ...sporelingPoses, ...golemPoses];
     for (const pose of allWorkerPoses) if (pose.striking > 0) workerStrikes.set(pose.target.id, Math.max(workerStrikes.get(pose.target.id) ?? 0, pose.striking));
     const contributions = getAutoWorkerContributions(this.state), crawlerTiming = crawlerMotionTiming(this.state);
@@ -130,14 +134,17 @@ export class DrillScene {
       { poses: badgerPoses, contribution: contributions.badger, duty: .34 }
     ], w, h);
     this.emitAutomaticImpacts();
+    // Helpers stand behind their tools; even a busy crew cannot cover a clickable head.
+    drawCrew(ctx, field, this.state, workerPoses, badgerPoses, sporelingPoses, golemPoses, this.time, this.reducedMotion);
     for (const tool of [...tools].sort((a, b) => a.y - b.y)) drawTool(ctx, field, tool, {
       hovered: tool.id === this.hoveredToolId,
       manualProgress: this.toolSwings.get(tool.id),
       workerStrike: workerStrikes.get(tool.id) ?? 0,
       drop: this.toolDrops.get(tool.id) ?? 0,
-      reduced: this.reducedMotion
+      reduced: this.reducedMotion,
+      jump: this.toolJumps.get(tool.id),
+      crowdScale: Math.max(.8, 1 - Math.max(0, tools.length - 12) * .006)
     });
-    drawCrew(ctx, field, this.state, workerPoses, badgerPoses, sporelingPoses, golemPoses, this.time, this.reducedMotion);
     drawCache(ctx, field, this.state.sealedCaches, this.time, this.reducedMotion);
     drawTreasureDrops(ctx, field, this.state, this.time);
     drawFloatingText(ctx, field, this.floatingText);
@@ -151,6 +158,26 @@ export class DrillScene {
   }
 
   private canvasAspect(): number { return this.canvas.clientWidth / Math.max(1, this.canvas.clientHeight); }
+
+  private hitToolAt(tools: YardTool[], point: DrillPoint): YardTool | null {
+    const visibleTools = tools.map((tool) => {
+      const drop = this.reducedMotion ? 0 : (this.toolDrops.get(tool.id) ?? 0) ** 2 * 72;
+      return { ...tool, y: tool.y - (drop + toolMotionAt(this.toolSwings.get(tool.id), 0, this.reducedMotion, tool.kind).lift) / Math.max(1, this.canvas.clientHeight) };
+    });
+    const hit = hitTestYardTool(visibleTools, point, this.canvasAspect());
+    return tools.find((tool) => tool.id === hit?.id) ?? null;
+  }
+
+  private groundSurface(stage: TerrainStage, field: Rect): HTMLCanvasElement {
+    let surface = this.groundSurfaces.get(stage);
+    if (!surface) {
+      surface = this.canvas.ownerDocument.createElement("canvas"); surface.width = Math.ceil(field.w); surface.height = Math.ceil(field.h);
+      const context = surface.getContext("2d")!;
+      if (stage === 0) drawGrassBackdrop(context, field, 0, true); else drawGroundMaterial(context, field, stage);
+      this.groundSurfaces.set(stage, surface);
+    }
+    return surface;
+  }
 
   private emitAutomaticImpacts(): void {
     for (const target of this.autoTargets) {
@@ -197,71 +224,65 @@ export class DrillScene {
 
   private startToolJump(tool: YardTool, contact?: DrillPoint): ToolJump {
     const existing = this.toolJumps.get(tool.id); if (existing) return existing;
-    const jumpCount = (this.toolJumpCounts.get(tool.id) ?? 0) + 1, proposed = nextToolJumpPoint(tool, jumpCount, contact), destination = this.state.awaitingDescent ? proposed : diggableToolLanding(proposed, this.state.terrain, this.canvas.clientWidth, this.canvas.clientHeight), jump = { from: { x: tool.x, y: tool.y }, to: destination };
+    const jumpCount = (this.toolJumpCounts.get(tool.id) ?? 0) + 1, proposed = nextToolJumpPoint(tool, jumpCount, contact), field = this.canvas.getBoundingClientRect();
+    const blocked = [...this.canvas.parentElement?.querySelectorAll<HTMLElement>(".stage-actions, .left-column, .descend-button:not([hidden])") ?? []].filter((element) => element.offsetHeight > 0).map((element) => { const rect = element.getBoundingClientRect(); return { x: rect.left - field.left, y: rect.top - field.top, w: rect.width, h: rect.height }; });
+    const occupied = this.yardTools().filter((entry) => entry.id !== tool.id).map((entry) => this.toolJumps.get(entry.id)?.to ?? entry);
+    const destination = this.state.awaitingDescent ? proposed : spacedToolLanding(proposed, this.state.terrain, occupied, blocked, field.width, field.height), jump = { from: { x: tool.x, y: tool.y }, to: destination };
     this.toolJumps.set(tool.id, jump); this.toolJumpCounts.set(tool.id, jumpCount); this.toolSwings.set(tool.id, 0); return jump;
   }
 
-  private updateWorkerAgents(tools: YardTool[], delta: number): WorkerPose[] {
-    const count = Math.min(12, Math.max(0, Math.floor(this.state.workers.crawler)));
-    for (const index of this.workerAgents.keys()) if (index >= count) this.workerAgents.delete(index);
-    if (tools.length === 0) { this.workerAgents.clear(); return []; }
-    const poses: WorkerPose[] = [], timing = crawlerMotionTiming(this.state), stepDelta = Math.min(.06, Math.max(0, delta));
+  private updateCrewAgents(tools: YardTool[], delta: number, kind: DiggingCrew): WorkerPose[] {
+    const agents = kind === "crawler" ? this.workerAgents : kind === "badger" ? this.badgerAgents : kind === "sporeling" ? this.sporelingAgents : this.golemAgents;
+    const count = Math.min(({ crawler: 12, badger: 6, sporeling: 10, golem: 4 })[kind], Math.max(0, Math.floor(this.state.workers[kind])));
+    for (const index of agents.keys()) if (index >= count) agents.delete(index);
+    if (tools.length === 0) { agents.clear(); return []; }
+    const poses: WorkerPose[] = [], timing = crewMotionTiming(this.state, kind), stepDelta = Math.min(.06, Math.max(0, delta));
     for (let index = 0; index < count; index += 1) {
-      let agent = this.workerAgents.get(index), target = agent ? tools.find((tool) => tool.id === agent?.targetId) : undefined;
+      const settledTools = tools.filter((tool) => !this.toolJumps.has(tool.id));
+      let agent = agents.get(index), target = agent ? tools.find((tool) => tool.id === agent?.targetId) : undefined;
       if (!agent) {
-        const start = workerSpawnPoint(index), next = chooseNearestOtherTool(tools, start) ?? tools[0];
-        agent = { position: { x: start.x, y: start.y }, from: { x: start.x, y: start.y }, targetPoint: { x: next.x, y: next.y }, targetId: next.id, phase: "walk", progress: 0, didJump: false };
-        this.workerAgents.set(index, agent); target = next;
-      } else if (!target) {
-        const route = continuousCrewRetarget(agent.position, tools, agent.targetId); if (!route) continue;
-        Object.assign(agent, route, { phase: "walk", progress: 0, didJump: false }); target = route.target;
+        const start = kind === "badger" ? badgerSpawnPoint(index) : workerSpawnPoint(index + (kind === "sporeling" ? 4 : kind === "golem" ? 6 : 0));
+        const route = continuousCrewRetarget(start, settledTools.length ? settledTools : tools); if (!route) continue;
+        agent = { position: { ...start }, ...route, phase: "walk", progress: 0, didJump: false, distanceWalked: index * .017, walkElapsed: 0 };
+        agents.set(index, agent); target = route.target;
       }
       if (agent.phase === "walk") {
-        agent.targetPoint = { x: target.x, y: target.y }; agent.progress = Math.min(1, agent.progress + stepDelta / timing.walkSeconds);
-        const travel = smoothstep(0, 1, agent.progress), pathDistance = Math.hypot(agent.targetPoint.x - agent.from.x, agent.targetPoint.y - agent.from.y), walk = workerWalkPose(agent.from, agent.targetPoint, travel, false, workerGaitPhase(travel, pathDistance, index), index);
-        agent.position = { x: walk.x, y: walk.y }; poses.push({ ...walk, target, striking: 0 });
-        if (agent.progress >= 1) { agent.position = { ...agent.targetPoint }; agent.from = { ...agent.targetPoint }; agent.phase = "strike"; agent.progress = 0; agent.didJump = false; }
+        agent.walkElapsed += stepDelta;
+        if (!target || this.toolJumps.has(target.id) && settledTools.length > 0) {
+          const route = continuousCrewRetarget(agent.position, settledTools.length ? settledTools : tools, agent.targetId); if (!route) continue;
+          Object.assign(agent, route); target = route.target;
+        }
+        agent.targetPoint = { x: target.x, y: target.y };
+        const pathDistance = Math.hypot(agent.targetPoint.x - agent.from.x, agent.targetPoint.y - agent.from.y), speed = Math.max(.16, Math.min(.66, pathDistance / timing.walkSeconds));
+        const next = advanceCrewPosition(agent.position, agent.targetPoint, speed * stepDelta), walked = Math.hypot(next.x - agent.position.x, next.y - agent.position.y);
+        agent.distanceWalked += walked;
+        const facing = target.x >= agent.position.x ? 1 : -1, step = this.reducedMotion || walked < .00001 ? 0 : Math.sin(agent.distanceWalked * 24 * Math.PI * 2);
+        agent.position = next; poses.push({ ...next, target, striking: 0, facing, step });
+        if (!this.toolJumps.has(target.id) && Math.hypot(next.x - target.x, next.y - target.y) < .002) {
+          agent.position = { ...agent.targetPoint }; agent.phase = "strike"; agent.progress = 0; agent.didJump = false;
+          // Keep the hit at this contact tile even when the tool subsequently flies away.
+          agent.contact = { ...target };
+        }
         continue;
       }
+      const contact = agent.contact ?? target; if (!contact) continue;
+      const strikeDelta = Math.min(stepDelta, (1 - agent.progress) * timing.strikeSeconds);
       agent.progress = Math.min(1, agent.progress + stepDelta / timing.strikeSeconds);
-      if (!agent.didJump && agent.progress >= .32) { this.startToolJump(target); agent.didJump = true; }
-      const striking = this.reducedMotion ? .2 : Math.sin(agent.progress * Math.PI), facing = target.x >= agent.position.x ? 1 : -1;
-      poses.push({ ...agent.position, target, striking, facing, step: 0 });
+      if (!agent.didJump && agent.progress >= .32) {
+        // Another click may already have moved this tool, especially with reduced motion.
+        // Finish this contact animation without starting a new jump at an obsolete position.
+        if (target && Math.hypot(target.x - contact.x, target.y - contact.y) < .002) this.startToolJump(target);
+        agent.didJump = true;
+      }
+      const striking = this.reducedMotion ? .2 : Math.sin(agent.progress * Math.PI), facing = contact.x >= agent.position.x ? 1 : -1;
+      // Release work accrued on this actual route across the contact animation.
+      // The fractional final frame prevents faster/shorter routes inflating displayed DPS.
+      const duty = stepDelta > 0 ? 1 / (1 + agent.walkElapsed / timing.strikeSeconds * strikeDelta / stepDelta) : undefined;
+      poses.push({ ...agent.position, target: contact, striking, facing, step: 0, duty });
       if (agent.progress >= 1) {
-        const route = continuousCrewRetarget(agent.position, this.yardTools(), agent.targetId);
-        if (route) Object.assign(agent, route, { phase: "walk", progress: 0, didJump: false });
-      }
-    }
-    return poses;
-  }
-
-  private updateBadgerAgents(tools: YardTool[], delta: number): WorkerPose[] {
-    const count = visibleBadgerCount(this.state.workers.badger);
-    for (const index of this.badgerAgents.keys()) if (index >= count) this.badgerAgents.delete(index);
-    if (tools.length === 0) { this.badgerAgents.clear(); return []; }
-    const poses: WorkerPose[] = [], cycle = Math.max(1.05, 2.15 - this.state.skills.crew * .055 - this.state.workers.engineer * .018), walkSeconds = cycle * .66, strikeSeconds = cycle * .34, stepDelta = Math.min(.06, Math.max(0, delta));
-    for (let index = 0; index < count; index += 1) {
-      let agent = this.badgerAgents.get(index), target = agent ? tools.find((tool) => tool.id === agent?.targetId) : undefined;
-      if (!agent) {
-        const start = badgerSpawnPoint(index), route = continuousCrewRetarget(start, tools); if (!route) continue;
-        agent = { position: { ...start }, ...route, phase: "walk", progress: 0, didJump: false }; this.badgerAgents.set(index, agent); target = route.target;
-      } else if (!target) {
-        const route = continuousCrewRetarget(agent.position, tools, agent.targetId); if (!route) continue;
-        Object.assign(agent, route, { phase: "walk", progress: 0 }); target = route.target;
-      }
-      if (agent.phase === "walk") {
-        agent.targetPoint = { x: target.x, y: target.y }; agent.progress = Math.min(1, agent.progress + stepDelta / walkSeconds);
-        const travel = smoothstep(0, 1, agent.progress), distance = Math.hypot(agent.targetPoint.x - agent.from.x, agent.targetPoint.y - agent.from.y), walk = workerWalkPose(agent.from, agent.targetPoint, travel, false, workerGaitPhase(travel, distance, index + 7), index + 7);
-        agent.position = { x: walk.x, y: walk.y }; poses.push({ ...walk, target, striking: 0 });
-        if (agent.progress >= 1) { agent.position = { ...agent.targetPoint }; agent.from = { ...agent.targetPoint }; agent.phase = "strike"; agent.progress = 0; }
-        continue;
-      }
-      agent.progress = Math.min(1, agent.progress + stepDelta / strikeSeconds);
-      const striking = this.reducedMotion ? .2 : Math.sin(agent.progress * Math.PI), facing = target.x >= agent.position.x ? 1 : -1;
-      poses.push({ ...agent.position, target, striking, facing, step: 0 });
-      if (agent.progress >= 1) {
-        const route = continuousCrewRetarget(agent.position, this.yardTools(), agent.targetId);
-        if (route) Object.assign(agent, route, { phase: "walk", progress: 0 });
+        const currentTools = this.yardTools(), available = currentTools.filter((tool) => !this.toolJumps.has(tool.id));
+        const route = continuousCrewRetarget(agent.position, available.length ? available : currentTools, agent.targetId);
+        if (route) Object.assign(agent, route, { phase: "walk", progress: 0, didJump: false, contact: undefined, walkElapsed: 0 });
       }
     }
     return poses;
@@ -288,7 +309,31 @@ export function terrainImpactPalette(stage: TerrainStage): { primary: string; se
   return { primary: "#efc96d", secondary: "#544231" };
 }
 
-export interface AutoStrikePose { target: DrillPoint; striking: number; }
+/** Prefer free ground around the authored jump, but never exclude a remaining edge tile. */
+export function spacedToolLanding(proposed: DrillPoint, terrain: readonly TerrainTile[], occupied: readonly DrillPoint[], blocked: readonly Rect[], width: number, height: number): DrillPoint {
+  const preferred = diggableToolLanding(proposed, terrain, width, height), layout = terrainGridLayout(width, height);
+  const score = (point: DrillPoint): number => {
+    const x = point.x * width, y = point.y * height;
+    let value = Math.hypot((point.x - proposed.x) * width, (point.y - proposed.y) * height) * .18;
+    for (const other of occupied) value += Math.max(0, 44 - Math.hypot(x - other.x * width, y - other.y * height)) * 3;
+    for (const rect of blocked) if (x > rect.x - 22 && x < rect.x + rect.w + 22 && y > rect.y - 32 && y < rect.y + rect.h + 28) value += 600;
+    if (x < 22 || x > width - 22 || y < 34 || y > height - 32) value += 120;
+    return value;
+  };
+  let result = preferred, best = score(preferred);
+  if (best < 8) return result;
+  for (const [index, tile] of terrain.entries()) {
+    if (tile.stage === 4) continue;
+    const center = terrainTileCenter(index, width, height), inset = Math.min(14, layout.cell * .25);
+    for (const [dx, dy] of [[0, 0], [-inset, -inset], [inset, -inset], [-inset, inset], [inset, inset]]) {
+      const point = { x: center.x + dx / width, y: center.y + dy / height }, value = score(point);
+      if (value < best) { result = point; best = value; }
+    }
+  }
+  return result;
+}
+
+export interface AutoStrikePose { target: DrillPoint; striking: number; duty?: number; }
 export interface AutoStrikeGroup { poses: readonly AutoStrikePose[]; contribution: number; duty: number; }
 
 export function summarizeAutoStrikes(groups: readonly AutoStrikeGroup[], width: number, height: number): AutoStrikeTarget[] {
@@ -296,9 +341,9 @@ export function summarizeAutoStrikes(groups: readonly AutoStrikeGroup[], width: 
   const byTile = new Map<number, AutoStrikeTarget>();
   for (const group of groups) {
     if (group.contribution <= 0 || group.poses.length === 0) continue;
-    const weight = group.contribution / total / group.poses.length / Math.max(.05, Math.min(1, group.duty));
     for (const pose of group.poses) {
-      if (!(pose.striking > .02)) continue;
+      if (!(pose.striking > .02) && pose.duty === undefined) continue;
+      const duty = pose.duty ?? Math.max(.05, Math.min(1, group.duty)), weight = group.contribution / total / group.poses.length / duty;
       const tileIndex = terrainTileIndexAtPoint(pose.target, width, height), point = terrainTileCenter(tileIndex, width, height), existing = byTile.get(tileIndex);
       if (existing) existing.weight += weight; else byTile.set(tileIndex, { ...point, tileIndex, weight });
     }
@@ -306,8 +351,8 @@ export function summarizeAutoStrikes(groups: readonly AutoStrikeGroup[], width: 
   return [...byTile.values()];
 }
 
-function drawGround(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, time: number, reduced: boolean): void {
-  drawGrassBackdrop(ctx, field, time, reduced);
+function drawGround(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, surface: (stage: TerrainStage) => HTMLCanvasElement): void {
+  ctx.drawImage(surface(0), 0, 0);
   const layout = terrainGridLayout(field.w, field.h);
   // Each material is one clipped surface. Texture never restarts at logical cells.
   for (const stage of [1, 2, 3, 4] as const) {
@@ -317,11 +362,11 @@ function drawGround(ctx: CanvasRenderingContext2D, field: Rect, state: GameState
       const x = Math.round(layout.startX + index % layout.columns * layout.cell), y = Math.round(layout.startY + Math.floor(index / layout.columns) * layout.cell);
       ctx.rect(x, y, Math.round(layout.startX + (index % layout.columns + 1) * layout.cell) - x, Math.round(layout.startY + (Math.floor(index / layout.columns) + 1) * layout.cell) - y);
     }
-    ctx.clip(); drawGroundMaterial(ctx, field, stage); ctx.restore();
+    ctx.clip(); ctx.drawImage(surface(stage), 0, 0); ctx.restore();
   }
   drawSurfaceGrain(ctx, field);
   for (const [index, tile] of state.terrain.entries()) {
-    const column = index % layout.columns, row = Math.floor(index / layout.columns), maxHealth = TERRAIN_STAGE_HEALTH[tile.stage] || 1, damageProgress = tile.stage === 4 ? 1 : Math.max(0, Math.min(1, 1 - tile.health / maxHealth));
+    const column = index % layout.columns, row = Math.floor(index / layout.columns), maxHealth = getTerrainStageHealth(state.runRules)[tile.stage] || 1, damageProgress = tile.stage === 4 ? 1 : Math.max(0, Math.min(1, 1 - tile.health / maxHealth));
     const x = Math.round(layout.startX + column * layout.cell), y = Math.round(layout.startY + row * layout.cell), side = Math.ceil(layout.cell), edge = terrainBoundaryEdges(state.terrain, index, layout.columns);
     ctx.fillStyle = tile.stage === 4 ? "rgba(9,14,20,.48)" : "rgba(49,35,26,.25)";
     if (edge.top) ctx.fillRect(x, y, side, 4);
@@ -339,17 +384,20 @@ function drawGround(ctx: CanvasRenderingContext2D, field: Rect, state: GameState
 }
 
 function drawGrassBackdrop(ctx: CanvasRenderingContext2D, field: Rect, time: number, reduced: boolean): void {
-  ctx.fillStyle = "#72a66a"; ctx.fillRect(0, 0, field.w, field.h);
-  drawOrganicPatch(ctx, field.w * .06, field.h * .05, field.w * .58, field.h * .48, "rgba(75,135,79,.16)", 3);
-  drawOrganicPatch(ctx, field.w * .42, field.h * .34, field.w * .56, field.h * .54, "rgba(125,177,106,.12)", 11);
-  drawOrganicPatch(ctx, field.w * .12, field.h * .62, field.w * .42, field.h * .32, "rgba(75,135,79,.12)", 19);
+  ctx.fillStyle = "#6fa45c"; ctx.fillRect(0, 0, field.w, field.h);
+  drawSurfaceMottle(ctx, field, 3, "42,89,45", "157,195,119");
   drawFieldDebris(ctx, field);
-  const sway = reduced ? 0 : Math.sin(time * 1.7) * 1.1;
-  for (let index = 0; index < 84; index += 1) {
+  const count = Math.max(32, Math.min(150, Math.round(field.w * field.h / 6300)));
+  for (let index = 0; index < count; index += 1) {
     const x = fract((index + 1) * .61803398875) * field.w, y = fract((index + 1) * .41421356237) * field.h;
-    pixelRect(ctx, x - 5 + sway, y + 2, 3, 2, "rgba(47,99,48,.45)"); pixelRect(ctx, x - 2 + sway, y - 1, 2, 4, "rgba(47,99,48,.45)"); pixelRect(ctx, x + 1 + sway, y - 3, 2, 6, "rgba(47,99,48,.45)"); pixelRect(ctx, x + 3 + sway, y + 1, 3, 2, "rgba(47,99,48,.45)");
+    const sway = reduced ? 0 : Math.round(Math.sin(time * 1.4 + x * .009) * .65), height = 3 + index % 4;
+    pixelRect(ctx, x - 5, y + 3, 12, 1, "rgba(41,87,42,.18)");
+    pixelRect(ctx, x - 4 + sway, y + 3 - height, 2, height, "rgba(42,91,43,.38)");
+    pixelRect(ctx, x + sway, y - height, 2, height + 3, "rgba(42,91,43,.42)");
+    pixelRect(ctx, x + 4 + sway, y + 1, 2, 2, "rgba(42,91,43,.34)");
+    if (index % 3 === 0) pixelRect(ctx, x + 1 + sway, y - height, 1, 3, "rgba(184,211,136,.28)");
   }
-  for (let index = 0; index < 12; index += 1) { const x = fract((index + 4) * .754877666) * field.w, y = fract((index + 2) * .569840291) * field.h; pixelRect(ctx, x, y, 3, 3, "rgba(255,238,153,.58)"); pixelRect(ctx, x + 1, y - 2, 1, 7, "rgba(255,247,188,.3)"); }
+  for (let index = 0; index < 8; index += 1) { const x = fract((index + 4) * .754877666) * field.w, y = fract((index + 2) * .569840291) * field.h; pixelRect(ctx, x, y, 2, 2, "rgba(244,220,159,.44)"); }
 }
 
 function drawFieldDebris(ctx: CanvasRenderingContext2D, field: Rect): void {
@@ -362,32 +410,40 @@ function drawFieldDebris(ctx: CanvasRenderingContext2D, field: Rect): void {
   }
 }
 
-function drawOrganicPatch(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, color: string, seed: number): void {
-  const cell = 14, columns = Math.ceil(width / cell), rows = Math.ceil(height / cell);
-  for (let row = 0; row < rows; row += 1) {
-    let first = -1, last = -1;
-    for (let column = 0; column < columns; column += 1) { const nx = (column + .5) / columns * 2 - 1, ny = (row + .5) / rows * 2 - 1, wobble = (tileNoise(row * columns + column, seed) - .5) * .18; if (nx * nx + ny * ny < .92 + wobble) { if (first < 0) first = column; last = column; } }
-    if (first >= 0) pixelRect(ctx, x + first * cell, y + row * cell, Math.min(width, (last + 1) * cell) - first * cell, Math.min(cell, height - row * cell), color);
+function drawSurfaceMottle(ctx: CanvasRenderingContext2D, field: Rect, seed: number, shade: string, light: string): void {
+  // Low-frequency variation spans the whole material; no giant ellipse or logical-cell tint.
+  const step = 24;
+  for (let y = 0; y < field.h; y += step) for (let x = 0; x < field.w; x += step) {
+    const value = surfaceNoise(x / 165, y / 165, seed) * .76 + surfaceNoise(x / 68, y / 68, seed + 7) * .24 - .5;
+    ctx.fillStyle = `rgba(${value < 0 ? shade : light},${Math.abs(value) * .18})`;
+    ctx.fillRect(x, y, step, step);
   }
 }
 
+function surfaceNoise(x: number, y: number, seed: number): number {
+  const column = Math.floor(x), row = Math.floor(y), tx = smoothstep(0, 1, fract(x)), ty = smoothstep(0, 1, fract(y));
+  const a = tileNoise(column + row * 131, seed), b = tileNoise(column + 1 + row * 131, seed), c = tileNoise(column + (row + 1) * 131, seed), d = tileNoise(column + 1 + (row + 1) * 131, seed);
+  return (a + (b - a) * tx) * (1 - ty) + (c + (d - c) * tx) * ty;
+}
+
 function drawGroundMaterial(ctx: CanvasRenderingContext2D, field: Rect, stage: 1 | 2 | 3 | 4): void {
-  ctx.fillStyle = ({ 1: "#a7754d", 2: "#a86e50", 3: "#48434a", 4: "#20252b" })[stage];
+  ctx.fillStyle = ({ 1: "#a17b52", 2: "#946654", 3: "#424c4a", 4: "#18211f" })[stage];
   ctx.fillRect(0, 0, field.w, field.h);
   if (stage === 4) return;
-  drawOrganicPatch(ctx, field.w * .12, field.h * .08, field.w * .65, field.h * .72, "rgba(31,30,26,.065)", 7);
+  drawSurfaceMottle(ctx, field, stage + 9, "39,36,27", "216,192,152");
   if (stage === 2) {
     const height = 17, width = 38;
     for (let row = 0; row < field.h / height; row += 1) for (let column = -1; column < field.w / width; column += 1) {
       const x = column * width + row % 2 * width / 2, y = row * height, noise = tileNoise(row * 71 + column, 30);
-      ctx.fillStyle = noise > .6 ? "#af7858" : "#a46c4e"; ctx.fillRect(x + 1, y + 1, width - 1, height - 1);
-      ctx.fillStyle = "rgba(242,203,143,.13)"; ctx.fillRect(x + 2, y + 1, width - 3, 1);
+      ctx.fillStyle = noise > .65 ? "#a87862" : noise < .3 ? "#9a6c59" : "#a1715c"; ctx.fillRect(x + 1, y + 1, width - 2, height - 2);
+      ctx.fillStyle = "rgba(242,203,168,.16)"; ctx.fillRect(x + 2, y + 1, width - 4, 1);
+      if (noise > .78) { ctx.fillStyle = "rgba(69,42,34,.16)"; ctx.fillRect(x + width * .6, y + 7, 6, 1); }
     }
   } else {
     const count = Math.round(field.w * field.h / (stage === 1 ? 2200 : 4200));
     for (let index = 0; index < count; index += 1) {
       const x = fract((index + 3) * .618033989) * field.w, y = fract((index + 7) * .414213562) * field.h;
-      pixelRect(ctx, x, y, 3 + index % 5, 2, stage === 1 ? "rgba(66,43,30,.22)" : "rgba(187,160,135,.16)");
+      pixelRect(ctx, x, y, 3 + index % 5, 2, stage === 1 ? "rgba(66,43,30,.22)" : "rgba(168,191,173,.16)");
       if (stage === 3 && index % 7 === 0) {
         pixelLine(ctx, x, y, x + 9, y + 5, "rgba(202,117,76,.44)", 1);
         pixelLine(ctx, x + 9, y + 5, x + 15, y + 3, "rgba(202,117,76,.44)", 1);
@@ -409,12 +465,12 @@ function drawSurfaceGrain(ctx: CanvasRenderingContext2D, field: Rect): void {
 interface ToolImpactProfile { lift: number; squash: number; shake: number; duration: number; airScale: number; rebound: number; }
 
 const TOOL_IMPACT_PROFILES: Record<ToolId, ToolImpactProfile> = {
-  striker: { lift: 30, squash: .82, shake: 1, duration: .68, airScale: .26, rebound: 5 },
-  resonator: { lift: 26, squash: .79, shake: 1.16, duration: .64, airScale: .23, rebound: 4.5 },
-  scanner: { lift: 22, squash: .77, shake: 1.3, duration: .6, airScale: .2, rebound: 4 },
-  breaker: { lift: 17, squash: .73, shake: 1.52, duration: .56, airScale: .17, rebound: 3.5 },
-  capacitor: { lift: 15, squash: .78, shake: 1.36, duration: .54, airScale: .15, rebound: 3 },
-  extractor: { lift: 12, squash: .75, shake: 1.66, duration: .52, airScale: .13, rebound: 2.5 }
+  striker: { lift: 64, squash: .86, shake: 1, duration: .68, airScale: .12, rebound: 5 },
+  resonator: { lift: 56, squash: .84, shake: 1.16, duration: .64, airScale: .1, rebound: 4.5 },
+  scanner: { lift: 48, squash: .83, shake: 1.3, duration: .6, airScale: .09, rebound: 4 },
+  breaker: { lift: 38, squash: .79, shake: 1.52, duration: .56, airScale: .08, rebound: 3.5 },
+  capacitor: { lift: 33, squash: .83, shake: 1.36, duration: .54, airScale: .07, rebound: 3 },
+  extractor: { lift: 26, squash: .81, shake: 1.66, duration: .52, airScale: .06, rebound: 2.5 }
 };
 const TOOL_IMPACT_SECONDS = .07;
 
@@ -431,26 +487,21 @@ export function toolMotionAt(manualProgress?: number, workerStrike = 0, reduced 
   const profile = toolImpactProfile(kind);
   if (manualProgress === undefined) { const strike = Math.max(0, Math.min(1, workerStrike)); return { rotation: strike * .62, lift: strike * profile.lift * .22, scale: 1 + strike * .07 }; }
   const progress = Math.max(0, Math.min(1, manualProgress)); if (progress >= 1) return { rotation: 0, lift: 0, scale: 1 };
-  if (progress < .1) { const windup = smoothstep(0, .1, progress); return { rotation: -.16 * windup, lift: -3 * windup, scale: 1 - windup * .06 }; }
-  if (progress < .72) { const flight = Math.max(0, Math.min(1, (progress - .1) / .62)), arch = toolFlightArc(flight), turn = 1 - Math.pow(1 - flight, 1.65); return { rotation: -.16 + turn * (Math.PI * 2 + .16), lift: arch * profile.lift, scale: 1 + arch * profile.airScale }; }
-  if (progress < .84) return { rotation: Math.PI * 2, lift: 0, scale: profile.squash };
+  if (progress < .1) { const windup = smoothstep(0, .1, progress), compression = Math.sin(windup * Math.PI); return { rotation: -.16 * windup, lift: -3 * compression, scale: 1 - compression * .06 }; }
+  if (progress < .76) { const flight = Math.max(0, Math.min(1, (progress - .1) / .66)), arch = 4 * flight * (1 - flight), turn = smoothstep(0, 1, flight); return { rotation: -.16 + turn * (Math.PI * 2 + .16), lift: arch * profile.lift, scale: 1 + arch * profile.airScale }; }
+  if (progress < .84) return { rotation: Math.PI * 2, lift: 0, scale: 1 - Math.sin((progress - .76) / .08 * Math.PI) * (1 - profile.squash) };
   const settle = smoothstep(.84, 1, progress), rebound = Math.sin(settle * Math.PI); return { rotation: Math.PI * 2 - rebound * .06, lift: rebound * profile.rebound, scale: 1 + rebound * .05 };
 }
 
-function toolFlightArc(progress: number): number {
-  if (progress < .38) return Math.sin(progress / .38 * Math.PI / 2);
-  if (progress <= .58) return 1;
-  return Math.cos((progress - .58) / .42 * Math.PI / 2);
-}
-
-function drawTool(ctx: CanvasRenderingContext2D, field: Rect, tool: YardTool, state: { hovered: boolean; manualProgress?: number; workerStrike: number; drop: number; reduced: boolean }): void {
+function drawTool(ctx: CanvasRenderingContext2D, field: Rect, tool: YardTool, state: { hovered: boolean; manualProgress?: number; workerStrike: number; drop: number; reduced: boolean; jump?: ToolJump; crowdScale: number }): void {
   const x = field.x + tool.x * field.w, baseY = field.y + tool.y * field.h, dropOffset = state.reduced ? 0 : state.drop * state.drop * 72, motion = toolMotionAt(state.manualProgress, state.workerStrike, state.reduced, tool.kind), y = baseY - dropOffset - motion.lift;
-  const scale = (state.hovered ? 1.1 : 1) * (state.drop > 0 ? .9 + (1 - state.drop) * .1 : 1) * motion.scale;
-  ctx.save(); ctx.translate(Math.round(x), Math.round(baseY + 21)); ctx.scale(Math.max(.62, 1 - motion.lift / 25), Math.max(.74, 1 - motion.lift / 38)); ctx.globalAlpha = Math.max(.08, .28 - motion.lift / 62); pixelRect(ctx, -14, -4, 32, 7, "#271d16"); pixelRect(ctx, -9, 3, 22, 3, "rgba(39,29,22,.55)"); ctx.restore();
-  if (state.manualProgress !== undefined && state.manualProgress > .18 && state.manualProgress < .92 && !state.reduced) {
-    const trailFade = state.manualProgress <= .72 ? 1 : Math.max(0, 1 - (state.manualProgress - .72) / .2), trailAnchor = Math.min(.72, state.manualProgress);
-    const trails = [{ offset: .06, alpha: .28 }, { offset: .12, alpha: .16 }, { offset: .18, alpha: .08 }];
-    for (const trail of trails) { const ghost = toolMotionAt(Math.max(.14, trailAnchor - trail.offset), 0, false, tool.kind); ctx.save(); ctx.globalAlpha = trail.alpha * trailFade; ctx.translate(Math.round(x), Math.round(baseY - dropOffset - ghost.lift)); ctx.scale(scale / motion.scale * ghost.scale, scale / motion.scale * ghost.scale); ctx.rotate(tool.angle + ghost.rotation); drawToolShape(ctx, tool.kind); ctx.restore(); }
+  const scale = (state.hovered ? 1.1 : state.crowdScale) * (state.drop > 0 ? .9 + (1 - state.drop) * .1 : 1) * motion.scale;
+  ctx.save(); ctx.translate(Math.round(x), Math.round(baseY + 18)); ctx.scale(Math.max(.5, 1 - motion.lift / 120), Math.max(.64, 1 - motion.lift / 180)); ctx.globalAlpha = Math.max(.07, .27 - motion.lift / 330); pixelRect(ctx, -14, -4, 32, 7, "#1b2b1f"); pixelRect(ctx, -9, 3, 22, 2, "rgba(27,43,31,.4)"); ctx.restore();
+  if (state.manualProgress !== undefined && state.manualProgress > .18 && state.manualProgress < .76 && !state.reduced && state.jump) {
+    for (const trail of [{ offset: .045, alpha: .14 }, { offset: .09, alpha: .055 }]) {
+      const progress = Math.max(.1, state.manualProgress - trail.offset), ghost = toolMotionAt(progress, 0, false, tool.kind), point = interpolateToolJump(state.jump.from, state.jump.to, progress);
+      ctx.save(); ctx.globalAlpha = trail.alpha; ctx.translate(Math.round(field.x + point.x * field.w), Math.round(field.y + point.y * field.h - dropOffset - ghost.lift)); ctx.scale(scale / motion.scale * ghost.scale, scale / motion.scale * ghost.scale); ctx.rotate(tool.angle + ghost.rotation); drawToolShape(ctx, tool.kind); ctx.restore();
+    }
   }
   ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale); ctx.rotate(tool.angle + motion.rotation);
   ctx.globalAlpha = Math.max(.28, 1 - state.drop * .35);
@@ -486,33 +537,28 @@ function crawlerMotionTiming(state: GameState): { walkSeconds: number; strikeSec
   return { walkSeconds, strikeSeconds, duty: strikeSeconds / (walkSeconds + strikeSeconds) };
 }
 
-function getSporelingPoses(state: GameState, tools: YardTool[], time: number, reduced: boolean): WorkerPose[] {
-  if (tools.length === 0) return [];
-  const poses: WorkerPose[] = [], count = Math.min(10, state.workers.sporeling), cycle = Math.max(.85, 1.6 - state.skills.crew * .035);
-  for (let index = 0; index < count; index += 1) {
-    const absolute = time / cycle + index * .31, turn = Math.floor(absolute), progress = fract(absolute), source = tools[positiveModulo(turn + index * 3, tools.length)], target = tools[positiveModulo(turn + index * 3 + 1, tools.length)], travel = smoothstep(.04, .68, progress), hop = reduced ? 0 : Math.sin(travel * Math.PI) * .018;
-    poses.push({ x: source.x + (target.x - source.x) * travel, y: source.y + (target.y - source.y) * travel - hop, target, striking: progress > .68 ? Math.sin((progress - .68) / .32 * Math.PI) : 0, facing: target.x >= source.x ? 1 : -1, step: reduced ? 0 : Math.sin(progress * Math.PI * 8) });
-  }
-  return poses;
+function crewMotionTiming(state: GameState, kind: DiggingCrew): { walkSeconds: number; strikeSeconds: number; duty: number } {
+  if (kind === "crawler") return crawlerMotionTiming(state);
+  const cycle = kind === "badger" ? Math.max(1.05, 2.15 - state.skills.crew * .055 - state.workers.engineer * .018) : kind === "sporeling" ? Math.max(.85, 1.6 - state.skills.crew * .035) : Math.max(1.7, 3 - state.skills.crew * .045);
+  const duty = kind === "badger" ? .34 : kind === "sporeling" ? .32 : .28;
+  return { walkSeconds: cycle * (1 - duty), strikeSeconds: cycle * duty, duty };
 }
 
-function getGolemPoses(state: GameState, tools: YardTool[], time: number, reduced: boolean): WorkerPose[] {
-  if (tools.length === 0) return [];
-  const poses: WorkerPose[] = [], count = Math.min(4, state.workers.golem), cycle = Math.max(1.7, 3 - state.skills.crew * .045);
-  for (let index = 0; index < count; index += 1) {
-    const absolute = time / cycle + index * .43, turn = Math.floor(absolute), progress = fract(absolute), source = tools[positiveModulo(turn * 2 + index * 5, tools.length)], target = tools[positiveModulo(turn * 2 + index * 5 + 2, tools.length)], travel = smoothstep(.06, .72, progress);
-    poses.push({ x: source.x + (target.x - source.x) * travel, y: source.y + (target.y - source.y) * travel, target, striking: progress > .72 ? Math.sin((progress - .72) / .28 * Math.PI) : 0, facing: target.x >= source.x ? 1 : -1, step: reduced ? 0 : Math.sin(progress * Math.PI * 6) });
-  }
-  return poses;
+/** Follow a moving destination from the actual last position, with a bounded per-frame speed. */
+export function advanceCrewPosition(position: DrillPoint, target: DrillPoint, maxDistance: number): DrillPoint {
+  const dx = target.x - position.x, dy = target.y - position.y, distance = Math.hypot(dx, dy), step = Math.max(0, maxDistance);
+  if (distance <= step) return { x: target.x, y: target.y };
+  if (distance === 0 || step === 0) return { ...position };
+  return { x: position.x + dx / distance * step, y: position.y + dy / distance * step };
 }
 
 export function visibleBadgerCount(level: number): number { return Math.min(6, Math.max(0, Math.floor(Number.isFinite(level) ? level : 0))); }
 
 function drawCrew(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, workers: WorkerPose[], badgers: WorkerPose[], sporelings: WorkerPose[], golems: WorkerPose[], time: number, reduced: boolean): void {
-  for (const [index, worker] of workers.entries()) drawWorker(ctx, field.x + worker.x * field.w, field.y + worker.y * field.h, worker.facing, time + index, worker.striking, reduced, "#e7b95d", worker.step);
-  for (const [index, badger] of badgers.entries()) drawBadger(ctx, field.x + badger.x * field.w, field.y + badger.y * field.h, badger.facing, time + index, badger.striking, reduced);
-  for (const [index, sporeling] of sporelings.entries()) drawSporeling(ctx, field.x + sporeling.x * field.w, field.y + sporeling.y * field.h, sporeling.facing, time + index, sporeling.striking, reduced);
-  for (const [index, golem] of golems.entries()) drawClayGolem(ctx, field.x + golem.x * field.w, field.y + golem.y * field.h, golem.facing, time + index, golem.striking, reduced);
+  for (const [index, worker] of workers.entries()) drawWorker(ctx, field.x + worker.x * field.w - 13, field.y + worker.y * field.h - 13 - index % 2 * 3, worker.facing, time + index, worker.striking, reduced, "#e7b95d", worker.step);
+  for (const [index, badger] of badgers.entries()) drawBadger(ctx, field.x + badger.x * field.w - 17, field.y + badger.y * field.h - 10, badger.facing, time + index, badger.striking, reduced, badger.step);
+  for (const [index, sporeling] of sporelings.entries()) drawSporeling(ctx, field.x + sporeling.x * field.w + 13, field.y + sporeling.y * field.h - 16, sporeling.facing, time + index, sporeling.striking, reduced, sporeling.step);
+  for (const [index, golem] of golems.entries()) drawClayGolem(ctx, field.x + golem.x * field.w - 16, field.y + golem.y * field.h - 24, golem.facing, time + index, golem.striking, reduced, golem.step);
   for (let index = 0; index < Math.min(4, state.workers.rootkeeper); index += 1) { const angle = time * .16 + index * Math.PI * .5, x = field.x + (.5 + Math.cos(angle) * (.22 + index * .018)) * field.w, y = field.y + (.5 + Math.sin(angle) * (.16 + index * .012)) * field.h; drawRootkeeper(ctx, x, y, time + index, reduced); }
   for (let index = 0; index < Math.min(6, state.workers.hauler); index += 1) { const t = fract(time * .065 + index / 6), x = field.x + (t * 1.18 - .09) * field.w, y = field.y + field.h - 38 - index % 2 * 20; drawHauler(ctx, x, y, index, time, reduced); }
   for (let index = 0; index < Math.min(4, state.workers.surveyor); index += 1) { const x = field.x + field.w - 64 - index * 42, y = field.y + 72 + index % 2 * 26; drawSurveyor(ctx, x, y, time + index, reduced); }
@@ -520,18 +566,20 @@ function drawCrew(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, 
   for (let index = 0; index < Math.min(3, state.workers.archivist); index += 1) drawArchivist(ctx, field.x + field.w - 54 - index * 46, field.y + field.h - 62, time + index, reduced);
 }
 
-function drawSporeling(ctx: CanvasRenderingContext2D, x: number, y: number, facing: number, time: number, striking: number, reduced: boolean): void {
-  const hop = reduced ? 0 : Math.round(Math.abs(Math.sin(time * 8)) * 4 + striking * 5), outline = "#25231f";
-  ctx.save(); ctx.translate(Math.round(x), Math.round(y - hop)); ctx.scale(facing * 1.45, 1.45); ctx.imageSmoothingEnabled = false; drawPixelShadow(ctx, 22, 14 + hop * .25);
+function drawSporeling(ctx: CanvasRenderingContext2D, x: number, y: number, facing: number, _time: number, striking: number, reduced: boolean, gait = 0): void {
+  const hop = reduced ? 0 : Math.round(Math.abs(gait) * 4 + striking * 5), outline = "#25231f";
+  ctx.save(); ctx.translate(Math.round(x), Math.round(y)); ctx.scale(1.45, 1.45); drawPixelShadow(ctx, 22, 16); ctx.restore();
+  ctx.save(); ctx.translate(Math.round(x), Math.round(y - hop)); ctx.scale(facing * 1.45, 1.45); ctx.imageSmoothingEnabled = false;
   pixelRect(ctx, -10, -11, 20, 5, outline); pixelRect(ctx, -13, -7, 26, 9, outline); pixelRect(ctx, -10, -9, 20, 8, "#d95f52"); pixelRect(ctx, -5, -8, 4, 3, "#fff0c7"); pixelRect(ctx, 4, -5, 3, 3, "#fff0c7");
   pixelRect(ctx, -7, 1, 14, 15, outline); pixelRect(ctx, -5, 2, 10, 12, "#ead7ae"); pixelRect(ctx, -3, 5, 2, 2, outline); pixelRect(ctx, 2, 5, 2, 2, outline); pixelRect(ctx, -8, 13, 6, 4, outline); pixelRect(ctx, 2, 13, 6, 4, outline); ctx.restore();
 }
 
-function drawClayGolem(ctx: CanvasRenderingContext2D, x: number, y: number, facing: number, time: number, striking: number, reduced: boolean): void {
-  const stomp = reduced ? 0 : Math.round(Math.abs(Math.sin(time * 4)) * 2), arm = Math.round(striking * 9), outline = "#25231f";
-  ctx.save(); ctx.translate(Math.round(x), Math.round(y - stomp)); ctx.scale(facing * 1.55, 1.55); ctx.imageSmoothingEnabled = false; drawPixelShadow(ctx, 34, 20);
+function drawClayGolem(ctx: CanvasRenderingContext2D, x: number, y: number, facing: number, _time: number, striking: number, reduced: boolean, gait = 0): void {
+  const stride = reduced ? 0 : Math.round(gait * 3), stomp = reduced ? 0 : Math.round(Math.abs(gait) * 2), arm = Math.round(striking * 9) + stride, outline = "#25231f";
+  ctx.save(); ctx.translate(Math.round(x), Math.round(y)); ctx.scale(1.4, 1.4); drawPixelShadow(ctx, 34, 23); ctx.restore();
+  ctx.save(); ctx.translate(Math.round(x), Math.round(y - stomp)); ctx.scale(facing * 1.4, 1.4); ctx.imageSmoothingEnabled = false;
   pixelRect(ctx, -13, -18, 26, 17, outline); pixelRect(ctx, -10, -15, 20, 12, "#a86f49"); pixelRect(ctx, -6, -10, 4, 3, "#f2d46f"); pixelRect(ctx, 3, -10, 4, 3, "#f2d46f");
-  pixelRect(ctx, -16, -2, 32, 22, outline); pixelRect(ctx, -13, 0, 26, 17, "#8d5e43"); pixelRect(ctx, -21, 1 + arm, 8, 15, outline); pixelRect(ctx, 13, 1 - arm, 8, 15, outline); pixelRect(ctx, -11, 17, 9, 7, outline); pixelRect(ctx, 2, 17, 9, 7, outline); ctx.restore();
+  pixelRect(ctx, -16, -2, 32, 22, outline); pixelRect(ctx, -13, 0, 26, 17, "#8d5e43"); pixelRect(ctx, -21, 1 + arm, 8, 15, outline); pixelRect(ctx, 13, 1 - arm, 8, 15, outline); pixelRect(ctx, -11 + stride, 17 - Math.max(0, stride), 9, 7, outline); pixelRect(ctx, 2 - stride, 17 - Math.max(0, -stride), 9, 7, outline); ctx.restore();
 }
 
 function drawRootkeeper(ctx: CanvasRenderingContext2D, x: number, y: number, time: number, reduced: boolean): void {
@@ -551,7 +599,8 @@ function drawPixelShadow(ctx: CanvasRenderingContext2D, width: number, y = 14): 
 
 function drawWorker(ctx: CanvasRenderingContext2D, x: number, y: number, facing: number, time: number, striking: number, reduced: boolean, coat = "#e7b95d", gait = 0): void {
   const step = reduced || striking > .05 ? 0 : gait, bob = reduced ? 0 : striking > 0 ? Math.round(Math.sin(time * 8) * 2) : -Math.round(Math.abs(step) * 3), stride = Math.round(step * 4), leftLift = Math.round(Math.max(0, step) * 4), rightLift = Math.round(Math.max(0, -step) * 4), armSwing = Math.round(step * 4), armReach = Math.round(striking * 7), outline = "#25231f";
-  ctx.save(); ctx.translate(Math.round(x), Math.round(y + bob)); ctx.rotate(reduced ? 0 : step * facing * .045); ctx.scale(facing * 1.5, 1.5); ctx.imageSmoothingEnabled = false; drawPixelShadow(ctx, 20 + Math.abs(stride) * 2);
+  ctx.save(); ctx.translate(Math.round(x), Math.round(y)); ctx.scale(1.5, 1.5); drawPixelShadow(ctx, 20 + Math.abs(stride) * 2); ctx.restore();
+  ctx.save(); ctx.translate(Math.round(x), Math.round(y + bob)); ctx.rotate(reduced ? 0 : step * facing * .045); ctx.scale(facing * 1.5, 1.5); ctx.imageSmoothingEnabled = false;
   if (Math.abs(step) > .72) pixelRect(ctx, step > 0 ? -11 : 7, 15, 5, 2, "rgba(225,193,125,.4)");
   pixelRect(ctx, -8 + stride, 9 - leftLift, 5, 7, outline); pixelRect(ctx, 3 - stride, 9 - rightLift, 5, 7, outline); pixelRect(ctx, -7 + stride, 9 - leftLift, 3, 5, "#5f4935"); pixelRect(ctx, 4 - stride, 9 - rightLift, 3, 5, "#5f4935");
   pixelRect(ctx, -12 - armSwing, -2, 5, 8, outline); pixelRect(ctx, -11 - armSwing, -1, 3, 6, "#e9bd82");
@@ -562,12 +611,13 @@ function drawWorker(ctx: CanvasRenderingContext2D, x: number, y: number, facing:
   ctx.restore();
 }
 
-function drawBadger(ctx: CanvasRenderingContext2D, x: number, y: number, facing: number, time: number, striking: number, reduced: boolean): void {
-  const hop = reduced ? 0 : Math.round(Math.sin(time * 10) * (1 + striking)), lunge = Math.round(striking * 4), outline = "#25231f";
-  ctx.save(); ctx.translate(Math.round(x + facing * lunge), Math.round(y + hop)); ctx.scale(facing * 1.5, 1.5); ctx.imageSmoothingEnabled = false; drawPixelShadow(ctx, 28, 12);
+function drawBadger(ctx: CanvasRenderingContext2D, x: number, y: number, facing: number, _time: number, striking: number, reduced: boolean, gait = 0): void {
+  const stride = reduced ? 0 : Math.round(gait * 3), hop = reduced ? 0 : -Math.round(Math.abs(gait) * 2), lunge = Math.round(striking * 4), outline = "#25231f";
+  ctx.save(); ctx.translate(Math.round(x), Math.round(y)); ctx.scale(1.5, 1.5); drawPixelShadow(ctx, 28, 14); ctx.restore();
+  ctx.save(); ctx.translate(Math.round(x + facing * lunge), Math.round(y + hop)); ctx.scale(facing * 1.5, 1.5); ctx.imageSmoothingEnabled = false;
   pixelRect(ctx, -15, -2, 5, 8, outline); pixelRect(ctx, -18, 0, 5, 5, "#5b4434");
   pixelRect(ctx, -12, -7, 21, 17, outline); pixelRect(ctx, -14, -4, 4, 10, outline); pixelRect(ctx, -10, -5, 18, 13, "#624a38"); pixelRect(ctx, -8, -4, 6, 11, "#7b6047");
-  pixelRect(ctx, -9, 7, 5, 6, outline); pixelRect(ctx, 3, 7, 5, 6, outline); pixelRect(ctx, -8, 8, 3, 4, "#3c3028"); pixelRect(ctx, 4, 8, 3, 4, "#3c3028");
+  pixelRect(ctx, -9 + stride, 7, 5, 6, outline); pixelRect(ctx, 3 - stride, 7, 5, 6, outline); pixelRect(ctx, -8 + stride, 8, 3, 4, "#3c3028"); pixelRect(ctx, 4 - stride, 8, 3, 4, "#3c3028");
   pixelRect(ctx, 7, -9, 12, 16, outline); pixelRect(ctx, 9, -7, 8, 12, "#d9c6a1"); pixelRect(ctx, 9, -7, 3, 11, "#44352c"); pixelRect(ctx, 15, -5, 2, 2, outline); pixelRect(ctx, 18, 0, 4, 4, outline);
   pixelRect(ctx, 6, -13, 13, 5, outline); pixelRect(ctx, 8, -12, 9, 4, "#d7a43e"); pixelRect(ctx, 5, -9, 16, 3, outline); pixelRect(ctx, 8, -9, 10, 2, "#efc65b");
   pixelLine(ctx, 14, 6, 21 + striking * 8, 11 - striking * 3, outline, 3); pixelLine(ctx, 15, 6, 21 + striking * 8, 11 - striking * 3, "#9f6137", 1); pixelRect(ctx, 20 + striking * 8, 9 - striking * 3, 7, 4, outline); pixelRect(ctx, 22 + striking * 8, 10 - striking * 3, 4, 2, "#c9c7bd");

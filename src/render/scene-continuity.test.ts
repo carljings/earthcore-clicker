@@ -1,0 +1,165 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { createInitialState } from "../game/state";
+import { createTerrain, getTerrainStageHealth } from "../game/terrain";
+import type { DrillPoint, GameState } from "../game/types";
+import { DrillScene, spacedToolLanding, toolMotionAt, toolSwingDuration } from "./scene";
+import { terrainTileIndexAtPoint } from "./terrain-grid";
+import { chooseNearestOtherTool, type YardTool } from "./tool-yard";
+
+type CrewKind = "crawler" | "badger" | "sporeling" | "golem";
+interface AgentSnapshot { position: DrillPoint; targetId: string; phase: "walk" | "strike"; contact?: YardTool; }
+interface SceneSnapshot {
+  workerAgents: Map<number, AgentSnapshot>;
+  badgerAgents: Map<number, AgentSnapshot>;
+  sporelingAgents: Map<number, AgentSnapshot>;
+  golemAgents: Map<number, AgentSnapshot>;
+  toolJumps: Map<string, { from: DrillPoint; to: DrillPoint }>;
+  toolSwings: Map<string, number>;
+  toolJumpCounts: Map<string, number>;
+  yardTools(): YardTool[];
+}
+
+// Exercise the real scene state machine in Node; only the browser's paint commands are inert.
+function createScene(state: GameState, width = 1_000, height = 700) {
+  const strokes: string[] = [], surfaceCount = { value: 0 }, noPaint = () => undefined;
+  const paintContext = (record = false) => new Proxy({ strokeStyle: "", globalAlpha: 1 }, {
+    get(target, key) {
+      if (key in target) return target[key as keyof typeof target];
+      if (key === "measureText") return (value: string) => ({ width: value.length * 8 });
+      if (key === "createLinearGradient" || key === "createRadialGradient") return () => ({ addColorStop: noPaint });
+      if (key === "stroke" && record) return () => { if (target.strokeStyle === "rgba(49,35,29,.38)") strokes.push(target.strokeStyle); };
+      return noPaint;
+    }
+  });
+  const context = paintContext(true), canvas = {
+    width, height, clientWidth: width, clientHeight: height,
+    getContext: () => context,
+    getBoundingClientRect() { return { width: this.clientWidth, height: this.clientHeight, left: 0, top: 0 }; },
+    parentElement: { querySelectorAll: () => [] },
+    ownerDocument: { createElement: () => { surfaceCount.value += 1; return { width: 0, height: 0, getContext: () => paintContext() }; } }
+  };
+  vi.stubGlobal("window", { devicePixelRatio: 1 });
+  const scene = new DrillScene(canvas as unknown as HTMLCanvasElement, state);
+  return { scene, snapshot: scene as unknown as SceneSnapshot, canvas, strokes, surfaceCount };
+}
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe("actual scene continuity and contact", () => {
+  it.each<CrewKind>(["crawler", "badger", "sporeling", "golem"])("keeps %s on a continuous route across successive tool strikes", (kind) => {
+    const state = createInitialState(0); state.tools.striker = 2; state.workers[kind] = 1;
+    const { scene, snapshot } = createScene(state), key = ({ crawler: "workerAgents", badger: "badgerAgents", sporeling: "sporelingAgents", golem: "golemAgents" } as const)[kind];
+    const contacts = new Set<number>(); let previous: DrillPoint | undefined, lastContact: DrillPoint | undefined, totalWeight = 0;
+    for (let frame = 0; frame < 1_200; frame += 1) {
+      scene.draw(1 / 60);
+      const agent = snapshot[key].get(0)!;
+      if (previous) expect(Math.hypot(agent.position.x - previous.x, agent.position.y - previous.y)).toBeLessThanOrEqual(.66 / 60 + .002);
+      previous = { ...agent.position };
+      if (agent.contact) lastContact = { ...agent.contact };
+      for (const target of scene.getAutoTargets()) {
+        expect(lastContact).toBeDefined();
+        expect(Math.hypot(agent.position.x - lastContact!.x, agent.position.y - lastContact!.y)).toBeLessThan(.002);
+        expect(target.tileIndex).toBe(terrainTileIndexAtPoint(lastContact!, 1_000, 700));
+        contacts.add(target.tileIndex); totalWeight += target.weight / 60;
+      }
+    }
+    expect(contacts.size).toBeGreaterThanOrEqual(3);
+    expect(totalWeight).toBeGreaterThan(5);
+  });
+
+  it.each([1_000, 390].flatMap((width) => (["crawler", "badger", "sporeling", "golem", "crowded"] as const).map((crew) => ({ width, height: width === 390 ? 600 : 700, crew }))))("keeps displayed DPS honest across 120 seconds: $crew at $width px", ({ width, height, crew }) => {
+    const state = createInitialState(0); state.tools.striker = 2;
+    if (crew === "crowded") {
+      Object.assign(state.workers, { crawler: 12, badger: 6, sporeling: 10, golem: 4 });
+      Object.assign(state.tools, { striker: 15, resonator: 10, scanner: 8 });
+    } else state.workers[crew] = 1;
+    const { scene } = createScene(state, width, height); let delivered = 0;
+    for (let frame = 0; frame < 7_200; frame += 1) {
+      scene.draw(1 / 60);
+      if (frame >= 600) delivered += scene.getAutoTargets().reduce((sum, target) => sum + target.weight, 0) / 60;
+    }
+    const average = delivered / 110;
+    console.info(`120s scene DPS ${crew} ${width}x${height}: ${average.toFixed(4)}`);
+    expect(average).toBeGreaterThan(.97);
+    expect(average).toBeLessThan(1.03);
+  }, 15_000);
+
+  it("retargets the nearest settled alternative from the last position when its tool is clicked", () => {
+    const state = createInitialState(0); state.tools.striker = 3; state.workers.crawler = 1;
+    const { scene, snapshot } = createScene(state);
+    scene.draw(1 / 60);
+    const agent = snapshot.workerAgents.get(0)!, previous = { ...agent.position }, oldTarget = agent.targetId;
+    const expected = chooseNearestOtherTool(snapshot.yardTools(), previous, oldTarget)!;
+    const point = scene.resolveToolTarget(oldTarget)!; scene.hit(point); scene.draw(1 / 60);
+    expect(agent.targetId).toBe(expected.id);
+    expect(Math.hypot(agent.position.x - previous.x, agent.position.y - previous.y)).toBeLessThan(.012);
+  });
+
+  it("keeps automatic damage at the contact cell as the struck tool crosses into another cell", () => {
+    const state = createInitialState(0); state.workers.crawler = 1;
+    const { scene, snapshot } = createScene(state); let verified = false;
+    for (let frame = 0; frame < 360; frame += 1) {
+      scene.draw(1 / 60);
+      const targets = scene.getAutoTargets(), tool = snapshot.yardTools()[0];
+      if (targets.length && snapshot.toolJumps.has(tool.id) && targets[0].tileIndex !== terrainTileIndexAtPoint(tool, 1_000, 700)) {
+        expect(targets[0].tileIndex).toBe(terrainTileIndexAtPoint(snapshot.workerAgents.get(0)!.contact!, 1_000, 700));
+        verified = true; break;
+      }
+    }
+    expect(verified).toBe(true);
+  });
+
+  it("hits the visibly elevated tool during purchase drop and airborne motion", () => {
+    const state = createInitialState(0), { scene, snapshot } = createScene(state);
+    scene.draw(0);
+    const spoon = snapshot.yardTools()[0];
+    expect(scene.resolveDigTarget({ x: spoon.x, y: spoon.y - .35 ** 2 * 72 / 700 })).toEqual({ x: spoon.x, y: spoon.y });
+    scene.draw(1); scene.hit(scene.resolveToolTarget(spoon.id)!);
+    scene.draw(toolSwingDuration("striker") * .43);
+    const airborne = snapshot.yardTools()[0], lift = toolMotionAt(snapshot.toolSwings.get(spoon.id)).lift;
+    expect(scene.resolveDigTarget({ x: airborne.x, y: airborne.y - lift / 700 })).toEqual({ x: airborne.x, y: airborne.y });
+  });
+
+  it("does not re-launch a tool from an obsolete crew contact after a reduced-motion click", () => {
+    const state = createInitialState(0); state.workers.crawler = 1;
+    const { scene, snapshot } = createScene(state); scene.setReducedMotion(true);
+    for (let frame = 0; frame < 180; frame += 1) {
+      scene.draw(1 / 60);
+      if (snapshot.workerAgents.get(0)?.phase === "strike") break;
+    }
+    const agent = snapshot.workerAgents.get(0)!;
+    expect(agent.phase).toBe("strike");
+    scene.hit(scene.resolveToolTarget(agent.targetId)!);
+    const jumps = snapshot.toolJumpCounts.get(agent.targetId)!;
+    for (let frame = 0; frame < 20; frame += 1) scene.draw(1 / 60);
+    expect(snapshot.toolJumpCounts.get(agent.targetId)).toBe(jumps);
+  });
+
+  it("uses each save's terrain health scale when drawing wear and reuses material surfaces", () => {
+    for (const runRules of [1, 2] as const) {
+      const state = createInitialState(0); state.runRules = runRules; state.terrain = createTerrain(runRules);
+      const { scene, strokes, surfaceCount, canvas } = createScene(state);
+      scene.draw(0); scene.draw(0);
+      expect(surfaceCount.value).toBe(1);
+      expect(strokes.filter((style) => style === "rgba(49,35,29,.38)")).toHaveLength(0);
+      state.terrain[15] = { stage: 1, health: getTerrainStageHealth(runRules)[1] / 2 };
+      scene.draw(0); scene.draw(0);
+      expect(surfaceCount.value).toBe(2);
+      expect(strokes.filter((style) => style === "rgba(49,35,29,.38)").length).toBeGreaterThan(0);
+      canvas.clientWidth = 900; scene.draw(0);
+      expect(surfaceCount.value).toBe(4);
+    }
+  });
+
+  it("avoids occupied and obstructed ground while retaining every final edge cell", () => {
+    const state = createInitialState(0), proposed = { x: .5, y: .5 }, occupied = [{ ...proposed }];
+    const landing = spacedToolLanding(proposed, state.terrain, occupied, [{ x: 440, y: 300, w: 120, h: 100 }], 1_000, 700);
+    expect(Math.hypot((landing.x - proposed.x) * 1_000, (landing.y - proposed.y) * 700)).toBeGreaterThan(44);
+    for (const [width, height] of [[1_000, 700], [390, 600]]) for (let index = 0; index < 140; index += 1) {
+      const terrain = createTerrain(); for (const tile of terrain) { tile.stage = 4; tile.health = 0; }
+      terrain[index] = { stage: 3, health: 1 };
+      const point = spacedToolLanding(proposed, terrain, occupied, [{ x: 0, y: 0, w: width, h: height }], width, height);
+      expect(terrainTileIndexAtPoint(point, width, height)).toBe(index);
+    }
+  });
+});

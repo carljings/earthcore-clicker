@@ -68,8 +68,8 @@ export function nextToolJumpPoint(tool: YardTool, jumpCount: number, contact?: D
 }
 
 export function interpolateToolJump(from: DrillPoint, to: DrillPoint, progress: number): DrillPoint {
-  const raw = Math.max(0, Math.min(1, (progress - .08) / .68)), eased = 1 - Math.pow(1 - raw, 2);
-  return { x: from.x + (to.x - from.x) * eased, y: from.y + (to.y - from.y) * eased };
+  const flight = Math.max(0, Math.min(1, (progress - .1) / .66));
+  return { x: from.x + (to.x - from.x) * flight, y: from.y + (to.y - from.y) * flight };
 }
 
 export function toolName(kind: ToolId): string {

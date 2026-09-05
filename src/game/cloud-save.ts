@@ -1,4 +1,6 @@
 import { chooseNewerSave, parseEnvelope, type SaveEnvelope } from "./save-envelope";
+import { createInitialState } from "./state";
+import type { GameState } from "./types";
 
 const GAME_KEY = "earthcore-clicker";
 
@@ -22,7 +24,7 @@ export interface CloudSaveRecord {
 }
 
 export class CloudSaveError extends Error { constructor(message: string, public readonly status = 0) { super(message); } }
-export class SaveConflictError extends CloudSaveError { constructor(public readonly remote: CloudSaveRecord | null) { super("云端存档已更新", 409); } }
+export class SaveConflictError extends CloudSaveError { constructor(public readonly remote: CloudSaveRecord | null, message = "云端存档已更新") { super(message, 409); } }
 
 export class CloudSaveClient {
   readonly configured: boolean;
@@ -59,15 +61,37 @@ export async function synchronizeSave(client: CloudSaveClient, accessToken: stri
   const remote = await client.pull(accessToken);
   if (!remote) return { record: await client.push(accessToken, local, 0), source: "local" };
   const source = chooseNewerSave(local, remote.envelope);
-  if (source === "remote") return { record: remote, source };
+  if (source === "remote") { assertCompatibleRemote(local, remote); return { record: remote, source }; }
   if (source === "equal") return { record: { ...remote, envelope: local }, source };
   try { return { record: await client.push(accessToken, local, remote.serverRevision), source }; }
   catch (error) {
     if (!(error instanceof SaveConflictError) || !error.remote) throw error;
     const conflictSource = chooseNewerSave(local, error.remote.envelope);
-    if (conflictSource === "local") return { record: await client.push(accessToken, local, error.remote.serverRevision), source: "local" };
-    return { record: error.remote, source: conflictSource === "equal" ? "equal" : "remote" };
+    if (conflictSource === "local") {
+      try { return { record: await client.push(accessToken, local, error.remote.serverRevision), source: "local" }; }
+      catch (retryError) {
+        if (retryError instanceof SaveConflictError && retryError.remote) assertCompatibleRemote(local, retryError.remote);
+        throw retryError;
+      }
+    }
+    if (conflictSource === "equal") return { record: { ...error.remote, envelope: local }, source: "equal" };
+    assertCompatibleRemote(local, error.remote);
+    return { record: error.remote, source: "remote" };
   }
+}
+
+function assertCompatibleRemote(local: SaveEnvelope, remote: CloudSaveRecord): void {
+  if (local.state.runRules === 2 && remote.envelope.state.runRules === 1 && hasRunProgress(local.state)) {
+    throw new SaveConflictError(remote, "本地已有新版探索进度，云端是旧版探索。请选择“下载云端”或“上传本地”，确认要保留的进度。");
+  }
+}
+
+function hasRunProgress(state: GameState): boolean {
+  const initial = createInitialState();
+  return state.dirt > 0 || state.coreData > 0 || state.layerIndex > 0 || state.blockIndex > 0 || state.blockHealth !== initial.blockHealth || state.awaitingDescent || state.coresReached > 0 || state.sealedCaches > 0
+    || [state.tools, state.workers, state.skills, state.research, state.inventory, state.runStats].some((values) => Object.values(values).some((value) => value > 0))
+    || [state.discoveries, state.equipped, state.claimedContracts, state.badges, state.relicFragments].some((values) => values.length > 0)
+    || state.terrain.some((tile, index) => tile.stage !== initial.terrain[index].stage || tile.health !== initial.terrain[index].health);
 }
 
 async function readResult<T>(response: Response): Promise<CommonResult<T>> {

@@ -48,6 +48,14 @@ export function createGameView(root: HTMLElement, actions: GameViewActions): Gam
   const backpackDirt = mustFind(saleBalance, "b");
   mustFind(shell, ".left-column").append(hud); mustFind(shell, ".right-column").append(storeRefs.element);
   const drillBay = mustFind(shell, ".drill-bay"), stageActions = document.createElement("div"); stageActions.className = "stage-actions"; stageActions.append(hudRefs.cacheConsole, hudRefs.eventLine); drillBay.append(stageActions);
+  const mobileDock = document.createElement("nav"); mobileDock.className = "mobile-dock"; mobileDock.setAttribute("aria-label", "游戏快捷导航");
+  for (const [name, label] of [["field", "挖土"], ["tools", "工具"], ["workers", "工人"], ["skills", "技能"], ["backpack", "背包"]] as const) {
+    const button = document.createElement("button"); button.type = "button"; button.dataset.mobileTab = name; button.textContent = label;
+    button.addEventListener("click", () => { if (name === "field") { storeRefs.openTab("tools"); drillBay.scrollIntoView({ block: "start" }); } else storeRefs.openTab(name); for (const sibling of mobileDock.querySelectorAll("button")) sibling.setAttribute("aria-pressed", String(sibling === button)); });
+    button.setAttribute("aria-pressed", String(name === "field")); mobileDock.append(button);
+  }
+  shell.append(mobileDock);
+  storeRefs.element.addEventListener("store-tab-change", (event) => { const name = (event as CustomEvent<string>).detail; for (const button of mobileDock.querySelectorAll<HTMLButtonElement>("button")) button.setAttribute("aria-pressed", String(button.dataset.mobileTab === name)); });
   const completion = document.createElement("section"); completion.className = "core-completion"; completion.hidden = true; completion.setAttribute("aria-label", "远征完成");
   completion.innerHTML = `<span>远征完成 · 6,371 km</span><h2>你挖穿了地球</h2><p>这一轮已抵达地心。查看收藏、使用永久研究，再开启下一轮，继续挑战 100 亿泥土的终极技能。</p><button type="button" data-completion-archive>永久研究与下一轮 →</button><button type="button" data-completion-dismiss>收起，整理宝物</button><small>不会自动重开，你的进度仍会保存。</small>`;
   mustFind(completion, "[data-completion-archive]").addEventListener("click", storeRefs.openArchive); drillBay.append(completion);
@@ -110,7 +118,7 @@ export function createGameView(root: HTMLElement, actions: GameViewActions): Gam
     for (let index = 0; index <= pieces; index += 1) {
       while (dirtFlightLayer.childElementCount >= 84) dirtFlightLayer.firstElementChild?.remove();
       const particle = document.createElement("span"), isValue = index === pieces, angle = index / Math.max(1, pieces) * Math.PI * 2, burst = 25 + tier * 8 + index % 4 * 5, burstX = Math.cos(angle) * burst, burstY = Math.sin(angle) * burst - 22 - tier * 4, arcX = startX + burstX + (targetX - startX) * .38, arcY = Math.min(startY, targetY) - 76 - tier * 18 - index % 3 * 9, spin = (index % 2 ? -1 : 1) * (180 + index * 27);
-      particle.className = isValue ? "dirt-flight-value" : index % 4 === 0 ? "dirt-flight-particle streak" : "dirt-flight-particle"; if (isValue) particle.textContent = `+${value}`; else particle.classList.toggle("alt", index % 3 === 1); dirtFlightLayer.append(particle);
+      particle.className = isValue ? "dirt-flight-value" : index % 4 === 0 ? "dirt-flight-particle streak" : "dirt-flight-particle"; if (isValue) particle.textContent = `+${formatNumber(value)}`; else particle.classList.toggle("alt", index % 3 === 1); dirtFlightLayer.append(particle);
       const animation = particle.animate([
         { opacity: 0, transform: `translate(${startX}px, ${startY}px) scale(.35) rotate(0deg)` },
         { opacity: 1, offset: .13, transform: `translate(${startX + burstX}px, ${startY + burstY}px) scale(${isValue ? 1.24 : 1.75}) rotate(${spin * .25}deg)` },
