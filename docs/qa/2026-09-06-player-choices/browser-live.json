@@ -1,0 +1,296 @@
+{
+  "base": "https://carljings.top/earthcore/?release=20260906_034059",
+  "results": [
+    {
+      "name": "fresh start, hover/empty-ground guard, tool relocation and first purchase",
+      "status": "PASS",
+      "seconds": 4.869,
+      "evidence": {
+        "firstPurchaseInputs": 4,
+        "grassStart": true,
+        "hoverDoesNotDig": true,
+        "oldPositionNoLongerHits": true
+      }
+    },
+    {
+      "name": "reset cancel/confirm and refresh restore grass",
+      "status": "PASS",
+      "seconds": 3.742,
+      "evidence": {
+        "freshAfterSecondReload": true,
+        "preferencesKept": true
+      }
+    },
+    {
+      "name": "mobile navigation and safe skill preview 320px",
+      "status": "PASS",
+      "seconds": 2.528,
+      "evidence": {
+        "dockVisible": true,
+        "tapSelectsBeforeBuying": true,
+        "inspectorOutsideMap": true,
+        "mapHeight": 312.15625,
+        "digDoesNotCoverProgress": true
+      }
+    },
+    {
+      "name": "mobile navigation and safe skill preview 390px",
+      "status": "PASS",
+      "seconds": 2.405,
+      "evidence": {
+        "dockVisible": true,
+        "tapSelectsBeforeBuying": true,
+        "inspectorOutsideMap": true,
+        "mapHeight": 349.15625,
+        "digDoesNotCoverProgress": true
+      }
+    },
+    {
+      "name": "field commands and truthful crew ledger 320px",
+      "status": "PASS",
+      "seconds": 1.428,
+      "evidence": {
+        "fieldCommandVisible": true,
+        "damageBoost": true,
+        "crewRows": 9,
+        "ledgerSeparated": true,
+        "preview": true,
+        "purchaseVisibleBeforeScroll": true,
+        "ledgerOpensAndCloses": true
+      }
+    },
+    {
+      "name": "field commands and truthful crew ledger 390px",
+      "status": "PASS",
+      "seconds": 1.458,
+      "evidence": {
+        "fieldCommandVisible": true,
+        "damageBoost": true,
+        "crewRows": 9,
+        "ledgerSeparated": true,
+        "preview": true,
+        "purchaseVisibleBeforeScroll": true,
+        "ledgerOpensAndCloses": true
+      }
+    },
+    {
+      "name": "field commands and truthful crew ledger 768px",
+      "status": "PASS",
+      "seconds": 1.418,
+      "evidence": {
+        "fieldCommandVisible": true,
+        "damageBoost": true,
+        "crewRows": 9,
+        "ledgerSeparated": true,
+        "preview": true,
+        "purchaseVisibleBeforeScroll": true,
+        "ledgerOpensAndCloses": true
+      }
+    },
+    {
+      "name": "field commands and truthful crew ledger 1280px",
+      "status": "PASS",
+      "seconds": 1.403,
+      "evidence": {
+        "fieldCommandVisible": true,
+        "damageBoost": true,
+        "crewRows": 9,
+        "ledgerSeparated": true,
+        "preview": true,
+        "purchaseVisibleBeforeScroll": true,
+        "ledgerOpensAndCloses": true
+      }
+    },
+    {
+      "name": "collection loadout and explicit replacement 320px",
+      "status": "PASS",
+      "seconds": 2.251,
+      "evidence": {
+        "slots": 3,
+        "replacementNamed": true,
+        "keyboardFocusPreserved": true,
+        "salesKeepCollection": true,
+        "refreshKeepsLoadout": true
+      }
+    },
+    {
+      "name": "collection loadout and explicit replacement 390px",
+      "status": "PASS",
+      "seconds": 2.288,
+      "evidence": {
+        "slots": 3,
+        "replacementNamed": true,
+        "keyboardFocusPreserved": true,
+        "salesKeepCollection": true,
+        "refreshKeepsLoadout": true
+      }
+    },
+    {
+      "name": "collection loadout and explicit replacement 1280px",
+      "status": "PASS",
+      "seconds": 2.197,
+      "evidence": {
+        "slots": 3,
+        "replacementNamed": true,
+        "keyboardFocusPreserved": true,
+        "salesKeepCollection": true,
+        "refreshKeepsLoadout": true
+      }
+    },
+    {
+      "name": "six tool hit multipliers are visible beside global purchase gains",
+      "status": "PASS",
+      "seconds": 1.234,
+      "evidence": {
+        "tools": 6,
+        "actualToolPowerVisible": true,
+        "globalBenefitsDistinguished": true
+      }
+    },
+    {
+      "name": "late waiting hint is optional and disappears after rally",
+      "status": "PASS",
+      "seconds": 1.518,
+      "evidence": {
+        "hintVisible": true,
+        "noAutomaticSpending": true,
+        "explicitRallyHidesHint": true
+      }
+    },
+    {
+      "name": "tablet header labels keep readable whole words",
+      "status": "PASS",
+      "seconds": 1.22,
+      "evidence": {
+        "labelsDoNotSplit": true,
+        "commandsClearOfDock": true,
+        "controls": [
+          {
+            "text": "声音",
+            "whiteSpace": "nowrap",
+            "rect": {
+              "x": 16,
+              "y": 65.71875,
+              "width": 64.609375,
+              "height": 44,
+              "top": 65.71875,
+              "right": 80.609375,
+              "bottom": 109.71875,
+              "left": 16
+            }
+          },
+          {
+            "text": "音乐",
+            "whiteSpace": "nowrap",
+            "rect": {
+              "x": 88.609375,
+              "y": 65.71875,
+              "width": 64.609375,
+              "height": 44,
+              "top": 65.71875,
+              "right": 153.21875,
+              "bottom": 109.71875,
+              "left": 88.609375
+            }
+          },
+          {
+            "text": "减少动画",
+            "whiteSpace": "nowrap",
+            "rect": {
+              "x": 161.21875,
+              "y": 65.71875,
+              "width": 90.203125,
+              "height": 44,
+              "top": 65.71875,
+              "right": 251.421875,
+              "bottom": 109.71875,
+              "left": 161.21875
+            }
+          },
+          {
+            "text": "速度\n×1\n×2\n×4",
+            "whiteSpace": "nowrap",
+            "rect": {
+              "x": 259.421875,
+              "y": 62.71875,
+              "width": 177.609375,
+              "height": 50,
+              "top": 62.71875,
+              "right": 437.03125,
+              "bottom": 112.71875,
+              "left": 259.421875
+            }
+          },
+          {
+            "text": "登录/存档",
+            "whiteSpace": "nowrap",
+            "rect": {
+              "x": 445.03125,
+              "y": 65.71875,
+              "width": 80.828125,
+              "height": 44,
+              "top": 65.71875,
+              "right": 525.859375,
+              "bottom": 109.71875,
+              "left": 445.03125
+            }
+          },
+          {
+            "text": "重开",
+            "whiteSpace": "nowrap",
+            "rect": {
+              "x": 533.859375,
+              "y": 65.71875,
+              "width": 51.609375,
+              "height": 44,
+              "top": 65.71875,
+              "right": 585.46875,
+              "bottom": 109.71875,
+              "left": 533.859375
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "keyboard tool tray leaves descent clickable 320px",
+      "status": "PASS",
+      "seconds": 1.213,
+      "evidence": {
+        "traySeparated": true,
+        "mouseDescentWorks": true
+      }
+    },
+    {
+      "name": "keyboard tool tray leaves descent clickable 390px",
+      "status": "PASS",
+      "seconds": 1.249,
+      "evidence": {
+        "traySeparated": true,
+        "mouseDescentWorks": true
+      }
+    },
+    {
+      "name": "keyboard tool tray leaves descent clickable 1280px",
+      "status": "PASS",
+      "seconds": 1.219,
+      "evidence": {
+        "traySeparated": true,
+        "mouseDescentWorks": true
+      }
+    },
+    {
+      "name": "classic helper strikes add visible dirt without a broken block",
+      "status": "PASS",
+      "seconds": 3.829,
+      "evidence": {
+        "gain": 2.047862219997114,
+        "withoutBreakingBlock": true,
+        "unabbreviatedCounter": true
+      }
+    }
+  ],
+  "issues": [],
+  "pageErrors": [],
+  "consoleErrors": []
+}

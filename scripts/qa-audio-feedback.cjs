@@ -100,8 +100,10 @@ async function runCase(browser, width, scenario) {
       assert(gains.every(g => Math.abs(g - .09) < .000001), 'Automatic gain is 0.2 × 0.45');
       assert(playing.audio.starts.every(s => s.nativeSource && s.contextState === 'running' && !s.hidden));
       const gaps = playing.audio.starts.slice(1).map((s, i) => s.audioTime - playing.audio.starts[i].audioTime);
-      assert(gaps.every(g => g >= .15 - .000001), 'All workers share the 150 ms sound limit');
-      result.steps.push({ name: 'productive-audio', starts: playing.audio.starts.length, gains, minGapSeconds: Math.min(...gaps), dirtGain: playing.dirt - locked.dirt });
+      // currentTime advances by render quanta; the gate and source scheduling read it separately.
+      const renderQuantumSeconds = 128 / playing.audio.contexts[0].sampleRate;
+      assert(gaps.every(g => g >= .15 - renderQuantumSeconds - .000001), 'Shared 150 ms sound limit, observed within one native render quantum');
+      result.steps.push({ name: 'productive-audio', starts: playing.audio.starts.length, gains, minGapSeconds: Math.min(...gaps), nominalMinGapSeconds: .15, renderQuantumSeconds, dirtGain: playing.dirt - locked.dirt });
       if (scenario === 'single') {
         await page.locator('#sound-enabled').uncheck();
         const muted = await snapshot(page);

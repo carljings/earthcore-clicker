@@ -1,0 +1,13 @@
+{
+  "release": "20260906_034059",
+  "previousRelease": "20260906_014649",
+  "sourceCommit": "d0dbbb75003f8c1a4eafafd9b1d999e33567ef02",
+  "url": "https://carljings.top/earthcore/?release=20260906_034059",
+  "gitPushed": true,
+  "validatedStaticFiles": 7,
+  "localRemoteHttpHashesMatch": true,
+  "liveChangedPathsPassed": 18,
+  "deployment": "guarded atomic symlink replacement; static assets only; previous release retained",
+  "liveAudioCasesPassed": 8,
+  "audioTimingMeasurement": "one native render quantum tolerance; first strict-threshold result retained"
+}
