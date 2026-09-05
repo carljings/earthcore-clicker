@@ -3,7 +3,8 @@ import { createInitialState } from "../game/state";
 import { advanceTime } from "../game/simulation";
 import { createTerrain, getTerrainStageHealth } from "../game/terrain";
 import type { DrillPoint, GameState } from "../game/types";
-import { DrillScene, spacedToolLanding, toolMotionAt, toolSwingDuration } from "./scene";
+import { DrillScene, spacedToolLanding, toolMotionAt, toolSwingDuration, toolVisualPose, yardPresentationScale } from "./scene";
+import { getPixelToolSprite } from "./pixel-sprites";
 import { terrainTileIndexAtPoint } from "./terrain-grid";
 import { chooseNearestOtherTool, type YardTool } from "./tool-yard";
 
@@ -17,6 +18,8 @@ interface SceneSnapshot {
   toolJumps: Map<string, { from: DrillPoint; to: DrillPoint }>;
   toolSwings: Map<string, number>;
   toolJumpCounts: Map<string, number>;
+  toolPositions: Map<string, DrillPoint>;
+  manualForegroundTool(): string | undefined;
   yardTools(): YardTool[];
 }
 
@@ -125,7 +128,7 @@ describe("actual scene continuity and contact", () => {
     expect(totalWeight).toBeGreaterThan(5);
   });
 
-  it.each([1_000, 390].flatMap((width) => (["crawler", "badger", "sporeling", "golem", "crowded"] as const).map((crew) => ({ width, height: width === 390 ? 600 : 700, crew }))))("keeps displayed DPS honest across 120 seconds: $crew at $width px", ({ width, height, crew }) => {
+  it.each([...([1_000, 390].flatMap((width) => (["crawler", "badger", "sporeling", "golem", "crowded"] as const).map((crew) => ({ width, height: width === 390 ? 600 : 700, crew })))), { width: 320, height: 480, crew: "crowded" as const }])("keeps displayed DPS honest across 120 seconds: $crew at $width px", ({ width, height, crew }) => {
     const state = createInitialState(0); state.tools.striker = 2;
     if (crew === "crowded") {
       Object.assign(state.workers, { crawler: 12, badger: 6, sporeling: 10, golem: 4 });
@@ -191,6 +194,30 @@ describe("actual scene continuity and contact", () => {
     scene.draw(toolSwingDuration("striker") * .43);
     const airborne = snapshot.yardTools()[0], lift = toolMotionAt(snapshot.toolSwings.get(spoon.id)).lift;
     expect(scene.resolveDigTarget({ x: airborne.x, y: airborne.y - lift / 700 })).toEqual({ x: airborne.x, y: airborne.y });
+  });
+
+  it.each([480, 590])("hits scaled mobile sprite pixels and retains a centered 44 px target on a %s px tall field", (height) => {
+    const state = createInitialState(0); Object.assign(state.tools, { striker: 4, resonator: 3, scanner: 2, breaker: 2, capacitor: 1, extractor: 1 });
+    Object.assign(state.workers, { crawler: 3, badger: 2, sporeling: 4, golem: 2, rootkeeper: 2, hauler: 2, surveyor: 1, engineer: 1, archivist: 1 });
+    const { scene, snapshot } = createScene(state, 320, height); scene.setReducedMotion(true); scene.draw(1);
+    for (const tool of snapshot.yardTools()) snapshot.toolPositions.set(tool.id, { x: .1, y: .15 });
+    const target = snapshot.yardTools().find(tool => tool.kind === "capacitor")!; snapshot.toolPositions.set(target.id, { x: .72, y: .62 });
+    const tool = snapshot.yardTools().find(tool => tool.id === target.id)!, scale = yardPresentationScale(320, height, 14, state.workers);
+    const visual = toolVisualPose(tool, { x: 0, y: 0, w: 320, h: height }, { hovered: false, workerStrike: 0, drop: 0, reduced: true, crowdScale: .988, fieldScale: scale });
+    for (const pixel of getPixelToolSprite(tool.kind)) {
+      const x = (pixel.x + pixel.width / 2) * 2.2 * visual.scale, y = (pixel.y + pixel.height / 2) * 2.2 * visual.scale;
+      expect(scene.resolveDigTarget({ x: (visual.x + x * Math.cos(visual.rotation) - y * Math.sin(visual.rotation)) / 320, y: (visual.y + x * Math.sin(visual.rotation) + y * Math.cos(visual.rotation)) / height })).toEqual({ x: tool.x, y: tool.y });
+      scene.clearDigTarget();
+    }
+    expect(scene.resolveDigTarget({ x: tool.x + 21 / 320, y: tool.y })).toEqual({ x: tool.x, y: tool.y });
+  });
+
+  it("keeps the last manual tool in front through release but does not promote its later automatic jumps", () => {
+    const { scene, snapshot } = createScene(createInitialState(0), 320, 480); scene.draw(1);
+    const tool = snapshot.yardTools()[0]; scene.hit(scene.resolveToolTarget(tool.id)!); scene.clearDigTarget(); scene.draw(.1);
+    expect(snapshot.manualForegroundTool()).toBe(tool.id);
+    scene.draw(1); snapshot.toolSwings.set(tool.id, .2);
+    expect(snapshot.manualForegroundTool()).toBeUndefined();
   });
 
   it("finishes the pointer press after a quick release and suppresses it in reduced motion", () => {

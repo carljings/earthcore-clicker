@@ -142,10 +142,43 @@ async function check(name,fn){if(process.env.QA_FILTER&&!new RegExp(process.env.
  });
  await check('field command locked, insufficient, active and refreshed states',async()=>{
   let {page,context}=await open();assert(await page.locator('.field-commands').isHidden());await context.close();
-  const seed=structuredClone(fixtures.live);seed.dirt=0;
+  const seed=structuredClone(fixtures.live);seed.dirt=0;seed.runRules=1;seed.layerIndex=2;seed.blockIndex=10;seed.blockHealth=100000;seed.terrain=seed.terrain.map(()=>({stage:3,health:232640}));
   ({page,context}=await open(seed));const rally=page.locator('[data-field-command="rally"]'),haul=page.locator('[data-field-command="haulRush"]');assert(await rally.isDisabled());assert((await rally.getAttribute('title')).includes('还差'));assert(await haul.isDisabled());assert((await haul.textContent()).includes('需推车工'));await context.close();
   seed.dirt=10000;({page,context}=await open(seed));const active=page.locator('[data-field-command="rally"]');await active.focus();await active.press('Enter');assert(await active.isDisabled());assert((await active.textContent()).includes('执行中'));const before=await save(page);await page.reload({waitUntil:'networkidle'});const after=await save(page);assert(after.boosts.damage>0&&after.boosts.damage<=before.boosts.damage);assert(await page.locator('[data-field-command="rally"]').isDisabled());await context.close();
   return {hiddenWithoutCrew:true,lockedRole:true,insufficientFunds:true,keyboardActivation:true,activePersists:true};
+ });
+ for(const width of [320,390,1280]) await check(`collection loadout and explicit replacement ${width}px`,async()=>{
+  const seed=structuredClone(fixtures.inventory),items=fixtures.catalog.treasures.slice(0,4);seed.equipped=items.slice(0,3).map(item=>item.id);
+  const {page,context}=await open(seed,{viewport:{width,height:844},hasTouch:width<920});await tab(page,'archive');
+  assert.equal(await page.locator('.collection-slot').count(),3);assert.equal(await page.locator('[data-collection-count]').textContent(),'3 / 3');assert((await page.locator('[data-collection-next]').textContent()).includes(items[0].name));
+  await page.screenshot({path:`${output}/collection-${width}.png`});
+  const fourth=page.locator(`[data-collection-treasure="${items[3].id}"]`);assert((await fourth.innerText()).includes(items[0].name));assert((await fourth.locator('small').textContent()).length>0);
+  await fourth.focus();await fourth.press('Enter');assert.deepEqual((await save(page)).equipped,items.slice(1).map(item=>item.id));assert((await page.locator('[data-collection-next]').textContent()).includes(items[1].name));assert(await fourth.evaluate(e=>e===document.activeElement));
+  await fourth.click();assert.deepEqual((await save(page)).equipped,items.slice(1,3).map(item=>item.id));
+  await tab(page,'backpack');await page.locator('.backpack-sell-all').click();assert.deepEqual((await save(page)).equipped,items.slice(1,3).map(item=>item.id));
+  await page.reload({waitUntil:'networkidle'});const after=await save(page);assert.equal(after.discoveries.length,42);assert.deepEqual(after.equipped,items.slice(1,3).map(item=>item.id));
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);await context.close();return {slots:3,replacementNamed:true,keyboardFocusPreserved:true,salesKeepCollection:true,refreshKeepsLoadout:true};
+ });
+ await check('six tool hit multipliers are visible beside global purchase gains',async()=>{
+  const {page,context}=await open(fixtures.rich);await tab(page,'tools');const powers=[1,1.55,1.9,2.35,2.7,3.2];
+  for(const [index,item] of fixtures.catalog.tools.entries()){const card=page.locator(`[data-purchase="${item.id}"]`);assert((await card.locator('.card-copy small').textContent()).includes(`点击此工具 ×${powers[index]}`));assert((await card.locator('[data-purchase-benefit]').textContent()).includes('全场'));}
+  await context.close();return {tools:6,actualToolPowerVisible:true,globalBenefitsDistinguished:true};
+ });
+ await check('late waiting hint is optional and disappears after rally',async()=>{
+  const seed=structuredClone(fixtures.skills);seed.dirt=100000;seed.layerIndex=4;seed.terrain=seed.terrain.map(()=>({stage:3,health:1e12}));for(const key of Object.keys(seed.tools))seed.tools[key]=30;for(const key of Object.keys(seed.workers))seed.workers[key]=30;
+  const {page,context}=await open(seed);const tip=page.locator('.field-command-tip');await tip.waitFor();const before=await save(page);await page.waitForTimeout(250);const waiting=await save(page);assert(waiting.dirt>=before.dirt);assert.equal(waiting.boosts.damage,0);assert((await tip.textContent()).includes('不会自动执行'));
+  await page.locator('[data-field-command="rally"]').click();assert((await save(page)).boosts.damage>0);assert(await tip.isHidden());await context.close();return {hintVisible:true,noAutomaticSpending:true,explicitRallyHidesHint:true};
+ });
+ await check('tablet header labels keep readable whole words',async()=>{
+  const {page,context}=await open(fixtures.rich,{viewport:{width:768,height:844}});
+  const controls=await page.locator('.header-controls label,.save-button,.clear-button,.speed-control').evaluateAll(nodes=>nodes.map(e=>({text:e.innerText,whiteSpace:getComputedStyle(e).whiteSpace,rect:e.getBoundingClientRect().toJSON()})));assert(controls.every(c=>c.whiteSpace==='nowrap'));assert(controls.every(c=>c.rect.x>=0&&c.rect.right<=768));assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);const commands=await page.locator('.field-commands').boundingBox(),dock=await page.locator('.mobile-dock').boundingBox();assert(commands.y+commands.height<dock.y,'Tablet navigation must not cover field commands');await page.screenshot({path:`${output}/tablet-header.png`});await context.close();return {labelsDoNotSplit:true,commandsClearOfDock:true,controls};
+ });
+ for(const width of [320,390,1280]) await check(`keyboard tool tray leaves descent clickable ${width}px`,async()=>{
+  const seed=structuredClone(fixtures.live);seed.awaitingDescent=true;seed.tools.striker=5;seed.workers.crawler=0;
+  const {page,context}=await open(seed,{viewport:{width,height:844},hasTouch:width<920});await page.locator('.tool-access-list button').first().focus();
+  const tray=await page.locator('.tool-access-list').boundingBox(),button=await page.locator('.descend-button').boundingBox();assert(tray.y+tray.height<button.y,'Tool tray must not overlap the descent button');
+  const point={x:button.x+button.width/2,y:button.y+button.height/2};assert(await page.evaluate(p=>Boolean(document.elementFromPoint(p.x,p.y)?.closest('.descend-button')),point));
+  await page.mouse.click(point.x,point.y);assert.equal((await save(page)).layerIndex,1);await context.close();return {traySeparated:true,mouseDescentWorks:true};
  });
  await check('classic helper strikes add visible dirt without a broken block',async()=>{
   const seed=structuredClone(fixtures.live);seed.runRules=1;seed.dirt=12345;seed.layerIndex=2;seed.blockIndex=10;seed.blockHealth=100000;seed.terrain=seed.terrain.map(()=>({stage:3,health:232640}));seed.badges=['firstDig','toolRack','crewFormed','deepDiver'];seed.relicFragments=[];

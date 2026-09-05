@@ -130,6 +130,8 @@ Tool and worker rows preview the real gain from one more purchase. The crew cont
 
 Unlocked field commands sit in a separate row below the canvas. Their effect, price, duration, unavailable state and active countdown are readable without hovering. The row must not overlap the terrain, progress, cache controls or completion actions.
 
+In the lower mantle and later, when no upgrade is affordable and rally can be used, a quiet optional hint identifies that existing action. It never spends currency. At 601–920px the header wraps whole control groups and the field reserves space above the bottom dock.
+
 ### Skill tree
 
 The 48 nodes grow from manual, automatic and exploration roots into the shared final branch. Hidden branches reveal when their prerequisites reach the required level. Locked nodes show a lock and requirement or shortage; available purchases are gold; maxed points are mint. Level and price update with the balance.
@@ -151,6 +153,14 @@ At normal speed the spoon's authored sequence lasts 780ms: brief compression, im
 The four digging crew types follow continuous routes from their current positions to tools. Shared reservations favor free tools with distance-weighted variety among nearby candidates. Arms grasp the real handle at contact and retract after release. Automatic work is released at contact using measured route timing; walking does not damage another cell. Other helper roles remain visually distinct. Scene counts may be capped without reducing owned production; tools on exhausted cells relocate to remaining terrain, including the edges.
 
 Automatic impact audio follows the first effective work frame, including a tile broken immediately by a strong crew. It uses 45% of the manual impact gain, a shared 150ms interval and manual-hit priority. Muting or hiding the page cancels pending impacts; a revealed page resumes an already unlocked audio context without replaying missed work.
+
+### Collection choices
+
+The archive groups its three equipped treasures, visible additional effects and candidates together before longer-term records. Each candidate names the oldest treasure it would replace, or the available slot; an equipped candidate explicitly offers removal. Discovery bonuses remain permanent after sale, and equipment adds one more copy while equipped. Opening the archive on a narrow screen brings this decision area into view.
+
+### Mobile field density
+
+Below 600px, dense fields use an area-and-object-count presentation scale between 0.62 and 1. Sparse openings and desktop fields keep their existing size. Tools, characters, shadows and grips share the transform; simulation, paths and production keep their original coordinates and counts. The recent manual tool is painted last and narrow-screen hit testing follows painted silhouettes before applying a 44px touch margin. When descent is ready, the accessible tool tray opens above that primary action instead of covering it.
 
 ### Settings and save drawer
 

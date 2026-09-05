@@ -7,11 +7,13 @@ import { skillSigilSvg } from "./skill-sigils";
 import { buildSkillTreeLayout, SKILL_TREE_WORLD } from "./skill-tree-layout";
 import { createTreasureIcon } from "./treasure-icons";
 import { getPixelToolSprite } from "../render/pixel-sprites";
+import { layoutYardTools } from "../render/tool-yard";
 import type { ToolId } from "../game/types";
 import { productionSignature, purchaseBenefit } from "./purchase-preview";
 import { workerLedger } from "./worker-ledger";
 
 const PURCHASE_UNLOCKS: Partial<Record<PurchaseId, number>> = { scanner: 1, breaker: 2, capacitor: 3, extractor: 4, hauler: 1, badger: 2, surveyor: 2, golem: 3, engineer: 3, rootkeeper: 4, archivist: 4 };
+const TOOL_CLICK_POWERS = new Map(layoutYardTools(Object.fromEntries(TOOLS.map((tool) => [tool.id, 1])) as Record<ToolId, number>).map((tool) => [tool.kind, tool.power]));
 
 export interface StoreRefs {
   element: HTMLElement;
@@ -39,6 +41,7 @@ export interface StoreRefs {
   selectedTreasure?: TreasureId;
   sellAll: HTMLButtonElement;
   discoveries: HTMLElement;
+  collectionLoadout: HTMLElement;
   onEquip: (id: TreasureId) => void;
   onSellItem: (id: TreasureId, all?: boolean) => void;
   openBackpack: () => void;
@@ -50,6 +53,12 @@ export function createStore(onPurchase: (id: PurchaseId) => void, onResearch: (i
   const element = document.createElement("aside"); element.className = "store-panel panel";
   element.innerHTML = `<div class="store-intro"><div><b>工具棚</b><span>泥土可以换来更多会动的东西</span></div><small class="shop-live">现场采购</small><button type="button" class="skill-close" data-skill-close title="返回挖土场（Esc）">返回挖土场 <span aria-hidden="true">×</span></button></div><nav class="store-tabs" aria-label="工具棚分类"><button type="button" data-store-tab="tools">工具</button><button type="button" data-store-tab="workers">工人</button><button type="button" data-store-tab="skills">技能</button><button type="button" data-store-tab="backpack">背包</button><button type="button" data-store-tab="archive">收藏</button></nav><div class="store-scroll"><div data-tools></div><div data-workers></div><div data-skills></div><div data-backpack class="backpack-panel"><div class="store-heading"><b>勘探背包</b><span data-backpack-capacity>0 / 10 格</span></div><div class="backpack-summary"><span>物品 <b data-backpack-items>0</b> 件</span><span>估值 <b data-backpack-value>0</b> 泥土</span></div><button type="button" class="backpack-sell-all">全部出售 <b>+0 泥土</b></button><div class="backpack-grid" aria-label="宝物背包格子"></div><small class="backpack-hint">点击有物品的格子出售 1 件 · 同种宝物自动堆叠</small></div><div data-archive><section class="badge-zone"><div class="store-heading"><b>远征徽章</b><span data-badge-count>0 / 8</span></div><div class="badge-wall"></div></section><section class="relic-zone"><div class="store-heading"><b>七层遗迹壁画</b><span data-relic-count>0 / 7</span></div><div class="relic-mosaic"></div><small class="relic-bonus"></small></section><div class="research-zone"><div class="store-heading"><b>永久研究</b><span>下个周目继续生效</span></div><div data-research></div></div><div class="discovery-head">物品陈列架 <span>0 / 42</span></div><small class="loadout-hint">选择 3 件藏品装配，永久效果翻倍</small><div class="discoveries"></div><button class="prestige-button" type="button">抵达地核后重开远征 <small>保留研究与发现记录</small></button></div><details class="contract-zone"><summary>挖土目标 <span>完成后领取奖励</span></summary><div data-contracts></div></details></div>`;
   const purchaseCards = new Map<PurchaseId, HTMLButtonElement>();
+  const collectionLoadout = document.createElement("section"); collectionLoadout.className = "collection-loadout"; collectionLoadout.setAttribute("aria-label", "当前装配藏品");
+  collectionLoadout.innerHTML = `<div class="store-heading"><b>当前装配</b><span data-collection-count>0 / 3</span></div><p class="collection-note">发现即永久保留基础加成，出售不影响。装配期间再叠加一份加成。</p><div class="collection-slots"></div><p class="collection-next" data-collection-next aria-live="polite"></p>`;
+  mustFind(element, "[data-archive]").prepend(collectionLoadout);
+  mustFind(element, ".loadout-hint").textContent = "装配追加下列加成；点击已装配藏品可卸下。";
+  mustFind(element, ".discoveries").classList.add("collection-candidates");
+  collectionLoadout.after(mustFind(element, ".discovery-head"), mustFind(element, ".loadout-hint"), mustFind(element, ".discoveries"));
   const storeDirt = document.createElement("strong"); storeDirt.className = "store-balance"; storeDirt.setAttribute("data-store-dirt", ""); mustFind(element, ".shop-live").replaceWith(storeDirt);
   const nextGoal = document.createElement("div"); nextGoal.className = "next-goal"; nextGoal.setAttribute("data-next-goal", ""); mustFind(element, ".store-intro").after(nextGoal);
   addSection(element, "[data-tools]", "6 种实体工具", "逐层解锁 · 拥有数量全额生效", TOOLS, purchaseCards, onPurchase);
@@ -66,12 +75,12 @@ export function createStore(onPurchase: (id: PurchaseId) => void, onResearch: (i
   const tabButtons = [...element.querySelectorAll<HTMLButtonElement>("[data-store-tab]")], skillClose = mustFind<HTMLButtonElement>(element, "[data-skill-close]"), storeScroll = mustFind<HTMLElement>(element, ".store-scroll"), panels: Record<string, HTMLElement> = { tools: mustFind(element, "[data-tools]"), workers: mustFind(element, "[data-workers]"), skills: mustFind(element, "[data-skills]"), backpack: mustFind(element, "[data-backpack]"), archive: mustFind(element, "[data-archive]") }; let lastNonSkillTab = "tools";
   const selectTab = (name: string) => { if (name !== "skills") lastNonSkillTab = name; for (const [key, panel] of Object.entries(panels)) panel.hidden = key !== name; for (const button of tabButtons) { const selected = button.dataset.storeTab === name; button.classList.toggle("active", selected); button.setAttribute("aria-selected", String(selected)); } element.classList.toggle("skill-mode", name === "skills"); element.classList.toggle("backpack-mode", name === "backpack"); storeScroll.scrollTop = 0; storeScroll.scrollLeft = 0; if (name === "skills") skillMap.activate(); element.dispatchEvent(new CustomEvent("store-tab-change", { detail: name })); };
   const closeSkills = () => { if (!element.classList.contains("skill-mode")) return; selectTab(lastNonSkillTab); tabButtons.find((button) => button.dataset.storeTab === lastNonSkillTab)?.focus(); };
-  for (const button of tabButtons) button.addEventListener("click", () => selectTab(button.dataset.storeTab ?? "tools")); skillClose.addEventListener("click", closeSkills); element.addEventListener("keydown", (event) => { if (event.key !== "Escape" || !element.classList.contains("skill-mode")) return; event.preventDefault(); closeSkills(); }); selectTab("tools");
+  for (const button of tabButtons) button.addEventListener("click", () => { const name = button.dataset.storeTab ?? "tools"; selectTab(name); if (name === "archive" && window.matchMedia("(max-width: 920px)").matches) element.scrollIntoView({ block: "start" }); }); skillClose.addEventListener("click", closeSkills); element.addEventListener("keydown", (event) => { if (event.key !== "Escape" || !element.classList.contains("skill-mode")) return; event.preventDefault(); closeSkills(); }); selectTab("tools");
   const treasureDetails = document.createElement("section"); treasureDetails.className = "treasure-details"; treasureDetails.setAttribute("aria-label", "选中宝物详情");
   treasureDetails.innerHTML = `<div class="treasure-detail-heading"><span class="treasure-detail-icon" aria-hidden="true"></span><div><b data-treasure-name>背包还是空的</b><span data-treasure-info></span></div><strong data-treasure-price></strong></div><div class="treasure-actions"><button type="button" data-sell-one>出售 1 件</button><button type="button" data-sell-stack>出售整叠</button></div><details class="treasure-lore"><summary>收藏效果 · 出售后保留</summary><p data-treasure-effect>挖到宝物后，在这里查看详情和出售。</p></details>`;
   mustFind(element, ".backpack-hint").after(treasureDetails);
   mustFind(treasureDetails, ".treasure-actions").append(sellAll);
-  const refs: StoreRefs = { element, openTab: (name) => { selectTab(name); if (name !== "skills") element.scrollIntoView({ block: "start" }); }, storeDirt, nextGoal, purchaseCards, researchCards, contractCards, commandCards, crewLedger: mustFind(crewLedger, "[data-crew-ledger]"), badgeWall: mustFind(element, ".badge-wall"), relicMosaic: mustFind(element, ".relic-mosaic"), relicBonus: mustFind(element, ".relic-bonus"), skillReady: mustFind(element, "[data-skill-ready]"), skillNext: mustFind(element, "[data-skill-next]"), skillDirt: mustFind(element, "[data-skill-dirt]"), skillInspector, prestige, backpackGrid: mustFind(element, ".backpack-grid"), backpackCapacity: mustFind(element, "[data-backpack-capacity]"), backpackItems: mustFind(element, "[data-backpack-items]"), backpackValue: mustFind(element, "[data-backpack-value]"), backpackHint: mustFind(element, ".backpack-hint"), treasureDetails, sellAll, discoveries: mustFind(element, ".discoveries"), onEquip, onSellItem, openBackpack: () => { selectTab("backpack"); element.scrollIntoView({ block: "nearest" }); }, openArchive: () => { selectTab("archive"); element.scrollIntoView({ block: "nearest" }); } };
+  const refs: StoreRefs = { element, openTab: (name) => { selectTab(name); if (name !== "skills") element.scrollIntoView({ block: "start" }); }, storeDirt, nextGoal, purchaseCards, researchCards, contractCards, commandCards, crewLedger: mustFind(crewLedger, "[data-crew-ledger]"), badgeWall: mustFind(element, ".badge-wall"), relicMosaic: mustFind(element, ".relic-mosaic"), relicBonus: mustFind(element, ".relic-bonus"), skillReady: mustFind(element, "[data-skill-ready]"), skillNext: mustFind(element, "[data-skill-next]"), skillDirt: mustFind(element, "[data-skill-dirt]"), skillInspector, prestige, backpackGrid: mustFind(element, ".backpack-grid"), backpackCapacity: mustFind(element, "[data-backpack-capacity]"), backpackItems: mustFind(element, "[data-backpack-items]"), backpackValue: mustFind(element, "[data-backpack-value]"), backpackHint: mustFind(element, ".backpack-hint"), treasureDetails, sellAll, discoveries: mustFind(element, ".discoveries"), collectionLoadout, onEquip, onSellItem, openBackpack: () => { selectTab("backpack"); element.scrollIntoView({ block: "nearest" }); }, openArchive: () => { selectTab("archive"); element.scrollIntoView({ block: "nearest" }); } };
   for (const [selector, all] of [["[data-sell-one]", false], ["[data-sell-stack]", true]] as const) mustFind(treasureDetails, selector).addEventListener("click", () => { if (refs.selectedTreasure) refs.onSellItem(refs.selectedTreasure, all); });
   return refs;
 }
@@ -179,10 +188,14 @@ export function renderStore(refs: StoreRefs, state: GameState): void {
       mustFind(label, ".card-owned").textContent = countLabel;
       mustFind(label, ".card-price").textContent = `${formatNumber(cost)} 泥土`;
       const basePower = item.id in state.workers ? getWorkerBasePower(state, item.id as WorkerId) : 0;
-      const description = basePower > 0 ? `${item.description.split("，")[0].replace(/\s*\+[\d.]+\s*力\/秒/u, "")} · 基础 ${basePower.toLocaleString("zh-CN")} 力/秒` : item.description;
+      const toolPower = TOOL_CLICK_POWERS.get(item.id as ToolId);
+      const description = toolPower !== undefined ? `点击此工具 ×${toolPower} · ${item.description}` : basePower > 0 ? `${item.description.split("，")[0].replace(/\s*\+[\d.]+\s*力\/秒/u, "")} · 基础 ${basePower.toLocaleString("zh-CN")} 力/秒` : item.description;
       mustFind(card, ".card-copy small").textContent = description;
       const preview = mustFind(card, "[data-purchase-benefit]");
-      if (productionChanged) preview.textContent = `再添 1 ${item.id in state.workers ? "位" : "件"}：${purchaseBenefit(state, item.id)}`;
+      if (productionChanged) {
+        const benefit = purchaseBenefit(state, item.id), globalEffect = toolPower !== undefined && !benefit.startsWith("场上工具") && !benefit.startsWith("当前相关");
+        preview.textContent = `再添 1 ${item.id in state.workers ? "位" : "件"}：${globalEffect ? "全场 " : ""}${benefit}`;
+      }
       card.title = `${item.name} · ${description}\n${preview.textContent}\n${countLabel} · 价格 ${cost.toLocaleString("zh-CN")} 泥土${purchasable ? "" : ` · 还差 ${Math.ceil(cost - state.dirt).toLocaleString("zh-CN")}`}`;
     }
   }
@@ -198,11 +211,42 @@ export function renderStore(refs: StoreRefs, state: GameState): void {
   for (const item of RESEARCH) { const card = refs.researchCards.get(item.id); if (!card) continue; const cost = researchCost(item.id, state.research[item.id]); card.disabled = state.coreData < cost; const label = card.querySelector("em"); if (label) label.textContent = `L${state.research[item.id]} · ${cost} 数据`; }
   for (const contract of CONTRACTS) { const card = refs.contractCards.get(contract.id); if (!card) continue; const claimed = state.claimedContracts.includes(contract.id), ready = isContractReady(state, contract.id), progress = contractProgress(state, contract.id); card.disabled = !ready; card.classList.toggle("claimed", claimed); card.classList.toggle("ready", ready); const detail = card.querySelector("small"); if (detail) detail.textContent = `${contract.description} · ${progress.current}/${progress.target}`; const reward = card.querySelector("em"); if (reward) reward.textContent = claimed ? "已领取" : ready ? `领取 · ${contract.reward}` : contract.reward; }
   renderBackpack(refs, state);
-  const discoverySignature = `${state.discoveries.join("|")}::${state.equipped.join("|")}`;
-  if (refs.discoveries.dataset.signature !== discoverySignature) { refs.discoveries.dataset.signature = discoverySignature; refs.discoveries.replaceChildren(); for (const id of state.discoveries) { const badge = document.createElement("button"), item = TREASURES.find((entry) => entry.id === id), equipped = state.equipped.includes(id); badge.type = "button"; badge.className = `discovery-badge${equipped ? " equipped" : ""}`; badge.textContent = `${equipped ? "◆ " : ""}${item?.name ?? id}`; if (item) badge.title = `${item.rarity} · ${item.effectText}${equipped ? " · 已装配，效果翻倍" : ""}`; badge.addEventListener("click", () => refs.onEquip(id)); refs.discoveries.append(badge); } if (!state.discoveries.length) { const empty = document.createElement("small"); empty.textContent = "尚未记录异常样本"; refs.discoveries.append(empty); } }
+  renderCollection(refs, state);
   const count = refs.element.querySelector(".discovery-head span"); if (count) count.textContent = `${state.discoveries.length} / 42`;
   renderArchiveProgress(refs, state);
   refs.prestige.disabled = state.layerIndex < 7; refs.prestige.classList.toggle("ready", state.layerIndex >= 7);
+}
+
+export function collectionEquipAction(state: Pick<GameState, "equipped">, id: TreasureId): string {
+  if (state.equipped.includes(id)) return "已装配 · 点击卸下";
+  const replaced = state.equipped.length >= 3 ? TREASURES.find((item) => item.id === state.equipped[0]) : undefined;
+  return replaced ? `装配 · 替换最早装配【${replaced.name}】` : `装配至空位 ${state.equipped.length + 1}`;
+}
+
+function renderCollection(refs: StoreRefs, state: GameState): void {
+  const signature = `${state.discoveries.join("|")}::${state.equipped.join("|")}`;
+  if (refs.discoveries.dataset.signature === signature) return;
+  refs.discoveries.dataset.signature = signature;
+  const focused = document.activeElement instanceof HTMLElement && refs.discoveries.contains(document.activeElement) ? document.activeElement.dataset.collectionTreasure : undefined;
+  const slots = mustFind(refs.collectionLoadout, ".collection-slots"); slots.replaceChildren();
+  mustFind(refs.collectionLoadout, "[data-collection-count]").textContent = `${state.equipped.length} / 3`;
+  const first = TREASURES.find((item) => item.id === state.equipped[0]);
+  mustFind(refs.collectionLoadout, "[data-collection-next]").textContent = state.equipped.length >= 3 && first ? `下次装配将替换最早装配【${first.name}】` : `还可装配 ${3 - state.equipped.length} 件藏品`;
+  for (let index = 0; index < 3; index += 1) {
+    const item = TREASURES.find((entry) => entry.id === state.equipped[index]), slot = document.createElement("div"); slot.className = "collection-slot";
+    slot.innerHTML = item ? `<b>${item.name}</b><small>追加${item.effectText.replace(/^永久/u, "")}</small>` : `<b>空位 ${index + 1}</b><small>从下方已发现藏品中选择</small>`;
+    if (item) slot.prepend(createTreasureIcon(item.id, item.color)); slots.append(slot);
+  }
+  refs.discoveries.replaceChildren();
+  for (const id of state.discoveries) {
+    const item = TREASURES.find((entry) => entry.id === id); if (!item) continue;
+    const equipped = state.equipped.includes(id), action = collectionEquipAction(state, id), badge = document.createElement("button"); badge.type = "button"; badge.className = `discovery-badge collection-choice${equipped ? " equipped" : ""}`; badge.dataset.collectionTreasure = id;
+    badge.innerHTML = `<span class="collection-copy"><b>${item.name}</b><small>${item.effectText.replace(/^永久/u, "")}</small><span class="collection-action">${action}</span></span>`;
+    badge.prepend(createTreasureIcon(id, item.color)); badge.setAttribute("aria-pressed", String(equipped)); badge.setAttribute("aria-label", `${item.name}，装配追加${item.effectText.replace(/^永久/u, "")}，${action}`);
+    badge.title = `${item.rarity} · ${item.effectText}；${action}`; badge.addEventListener("click", () => refs.onEquip(id)); refs.discoveries.append(badge);
+  }
+  if (!state.discoveries.length) { const empty = document.createElement("small"); empty.textContent = "挖到第一件宝物后，即可在这里装配。"; refs.discoveries.append(empty); }
+  if (focused) refs.discoveries.querySelector<HTMLButtonElement>(`[data-collection-treasure="${focused}"]`)?.focus({ preventScroll: true });
 }
 
 function renderBackpack(refs: StoreRefs, state: GameState): void {

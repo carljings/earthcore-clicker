@@ -1,0 +1,10 @@
+{
+  "release": "20260906_014649",
+  "previousRelease": "20260905_175714",
+  "sourceCommit": "118447fa3c848fa084ee909312002886fefeae65",
+  "url": "https://carljings.top/earthcore/?release=20260906_014649",
+  "gitPushed": true,
+  "sha256LocalRemoteHttpMatch": true,
+  "deployment": "guarded atomic symlink replacement; static assets only; process-only proxy bypass",
+  "browser": "35 scenarios covered by first pass plus 5 focused retests; 4 initial navigation failures and 1 initial income-sensitive fixture failure recorded; no app page errors"
+}

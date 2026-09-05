@@ -25,6 +25,7 @@ type DiggingCrew = "crawler" | "badger" | "sporeling" | "golem";
 interface FloatingDirt extends DrillPoint { value: number; life: number; precision: boolean; combo: number; }
 interface ImpactPulse extends DrillPoint { age: number; burst: boolean; marked: boolean; markGround: boolean; precision: boolean; automatic: boolean; color: string; secondaryColor: string; power: number; combo: number; }
 interface ToolJump { from: DrillPoint; to: DrillPoint; }
+interface ToolDrawState { hovered: boolean; manualProgress?: number; workerStrike: number; drop: number; reduced: boolean; jump?: ToolJump; crowdScale: number; fieldScale: number; }
 export interface AutoContact extends DrillPoint { tileIndex: number; material: TerrainStage; tool: ToolId; }
 
 export class DrillScene {
@@ -38,6 +39,9 @@ export class DrillScene {
   private floatingText: FloatingDirt[] = [];
   private aimPoint?: DrillPoint;
   private hoveredToolId?: string;
+  private lastManualToolId?: string;
+  private manualHighlightDuration = 0;
+  private readonly workerStrikes = new Map<string, number>();
   private readonly toolSwings = new Map<string, number>();
   private readonly toolPositions = new Map<string, DrillPoint>();
   private readonly toolJumps = new Map<string, ToolJump>();
@@ -93,6 +97,8 @@ export class DrillScene {
   hit(point: DrillPoint): { precision: boolean; multiplier: number; point: DrillPoint; tileIndex: number; depleted: boolean; tool?: ToolId; impactDelayMs: number } | null {
     const tools = this.yardTools(), tool = this.activeToolId ? tools.find((entry) => entry.id === this.activeToolId) ?? null : this.hitToolAt(tools, point);
     if (!tool) return null;
+    this.lastManualToolId = tool.id;
+    this.manualHighlightDuration = this.reducedMotion ? .18 : toolSwingDuration(tool.kind);
     this.lastManualPressAge = 0;
     const jump = this.startToolJump(tool, this.activeContactPoint);
     const tileIndex = terrainTileIndexAtPoint(jump.from, this.canvas.clientWidth, this.canvas.clientHeight), impact = terrainTileCenter(tileIndex, this.canvas.clientWidth, this.canvas.clientHeight), depleted = isTerrainTileDepleted(this.state, tileIndex);
@@ -130,7 +136,8 @@ export class DrillScene {
     if (!this.state.awaitingDescent && this.state.layerIndex < LAYERS.length && this.state.terrain.some((tile) => tile.stage < 4)) {
       for (const tool of tools) if (!this.toolJumps.has(tool.id) && isTerrainTileDepleted(this.state, terrainTileIndexAtPoint(tool, w, h))) this.startToolJump(tool);
     }
-    const workerPoses = this.updateCrewAgents(tools, delta, "crawler"), badgerPoses = this.updateCrewAgents(tools, delta, "badger"), sporelingPoses = this.updateCrewAgents(tools, delta, "sporeling"), golemPoses = this.updateCrewAgents(tools, delta, "golem"), workerStrikes = new Map<string, number>();
+    const workerPoses = this.updateCrewAgents(tools, delta, "crawler"), badgerPoses = this.updateCrewAgents(tools, delta, "badger"), sporelingPoses = this.updateCrewAgents(tools, delta, "sporeling"), golemPoses = this.updateCrewAgents(tools, delta, "golem"), workerStrikes = this.workerStrikes;
+    workerStrikes.clear();
     const allWorkerPoses = [...workerPoses, ...badgerPoses, ...sporelingPoses, ...golemPoses];
     for (const pose of allWorkerPoses) if (pose.striking > 0) workerStrikes.set(pose.target.id, Math.max(workerStrikes.get(pose.target.id) ?? 0, pose.striking));
     const contributions = getAutoWorkerContributions(this.state), crawlerTiming = crawlerMotionTiming(this.state);
@@ -142,17 +149,14 @@ export class DrillScene {
     ], w, h);
     this.emitAutomaticImpacts();
     // Helpers stand behind their tools; even a busy crew cannot cover a clickable head.
-    drawCrew(ctx, field, this.state, workerPoses, badgerPoses, sporelingPoses, golemPoses, this.time, this.reducedMotion);
-    for (const tool of [...tools].sort((a, b) => a.y - b.y)) drawTool(ctx, field, tool, {
-      hovered: tool.id === this.hoveredToolId,
-      manualProgress: this.toolSwings.get(tool.id),
-      workerStrike: workerStrikes.get(tool.id) ?? 0,
-      drop: this.toolDrops.get(tool.id) ?? 0,
-      reduced: this.reducedMotion,
-      jump: this.toolJumps.get(tool.id),
-      crowdScale: Math.max(.8, 1 - Math.max(0, tools.length - 12) * .006)
+    const fieldScale = yardPresentationScale(w, h, tools.length, this.state.workers), toolDraws = toolPaintOrder(tools, this.hoveredToolId, this.manualForegroundTool()).map((tool) => ({ tool, drawState: this.toolDrawState(tool, tools.length, fieldScale) }));
+    drawCrew(ctx, field, this.state, workerPoses, badgerPoses, sporelingPoses, golemPoses, this.time, this.reducedMotion, fieldScale);
+    for (const { tool, drawState } of toolDraws) if (!drawState.hovered) drawTool(ctx, field, tool, drawState);
+    drawCrewHands(ctx, field, [["crawler", workerPoses], ["badger", badgerPoses], ["sporeling", sporelingPoses], ["golem", golemPoses]], this.reducedMotion, fieldScale, (tool, progress) => {
+      const drawState = this.toolDrawState(tool, tools.length, fieldScale);
+      return toolVisualPose(tool, field, progress <= .34 ? drawState : { ...drawState, manualProgress: undefined, workerStrike: 0, drop: 0 });
     });
-    drawCrewHands(ctx, field, [["crawler", workerPoses], ["badger", badgerPoses], ["sporeling", sporelingPoses], ["golem", golemPoses]], this.reducedMotion, (tool, strike) => toolMotionAt(this.toolSwings.get(tool.id), strike, this.reducedMotion, tool.kind, toolFlightLiftLimit(this.toolJumps.get(tool.id), field.h)));
+    for (const { tool, drawState } of toolDraws) if (drawState.hovered) drawTool(ctx, field, tool, drawState);
     drawCache(ctx, field, this.state.sealedCaches, this.time, this.reducedMotion);
     drawTreasureDrops(ctx, field, this.state, this.time);
     drawFloatingText(ctx, field, this.floatingText);
@@ -167,10 +171,25 @@ export class DrillScene {
 
   private canvasAspect(): number { return this.canvas.clientWidth / Math.max(1, this.canvas.clientHeight); }
 
+  private manualForegroundTool(): string | undefined { return this.activeToolId ?? (this.lastManualPressAge < this.manualHighlightDuration ? this.lastManualToolId : undefined); }
+
+  private toolDrawState(tool: YardTool, count: number, fieldScale: number): ToolDrawState {
+    return { hovered: tool.id === this.hoveredToolId || tool.id === this.manualForegroundTool(), manualProgress: this.toolSwings.get(tool.id), workerStrike: this.workerStrikes.get(tool.id) ?? 0, drop: this.toolDrops.get(tool.id) ?? 0, reduced: this.reducedMotion, jump: this.toolJumps.get(tool.id), crowdScale: Math.max(.8, 1 - Math.max(0, count - 12) * .006), fieldScale };
+  }
+
   private hitToolAt(tools: YardTool[], point: DrillPoint): YardTool | null {
+    const width = this.canvas.clientWidth, height = this.canvas.clientHeight, field = { x: 0, y: 0, w: width, h: height }, fieldScale = yardPresentationScale(width, height, tools.length, this.state.workers);
+    if (width < 600) {
+      // Resolve overlapping painted silhouettes in their visible order before using the touch margin.
+      for (const tool of toolPaintOrder(tools, this.hoveredToolId, this.manualForegroundTool()).reverse()) {
+        const visual = toolVisualPose(tool, field, this.toolDrawState(tool, tools.length, fieldScale)), x = (point.x * width - visual.x) / visual.scale, y = (point.y * height - visual.y) / visual.scale, spriteScale = tool.kind === "extractor" ? 2.05 : 2.2;
+        const localX = (x * Math.cos(visual.rotation) + y * Math.sin(visual.rotation)) / spriteScale, localY = (-x * Math.sin(visual.rotation) + y * Math.cos(visual.rotation)) / spriteScale;
+        if (getPixelToolSprite(tool.kind).some((pixel) => localX >= pixel.x && localX <= pixel.x + pixel.width && localY >= pixel.y && localY <= pixel.y + pixel.height)) return tool;
+      }
+    }
     const visibleTools = tools.map((tool) => {
-      const drop = this.reducedMotion ? 0 : (this.toolDrops.get(tool.id) ?? 0) ** 2 * 72;
-      return { ...tool, y: tool.y - (drop + toolMotionAt(this.toolSwings.get(tool.id), 0, this.reducedMotion, tool.kind, toolFlightLiftLimit(this.toolJumps.get(tool.id), this.canvas.clientHeight)).lift) / Math.max(1, this.canvas.clientHeight) };
+      const visual = toolVisualPose(tool, field, this.toolDrawState(tool, tools.length, fieldScale));
+      return { ...tool, y: visual.y / Math.max(1, height), hitRadius: width < 600 ? Math.max(22 / Math.max(1, height), 22 * .55 / Math.max(1, width), tool.hitRadius * visual.scale) : tool.hitRadius };
     });
     const hit = hitTestYardTool(visibleTools, point, this.canvasAspect());
     return tools.find((tool) => tool.id === hit?.id) ?? null;
@@ -525,17 +544,34 @@ export function toolMotionAt(manualProgress?: number, workerStrike = 0, reduced 
   const settle = smoothstep(.84, 1, progress), rebound = Math.sin(settle * Math.PI); return { rotation: Math.PI * 2 - rebound * .06, lift: rebound * profile.rebound, scale: 1 + rebound * .05 };
 }
 
-function drawTool(ctx: CanvasRenderingContext2D, field: Rect, tool: YardTool, state: { hovered: boolean; manualProgress?: number; workerStrike: number; drop: number; reduced: boolean; jump?: ToolJump; crowdScale: number }): void {
+export function yardPresentationScale(width: number, height: number, toolCount: number, workers: GameState["workers"]): number {
+  if (width >= 600) return 1;
+  const limits = { crawler: 12, badger: 6, sporeling: 10, golem: 4, rootkeeper: 4, hauler: 6, surveyor: 4, engineer: 3, archivist: 3 };
+  const crewCount = (Object.keys(limits) as Array<keyof typeof limits>).reduce((sum, kind) => sum + Math.min(limits[kind], Math.max(0, Math.floor(workers[kind]))), 0);
+  return Math.max(.62, Math.min(1, Math.sqrt(Math.max(1, width * height) / (Math.max(1, toolCount + crewCount) * 13_000))));
+}
+
+export function toolPaintOrder(tools: YardTool[], hoveredId?: string, manualId?: string): YardTool[] {
+  const priority = (tool: YardTool) => tool.id === manualId ? 2 : tool.id === hoveredId ? 1 : 0;
+  return [...tools].sort((a, b) => priority(a) - priority(b) || a.y - b.y);
+}
+
+export function toolVisualPose(tool: YardTool, field: Rect, state: ToolDrawState) {
   const x = field.x + tool.x * field.w, baseY = field.y + tool.y * field.h, dropOffset = state.reduced ? 0 : state.drop * state.drop * 72, liftLimit = toolFlightLiftLimit(state.jump, field.h), motion = toolMotionAt(state.manualProgress, state.workerStrike, state.reduced, tool.kind, liftLimit), y = baseY - dropOffset - motion.lift;
-  const scale = (state.hovered ? 1.1 : state.crowdScale) * (state.drop > 0 ? .9 + (1 - state.drop) * .1 : 1) * motion.scale;
-  ctx.save(); ctx.translate(Math.round(x), Math.round(baseY + 18)); ctx.scale(Math.max(.5, 1 - motion.lift / 120), Math.max(.64, 1 - motion.lift / 180)); ctx.globalAlpha = Math.max(.07, .27 - motion.lift / 330); pixelRect(ctx, -14, -4, 32, 7, "#1b2b1f"); pixelRect(ctx, -9, 3, 22, 2, "rgba(27,43,31,.4)"); ctx.restore();
+  const scale = (state.hovered ? 1.1 : state.crowdScale) * state.fieldScale * (state.drop > 0 ? .9 + (1 - state.drop) * .1 : 1) * motion.scale;
+  return { x, baseY, y, dropOffset, liftLimit, motion, scale, rotation: tool.angle + motion.rotation };
+}
+
+function drawTool(ctx: CanvasRenderingContext2D, field: Rect, tool: YardTool, state: ToolDrawState): void {
+  const { x, baseY, y, dropOffset, liftLimit, motion, scale, rotation } = toolVisualPose(tool, field, state);
+  ctx.save(); ctx.translate(Math.round(x), Math.round(baseY + 18 * state.fieldScale)); ctx.scale(state.fieldScale * Math.max(.5, 1 - motion.lift / 120), state.fieldScale * Math.max(.64, 1 - motion.lift / 180)); ctx.globalAlpha = Math.max(.07, .27 - motion.lift / 330); pixelRect(ctx, -14, -4, 32, 7, "#1b2b1f"); pixelRect(ctx, -9, 3, 22, 2, "rgba(27,43,31,.4)"); ctx.restore();
   if (state.manualProgress !== undefined && state.manualProgress > .18 && state.manualProgress < .76 && !state.reduced && state.jump) {
     for (const trail of [{ offset: .045, alpha: .14 }, { offset: .09, alpha: .055 }]) {
       const progress = Math.max(.1, state.manualProgress - trail.offset), ghost = toolMotionAt(progress, 0, false, tool.kind, liftLimit), point = interpolateToolJump(state.jump.from, state.jump.to, progress);
       ctx.save(); ctx.globalAlpha = trail.alpha; ctx.translate(Math.round(field.x + point.x * field.w), Math.round(field.y + point.y * field.h - dropOffset - ghost.lift)); ctx.scale(scale / motion.scale * ghost.scale, scale / motion.scale * ghost.scale); ctx.rotate(tool.angle + ghost.rotation); drawToolShape(ctx, tool.kind); ctx.restore();
     }
   }
-  ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale); ctx.rotate(tool.angle + motion.rotation);
+  ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale); ctx.rotate(rotation);
   ctx.globalAlpha = Math.max(.28, 1 - state.drop * .35);
   if (state.hovered) { const glow = "rgba(255,236,164,.9)"; pixelRect(ctx, -29, -29, 10, 2, glow); pixelRect(ctx, 19, -29, 10, 2, glow); pixelRect(ctx, -29, 27, 10, 2, glow); pixelRect(ctx, 19, 27, 10, 2, glow); pixelRect(ctx, -29, -29, 2, 10, glow); pixelRect(ctx, 27, -29, 2, 10, glow); pixelRect(ctx, -29, 19, 2, 10, glow); pixelRect(ctx, 27, 19, 2, 10, glow); }
   drawToolShape(ctx, tool.kind);
@@ -595,7 +631,8 @@ export function advanceCrewPosition(position: DrillPoint, target: DrillPoint, ma
 
 export function visibleBadgerCount(level: number): number { return Math.min(6, Math.max(0, Math.floor(Number.isFinite(level) ? level : 0))); }
 
-function drawCrew(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, workers: WorkerPose[], badgers: WorkerPose[], sporelings: WorkerPose[], golems: WorkerPose[], time: number, reduced: boolean): void {
+function drawCrew(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, workers: WorkerPose[], badgers: WorkerPose[], sporelings: WorkerPose[], golems: WorkerPose[], time: number, reduced: boolean, scale: number): void {
+  ctx.save(); ctx.scale(scale, scale); field = { x: field.x / scale, y: field.y / scale, w: field.w / scale, h: field.h / scale };
   for (const [index, worker] of workers.entries()) drawWorker(ctx, field.x + worker.x * field.w - 13, field.y + worker.y * field.h - 13 - index % 2 * 3, worker.facing, time + index, worker.striking, reduced, "#e7b95d", worker.step, worker.contactProgress !== undefined);
   for (const [index, badger] of badgers.entries()) drawBadger(ctx, field.x + badger.x * field.w - 17, field.y + badger.y * field.h - 10, badger.facing, time + index, badger.striking, reduced, badger.step);
   for (const [index, sporeling] of sporelings.entries()) drawSporeling(ctx, field.x + sporeling.x * field.w + 13, field.y + sporeling.y * field.h - 16, sporeling.facing, time + index, sporeling.striking, reduced, sporeling.step);
@@ -605,6 +642,7 @@ function drawCrew(ctx: CanvasRenderingContext2D, field: Rect, state: GameState, 
   for (let index = 0; index < Math.min(4, state.workers.surveyor); index += 1) { const x = field.x + field.w - 64 - index * 42, y = field.y + 72 + index % 2 * 26; drawSurveyor(ctx, x, y, time + index, reduced); }
   for (let index = 0; index < Math.min(3, state.workers.engineer); index += 1) drawForeman(ctx, field.x + field.w * .47 + index * 42, field.y + 58, time + index, reduced);
   for (let index = 0; index < Math.min(3, state.workers.archivist); index += 1) drawArchivist(ctx, field.x + field.w - 54 - index * 46, field.y + field.h - 62, time + index, reduced);
+  ctx.restore();
 }
 
 /** Reach the real handle before launch, then open the hand and retract as the tool leaves. */
@@ -613,13 +651,17 @@ export function crewHandGesture(shoulder: DrillPoint, handle: DrillPoint, progre
   return { hand: { x: shoulder.x + (handle.x - shoulder.x) * reach, y: shoulder.y + (handle.y - shoulder.y) * reach }, gripping: progress >= .26 && progress <= .34 };
 }
 
-function drawCrewHands(ctx: CanvasRenderingContext2D, field: Rect, groups: Array<[DiggingCrew, WorkerPose[]]>, reduced: boolean, motionFor: (tool: YardTool, strike: number) => ReturnType<typeof toolMotionAt>): void {
+export function toolHandlePoint(visual: Pick<ReturnType<typeof toolVisualPose>, "x" | "y" | "rotation" | "scale">, kind: ToolId): DrillPoint {
+  const distance = (kind === "extractor" ? 10 : 19.8) * visual.scale;
+  return { x: visual.x + Math.sin(visual.rotation) * distance, y: visual.y - Math.cos(visual.rotation) * distance };
+}
+
+function drawCrewHands(ctx: CanvasRenderingContext2D, field: Rect, groups: Array<[DiggingCrew, WorkerPose[]]>, reduced: boolean, scale: number, visualFor: (tool: YardTool, progress: number) => ReturnType<typeof toolVisualPose>): void {
+  ctx.save(); ctx.scale(scale, scale); field = { x: field.x / scale, y: field.y / scale, w: field.w / scale, h: field.h / scale };
   const offsets = { crawler: [-13, -13], badger: [-17, -10], sporeling: [13, -16], golem: [-16, -24] };
   for (const [kind, poses] of groups) for (const [index, pose] of poses.entries()) {
     if (pose.contactProgress === undefined) continue;
-    const tool = pose.target, progress = pose.contactProgress, motion = progress <= .34 ? motionFor(tool, pose.striking) : { rotation: 0, lift: 0, scale: 1 };
-    const angle = tool.angle + motion.rotation, gripDistance = tool.kind === "extractor" ? 10 : 19.8;
-    const handle = { x: field.x + tool.x * field.w + Math.sin(angle) * gripDistance, y: field.y + tool.y * field.h - Math.cos(angle) * gripDistance - motion.lift };
+    const tool = pose.target, progress = pose.contactProgress, grip = toolHandlePoint(visualFor(tool, progress), tool.kind), handle = { x: grip.x / scale, y: grip.y / scale };
     const [offsetX, offsetY] = offsets[kind], shoulder = { x: field.x + pose.x * field.w + offsetX + (kind === "sporeling" ? -7 : 8), y: field.y + pose.y * field.h + offsetY - (kind === "crawler" ? index % 2 * 3 : 0) };
     const gesture = crewHandGesture(shoulder, handle, progress, reduced), skin = kind === "badger" ? "#b7a17f" : kind === "golem" ? "#a86f49" : "#f0d6a6";
     pixelLine(ctx, shoulder.x, shoulder.y, gesture.hand.x, gesture.hand.y, "#25231f", 6);
@@ -628,6 +670,7 @@ function drawCrewHands(ctx: CanvasRenderingContext2D, field: Rect, groups: Array
     pixelRect(ctx, gesture.hand.x - 2, gesture.hand.y - 3, 6, gesture.gripping ? 7 : 5, skin);
     if (gesture.gripping) pixelRect(ctx, gesture.hand.x, gesture.hand.y, 5, 1, "#76553d");
   }
+  ctx.restore();
 }
 
 function drawSporeling(ctx: CanvasRenderingContext2D, x: number, y: number, facing: number, _time: number, striking: number, reduced: boolean, gait = 0): void {

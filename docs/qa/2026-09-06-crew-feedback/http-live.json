@@ -1,0 +1,44 @@
+[
+  {
+    "file": "assets/bree-serif-latin-400-normal-DFKDEHQE.woff2",
+    "status": 200,
+    "sha256": "ca092b4130ee50797d9ba9790e5504ff66649cd7a144f2efe54147e313299e48",
+    "matched": true
+  },
+  {
+    "file": "assets/index-CCaJ6Ri5.css",
+    "status": 200,
+    "sha256": "dffcb85915f7a29a1ca0efe1c3d6db422a9d5c9f7d6892b2e3dec2e52465ae79",
+    "matched": true
+  },
+  {
+    "file": "assets/index-ChCUa1AD.js",
+    "status": 200,
+    "sha256": "d2914a71d1df8eb686edf1cb96b7cfaab49d987f4e26a6e0f39f51b258f6bf76",
+    "matched": true
+  },
+  {
+    "file": "assets/nunito-sans-latin-wght-normal-BWQ3gi2K.woff2",
+    "status": 200,
+    "sha256": "29e3890496844a9ea81975c52771c587c872b4eb317026422d1995b88d21b57d",
+    "matched": true
+  },
+  {
+    "file": "font-licenses/BreeSerif-OFL.txt",
+    "status": 200,
+    "sha256": "bf5b6d583386c0344cc8fe1197e59174a738bd75e7ffa576df46ccf4745fdbfb",
+    "matched": true
+  },
+  {
+    "file": "font-licenses/NunitoSans-OFL.txt",
+    "status": 200,
+    "sha256": "6632e6c45fcc18cc03909a0a53d84e9775185e06203ff80d6367cf93959b91a8",
+    "matched": true
+  },
+  {
+    "file": "index.html",
+    "status": 200,
+    "sha256": "8c068323b0578f3cef5cf8fdbd6f42ca3099c7e2b6a2c0c9a1f7f529cad147a0",
+    "matched": true
+  }
+]

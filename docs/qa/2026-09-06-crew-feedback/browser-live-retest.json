@@ -1,0 +1,62 @@
+{
+  "base": "https://carljings.top/earthcore/?release=20260906_014649",
+  "results": [
+    {
+      "name": "keyboard inspection and truthful ownership",
+      "status": "PASS",
+      "seconds": 3.711,
+      "evidence": {
+        "owns": 21,
+        "renders": 16,
+        "keyboardInspectSafe": true
+      }
+    },
+    {
+      "name": "readable default skill labels 390px",
+      "status": "PASS",
+      "seconds": 3.605,
+      "evidence": {
+        "scale": 0.82,
+        "effectiveFont": 13.000034,
+        "label": "80 泥土"
+      }
+    },
+    {
+      "name": "completion stays saved and leads to next expedition 1280px",
+      "status": "PASS",
+      "seconds": 3.661,
+      "evidence": {
+        "persistentCompletion": true,
+        "opensArchive": true,
+        "explicitPrestige": true,
+        "grassRestored": true
+      }
+    },
+    {
+      "name": "completion stays saved and leads to next expedition 390px",
+      "status": "PASS",
+      "seconds": 3.198,
+      "evidence": {
+        "persistentCompletion": true,
+        "opensArchive": true,
+        "explicitPrestige": true,
+        "grassRestored": true
+      }
+    },
+    {
+      "name": "field command locked, insufficient, active and refreshed states",
+      "status": "PASS",
+      "seconds": 8.113,
+      "evidence": {
+        "hiddenWithoutCrew": true,
+        "lockedRole": true,
+        "insufficientFunds": true,
+        "keyboardActivation": true,
+        "activePersists": true
+      }
+    }
+  ],
+  "issues": [],
+  "pageErrors": [],
+  "consoleErrors": []
+}

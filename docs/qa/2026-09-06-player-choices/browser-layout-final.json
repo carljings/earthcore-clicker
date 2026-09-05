@@ -1,0 +1,175 @@
+{
+  "base": "http://127.0.0.1:4175/earthcore/",
+  "results": [
+    {
+      "name": "touch inspection and explicit sales 768px",
+      "status": "PASS",
+      "seconds": 3.657,
+      "evidence": {
+        "tapDoesNotSell": true,
+        "touchHoldDoesNotSell": true,
+        "explicitSales": true,
+        "selected": "earthHeart",
+        "stickyDetails": {
+          "x": 19,
+          "y": 544.921875,
+          "width": 730,
+          "height": 169
+        },
+        "buttons": [
+          {
+            "w": 238,
+            "h": 48
+          },
+          {
+            "w": 238,
+            "h": 48
+          },
+          {
+            "w": 238,
+            "h": 48
+          }
+        ]
+      }
+    },
+    {
+      "name": "field commands and truthful crew ledger 768px",
+      "status": "PASS",
+      "seconds": 0.892,
+      "evidence": {
+        "fieldCommandVisible": true,
+        "damageBoost": true,
+        "crewRows": 9,
+        "ledgerSeparated": true,
+        "preview": true,
+        "purchaseVisibleBeforeScroll": true,
+        "ledgerOpensAndCloses": true
+      }
+    },
+    {
+      "name": "tablet header labels keep readable whole words",
+      "status": "PASS",
+      "seconds": 0.697,
+      "evidence": {
+        "labelsDoNotSplit": true,
+        "commandsClearOfDock": true,
+        "controls": [
+          {
+            "text": "声音",
+            "whiteSpace": "nowrap",
+            "rect": {
+              "x": 16,
+              "y": 65.71875,
+              "width": 64.609375,
+              "height": 44,
+              "top": 65.71875,
+              "right": 80.609375,
+              "bottom": 109.71875,
+              "left": 16
+            }
+          },
+          {
+            "text": "音乐",
+            "whiteSpace": "nowrap",
+            "rect": {
+              "x": 88.609375,
+              "y": 65.71875,
+              "width": 64.609375,
+              "height": 44,
+              "top": 65.71875,
+              "right": 153.21875,
+              "bottom": 109.71875,
+              "left": 88.609375
+            }
+          },
+          {
+            "text": "减少动画",
+            "whiteSpace": "nowrap",
+            "rect": {
+              "x": 161.21875,
+              "y": 65.71875,
+              "width": 90.203125,
+              "height": 44,
+              "top": 65.71875,
+              "right": 251.421875,
+              "bottom": 109.71875,
+              "left": 161.21875
+            }
+          },
+          {
+            "text": "速度\n×1\n×2\n×4",
+            "whiteSpace": "nowrap",
+            "rect": {
+              "x": 259.421875,
+              "y": 62.71875,
+              "width": 177.609375,
+              "height": 50,
+              "top": 62.71875,
+              "right": 437.03125,
+              "bottom": 112.71875,
+              "left": 259.421875
+            }
+          },
+          {
+            "text": "登录/存档",
+            "whiteSpace": "nowrap",
+            "rect": {
+              "x": 445.03125,
+              "y": 65.71875,
+              "width": 80.828125,
+              "height": 44,
+              "top": 65.71875,
+              "right": 525.859375,
+              "bottom": 109.71875,
+              "left": 445.03125
+            }
+          },
+          {
+            "text": "重开",
+            "whiteSpace": "nowrap",
+            "rect": {
+              "x": 533.859375,
+              "y": 65.71875,
+              "width": 51.609375,
+              "height": 44,
+              "top": 65.71875,
+              "right": 585.46875,
+              "bottom": 109.71875,
+              "left": 533.859375
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "keyboard tool tray leaves descent clickable 320px",
+      "status": "PASS",
+      "seconds": 0.666,
+      "evidence": {
+        "traySeparated": true,
+        "mouseDescentWorks": true
+      }
+    },
+    {
+      "name": "keyboard tool tray leaves descent clickable 390px",
+      "status": "PASS",
+      "seconds": 0.681,
+      "evidence": {
+        "traySeparated": true,
+        "mouseDescentWorks": true
+      }
+    },
+    {
+      "name": "keyboard tool tray leaves descent clickable 1280px",
+      "status": "PASS",
+      "seconds": 0.701,
+      "evidence": {
+        "traySeparated": true,
+        "mouseDescentWorks": true
+      }
+    }
+  ],
+  "issues": [],
+  "pageErrors": [],
+  "consoleErrors": []
+}

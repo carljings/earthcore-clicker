@@ -1,0 +1,2093 @@
+{
+  "method": "Fresh isolated Chromium; real wall clock at x1; no resource injection, fake clock, game-state mutation or optimal buying policy; mouse clicks and accessible keyboard tool actions.",
+  "browserVersion": "147.0.7727.15",
+  "viewport": {
+    "width": 1280,
+    "height": 844
+  },
+  "events": [
+    {
+      "seconds": 0.072,
+      "type": "snapshot",
+      "label": "start",
+      "screenshot": "work/choices/playtest-start.png",
+      "dirt": "0",
+      "goal": "深层远征 · 积累 24 泥土，添一把餐勺",
+      "speed": "1",
+      "cards": [
+        {
+          "id": "striker",
+          "level": "0",
+          "disabled": true,
+          "text": "旧餐勺点击此工具 ×1 · 每次购买，点击挖土 +3 力量再添 1 件：全场 点击 +3力拥有 124 泥土"
+        },
+        {
+          "id": "resonator",
+          "level": "0",
+          "disabled": true,
+          "text": "短柄铲点击此工具 ×1.55 · 更快翻土并强化连击再添 1 件：全场 每次连击加成 +0.5百分点拥有 0110 泥土"
+        }
+      ],
+      "tools": [
+        "旧餐勺 1"
+      ],
+      "save": {
+        "dirt": 0,
+        "layerIndex": 0,
+        "blockIndex": 0,
+        "workers": {
+          "crawler": 0,
+          "sporeling": 0,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "tools": {
+          "striker": 0,
+          "resonator": 0,
+          "scanner": 0,
+          "breaker": 0,
+          "capacitor": 0,
+          "extractor": 0
+        },
+        "skills": {
+          "force": 0,
+          "tempo": 0,
+          "combo": 0,
+          "critical": 0,
+          "faultBurst": 0,
+          "overdrive": 0,
+          "spoonBalance": 0,
+          "shovelArc": 0,
+          "steadyHands": 0,
+          "comboGuard": 0,
+          "earthbreaker": 0,
+          "manualMastery": 0,
+          "crew": 0,
+          "toolNetwork": 0,
+          "logistics": 0,
+          "coordination": 0,
+          "badgerBond": 0,
+          "maintenance": 0,
+          "sporeTraining": 0,
+          "golemAssembly": 0,
+          "rootChorus": 0,
+          "routePlanning": 0,
+          "nightShift": 0,
+          "autonomousSite": 0,
+          "fortune": 0,
+          "cacheHunting": 0,
+          "appraisal": 0,
+          "archaeology": 0,
+          "relicLore": 0,
+          "market": 0,
+          "rareMap": 0,
+          "cacheYield": 0,
+          "eventCompass": 0,
+          "bulkSale": 0,
+          "deepVault": 0,
+          "deepCatalogue": 0,
+          "commandReserve": 0,
+          "quake": 0,
+          "prospectorSpell": 0,
+          "timeDilation": 0,
+          "commandAmplifier": 0,
+          "magneticHarvest": 0,
+          "echoCast": 0,
+          "faultStorm": 0,
+          "planetPulse": 0,
+          "deepRitual": 0,
+          "earthSong": 0,
+          "coreMastery": 0
+        },
+        "discoveries": [],
+        "equipped": [],
+        "runStats": {
+          "blocksBroken": 0,
+          "itemsSold": 0,
+          "purchases": 0,
+          "cachesOpened": 0,
+          "layersCleared": 0,
+          "commandsUsed": 0
+        }
+      }
+    },
+    {
+      "seconds": 8.366,
+      "type": "canvas-click",
+      "x": 360,
+      "y": 503
+    },
+    {
+      "seconds": 9.321,
+      "type": "pause",
+      "milliseconds": 950
+    },
+    {
+      "seconds": 9.373,
+      "type": "snapshot",
+      "label": "first-mouse",
+      "screenshot": "work/choices/playtest-first-mouse.png",
+      "dirt": "1",
+      "goal": "深层远征 · 积累 24 泥土，添一把餐勺",
+      "speed": "1",
+      "cards": [
+        {
+          "id": "striker",
+          "level": "0",
+          "disabled": true,
+          "text": "旧餐勺点击此工具 ×1 · 每次购买，点击挖土 +3 力量再添 1 件：全场 点击 +3力拥有 124 泥土"
+        },
+        {
+          "id": "resonator",
+          "level": "0",
+          "disabled": true,
+          "text": "短柄铲点击此工具 ×1.55 · 更快翻土并强化连击再添 1 件：全场 每次连击加成 +0.5百分点 · 点击 +<0.1力拥有 0110 泥土"
+        }
+      ],
+      "tools": [
+        "旧餐勺 1"
+      ],
+      "save": {
+        "dirt": 1,
+        "layerIndex": 0,
+        "blockIndex": 0,
+        "workers": {
+          "crawler": 0,
+          "sporeling": 0,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "tools": {
+          "striker": 0,
+          "resonator": 0,
+          "scanner": 0,
+          "breaker": 0,
+          "capacitor": 0,
+          "extractor": 0
+        },
+        "skills": {
+          "force": 0,
+          "tempo": 0,
+          "combo": 0,
+          "critical": 0,
+          "faultBurst": 0,
+          "overdrive": 0,
+          "spoonBalance": 0,
+          "shovelArc": 0,
+          "steadyHands": 0,
+          "comboGuard": 0,
+          "earthbreaker": 0,
+          "manualMastery": 0,
+          "crew": 0,
+          "toolNetwork": 0,
+          "logistics": 0,
+          "coordination": 0,
+          "badgerBond": 0,
+          "maintenance": 0,
+          "sporeTraining": 0,
+          "golemAssembly": 0,
+          "rootChorus": 0,
+          "routePlanning": 0,
+          "nightShift": 0,
+          "autonomousSite": 0,
+          "fortune": 0,
+          "cacheHunting": 0,
+          "appraisal": 0,
+          "archaeology": 0,
+          "relicLore": 0,
+          "market": 0,
+          "rareMap": 0,
+          "cacheYield": 0,
+          "eventCompass": 0,
+          "bulkSale": 0,
+          "deepVault": 0,
+          "deepCatalogue": 0,
+          "commandReserve": 0,
+          "quake": 0,
+          "prospectorSpell": 0,
+          "timeDilation": 0,
+          "commandAmplifier": 0,
+          "magneticHarvest": 0,
+          "echoCast": 0,
+          "faultStorm": 0,
+          "planetPulse": 0,
+          "deepRitual": 0,
+          "earthSong": 0,
+          "coreMastery": 0
+        },
+        "discoveries": [],
+        "equipped": [],
+        "runStats": {
+          "blocksBroken": 0,
+          "itemsSold": 0,
+          "purchases": 0,
+          "cachesOpened": 0,
+          "layersCleared": 0,
+          "commandsUsed": 0
+        }
+      }
+    },
+    {
+      "seconds": 30.269,
+      "type": "canvas-click",
+      "x": 144,
+      "y": 350
+    },
+    {
+      "seconds": 31.173,
+      "type": "pause",
+      "milliseconds": 900
+    },
+    {
+      "seconds": 31.248,
+      "type": "snapshot",
+      "label": "second-mouse",
+      "screenshot": "work/choices/playtest-second-mouse.png",
+      "dirt": "2",
+      "goal": "深层远征 · 积累 24 泥土，添一把餐勺",
+      "speed": "1",
+      "cards": [
+        {
+          "id": "striker",
+          "level": "0",
+          "disabled": true,
+          "text": "旧餐勺点击此工具 ×1 · 每次购买，点击挖土 +3 力量再添 1 件：全场 点击 +3力拥有 124 泥土"
+        },
+        {
+          "id": "resonator",
+          "level": "0",
+          "disabled": true,
+          "text": "短柄铲点击此工具 ×1.55 · 更快翻土并强化连击再添 1 件：全场 每次连击加成 +0.5百分点 · 点击 +<0.1力拥有 0110 泥土"
+        }
+      ],
+      "tools": [
+        "旧餐勺 1"
+      ],
+      "save": {
+        "dirt": 2,
+        "layerIndex": 0,
+        "blockIndex": 0,
+        "workers": {
+          "crawler": 0,
+          "sporeling": 0,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "tools": {
+          "striker": 0,
+          "resonator": 0,
+          "scanner": 0,
+          "breaker": 0,
+          "capacitor": 0,
+          "extractor": 0
+        },
+        "skills": {
+          "force": 0,
+          "tempo": 0,
+          "combo": 0,
+          "critical": 0,
+          "faultBurst": 0,
+          "overdrive": 0,
+          "spoonBalance": 0,
+          "shovelArc": 0,
+          "steadyHands": 0,
+          "comboGuard": 0,
+          "earthbreaker": 0,
+          "manualMastery": 0,
+          "crew": 0,
+          "toolNetwork": 0,
+          "logistics": 0,
+          "coordination": 0,
+          "badgerBond": 0,
+          "maintenance": 0,
+          "sporeTraining": 0,
+          "golemAssembly": 0,
+          "rootChorus": 0,
+          "routePlanning": 0,
+          "nightShift": 0,
+          "autonomousSite": 0,
+          "fortune": 0,
+          "cacheHunting": 0,
+          "appraisal": 0,
+          "archaeology": 0,
+          "relicLore": 0,
+          "market": 0,
+          "rareMap": 0,
+          "cacheYield": 0,
+          "eventCompass": 0,
+          "bulkSale": 0,
+          "deepVault": 0,
+          "deepCatalogue": 0,
+          "commandReserve": 0,
+          "quake": 0,
+          "prospectorSpell": 0,
+          "timeDilation": 0,
+          "commandAmplifier": 0,
+          "magneticHarvest": 0,
+          "echoCast": 0,
+          "faultStorm": 0,
+          "planetPulse": 0,
+          "deepRitual": 0,
+          "earthSong": 0,
+          "coreMastery": 0
+        },
+        "discoveries": [],
+        "equipped": [],
+        "runStats": {
+          "blocksBroken": 0,
+          "itemsSold": 0,
+          "purchases": 0,
+          "cachesOpened": 0,
+          "layersCleared": 0,
+          "commandsUsed": 0
+        }
+      }
+    },
+    {
+      "seconds": 44.216,
+      "type": "canvas-click",
+      "x": 364,
+      "y": 567
+    },
+    {
+      "seconds": 55.213,
+      "type": "accessible-digs",
+      "count": 12,
+      "tool": "旧餐勺 1",
+      "interval": 900
+    },
+    {
+      "seconds": 55.272,
+      "type": "snapshot",
+      "label": "first-shopping",
+      "screenshot": "work/choices/playtest-first-shopping.png",
+      "dirt": "89",
+      "goal": "深层远征 · 现在可以添一把餐勺",
+      "speed": "1",
+      "cards": [
+        {
+          "id": "striker",
+          "level": "0",
+          "disabled": false,
+          "text": "旧餐勺点击此工具 ×1 · 每次购买，点击挖土 +3 力量再添 1 件：全场 点击 +3.1力拥有 124 泥土"
+        },
+        {
+          "id": "resonator",
+          "level": "0",
+          "disabled": true,
+          "text": "短柄铲点击此工具 ×1.55 · 更快翻土并强化连击再添 1 件：全场 每次连击加成 +0.5百分点 · 点击 +<0.1力拥有 0110 泥土"
+        }
+      ],
+      "tools": [
+        "旧餐勺 1"
+      ],
+      "save": {
+        "dirt": 89,
+        "layerIndex": 0,
+        "blockIndex": 3,
+        "workers": {
+          "crawler": 0,
+          "sporeling": 0,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "tools": {
+          "striker": 0,
+          "resonator": 0,
+          "scanner": 0,
+          "breaker": 0,
+          "capacitor": 0,
+          "extractor": 0
+        },
+        "skills": {
+          "force": 0,
+          "tempo": 0,
+          "combo": 0,
+          "critical": 0,
+          "faultBurst": 0,
+          "overdrive": 0,
+          "spoonBalance": 0,
+          "shovelArc": 0,
+          "steadyHands": 0,
+          "comboGuard": 0,
+          "earthbreaker": 0,
+          "manualMastery": 0,
+          "crew": 0,
+          "toolNetwork": 0,
+          "logistics": 0,
+          "coordination": 0,
+          "badgerBond": 0,
+          "maintenance": 0,
+          "sporeTraining": 0,
+          "golemAssembly": 0,
+          "rootChorus": 0,
+          "routePlanning": 0,
+          "nightShift": 0,
+          "autonomousSite": 0,
+          "fortune": 0,
+          "cacheHunting": 0,
+          "appraisal": 0,
+          "archaeology": 0,
+          "relicLore": 0,
+          "market": 0,
+          "rareMap": 0,
+          "cacheYield": 0,
+          "eventCompass": 0,
+          "bulkSale": 0,
+          "deepVault": 0,
+          "deepCatalogue": 0,
+          "commandReserve": 0,
+          "quake": 0,
+          "prospectorSpell": 0,
+          "timeDilation": 0,
+          "commandAmplifier": 0,
+          "magneticHarvest": 0,
+          "echoCast": 0,
+          "faultStorm": 0,
+          "planetPulse": 0,
+          "deepRitual": 0,
+          "earthSong": 0,
+          "coreMastery": 0
+        },
+        "discoveries": [],
+        "equipped": [],
+        "runStats": {
+          "blocksBroken": 3,
+          "itemsSold": 0,
+          "purchases": 0,
+          "cachesOpened": 0,
+          "layersCleared": 0,
+          "commandsUsed": 0
+        }
+      }
+    },
+    {
+      "seconds": 70.168,
+      "type": "ui-click",
+      "selector": "[data-purchase=\"striker\"]",
+      "before": "旧餐勺点击此工具 ×1 · 每次购买，点击挖土 +3 力量再添 1 件：全场 点击 +3力拥有 124 泥土",
+      "after": "旧餐勺点击此工具 ×1 · 每次购买，点击挖土 +3 力量再添 1 件：全场 点击 +3力拥有 237 泥土"
+    },
+    {
+      "seconds": 70.464,
+      "type": "ui-click",
+      "selector": "[data-store-tab=\"workers\"]",
+      "before": "工人",
+      "after": "工人"
+    },
+    {
+      "seconds": 70.526,
+      "type": "snapshot",
+      "label": "worker-options",
+      "screenshot": "work/choices/playtest-worker-options.png",
+      "dirt": "65",
+      "goal": "深层远征 · 雇一位助手，让它接手工具",
+      "speed": "1",
+      "cards": [
+        {
+          "id": "crawler",
+          "level": "0",
+          "disabled": true,
+          "text": "搬运工走向空闲工具并自动破岩 · 基础 180 力/秒再添 1 位：自动 +180力/秒 · 点击 +0.2力待雇150 泥土"
+        },
+        {
+          "id": "sporeling",
+          "level": "0",
+          "disabled": true,
+          "text": "孢子工弹跳追随工具 · 基础 120 力/秒再添 1 位：自动 +120力/秒 · 点击 +0.1力待雇90 泥土"
+        }
+      ],
+      "tools": [
+        "旧餐勺 1",
+        "旧餐勺 2"
+      ],
+      "save": {
+        "dirt": 65,
+        "layerIndex": 0,
+        "blockIndex": 3,
+        "workers": {
+          "crawler": 0,
+          "sporeling": 0,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "tools": {
+          "striker": 1,
+          "resonator": 0,
+          "scanner": 0,
+          "breaker": 0,
+          "capacitor": 0,
+          "extractor": 0
+        },
+        "skills": {
+          "force": 0,
+          "tempo": 0,
+          "combo": 0,
+          "critical": 0,
+          "faultBurst": 0,
+          "overdrive": 0,
+          "spoonBalance": 0,
+          "shovelArc": 0,
+          "steadyHands": 0,
+          "comboGuard": 0,
+          "earthbreaker": 0,
+          "manualMastery": 0,
+          "crew": 0,
+          "toolNetwork": 0,
+          "logistics": 0,
+          "coordination": 0,
+          "badgerBond": 0,
+          "maintenance": 0,
+          "sporeTraining": 0,
+          "golemAssembly": 0,
+          "rootChorus": 0,
+          "routePlanning": 0,
+          "nightShift": 0,
+          "autonomousSite": 0,
+          "fortune": 0,
+          "cacheHunting": 0,
+          "appraisal": 0,
+          "archaeology": 0,
+          "relicLore": 0,
+          "market": 0,
+          "rareMap": 0,
+          "cacheYield": 0,
+          "eventCompass": 0,
+          "bulkSale": 0,
+          "deepVault": 0,
+          "deepCatalogue": 0,
+          "commandReserve": 0,
+          "quake": 0,
+          "prospectorSpell": 0,
+          "timeDilation": 0,
+          "commandAmplifier": 0,
+          "magneticHarvest": 0,
+          "echoCast": 0,
+          "faultStorm": 0,
+          "planetPulse": 0,
+          "deepRitual": 0,
+          "earthSong": 0,
+          "coreMastery": 0
+        },
+        "discoveries": [],
+        "equipped": [],
+        "runStats": {
+          "blocksBroken": 3,
+          "itemsSold": 0,
+          "purchases": 1,
+          "cachesOpened": 0,
+          "layersCleared": 0,
+          "commandsUsed": 0
+        }
+      }
+    },
+    {
+      "seconds": 84.948,
+      "type": "accessible-digs",
+      "count": 15,
+      "tool": "旧餐勺 1",
+      "interval": 950
+    },
+    {
+      "seconds": 84.998,
+      "type": "snapshot",
+      "label": "ready-worker",
+      "screenshot": "work/choices/playtest-ready-worker.png",
+      "dirt": "120",
+      "goal": "深层远征 · 雇一位助手，让它接手工具",
+      "speed": "1",
+      "cards": [
+        {
+          "id": "crawler",
+          "level": "0",
+          "disabled": true,
+          "text": "搬运工走向空闲工具并自动破岩 · 基础 180 力/秒再添 1 位：自动 +183.6力/秒 · 点击 +0.2力待雇150 泥土"
+        },
+        {
+          "id": "sporeling",
+          "level": "0",
+          "disabled": false,
+          "text": "孢子工弹跳追随工具 · 基础 120 力/秒再添 1 位：自动 +122.4力/秒 · 点击 +0.1力待雇90 泥土"
+        }
+      ],
+      "tools": [
+        "旧餐勺 1",
+        "旧餐勺 2"
+      ],
+      "save": {
+        "dirt": 120,
+        "layerIndex": 0,
+        "blockIndex": 8,
+        "workers": {
+          "crawler": 0,
+          "sporeling": 0,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "tools": {
+          "striker": 1,
+          "resonator": 0,
+          "scanner": 0,
+          "breaker": 0,
+          "capacitor": 0,
+          "extractor": 0
+        },
+        "skills": {
+          "force": 0,
+          "tempo": 0,
+          "combo": 0,
+          "critical": 0,
+          "faultBurst": 0,
+          "overdrive": 0,
+          "spoonBalance": 0,
+          "shovelArc": 0,
+          "steadyHands": 0,
+          "comboGuard": 0,
+          "earthbreaker": 0,
+          "manualMastery": 0,
+          "crew": 0,
+          "toolNetwork": 0,
+          "logistics": 0,
+          "coordination": 0,
+          "badgerBond": 0,
+          "maintenance": 0,
+          "sporeTraining": 0,
+          "golemAssembly": 0,
+          "rootChorus": 0,
+          "routePlanning": 0,
+          "nightShift": 0,
+          "autonomousSite": 0,
+          "fortune": 0,
+          "cacheHunting": 0,
+          "appraisal": 0,
+          "archaeology": 0,
+          "relicLore": 0,
+          "market": 0,
+          "rareMap": 0,
+          "cacheYield": 0,
+          "eventCompass": 0,
+          "bulkSale": 0,
+          "deepVault": 0,
+          "deepCatalogue": 0,
+          "commandReserve": 0,
+          "quake": 0,
+          "prospectorSpell": 0,
+          "timeDilation": 0,
+          "commandAmplifier": 0,
+          "magneticHarvest": 0,
+          "echoCast": 0,
+          "faultStorm": 0,
+          "planetPulse": 0,
+          "deepRitual": 0,
+          "earthSong": 0,
+          "coreMastery": 0
+        },
+        "discoveries": [
+          "seedLocket",
+          "rootIdol"
+        ],
+        "equipped": [],
+        "runStats": {
+          "blocksBroken": 8,
+          "itemsSold": 0,
+          "purchases": 1,
+          "cachesOpened": 0,
+          "layersCleared": 0,
+          "commandsUsed": 0
+        }
+      }
+    },
+    {
+      "seconds": 99.491,
+      "type": "ui-click",
+      "selector": "[data-purchase=\"sporeling\"]",
+      "before": "孢子工弹跳追随工具 · 基础 120 力/秒再添 1 位：自动 +122.4力/秒 · 点击 +0.1力待雇90 泥土",
+      "after": "孢子工弹跳追随工具 · 基础 120 力/秒再添 1 位：自动 +122.4力/秒 · 点击 +0.1力已雇 1152 泥土"
+    },
+    {
+      "seconds": 106.494,
+      "type": "pause",
+      "milliseconds": 7000
+    },
+    {
+      "seconds": 106.558,
+      "type": "snapshot",
+      "label": "helper-working",
+      "screenshot": "work/choices/playtest-helper-working.png",
+      "dirt": "137",
+      "goal": "深层远征 · 本层已清通 · 返回场地继续下潜",
+      "speed": "1",
+      "cards": [
+        {
+          "id": "crawler",
+          "level": "0",
+          "disabled": true,
+          "text": "搬运工走向空闲工具并自动破岩 · 基础 180 力/秒再添 1 位：自动 +187.3力/秒 · 点击 +0.2力待雇150 泥土"
+        },
+        {
+          "id": "sporeling",
+          "level": "1",
+          "disabled": true,
+          "text": "孢子工弹跳追随工具 · 基础 120 力/秒再添 1 位：自动 +124.8力/秒 · 点击 +0.1力已雇 1152 泥土"
+        }
+      ],
+      "tools": [
+        "旧餐勺 1",
+        "旧餐勺 2"
+      ],
+      "save": {
+        "dirt": 66.4731929644637,
+        "layerIndex": 0,
+        "blockIndex": 11,
+        "workers": {
+          "crawler": 0,
+          "sporeling": 1,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "tools": {
+          "striker": 1,
+          "resonator": 0,
+          "scanner": 0,
+          "breaker": 0,
+          "capacitor": 0,
+          "extractor": 0
+        },
+        "skills": {
+          "force": 0,
+          "tempo": 0,
+          "combo": 0,
+          "critical": 0,
+          "faultBurst": 0,
+          "overdrive": 0,
+          "spoonBalance": 0,
+          "shovelArc": 0,
+          "steadyHands": 0,
+          "comboGuard": 0,
+          "earthbreaker": 0,
+          "manualMastery": 0,
+          "crew": 0,
+          "toolNetwork": 0,
+          "logistics": 0,
+          "coordination": 0,
+          "badgerBond": 0,
+          "maintenance": 0,
+          "sporeTraining": 0,
+          "golemAssembly": 0,
+          "rootChorus": 0,
+          "routePlanning": 0,
+          "nightShift": 0,
+          "autonomousSite": 0,
+          "fortune": 0,
+          "cacheHunting": 0,
+          "appraisal": 0,
+          "archaeology": 0,
+          "relicLore": 0,
+          "market": 0,
+          "rareMap": 0,
+          "cacheYield": 0,
+          "eventCompass": 0,
+          "bulkSale": 0,
+          "deepVault": 0,
+          "deepCatalogue": 0,
+          "commandReserve": 0,
+          "quake": 0,
+          "prospectorSpell": 0,
+          "timeDilation": 0,
+          "commandAmplifier": 0,
+          "magneticHarvest": 0,
+          "echoCast": 0,
+          "faultStorm": 0,
+          "planetPulse": 0,
+          "deepRitual": 0,
+          "earthSong": 0,
+          "coreMastery": 0
+        },
+        "discoveries": [
+          "seedLocket",
+          "rootIdol",
+          "copperButton"
+        ],
+        "equipped": [],
+        "runStats": {
+          "blocksBroken": 12,
+          "itemsSold": 0,
+          "purchases": 2,
+          "cachesOpened": 0,
+          "layersCleared": 1,
+          "commandsUsed": 0
+        }
+      }
+    },
+    {
+      "seconds": 106.844,
+      "type": "ui-click",
+      "selector": "[data-store-tab=\"skills\"]",
+      "before": "技能",
+      "after": "技能"
+    },
+    {
+      "seconds": 106.906,
+      "type": "snapshot",
+      "label": "skills-read",
+      "screenshot": "work/choices/playtest-skills-read.png",
+      "dirt": "137",
+      "goal": "深层远征 · 本层已清通 · 返回场地继续下潜",
+      "speed": "1",
+      "cards": [
+        {
+          "id": "force",
+          "level": "0",
+          "disabled": false,
+          "text": "0/8冲击工程手动伤害 +15%80 泥土"
+        },
+        {
+          "id": "crew",
+          "level": "0",
+          "disabled": false,
+          "text": "0/8轮班调度自动破岩 +22%320 泥土"
+        },
+        {
+          "id": "fortune",
+          "level": "0",
+          "disabled": false,
+          "text": "0/8异常光谱宝物概率 +3%420 泥土"
+        }
+      ],
+      "tools": [
+        "旧餐勺 1",
+        "旧餐勺 2"
+      ],
+      "save": {
+        "dirt": 66.4731929644637,
+        "layerIndex": 0,
+        "blockIndex": 11,
+        "workers": {
+          "crawler": 0,
+          "sporeling": 1,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "tools": {
+          "striker": 1,
+          "resonator": 0,
+          "scanner": 0,
+          "breaker": 0,
+          "capacitor": 0,
+          "extractor": 0
+        },
+        "skills": {
+          "force": 0,
+          "tempo": 0,
+          "combo": 0,
+          "critical": 0,
+          "faultBurst": 0,
+          "overdrive": 0,
+          "spoonBalance": 0,
+          "shovelArc": 0,
+          "steadyHands": 0,
+          "comboGuard": 0,
+          "earthbreaker": 0,
+          "manualMastery": 0,
+          "crew": 0,
+          "toolNetwork": 0,
+          "logistics": 0,
+          "coordination": 0,
+          "badgerBond": 0,
+          "maintenance": 0,
+          "sporeTraining": 0,
+          "golemAssembly": 0,
+          "rootChorus": 0,
+          "routePlanning": 0,
+          "nightShift": 0,
+          "autonomousSite": 0,
+          "fortune": 0,
+          "cacheHunting": 0,
+          "appraisal": 0,
+          "archaeology": 0,
+          "relicLore": 0,
+          "market": 0,
+          "rareMap": 0,
+          "cacheYield": 0,
+          "eventCompass": 0,
+          "bulkSale": 0,
+          "deepVault": 0,
+          "deepCatalogue": 0,
+          "commandReserve": 0,
+          "quake": 0,
+          "prospectorSpell": 0,
+          "timeDilation": 0,
+          "commandAmplifier": 0,
+          "magneticHarvest": 0,
+          "echoCast": 0,
+          "faultStorm": 0,
+          "planetPulse": 0,
+          "deepRitual": 0,
+          "earthSong": 0,
+          "coreMastery": 0
+        },
+        "discoveries": [
+          "seedLocket",
+          "rootIdol",
+          "copperButton"
+        ],
+        "equipped": [],
+        "runStats": {
+          "blocksBroken": 12,
+          "itemsSold": 0,
+          "purchases": 2,
+          "cachesOpened": 0,
+          "layersCleared": 1,
+          "commandsUsed": 0
+        }
+      }
+    },
+    {
+      "seconds": 130.151,
+      "type": "ui-click",
+      "selector": "[data-skill-upgrade]",
+      "before": "升级 · 80 泥土",
+      "after": "升级 · 146 泥土"
+    },
+    {
+      "seconds": 130.16,
+      "type": "key",
+      "key": "Escape"
+    },
+    {
+      "seconds": 160.167,
+      "type": "operation-error",
+      "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.descend-button')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"descend-button\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    56 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not stable\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    },
+    {
+      "seconds": 160.457,
+      "type": "ui-click",
+      "selector": "[data-store-tab=\"tools\"]",
+      "before": "工具",
+      "after": "工具"
+    },
+    {
+      "seconds": 160.523,
+      "type": "snapshot",
+      "label": "new-layer-tools",
+      "screenshot": "work/choices/playtest-new-layer-tools.png",
+      "dirt": "875",
+      "goal": "深层远征 · 本层已清通 · 返回场地继续下潜",
+      "speed": "1",
+      "cards": [
+        {
+          "id": "striker",
+          "level": "1",
+          "disabled": false,
+          "text": "旧餐勺点击此工具 ×1 · 每次购买，点击挖土 +3 力量再添 1 件：全场 点击 +3.6力拥有 237 泥土"
+        },
+        {
+          "id": "resonator",
+          "level": "0",
+          "disabled": false,
+          "text": "短柄铲点击此工具 ×1.55 · 更快翻土并强化连击再添 1 件：全场 每次连击加成 +0.5百分点拥有 0110 泥土"
+        }
+      ],
+      "tools": [
+        "旧餐勺 1",
+        "旧餐勺 2"
+      ],
+      "save": {
+        "dirt": 874.4475470203473,
+        "layerIndex": 0,
+        "blockIndex": 11,
+        "workers": {
+          "crawler": 0,
+          "sporeling": 1,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "tools": {
+          "striker": 1,
+          "resonator": 0,
+          "scanner": 0,
+          "breaker": 0,
+          "capacitor": 0,
+          "extractor": 0
+        },
+        "skills": {
+          "force": 1,
+          "tempo": 0,
+          "combo": 0,
+          "critical": 0,
+          "faultBurst": 0,
+          "overdrive": 0,
+          "spoonBalance": 0,
+          "shovelArc": 0,
+          "steadyHands": 0,
+          "comboGuard": 0,
+          "earthbreaker": 0,
+          "manualMastery": 0,
+          "crew": 0,
+          "toolNetwork": 0,
+          "logistics": 0,
+          "coordination": 0,
+          "badgerBond": 0,
+          "maintenance": 0,
+          "sporeTraining": 0,
+          "golemAssembly": 0,
+          "rootChorus": 0,
+          "routePlanning": 0,
+          "nightShift": 0,
+          "autonomousSite": 0,
+          "fortune": 0,
+          "cacheHunting": 0,
+          "appraisal": 0,
+          "archaeology": 0,
+          "relicLore": 0,
+          "market": 0,
+          "rareMap": 0,
+          "cacheYield": 0,
+          "eventCompass": 0,
+          "bulkSale": 0,
+          "deepVault": 0,
+          "deepCatalogue": 0,
+          "commandReserve": 0,
+          "quake": 0,
+          "prospectorSpell": 0,
+          "timeDilation": 0,
+          "commandAmplifier": 0,
+          "magneticHarvest": 0,
+          "echoCast": 0,
+          "faultStorm": 0,
+          "planetPulse": 0,
+          "deepRitual": 0,
+          "earthSong": 0,
+          "coreMastery": 0
+        },
+        "discoveries": [
+          "seedLocket",
+          "rootIdol",
+          "copperButton",
+          "amber"
+        ],
+        "equipped": [],
+        "runStats": {
+          "blocksBroken": 100,
+          "itemsSold": 0,
+          "purchases": 3,
+          "cachesOpened": 0,
+          "layersCleared": 1,
+          "commandsUsed": 0
+        }
+      }
+    },
+    {
+      "seconds": 179.729,
+      "type": "accessible-digs",
+      "count": 20,
+      "tool": "旧餐勺 1",
+      "interval": 950
+    },
+    {
+      "seconds": 179.797,
+      "type": "snapshot",
+      "label": "mid-session",
+      "screenshot": "work/choices/playtest-mid-session.png",
+      "dirt": "1,215",
+      "goal": "深层远征 · 本层已清通 · 返回场地继续下潜",
+      "speed": "1",
+      "cards": [
+        {
+          "id": "striker",
+          "level": "1",
+          "disabled": false,
+          "text": "旧餐勺点击此工具 ×1 · 每次购买，点击挖土 +3 力量再添 1 件：全场 点击 +3.8力拥有 237 泥土"
+        },
+        {
+          "id": "resonator",
+          "level": "0",
+          "disabled": false,
+          "text": "短柄铲点击此工具 ×1.55 · 更快翻土并强化连击再添 1 件：全场 每次连击加成 +0.5百分点 · 点击 +0.1力拥有 0110 泥土"
+        }
+      ],
+      "tools": [
+        "旧餐勺 1",
+        "旧餐勺 2"
+      ],
+      "save": {
+        "dirt": 1215.673893274458,
+        "layerIndex": 0,
+        "blockIndex": 11,
+        "workers": {
+          "crawler": 0,
+          "sporeling": 1,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "tools": {
+          "striker": 1,
+          "resonator": 0,
+          "scanner": 0,
+          "breaker": 0,
+          "capacitor": 0,
+          "extractor": 0
+        },
+        "skills": {
+          "force": 1,
+          "tempo": 0,
+          "combo": 0,
+          "critical": 0,
+          "faultBurst": 0,
+          "overdrive": 0,
+          "spoonBalance": 0,
+          "shovelArc": 0,
+          "steadyHands": 0,
+          "comboGuard": 0,
+          "earthbreaker": 0,
+          "manualMastery": 0,
+          "crew": 0,
+          "toolNetwork": 0,
+          "logistics": 0,
+          "coordination": 0,
+          "badgerBond": 0,
+          "maintenance": 0,
+          "sporeTraining": 0,
+          "golemAssembly": 0,
+          "rootChorus": 0,
+          "routePlanning": 0,
+          "nightShift": 0,
+          "autonomousSite": 0,
+          "fortune": 0,
+          "cacheHunting": 0,
+          "appraisal": 0,
+          "archaeology": 0,
+          "relicLore": 0,
+          "market": 0,
+          "rareMap": 0,
+          "cacheYield": 0,
+          "eventCompass": 0,
+          "bulkSale": 0,
+          "deepVault": 0,
+          "deepCatalogue": 0,
+          "commandReserve": 0,
+          "quake": 0,
+          "prospectorSpell": 0,
+          "timeDilation": 0,
+          "commandAmplifier": 0,
+          "magneticHarvest": 0,
+          "echoCast": 0,
+          "faultStorm": 0,
+          "planetPulse": 0,
+          "deepRitual": 0,
+          "earthSong": 0,
+          "coreMastery": 0
+        },
+        "discoveries": [
+          "seedLocket",
+          "rootIdol",
+          "copperButton",
+          "amber"
+        ],
+        "equipped": [],
+        "runStats": {
+          "blocksBroken": 132,
+          "itemsSold": 0,
+          "purchases": 3,
+          "cachesOpened": 0,
+          "layersCleared": 1,
+          "commandsUsed": 0
+        }
+      }
+    },
+    {
+      "seconds": 193.306,
+      "type": "canvas-click",
+      "x": 472,
+      "y": 725
+    },
+    {
+      "seconds": 193.708,
+      "type": "pause",
+      "milliseconds": 400
+    },
+    {
+      "seconds": 194.003,
+      "type": "ui-click",
+      "selector": "[data-purchase=\"resonator\"]",
+      "before": "短柄铲点击此工具 ×1.55 · 更快翻土并强化连击再添 1 件：全场 每次连击加成 +0.5百分点拥有 0110 泥土",
+      "after": "短柄铲点击此工具 ×1.55 · 更快翻土并强化连击再添 1 件：全场 每次连击加成 +0.5百分点拥有 1174 泥土"
+    },
+    {
+      "seconds": 194.069,
+      "type": "snapshot",
+      "label": "actual-new-layer",
+      "screenshot": "work/choices/playtest-actual-new-layer.png",
+      "dirt": "1,317",
+      "goal": "深层远征 · 本层已清通 · 返回场地继续下潜",
+      "speed": "1",
+      "cards": [
+        {
+          "id": "striker",
+          "level": "1",
+          "disabled": false,
+          "text": "旧餐勺点击此工具 ×1 · 每次购买，点击挖土 +3 力量再添 1 件：全场 点击 +3.6力拥有 237 泥土"
+        },
+        {
+          "id": "resonator",
+          "level": "1",
+          "disabled": false,
+          "text": "短柄铲点击此工具 ×1.55 · 更快翻土并强化连击再添 1 件：全场 每次连击加成 +0.5百分点拥有 1174 泥土"
+        }
+      ],
+      "tools": [
+        "旧餐勺 1",
+        "旧餐勺 2",
+        "短柄铲 1"
+      ],
+      "save": {
+        "dirt": 1308.5258355724577,
+        "layerIndex": 0,
+        "blockIndex": 11,
+        "workers": {
+          "crawler": 0,
+          "sporeling": 1,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "tools": {
+          "striker": 1,
+          "resonator": 1,
+          "scanner": 0,
+          "breaker": 0,
+          "capacitor": 0,
+          "extractor": 0
+        },
+        "skills": {
+          "force": 1,
+          "tempo": 0,
+          "combo": 0,
+          "critical": 0,
+          "faultBurst": 0,
+          "overdrive": 0,
+          "spoonBalance": 0,
+          "shovelArc": 0,
+          "steadyHands": 0,
+          "comboGuard": 0,
+          "earthbreaker": 0,
+          "manualMastery": 0,
+          "crew": 0,
+          "toolNetwork": 0,
+          "logistics": 0,
+          "coordination": 0,
+          "badgerBond": 0,
+          "maintenance": 0,
+          "sporeTraining": 0,
+          "golemAssembly": 0,
+          "rootChorus": 0,
+          "routePlanning": 0,
+          "nightShift": 0,
+          "autonomousSite": 0,
+          "fortune": 0,
+          "cacheHunting": 0,
+          "appraisal": 0,
+          "archaeology": 0,
+          "relicLore": 0,
+          "market": 0,
+          "rareMap": 0,
+          "cacheYield": 0,
+          "eventCompass": 0,
+          "bulkSale": 0,
+          "deepVault": 0,
+          "deepCatalogue": 0,
+          "commandReserve": 0,
+          "quake": 0,
+          "prospectorSpell": 0,
+          "timeDilation": 0,
+          "commandAmplifier": 0,
+          "magneticHarvest": 0,
+          "echoCast": 0,
+          "faultStorm": 0,
+          "planetPulse": 0,
+          "deepRitual": 0,
+          "earthSong": 0,
+          "coreMastery": 0
+        },
+        "discoveries": [
+          "seedLocket",
+          "rootIdol",
+          "copperButton",
+          "amber"
+        ],
+        "equipped": [],
+        "runStats": {
+          "blocksBroken": 152,
+          "itemsSold": 0,
+          "purchases": 4,
+          "cachesOpened": 0,
+          "layersCleared": 1,
+          "commandsUsed": 0
+        }
+      }
+    },
+    {
+      "seconds": 207.726,
+      "type": "accessible-digs",
+      "count": 15,
+      "tool": "短柄铲 1",
+      "interval": 900
+    },
+    {
+      "seconds": 207.795,
+      "type": "snapshot",
+      "label": "shovel-use",
+      "screenshot": "work/choices/playtest-shovel-use.png",
+      "dirt": "1,585",
+      "goal": "深层远征 · 本层已清通 · 返回场地继续下潜",
+      "speed": "1",
+      "cards": [
+        {
+          "id": "striker",
+          "level": "1",
+          "disabled": false,
+          "text": "旧餐勺点击此工具 ×1 · 每次购买，点击挖土 +3 力量再添 1 件：全场 点击 +3.9力拥有 237 泥土"
+        },
+        {
+          "id": "resonator",
+          "level": "1",
+          "disabled": false,
+          "text": "短柄铲点击此工具 ×1.55 · 更快翻土并强化连击再添 1 件：全场 每次连击加成 +0.5百分点 · 点击 +0.1力拥有 1174 泥土"
+        }
+      ],
+      "tools": [
+        "旧餐勺 1",
+        "旧餐勺 2",
+        "短柄铲 1"
+      ],
+      "save": {
+        "dirt": 1564.8036869684581,
+        "layerIndex": 0,
+        "blockIndex": 11,
+        "workers": {
+          "crawler": 0,
+          "sporeling": 1,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "tools": {
+          "striker": 1,
+          "resonator": 1,
+          "scanner": 0,
+          "breaker": 0,
+          "capacitor": 0,
+          "extractor": 0
+        },
+        "skills": {
+          "force": 1,
+          "tempo": 0,
+          "combo": 0,
+          "critical": 0,
+          "faultBurst": 0,
+          "overdrive": 0,
+          "spoonBalance": 0,
+          "shovelArc": 0,
+          "steadyHands": 0,
+          "comboGuard": 0,
+          "earthbreaker": 0,
+          "manualMastery": 0,
+          "crew": 0,
+          "toolNetwork": 0,
+          "logistics": 0,
+          "coordination": 0,
+          "badgerBond": 0,
+          "maintenance": 0,
+          "sporeTraining": 0,
+          "golemAssembly": 0,
+          "rootChorus": 0,
+          "routePlanning": 0,
+          "nightShift": 0,
+          "autonomousSite": 0,
+          "fortune": 0,
+          "cacheHunting": 0,
+          "appraisal": 0,
+          "archaeology": 0,
+          "relicLore": 0,
+          "market": 0,
+          "rareMap": 0,
+          "cacheYield": 0,
+          "eventCompass": 0,
+          "bulkSale": 0,
+          "deepVault": 0,
+          "deepCatalogue": 0,
+          "commandReserve": 0,
+          "quake": 0,
+          "prospectorSpell": 0,
+          "timeDilation": 0,
+          "commandAmplifier": 0,
+          "magneticHarvest": 0,
+          "echoCast": 0,
+          "faultStorm": 0,
+          "planetPulse": 0,
+          "deepRitual": 0,
+          "earthSong": 0,
+          "coreMastery": 0
+        },
+        "discoveries": [
+          "seedLocket",
+          "rootIdol",
+          "copperButton",
+          "amber"
+        ],
+        "equipped": [],
+        "runStats": {
+          "blocksBroken": 175,
+          "itemsSold": 0,
+          "purchases": 4,
+          "cachesOpened": 0,
+          "layersCleared": 1,
+          "commandsUsed": 0
+        }
+      }
+    },
+    {
+      "seconds": 218.389,
+      "type": "key",
+      "key": "Tab"
+    },
+    {
+      "seconds": 218.391,
+      "type": "key",
+      "key": "Tab"
+    },
+    {
+      "seconds": 218.397,
+      "type": "key",
+      "key": "Enter"
+    },
+    {
+      "seconds": 218.464,
+      "type": "snapshot",
+      "label": "keyboard-descent",
+      "screenshot": "work/choices/playtest-keyboard-descent.png",
+      "dirt": "1,737",
+      "goal": "深层远征 · 沉积层 · 工具 3 · 助手 1",
+      "speed": "1",
+      "cards": [
+        {
+          "id": "striker",
+          "level": "1",
+          "disabled": false,
+          "text": "旧餐勺点击此工具 ×1 · 每次购买，点击挖土 +3 力量再添 1 件：全场 点击 +3.6力拥有 237 泥土"
+        },
+        {
+          "id": "resonator",
+          "level": "1",
+          "disabled": false,
+          "text": "短柄铲点击此工具 ×1.55 · 更快翻土并强化连击再添 1 件：全场 每次连击加成 +0.5百分点拥有 1174 泥土"
+        },
+        {
+          "id": "scanner",
+          "level": "0",
+          "disabled": false,
+          "text": "地质镐点击此工具 ×1.9 · 敲开硬土并提高宝物发现率再添 1 件：全场 寻宝 +2.2百分点拥有 0240 泥土"
+        }
+      ],
+      "tools": [
+        "旧餐勺 1",
+        "旧餐勺 2",
+        "短柄铲 1"
+      ],
+      "save": {
+        "dirt": 1737.5348914678211,
+        "layerIndex": 1,
+        "blockIndex": 0,
+        "workers": {
+          "crawler": 0,
+          "sporeling": 1,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "tools": {
+          "striker": 1,
+          "resonator": 1,
+          "scanner": 0,
+          "breaker": 0,
+          "capacitor": 0,
+          "extractor": 0
+        },
+        "skills": {
+          "force": 1,
+          "tempo": 0,
+          "combo": 0,
+          "critical": 0,
+          "faultBurst": 0,
+          "overdrive": 0,
+          "spoonBalance": 0,
+          "shovelArc": 0,
+          "steadyHands": 0,
+          "comboGuard": 0,
+          "earthbreaker": 0,
+          "manualMastery": 0,
+          "crew": 0,
+          "toolNetwork": 0,
+          "logistics": 0,
+          "coordination": 0,
+          "badgerBond": 0,
+          "maintenance": 0,
+          "sporeTraining": 0,
+          "golemAssembly": 0,
+          "rootChorus": 0,
+          "routePlanning": 0,
+          "nightShift": 0,
+          "autonomousSite": 0,
+          "fortune": 0,
+          "cacheHunting": 0,
+          "appraisal": 0,
+          "archaeology": 0,
+          "relicLore": 0,
+          "market": 0,
+          "rareMap": 0,
+          "cacheYield": 0,
+          "eventCompass": 0,
+          "bulkSale": 0,
+          "deepVault": 0,
+          "deepCatalogue": 0,
+          "commandReserve": 0,
+          "quake": 0,
+          "prospectorSpell": 0,
+          "timeDilation": 0,
+          "commandAmplifier": 0,
+          "magneticHarvest": 0,
+          "echoCast": 0,
+          "faultStorm": 0,
+          "planetPulse": 0,
+          "deepRitual": 0,
+          "earthSong": 0,
+          "coreMastery": 0
+        },
+        "discoveries": [
+          "seedLocket",
+          "rootIdol",
+          "copperButton",
+          "amber"
+        ],
+        "equipped": [],
+        "runStats": {
+          "blocksBroken": 192,
+          "itemsSold": 0,
+          "purchases": 4,
+          "cachesOpened": 0,
+          "layersCleared": 1,
+          "commandsUsed": 0
+        }
+      }
+    },
+    {
+      "seconds": 218.759,
+      "type": "ui-click",
+      "selector": "[data-store-tab=\"workers\"]",
+      "before": "工人",
+      "after": "工人"
+    },
+    {
+      "seconds": 219.063,
+      "type": "ui-click",
+      "selector": "[data-purchase=\"crawler\"]",
+      "before": "搬运工走向空闲工具并自动破岩 · 基础 180 力/秒再添 1 位：自动 +187.3力/秒 · 点击 +0.2力待雇150 泥土",
+      "after": "搬运工走向空闲工具并自动破岩 · 基础 180 力/秒再添 1 位：自动 +187.3力/秒 · 点击 +0.2力已雇 1255 泥土"
+    },
+    {
+      "seconds": 219.129,
+      "type": "snapshot",
+      "label": "two-crew-types",
+      "screenshot": "work/choices/playtest-two-crew-types.png",
+      "dirt": "1,590",
+      "goal": "深层远征 · 沉积层 · 工具 3 · 助手 2",
+      "speed": "1",
+      "cards": [
+        {
+          "id": "crawler",
+          "level": "1",
+          "disabled": false,
+          "text": "搬运工走向空闲工具并自动破岩 · 基础 180 力/秒再添 1 位：自动 +187.3力/秒 · 点击 +0.2力已雇 1255 泥土"
+        },
+        {
+          "id": "sporeling",
+          "level": "1",
+          "disabled": false,
+          "text": "孢子工弹跳追随工具 · 基础 120 力/秒再添 1 位：自动 +124.8力/秒 · 点击 +0.1力已雇 1152 泥土"
+        },
+        {
+          "id": "hauler",
+          "level": "0",
+          "disabled": false,
+          "text": "推车工搬走泥土，每块收益 +14%再添 1 位：产土 +13.5%待雇520 泥土"
+        }
+      ],
+      "tools": [
+        "旧餐勺 1",
+        "旧餐勺 2",
+        "短柄铲 1"
+      ],
+      "save": {
+        "dirt": 1590.2492191687575,
+        "layerIndex": 1,
+        "blockIndex": 0,
+        "workers": {
+          "crawler": 1,
+          "sporeling": 1,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "tools": {
+          "striker": 1,
+          "resonator": 1,
+          "scanner": 0,
+          "breaker": 0,
+          "capacitor": 0,
+          "extractor": 0
+        },
+        "skills": {
+          "force": 1,
+          "tempo": 0,
+          "combo": 0,
+          "critical": 0,
+          "faultBurst": 0,
+          "overdrive": 0,
+          "spoonBalance": 0,
+          "shovelArc": 0,
+          "steadyHands": 0,
+          "comboGuard": 0,
+          "earthbreaker": 0,
+          "manualMastery": 0,
+          "crew": 0,
+          "toolNetwork": 0,
+          "logistics": 0,
+          "coordination": 0,
+          "badgerBond": 0,
+          "maintenance": 0,
+          "sporeTraining": 0,
+          "golemAssembly": 0,
+          "rootChorus": 0,
+          "routePlanning": 0,
+          "nightShift": 0,
+          "autonomousSite": 0,
+          "fortune": 0,
+          "cacheHunting": 0,
+          "appraisal": 0,
+          "archaeology": 0,
+          "relicLore": 0,
+          "market": 0,
+          "rareMap": 0,
+          "cacheYield": 0,
+          "eventCompass": 0,
+          "bulkSale": 0,
+          "deepVault": 0,
+          "deepCatalogue": 0,
+          "commandReserve": 0,
+          "quake": 0,
+          "prospectorSpell": 0,
+          "timeDilation": 0,
+          "commandAmplifier": 0,
+          "magneticHarvest": 0,
+          "echoCast": 0,
+          "faultStorm": 0,
+          "planetPulse": 0,
+          "deepRitual": 0,
+          "earthSong": 0,
+          "coreMastery": 0
+        },
+        "discoveries": [
+          "seedLocket",
+          "rootIdol",
+          "copperButton",
+          "amber"
+        ],
+        "equipped": [],
+        "runStats": {
+          "blocksBroken": 192,
+          "itemsSold": 0,
+          "purchases": 5,
+          "cachesOpened": 0,
+          "layersCleared": 1,
+          "commandsUsed": 0
+        }
+      }
+    },
+    {
+      "seconds": 241.517,
+      "type": "accessible-digs",
+      "count": 12,
+      "tool": "短柄铲 1",
+      "interval": 950
+    },
+    {
+      "seconds": 241.585,
+      "type": "snapshot",
+      "label": "second-layer-work",
+      "screenshot": "work/choices/playtest-second-layer-work.png",
+      "dirt": "1,754",
+      "goal": "深层远征 · 沉积层 · 工具 3 · 助手 2",
+      "speed": "1",
+      "cards": [
+        {
+          "id": "crawler",
+          "level": "1",
+          "disabled": false,
+          "text": "搬运工走向空闲工具并自动破岩 · 基础 180 力/秒再添 1 位：自动 +187.3力/秒 · 点击 +0.2力已雇 1255 泥土"
+        },
+        {
+          "id": "sporeling",
+          "level": "1",
+          "disabled": false,
+          "text": "孢子工弹跳追随工具 · 基础 120 力/秒再添 1 位：自动 +124.8力/秒 · 点击 +0.2力已雇 1152 泥土"
+        },
+        {
+          "id": "hauler",
+          "level": "0",
+          "disabled": false,
+          "text": "推车工搬走泥土，每块收益 +14%再添 1 位：产土 +13.5%待雇520 泥土"
+        }
+      ],
+      "tools": [
+        "旧餐勺 1",
+        "旧餐勺 2",
+        "短柄铲 1"
+      ],
+      "save": {
+        "dirt": 1745.341827076518,
+        "layerIndex": 1,
+        "blockIndex": 0,
+        "workers": {
+          "crawler": 1,
+          "sporeling": 1,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "tools": {
+          "striker": 1,
+          "resonator": 1,
+          "scanner": 0,
+          "breaker": 0,
+          "capacitor": 0,
+          "extractor": 0
+        },
+        "skills": {
+          "force": 1,
+          "tempo": 0,
+          "combo": 0,
+          "critical": 0,
+          "faultBurst": 0,
+          "overdrive": 0,
+          "spoonBalance": 0,
+          "shovelArc": 0,
+          "steadyHands": 0,
+          "comboGuard": 0,
+          "earthbreaker": 0,
+          "manualMastery": 0,
+          "crew": 0,
+          "toolNetwork": 0,
+          "logistics": 0,
+          "coordination": 0,
+          "badgerBond": 0,
+          "maintenance": 0,
+          "sporeTraining": 0,
+          "golemAssembly": 0,
+          "rootChorus": 0,
+          "routePlanning": 0,
+          "nightShift": 0,
+          "autonomousSite": 0,
+          "fortune": 0,
+          "cacheHunting": 0,
+          "appraisal": 0,
+          "archaeology": 0,
+          "relicLore": 0,
+          "market": 0,
+          "rareMap": 0,
+          "cacheYield": 0,
+          "eventCompass": 0,
+          "bulkSale": 0,
+          "deepVault": 0,
+          "deepCatalogue": 0,
+          "commandReserve": 0,
+          "quake": 0,
+          "prospectorSpell": 0,
+          "timeDilation": 0,
+          "commandAmplifier": 0,
+          "magneticHarvest": 0,
+          "echoCast": 0,
+          "faultStorm": 0,
+          "planetPulse": 0,
+          "deepRitual": 0,
+          "earthSong": 0,
+          "coreMastery": 0
+        },
+        "discoveries": [
+          "seedLocket",
+          "rootIdol",
+          "copperButton",
+          "amber"
+        ],
+        "equipped": [],
+        "runStats": {
+          "blocksBroken": 192,
+          "itemsSold": 0,
+          "purchases": 5,
+          "cachesOpened": 0,
+          "layersCleared": 1,
+          "commandsUsed": 0
+        }
+      }
+    },
+    {
+      "seconds": 241.652,
+      "type": "snapshot",
+      "label": "final",
+      "screenshot": "work/choices/playtest-final.png",
+      "dirt": "1,754",
+      "goal": "深层远征 · 沉积层 · 工具 3 · 助手 2",
+      "speed": "1",
+      "cards": [
+        {
+          "id": "crawler",
+          "level": "1",
+          "disabled": false,
+          "text": "搬运工走向空闲工具并自动破岩 · 基础 180 力/秒再添 1 位：自动 +187.3力/秒 · 点击 +0.2力已雇 1255 泥土"
+        },
+        {
+          "id": "sporeling",
+          "level": "1",
+          "disabled": false,
+          "text": "孢子工弹跳追随工具 · 基础 120 力/秒再添 1 位：自动 +124.8力/秒 · 点击 +0.2力已雇 1152 泥土"
+        },
+        {
+          "id": "hauler",
+          "level": "0",
+          "disabled": false,
+          "text": "推车工搬走泥土，每块收益 +14%再添 1 位：产土 +13.5%待雇520 泥土"
+        }
+      ],
+      "tools": [
+        "旧餐勺 1",
+        "旧餐勺 2",
+        "短柄铲 1"
+      ],
+      "save": {
+        "dirt": 1745.341827076518,
+        "layerIndex": 1,
+        "blockIndex": 0,
+        "workers": {
+          "crawler": 1,
+          "sporeling": 1,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "tools": {
+          "striker": 1,
+          "resonator": 1,
+          "scanner": 0,
+          "breaker": 0,
+          "capacitor": 0,
+          "extractor": 0
+        },
+        "skills": {
+          "force": 1,
+          "tempo": 0,
+          "combo": 0,
+          "critical": 0,
+          "faultBurst": 0,
+          "overdrive": 0,
+          "spoonBalance": 0,
+          "shovelArc": 0,
+          "steadyHands": 0,
+          "comboGuard": 0,
+          "earthbreaker": 0,
+          "manualMastery": 0,
+          "crew": 0,
+          "toolNetwork": 0,
+          "logistics": 0,
+          "coordination": 0,
+          "badgerBond": 0,
+          "maintenance": 0,
+          "sporeTraining": 0,
+          "golemAssembly": 0,
+          "rootChorus": 0,
+          "routePlanning": 0,
+          "nightShift": 0,
+          "autonomousSite": 0,
+          "fortune": 0,
+          "cacheHunting": 0,
+          "appraisal": 0,
+          "archaeology": 0,
+          "relicLore": 0,
+          "market": 0,
+          "rareMap": 0,
+          "cacheYield": 0,
+          "eventCompass": 0,
+          "bulkSale": 0,
+          "deepVault": 0,
+          "deepCatalogue": 0,
+          "commandReserve": 0,
+          "quake": 0,
+          "prospectorSpell": 0,
+          "timeDilation": 0,
+          "commandAmplifier": 0,
+          "magneticHarvest": 0,
+          "echoCast": 0,
+          "faultStorm": 0,
+          "planetPulse": 0,
+          "deepRitual": 0,
+          "earthSong": 0,
+          "coreMastery": 0
+        },
+        "discoveries": [
+          "seedLocket",
+          "rootIdol",
+          "copperButton",
+          "amber"
+        ],
+        "equipped": [],
+        "runStats": {
+          "blocksBroken": 192,
+          "itemsSold": 0,
+          "purchases": 5,
+          "cachesOpened": 0,
+          "layersCleared": 1,
+          "commandsUsed": 0
+        }
+      }
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "counts": {
+    "mouseClicks": 4,
+    "successfulCanvasClicks": 3,
+    "coveredDescentMouseAttempt": 1,
+    "accessibleDigActivations": 74,
+    "successfulUiClicks": 9,
+    "navigationKeyPresses": 4,
+    "deliveredInputEvents": 91,
+    "failedLocatorOperations": 1
+  },
+  "startedAt": "2026-09-05T18:52:28.023Z",
+  "scripts": [
+    "/earthcore/assets/index-DC8DIyqu.js"
+  ],
+  "finishedAt": "2026-09-05T18:56:29.675Z",
+  "durationSeconds": 241.652,
+  "rawRunnerCounts": {
+    "canvasClicks": 4,
+    "accessibleDigs": 74,
+    "uiClicks": 9
+  },
+  "countNotes": "Runner initially labeled all mouse clicks canvas-click. The fourth event at 193.306 s, (472,725), targeted the descent control but hit the expanded accessibility overlay; final classifications correct that label without dropping the raw event.",
+  "milestones": {
+    "firstPurchaseSeconds": 70.168,
+    "firstPurchase": "striker",
+    "digInputsAtFirstPurchase": 15,
+    "firstWorkerSeconds": 99.491,
+    "firstWorker": "sporeling",
+    "digInputsAtFirstWorker": 30,
+    "firstLayerClearedObservedSeconds": 106.558,
+    "enteredSecondLayerSeconds": 218.397
+  },
+  "evidenceLimits": [
+    "Wall-clock duration includes screenshot/reading pauses and one 30-second Playwright stability timeout; not a human completion benchmark.",
+    "Snapshot save fields are read-only autosave snapshots and can lag the live DOM; use visible dirt and live goal for immediate state.",
+    "Normal intervals were 900-950ms between accessible dig inputs; no high-frequency strategy, resources, fake clock or game-state injection.",
+    "No subjective speaker evaluation, full run, mobile run or collection UI score."
+  ],
+  "findings": [
+    {
+      "id": "P2-access-overlay-descent",
+      "status": "observed",
+      "description": "Focused accessible tool strip obscures the descent button center. A real mouse click at (472,725) did not descend; subsequent Tab,Tab,Enter did.",
+      "evidence": [
+        "playtest-mid-session.png",
+        "playtest-actual-new-layer.png",
+        "playtest-keyboard-descent.png"
+      ]
+    },
+    {
+      "id": "harness-moving-control",
+      "status": "automation-limitation",
+      "description": "locator.click waited 30 seconds for the continuously bobbing descent control to become stable. Distinct from the overlay mouse obstruction; not counted as a 30-second product response."
+    }
+  ]
+}

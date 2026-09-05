@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { purchase } from "../game/actions";
-import { TOOLS, WORKERS } from "../game/content";
+import { RELIC_FRAGMENTS, TOOLS, TREASURES, WORKERS } from "../game/content";
 import { getStats } from "../game/math";
+import { dealDamage, maybeDiscoverRelic } from "../game/simulation";
 import { createInitialState } from "../game/state";
-import { previewPurchase, purchaseBenefit } from "./purchase-preview";
+import { previewPurchase, productionSignature, purchaseBenefit } from "./purchase-preview";
 
 describe("one-purchase production previews", () => {
   it.each([1, 2] as const)("matches a real purchase for every tool and worker under rules %s", (rules) => {
@@ -45,5 +46,40 @@ describe("one-purchase production previews", () => {
   it("does not round a positive near-cap gain down to a zero benefit", () => {
     const state = createInitialState(); state.tools.scanner = 19; state.workers.engineer = 8; state.workers.surveyor = 1; state.skills.fortune = 5;
     expect(purchaseBenefit(state, "scanner")).toContain("寻宝 +<0.1百分点");
+  });
+
+  it("shows the archivist's real rarity and relic gains after cache chance caps", () => {
+    const state = createInitialState(); state.layerIndex = 4; state.dirt = 1e12; state.workers.archivist = 6;
+    Object.assign(state.skills, { cacheHunting: 4, prospectorSpell: 3, deepVault: 3 }); state.runModifier = "volatile";
+    state.discoveries.push("shellPlate", "garnetGear", "nickelCrown"); state.equipped.push(...state.discoveries);
+    const next = structuredClone(state); expect(purchase(next, "archivist")).toBe(true);
+    expect(getStats(state).cacheChance).toBe(.62); expect(getStats(next).cacheChance).toBe(.62);
+    expect(purchaseBenefit(state, "archivist")).toBe("挖掘宝物高阶占比 +1.2百分点 · 本层遗迹发现 +0.6百分点");
+    for (const [candidate, tier] of [[state, 2], [next, 3]] as const) {
+      const rolls = [0, .802, 0, .9, .9];
+      dealDamage(candidate, candidate.blockHealth, false, () => rolls.shift() ?? .9);
+      expect(TREASURES.find((item) => candidate.inventory[item.id] > 0)?.tier).toBe(tier);
+    }
+    expect(maybeDiscoverRelic(state, () => .057)).toBeNull();
+    expect(maybeDiscoverRelic(next, () => .057)?.id).toBe("lowerMantleRelic");
+  });
+
+  it("distinguishes remaining current or future relic benefits from fully capped effects", () => {
+    const state = createInitialState(); state.workers.archivist = 51;
+    expect(purchaseBenefit(state, "archivist")).toBe("本层遗迹发现 +0.6百分点");
+    state.relicFragments.push("surfaceRelic");
+    expect(purchaseBenefit(state, "archivist")).toBe("后续地层遗迹发现 +0.6百分点");
+    const beforeDescent = productionSignature(state); state.layerIndex = 1;
+    expect(productionSignature(state)).not.toBe(beforeDescent);
+    expect(purchaseBenefit(state, "archivist")).toBe("本层遗迹发现 +0.6百分点");
+    state.relicFragments = RELIC_FRAGMENTS.map((relic) => relic.id);
+    expect(purchaseBenefit(state, "archivist")).toBe("当前相关效果已达上限");
+  });
+
+  it("clamps the archivist's effective relic probability at certainty", () => {
+    const state = createInitialState(); state.workers.archivist = 163;
+    expect(purchaseBenefit(state, "archivist")).toBe("本层遗迹发现 +0.4百分点");
+    state.workers.archivist = 164;
+    expect(purchaseBenefit(state, "archivist")).toBe("当前相关效果已达上限");
   });
 });

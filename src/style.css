@@ -72,6 +72,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .field-commands button { position: relative; display: grid; align-content: center; gap: 2px; min-width: 0; min-height: 48px; padding: 5px; border: 1px solid #526858; border-radius: 5px; color: #b8c6ba; background: #25322b; text-align: center; }
 .field-commands b { font-size: 14px; }
 .field-command-effect { font-size: 12px; line-height: 1.4; }
+.field-command-tip { grid-column: 1 / -1; margin: 0; color: var(--cream); font-size: 12px; line-height: 1.5; }
 .field-commands small { font-size: 12px; font-variant-numeric: tabular-nums; }
 .field-commands button.ready { border-color: #d7b966; color: #ffe6a0; background: #394333; }
 .field-commands button.ready:hover { background: #4b5640; }
@@ -145,6 +146,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .descend-button[hidden], .mobile-quick { display: none; }
 .tool-access-list { position: absolute; z-index: 12; bottom: 52px; left: 18px; display: flex; width: 1px; height: 1px; gap: 5px; padding: 0; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
 .tool-access-list:focus-within { width: min(620px, calc(100% - 36px)); height: auto; padding: 8px; overflow-x: auto; clip-path: none; border-radius: 9px; background: rgba(12,21,17,.94); box-shadow: 0 12px 28px rgba(12,21,17,.35); pointer-events: auto; }
+.awaiting-descent .tool-access-list:focus-within { bottom: 160px; }
 .tool-access-list button { flex: none; min-height: 40px; padding: 7px 9px; border: 1px solid rgba(255, 238, 193, .28); border-radius: 7px; color: #f1f4ea; background: #28342f; font-size: .8rem; }
 .tool-access-list button:focus { background: var(--gold); color: var(--ink); }
 
@@ -431,6 +433,22 @@ button.treasure-slot:hover { border-color: var(--treasure); background: #28342f;
 .discoveries small { color: #b8c6ba; font-size: .8rem; }
 .discoveries .discovery-badge { min-height: 31px; padding: 4px 7px; border: 1px solid rgba(255, 236, 187, .18); border-radius: 7px; color: #b8c6ba; background: #28342f; font-size: .8rem; }
 .discoveries .discovery-badge.equipped { color: var(--ink); border-color: var(--gold); background: var(--gold); }
+.collection-loadout { margin-bottom: 18px; }
+.collection-note, .collection-next { margin: 6px 0 10px; color: var(--cream); font-size: 12px; line-height: 1.5; }
+.collection-next { color: var(--gold); }
+.collection-slots { display: grid; gap: 4px; }
+.collection-slot { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; column-gap: 10px; min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.collection-slot > .treasure-icon { grid-column: 1; grid-row: 1 / span 2; }
+.collection-slot b, .collection-slot small { grid-column: 2; }
+.collection-slot b { color: var(--cream); font-size: 13px; }
+.collection-slot small { color: var(--cream); font-size: 12px; line-height: 1.5; }
+.collection-candidates { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.collection-candidates .collection-choice { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 70px; padding: 9px; text-align: left; }
+.collection-copy { display: grid; gap: 3px; min-width: 0; }
+.collection-copy b { font-size: 14px; }
+.collection-choice small, .collection-action { color: inherit; font-size: 12px; line-height: 1.5; }
+.collection-action { color: var(--gold); }
+.collection-choice.equipped .collection-action { color: var(--ink); }
 .prestige-button { width: 100%; min-height: 48px; margin-top: 13px; border: 1px solid rgba(238, 179, 112, .34); border-radius: 9px; color: #f3d6a2; background: #28342f; font-size: .8rem; font-weight: 800; }
 .prestige-button small { display: block; color: #b8c6ba; font-size: .8rem; }
 .prestige-button.ready { color: var(--ink); background: var(--clay); }
@@ -566,6 +584,14 @@ button.treasure-slot:hover { border-color: var(--treasure); background: #28342f;
 
 @media (max-width: 900px), (pointer: coarse) {
   .cargo-toggle, .save-button, .clear-button, .hud-details > summary, .speed-control button, .skill-map-toolbar button, .skill-close, .header-controls label, .store-tabs button { min-height: 44px; min-width: 44px; }
+}
+
+@media (min-width: 601px) and (max-width: 920px) {
+  .masthead { flex-wrap: wrap; gap: 8px 16px; padding: 10px 16px; }
+  .drill-bay { height: clamp(400px, calc(100svh - 205px), 620px); min-height: 400px; }
+  .brand { flex: 1 0 210px; }
+  .header-controls { flex-wrap: wrap; }
+  .header-controls label, .save-button, .clear-button, .speed-control { flex-shrink: 0; white-space: nowrap; }
 }
 
 @media (max-width: 600px) {

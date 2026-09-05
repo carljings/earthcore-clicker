@@ -21,7 +21,7 @@ describe("truthful crew contributions and purchase previews", () => {
     const state = createInitialState(); state.workers.hauler = 2; state.skills.logistics = 2; state.skills.fortune = 8; state.skills.deepCatalogue = 1; state.boosts.find = 20; state.workers.archivist = 51;
     expect(purchaseBenefit(state, "hauler")).toContain("9.2%");
     expect(purchaseBenefit(state, "scanner")).toBe("场上工具 +1 件");
-    expect(purchaseBenefit(state, "archivist")).toBe("当前相关效果已达上限");
+    expect(purchaseBenefit(state, "archivist")).toBe("本层遗迹发现 +0.6百分点");
   });
 
   it("keeps worker training in each direct share while applying team bonuses only once", () => {
@@ -45,7 +45,7 @@ describe("truthful crew contributions and purchase previews", () => {
     expect(rows.find((row) => row.id === "engineer")!.contribution).toBe("工具系数 +16% · 自动 +32.5%");
     expect(rows.find((row) => row.id === "hauler")!.contribution).toBe("产土 +22.6%");
     expect(rows.find((row) => row.id === "surveyor")!.contribution).toBe("寻宝 +2.8百分点 · 售价 +16%");
-    expect(rows.find((row) => row.id === "archivist")!.contribution).toBe("宝箱 +2.4百分点");
+    expect(rows.find((row) => row.id === "archivist")!.contribution).toBe("宝箱 +2.4百分点 · 挖掘宝物高阶占比 +2.4百分点 · 本层遗迹发现 +1.2百分点");
   });
 
   it("keeps support-only crews at zero direct production and explains their pending effect", () => {

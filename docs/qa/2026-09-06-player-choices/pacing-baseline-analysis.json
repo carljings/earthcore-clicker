@@ -1,0 +1,7754 @@
+{
+  "summaries": [
+    {
+      "profile": "relaxed",
+      "firstPurchaseRange": [
+        20,
+        20
+      ],
+      "firstWorkerRange": [
+        20,
+        20
+      ],
+      "medianPurchases": 371,
+      "medianMaxGapSeconds": 210.5,
+      "maxGapSeconds": 342,
+      "meanWorthlessSpendPercent": 5.481737538253497,
+      "layers": [
+        {
+          "layer": 0,
+          "medianMinutes": 0.5166666666666667,
+          "maxMinutes": 0.5166666666666667,
+          "medianPurchases": 1,
+          "emptyDecisionPercent": 50
+        },
+        {
+          "layer": 1,
+          "medianMinutes": 5.675,
+          "maxMinutes": 6.016666666666667,
+          "medianPurchases": 44.5,
+          "emptyDecisionPercent": 0
+        },
+        {
+          "layer": 2,
+          "medianMinutes": 12.766666666666666,
+          "maxMinutes": 14.666666666666666,
+          "medianPurchases": 36.5,
+          "emptyDecisionPercent": 15.989159891598916
+        },
+        {
+          "layer": 3,
+          "medianMinutes": 14.75,
+          "maxMinutes": 23.783333333333335,
+          "medianPurchases": 47.5,
+          "emptyDecisionPercent": 23.340471092077088
+        },
+        {
+          "layer": 4,
+          "medianMinutes": 24.508333333333333,
+          "maxMinutes": 37.583333333333336,
+          "medianPurchases": 75,
+          "emptyDecisionPercent": 30.687830687830687
+        },
+        {
+          "layer": 5,
+          "medianMinutes": 24.96666666666667,
+          "maxMinutes": 28.316666666666666,
+          "medianPurchases": 92.5,
+          "emptyDecisionPercent": 42.96977660972405
+        },
+        {
+          "layer": 6,
+          "medianMinutes": 20.924999999999997,
+          "maxMinutes": 26.366666666666667,
+          "medianPurchases": 76,
+          "emptyDecisionPercent": 54.47647951441578
+        }
+      ]
+    },
+    {
+      "profile": "active",
+      "firstPurchaseRange": [
+        10,
+        10
+      ],
+      "firstWorkerRange": [
+        10,
+        10
+      ],
+      "medianPurchases": 369,
+      "medianMaxGapSeconds": 126.49999999999977,
+      "maxGapSeconds": 190,
+      "meanWorthlessSpendPercent": 5.270173868872336,
+      "layers": [
+        {
+          "layer": 0,
+          "medianMinutes": 0.3333333333333333,
+          "maxMinutes": 0.3333333333333333,
+          "medianPurchases": 1,
+          "emptyDecisionPercent": 50
+        },
+        {
+          "layer": 1,
+          "medianMinutes": 3.425,
+          "maxMinutes": 4.666666666666667,
+          "medianPurchases": 42,
+          "emptyDecisionPercent": 7.476635514018691
+        },
+        {
+          "layer": 2,
+          "medianMinutes": 8.866666666666667,
+          "maxMinutes": 9.983333333333333,
+          "medianPurchases": 38,
+          "emptyDecisionPercent": 38.715953307393
+        },
+        {
+          "layer": 3,
+          "medianMinutes": 10.7,
+          "maxMinutes": 13.3,
+          "medianPurchases": 50,
+          "emptyDecisionPercent": 39.75155279503105
+        },
+        {
+          "layer": 4,
+          "medianMinutes": 16.525,
+          "maxMinutes": 23.216666666666665,
+          "medianPurchases": 76.5,
+          "emptyDecisionPercent": 45.58969276511397
+        },
+        {
+          "layer": 5,
+          "medianMinutes": 15.274999999999999,
+          "maxMinutes": 20.866666666666667,
+          "medianPurchases": 89,
+          "emptyDecisionPercent": 53.36134453781513
+        },
+        {
+          "layer": 6,
+          "medianMinutes": 11.925,
+          "maxMinutes": 13.15,
+          "medianPurchases": 72.5,
+          "emptyDecisionPercent": 55.66714490674318
+        }
+      ]
+    },
+    {
+      "profile": "continuous",
+      "firstPurchaseRange": [
+        0,
+        0
+      ],
+      "firstWorkerRange": [
+        9,
+        12
+      ],
+      "medianPurchases": 370,
+      "medianMaxGapSeconds": 78,
+      "maxGapSeconds": 114,
+      "meanWorthlessSpendPercent": 5.104535705305062,
+      "layers": [
+        {
+          "layer": 0,
+          "medianMinutes": 0.21666666666666667,
+          "maxMinutes": 0.23333333333333334,
+          "medianPurchases": 4,
+          "emptyDecisionPercent": 27.906976744186046
+        },
+        {
+          "layer": 1,
+          "medianMinutes": 2.825,
+          "maxMinutes": 3.5833333333333335,
+          "medianPurchases": 39,
+          "emptyDecisionPercent": 53.94045534150613
+        },
+        {
+          "layer": 2,
+          "medianMinutes": 7.216666666666667,
+          "maxMinutes": 8.133333333333333,
+          "medianPurchases": 35,
+          "emptyDecisionPercent": 76.69971671388102
+        },
+        {
+          "layer": 3,
+          "medianMinutes": 8.675,
+          "maxMinutes": 10.9,
+          "medianPurchases": 52.5,
+          "emptyDecisionPercent": 75.28280542986425
+        },
+        {
+          "layer": 4,
+          "medianMinutes": 11.675,
+          "maxMinutes": 16.9,
+          "medianPurchases": 77.5,
+          "emptyDecisionPercent": 76.63358147229114
+        },
+        {
+          "layer": 5,
+          "medianMinutes": 10.5,
+          "maxMinutes": 16.983333333333334,
+          "medianPurchases": 89,
+          "emptyDecisionPercent": 77.11267605633803
+        },
+        {
+          "layer": 6,
+          "medianMinutes": 6.025,
+          "maxMinutes": 7.55,
+          "medianPurchases": 70.5,
+          "emptyDecisionPercent": 67.8773204196933
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "profile": "relaxed",
+      "seed": 1,
+      "minutes": 111.33333333333333,
+      "firstPurchase": 20,
+      "firstWorker": 20,
+      "totalPurchases": 372,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 20,
+      "purchaseGapMaxSeconds": 320,
+      "longestGaps": [
+        {
+          "from": 6360,
+          "to": 6680,
+          "seconds": 320,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 5300,
+          "to": 5460,
+          "seconds": 160,
+          "layer": 5,
+          "next": [
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297,
+              "cash": 2583088.6367294616
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001,
+              "cash": 2161791.6367294616
+            },
+            {
+              "id": "golem",
+              "level": 9,
+              "price": 462839,
+              "cash": 1765790.6367294616
+            },
+            {
+              "id": "routePlanning",
+              "level": 3,
+              "price": 279936,
+              "cash": 1302951.6367294616
+            },
+            {
+              "id": "rootkeeper",
+              "level": 8,
+              "price": 595309,
+              "cash": 1023015.6367294616
+            },
+            {
+              "id": "crawler",
+              "level": 14,
+              "price": 148569,
+              "cash": 427706.6367294616
+            },
+            {
+              "id": "extractor",
+              "level": 8,
+              "price": 231581,
+              "cash": 279137.6367294616
+            }
+          ]
+        },
+        {
+          "from": 5940,
+          "to": 6080,
+          "seconds": 140,
+          "layer": 6,
+          "next": [
+            {
+              "id": "breaker",
+              "level": 14,
+              "price": 611440,
+              "cash": 773209.7106255809
+            }
+          ]
+        },
+        {
+          "from": 4960,
+          "to": 5080,
+          "seconds": 120,
+          "layer": 5,
+          "next": [
+            {
+              "id": "bulkSale",
+              "level": 2,
+              "price": 194400,
+              "cash": 213266.7883880824
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 13,
+      "worthlessSpend": 2771496,
+      "totalSpend": 55912807,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.5166666666666667,
+          "purchases": 1,
+          "purchaseDecisions": 1,
+          "decisions": 2,
+          "emptyDecisions": 1,
+          "spent": 90,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 5.883333333333334,
+          "purchases": 45,
+          "purchaseDecisions": 18,
+          "decisions": 18,
+          "emptyDecisions": 0,
+          "spent": 21081,
+          "biggest": [
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            },
+            {
+              "id": "sporeling",
+              "level": 6,
+              "price": 1205
+            },
+            {
+              "id": "crew",
+              "level": 3,
+              "price": 1084
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 13.05,
+          "purchases": 36,
+          "purchaseDecisions": 33,
+          "decisions": 39,
+          "emptyDecisions": 6,
+          "spent": 69106,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 2,
+              "price": 4268
+            },
+            {
+              "id": "crew",
+              "level": 5,
+              "price": 3668
+            },
+            {
+              "id": "crawler",
+              "level": 7,
+              "price": 3621
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 14.1,
+          "purchases": 47,
+          "purchaseDecisions": 34,
+          "decisions": 42,
+          "emptyDecisions": 8,
+          "spent": 226414,
+          "biggest": [
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            },
+            {
+              "id": "toolNetwork",
+              "level": 4,
+              "price": 10868
+            },
+            {
+              "id": "badgerBond",
+              "level": 1,
+              "price": 9000
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 29.216666666666665,
+          "purchases": 75,
+          "purchaseDecisions": 61,
+          "decisions": 88,
+          "emptyDecisions": 27,
+          "spent": 1109076,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            },
+            {
+              "id": "engineer",
+              "level": 6,
+              "price": 43908
+            },
+            {
+              "id": "badgerBond",
+              "level": 3,
+              "price": 39690
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 28.216666666666665,
+          "purchases": 87,
+          "purchaseDecisions": 46,
+          "decisions": 84,
+          "emptyDecisions": 38,
+          "spent": 6263457,
+          "biggest": [
+            {
+              "id": "rootkeeper",
+              "level": 7,
+              "price": 327093
+            },
+            {
+              "id": "golem",
+              "level": 8,
+              "price": 257133
+            },
+            {
+              "id": "rootChorus",
+              "level": 4,
+              "price": 247732
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 20.35,
+          "purchases": 81,
+          "purchaseDecisions": 25,
+          "decisions": 61,
+          "emptyDecisions": 36,
+          "spent": 48223583,
+          "biggest": [
+            {
+              "id": "rootkeeper",
+              "level": 11,
+              "price": 3588859
+            },
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "relaxed",
+      "seed": 2,
+      "minutes": 103.9,
+      "firstPurchase": 20,
+      "firstWorker": 20,
+      "totalPurchases": 370,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 20,
+      "purchaseGapMaxSeconds": 194,
+      "longestGaps": [
+        {
+          "from": 6040,
+          "to": 6234,
+          "seconds": 194,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 4700,
+          "to": 4880,
+          "seconds": 180,
+          "layer": 5,
+          "next": [
+            {
+              "id": "resonator",
+              "level": 16,
+              "price": 105015,
+              "cash": 140287.54126005035
+            }
+          ]
+        },
+        {
+          "from": 5860,
+          "to": 6020,
+          "seconds": 160,
+          "layer": 6,
+          "next": [
+            {
+              "id": "capacitor",
+              "level": 12,
+              "price": 651167,
+              "cash": 879029.4562581532
+            }
+          ]
+        },
+        {
+          "from": 5400,
+          "to": 5500,
+          "seconds": 100,
+          "layer": 6,
+          "next": [
+            {
+              "id": "resonator",
+              "level": 20,
+              "price": 654452,
+              "cash": 698036.8253697599
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 15,
+      "worthlessSpend": 2849779,
+      "totalSpend": 51541832,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.5,
+          "purchases": 1,
+          "purchaseDecisions": 1,
+          "decisions": 2,
+          "emptyDecisions": 1,
+          "spent": 90,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 5.1,
+          "purchases": 45,
+          "purchaseDecisions": 15,
+          "decisions": 15,
+          "emptyDecisions": 0,
+          "spent": 24984,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 7,
+              "price": 2024
+            },
+            {
+              "id": "crew",
+              "level": 4,
+              "price": 1994
+            },
+            {
+              "id": "hauler",
+              "level": 3,
+              "price": 1539
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 13.116666666666667,
+          "purchases": 38,
+          "purchaseDecisions": 32,
+          "decisions": 40,
+          "emptyDecisions": 8,
+          "spent": 66236,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 2,
+              "price": 4268
+            },
+            {
+              "id": "force",
+              "level": 7,
+              "price": 2908
+            },
+            {
+              "id": "toolNetwork",
+              "level": 2,
+              "price": 2772
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 14.6,
+          "purchases": 46,
+          "purchaseDecisions": 33,
+          "decisions": 43,
+          "emptyDecisions": 10,
+          "spent": 240273,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 4,
+              "price": 16064
+            },
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            },
+            {
+              "id": "sporeTraining",
+              "level": 2,
+              "price": 9696
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 24.6,
+          "purchases": 74,
+          "purchaseDecisions": 55,
+          "decisions": 74,
+          "emptyDecisions": 19,
+          "spent": 1183444,
+          "biggest": [
+            {
+              "id": "golemAssembly",
+              "level": 3,
+              "price": 60570
+            },
+            {
+              "id": "rootkeeper",
+              "level": 4,
+              "price": 54258
+            },
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 23.333333333333332,
+          "purchases": 93,
+          "purchaseDecisions": 41,
+          "decisions": 70,
+          "emptyDecisions": 29,
+          "spent": 7890649,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 9,
+              "price": 462839
+            },
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 22.65,
+          "purchases": 73,
+          "purchaseDecisions": 34,
+          "decisions": 68,
+          "emptyDecisions": 34,
+          "spent": 42136156,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            },
+            {
+              "id": "rootkeeper",
+              "level": 10,
+              "price": 1971901
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "relaxed",
+      "seed": 3,
+      "minutes": 106.45,
+      "firstPurchase": 20,
+      "firstWorker": 20,
+      "totalPurchases": 373,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 20,
+      "purchaseGapMaxSeconds": 207,
+      "longestGaps": [
+        {
+          "from": 6180,
+          "to": 6387,
+          "seconds": 207,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 5080,
+          "to": 5220,
+          "seconds": 140,
+          "layer": 5,
+          "next": [
+            {
+              "id": "rootkeeper",
+              "level": 8,
+              "price": 595309,
+              "cash": 2524843.766362502
+            },
+            {
+              "id": "bulkSale",
+              "level": 2,
+              "price": 194400,
+              "cash": 1929534.7663625018
+            },
+            {
+              "id": "engineer",
+              "level": 11,
+              "price": 741481,
+              "cash": 1735134.7663625018
+            },
+            {
+              "id": "crawler",
+              "level": 14,
+              "price": 148569,
+              "cash": 993653.7663625018
+            },
+            {
+              "id": "extractor",
+              "level": 8,
+              "price": 231581,
+              "cash": 845084.7663625018
+            },
+            {
+              "id": "badger",
+              "level": 12,
+              "price": 353124,
+              "cash": 613503.7663625018
+            },
+            {
+              "id": "hauler",
+              "level": 12,
+              "price": 202683,
+              "cash": 260379.76636250177
+            }
+          ]
+        },
+        {
+          "from": 5640,
+          "to": 5760,
+          "seconds": 120,
+          "layer": 6,
+          "next": [
+            {
+              "id": "deepVault",
+              "level": 2,
+              "price": 572000,
+              "cash": 949585.3433200401
+            }
+          ]
+        },
+        {
+          "from": 6040,
+          "to": 6160,
+          "seconds": 120,
+          "layer": 6,
+          "next": [
+            {
+              "id": "striker",
+              "level": 26,
+              "price": 843920,
+              "cash": 996127.899441871
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 13,
+      "worthlessSpend": 2771496,
+      "totalSpend": 56866720,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.5166666666666667,
+          "purchases": 1,
+          "purchaseDecisions": 1,
+          "decisions": 2,
+          "emptyDecisions": 1,
+          "spent": 90,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 5.9,
+          "purchases": 45,
+          "purchaseDecisions": 18,
+          "decisions": 18,
+          "emptyDecisions": 0,
+          "spent": 22460,
+          "biggest": [
+            {
+              "id": "crew",
+              "level": 4,
+              "price": 1994
+            },
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            },
+            {
+              "id": "sporeling",
+              "level": 6,
+              "price": 1205
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 14.666666666666666,
+          "purchases": 36,
+          "purchaseDecisions": 32,
+          "decisions": 44,
+          "emptyDecisions": 12,
+          "spent": 68708,
+          "biggest": [
+            {
+              "id": "maintenance",
+              "level": 1,
+              "price": 6200
+            },
+            {
+              "id": "coordination",
+              "level": 2,
+              "price": 4268
+            },
+            {
+              "id": "crew",
+              "level": 5,
+              "price": 3668
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 23.783333333333335,
+          "purchases": 49,
+          "purchaseDecisions": 47,
+          "decisions": 71,
+          "emptyDecisions": 24,
+          "spent": 218410,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 3,
+              "price": 8280
+            },
+            {
+              "id": "engineer",
+              "level": 3,
+              "price": 8054
+            },
+            {
+              "id": "golem",
+              "level": 2,
+              "price": 7560
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 17.3,
+          "purchases": 77,
+          "purchaseDecisions": 43,
+          "decisions": 52,
+          "emptyDecisions": 9,
+          "spent": 1387623,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 6,
+              "price": 79362
+            },
+            {
+              "id": "golemAssembly",
+              "level": 3,
+              "price": 60570
+            },
+            {
+              "id": "rootkeeper",
+              "level": 4,
+              "price": 54258
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 24.65,
+          "purchases": 89,
+          "purchaseDecisions": 45,
+          "decisions": 74,
+          "emptyDecisions": 29,
+          "spent": 7619000,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 9,
+              "price": 462839
+            },
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 19.633333333333333,
+          "purchases": 76,
+          "purchaseDecisions": 25,
+          "decisions": 59,
+          "emptyDecisions": 34,
+          "spent": 47550429,
+          "biggest": [
+            {
+              "id": "rootkeeper",
+              "level": 11,
+              "price": 3588859
+            },
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "relaxed",
+      "seed": 4,
+      "minutes": 103.23333333333333,
+      "firstPurchase": 20,
+      "firstWorker": 20,
+      "totalPurchases": 375,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 20,
+      "purchaseGapMaxSeconds": 214,
+      "longestGaps": [
+        {
+          "from": 5980,
+          "to": 6194,
+          "seconds": 214,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 4860,
+          "to": 5000,
+          "seconds": 140,
+          "layer": 5,
+          "next": [
+            {
+              "id": "resonator",
+              "level": 16,
+              "price": 105015,
+              "cash": 128324.04776406116
+            }
+          ]
+        },
+        {
+          "from": 4440,
+          "to": 4540,
+          "seconds": 100,
+          "layer": 5,
+          "next": [
+            {
+              "id": "surveyor",
+              "level": 9,
+              "price": 92425,
+              "cash": 104196.0699589722
+            }
+          ]
+        },
+        {
+          "from": 5520,
+          "to": 5620,
+          "seconds": 100,
+          "layer": 6,
+          "next": [
+            {
+              "id": "badger",
+              "level": 15,
+              "price": 1828372,
+              "cash": 2579168.3239027
+            },
+            {
+              "id": "deepVault",
+              "level": 2,
+              "price": 572000,
+              "cash": 750796.3239027001
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 13,
+      "worthlessSpend": 2771496,
+      "totalSpend": 58057100,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.5166666666666667,
+          "purchases": 1,
+          "purchaseDecisions": 1,
+          "decisions": 2,
+          "emptyDecisions": 1,
+          "spent": 90,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 5.933333333333334,
+          "purchases": 44,
+          "purchaseDecisions": 18,
+          "decisions": 18,
+          "emptyDecisions": 0,
+          "spent": 21860,
+          "biggest": [
+            {
+              "id": "crew",
+              "level": 4,
+              "price": 1994
+            },
+            {
+              "id": "toolNetwork",
+              "level": 1,
+              "price": 1400
+            },
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 13.4,
+          "purchases": 36,
+          "purchaseDecisions": 34,
+          "decisions": 40,
+          "emptyDecisions": 6,
+          "spent": 59067,
+          "biggest": [
+            {
+              "id": "toolNetwork",
+              "level": 2,
+              "price": 2772
+            },
+            {
+              "id": "fortune",
+              "level": 4,
+              "price": 2703
+            },
+            {
+              "id": "logistics",
+              "level": 3,
+              "price": 2687
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 13.133333333333333,
+          "purchases": 48,
+          "purchaseDecisions": 32,
+          "decisions": 39,
+          "emptyDecisions": 7,
+          "spent": 240282,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 3,
+              "price": 13608
+            },
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            },
+            {
+              "id": "toolNetwork",
+              "level": 4,
+              "price": 10868
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 23.566666666666666,
+          "purchases": 72,
+          "purchaseDecisions": 49,
+          "decisions": 71,
+          "emptyDecisions": 22,
+          "spent": 1050793,
+          "biggest": [
+            {
+              "id": "rootkeeper",
+              "level": 4,
+              "price": 54258
+            },
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            },
+            {
+              "id": "engineer",
+              "level": 6,
+              "price": 43908
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 26.6,
+          "purchases": 96,
+          "purchaseDecisions": 45,
+          "decisions": 80,
+          "emptyDecisions": 35,
+          "spent": 7670959,
+          "biggest": [
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001
+            },
+            {
+              "id": "rootkeeper",
+              "level": 7,
+              "price": 327093
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 20.083333333333332,
+          "purchases": 78,
+          "purchaseDecisions": 27,
+          "decisions": 60,
+          "emptyDecisions": 33,
+          "spent": 49014049,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            },
+            {
+              "id": "extractor",
+              "level": 12,
+              "price": 2026826
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "relaxed",
+      "seed": 5,
+      "minutes": 119.9,
+      "firstPurchase": 20,
+      "firstWorker": 20,
+      "totalPurchases": 360,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 20,
+      "purchaseGapMaxSeconds": 154,
+      "longestGaps": [
+        {
+          "from": 7040,
+          "to": 7194,
+          "seconds": 154,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 6820,
+          "to": 6960,
+          "seconds": 140,
+          "layer": 6,
+          "next": [
+            {
+              "id": "sporeling",
+              "level": 19,
+              "price": 1022845,
+              "cash": 1467644.9327105545
+            }
+          ]
+        },
+        {
+          "from": 6700,
+          "to": 6820,
+          "seconds": 120,
+          "layer": 6,
+          "next": [
+            {
+              "id": "resonator",
+              "level": 20,
+              "price": 654452,
+              "cash": 667919.9999763673
+            }
+          ]
+        },
+        {
+          "from": 5220,
+          "to": 5320,
+          "seconds": 100,
+          "layer": 5,
+          "next": [
+            {
+              "id": "routePlanning",
+              "level": 3,
+              "price": 279936,
+              "cash": 327123.29842161917
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 11,
+      "worthlessSpend": 1619984,
+      "totalSpend": 41171726,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.5166666666666667,
+          "purchases": 1,
+          "purchaseDecisions": 1,
+          "decisions": 2,
+          "emptyDecisions": 1,
+          "spent": 90,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 5.466666666666667,
+          "purchases": 42,
+          "purchaseDecisions": 16,
+          "decisions": 16,
+          "emptyDecisions": 0,
+          "spent": 18466,
+          "biggest": [
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            },
+            {
+              "id": "sporeling",
+              "level": 6,
+              "price": 1205
+            },
+            {
+              "id": "crew",
+              "level": 3,
+              "price": 1084
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 10.65,
+          "purchases": 40,
+          "purchaseDecisions": 29,
+          "decisions": 32,
+          "emptyDecisions": 3,
+          "spent": 71985,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 2,
+              "price": 4268
+            },
+            {
+              "id": "crew",
+              "level": 5,
+              "price": 3668
+            },
+            {
+              "id": "crawler",
+              "level": 7,
+              "price": 3621
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 14.9,
+          "purchases": 44,
+          "purchaseDecisions": 33,
+          "decisions": 45,
+          "emptyDecisions": 12,
+          "spent": 205001,
+          "biggest": [
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            },
+            {
+              "id": "badgerBond",
+              "level": 1,
+              "price": 9000
+            },
+            {
+              "id": "coordination",
+              "level": 3,
+              "price": 8280
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 37.583333333333336,
+          "purchases": 75,
+          "purchaseDecisions": 63,
+          "decisions": 113,
+          "emptyDecisions": 50,
+          "spent": 1085183,
+          "biggest": [
+            {
+              "id": "rootkeeper",
+              "level": 4,
+              "price": 54258
+            },
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            },
+            {
+              "id": "engineer",
+              "level": 6,
+              "price": 43908
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 25.283333333333335,
+          "purchases": 95,
+          "purchaseDecisions": 43,
+          "decisions": 76,
+          "emptyDecisions": 33,
+          "spent": 7419695,
+          "biggest": [
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "rootkeeper",
+              "level": 7,
+              "price": 327093
+            },
+            {
+              "id": "routePlanning",
+              "level": 3,
+              "price": 279936
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 25.5,
+          "purchases": 63,
+          "purchaseDecisions": 35,
+          "decisions": 76,
+          "emptyDecisions": 41,
+          "spent": 32371306,
+          "biggest": [
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            },
+            {
+              "id": "rootkeeper",
+              "level": 10,
+              "price": 1971901
+            },
+            {
+              "id": "golem",
+              "level": 11,
+              "price": 1499597
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "relaxed",
+      "seed": 6,
+      "minutes": 105.73333333333333,
+      "firstPurchase": 20,
+      "firstWorker": 20,
+      "totalPurchases": 366,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 20,
+      "purchaseGapMaxSeconds": 224,
+      "longestGaps": [
+        {
+          "from": 6120,
+          "to": 6344,
+          "seconds": 224,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 4800,
+          "to": 5000,
+          "seconds": 200,
+          "layer": 5,
+          "next": [
+            {
+              "id": "resonator",
+              "level": 16,
+              "price": 105015,
+              "cash": 151030.36065454106
+            }
+          ]
+        },
+        {
+          "from": 5980,
+          "to": 6120,
+          "seconds": 140,
+          "layer": 6,
+          "next": [
+            {
+              "id": "crawler",
+              "level": 18,
+              "price": 1240861,
+              "cash": 1307624.3886475032
+            }
+          ]
+        },
+        {
+          "from": 5760,
+          "to": 5880,
+          "seconds": 120,
+          "layer": 6,
+          "next": [
+            {
+              "id": "deepVault",
+              "level": 2,
+              "price": 572000,
+              "cash": 745811.1733494577
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 12,
+      "worthlessSpend": 2160056,
+      "totalSpend": 46939582,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.5166666666666667,
+          "purchases": 1,
+          "purchaseDecisions": 1,
+          "decisions": 2,
+          "emptyDecisions": 1,
+          "spent": 90,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 6.016666666666667,
+          "purchases": 44,
+          "purchaseDecisions": 18,
+          "decisions": 18,
+          "emptyDecisions": 0,
+          "spent": 20466,
+          "biggest": [
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            },
+            {
+              "id": "sporeling",
+              "level": 6,
+              "price": 1205
+            },
+            {
+              "id": "crew",
+              "level": 3,
+              "price": 1084
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 13,
+          "purchases": 36,
+          "purchaseDecisions": 33,
+          "decisions": 39,
+          "emptyDecisions": 6,
+          "spent": 63634,
+          "biggest": [
+            {
+              "id": "crew",
+              "level": 5,
+              "price": 3668
+            },
+            {
+              "id": "sporeling",
+              "level": 8,
+              "price": 3400
+            },
+            {
+              "id": "toolNetwork",
+              "level": 2,
+              "price": 2772
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 12.733333333333333,
+          "purchases": 49,
+          "purchaseDecisions": 36,
+          "decisions": 38,
+          "emptyDecisions": 2,
+          "spent": 266236,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 4,
+              "price": 16064
+            },
+            {
+              "id": "engineer",
+              "level": 4,
+              "price": 14175
+            },
+            {
+              "id": "golem",
+              "level": 3,
+              "price": 13608
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 24.416666666666668,
+          "purchases": 72,
+          "purchaseDecisions": 51,
+          "decisions": 73,
+          "emptyDecisions": 22,
+          "spent": 1021511,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            },
+            {
+              "id": "engineer",
+              "level": 6,
+              "price": 43908
+            },
+            {
+              "id": "coordination",
+              "level": 5,
+              "price": 31163
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 26.516666666666666,
+          "purchases": 92,
+          "purchaseDecisions": 44,
+          "decisions": 80,
+          "emptyDecisions": 36,
+          "spent": 7041015,
+          "biggest": [
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001
+            },
+            {
+              "id": "rootkeeper",
+              "level": 7,
+              "price": 327093
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 22.533333333333335,
+          "purchases": 72,
+          "purchaseDecisions": 36,
+          "decisions": 68,
+          "emptyDecisions": 32,
+          "spent": 38526630,
+          "biggest": [
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            },
+            {
+              "id": "rootkeeper",
+              "level": 10,
+              "price": 1971901
+            },
+            {
+              "id": "badger",
+              "level": 15,
+              "price": 1828372
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "relaxed",
+      "seed": 7,
+      "minutes": 118.05,
+      "firstPurchase": 20,
+      "firstWorker": 20,
+      "totalPurchases": 370,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 20,
+      "purchaseGapMaxSeconds": 263,
+      "longestGaps": [
+        {
+          "from": 6820,
+          "to": 7083,
+          "seconds": 263,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 6640,
+          "to": 6820,
+          "seconds": 180,
+          "layer": 6,
+          "next": [
+            {
+              "id": "archivist",
+              "level": 9,
+              "price": 685282,
+              "cash": 687732.0731909253
+            }
+          ]
+        },
+        {
+          "from": 5360,
+          "to": 5500,
+          "seconds": 140,
+          "layer": 5,
+          "next": [
+            {
+              "id": "comboGuard",
+              "level": 3,
+              "price": 77876,
+              "cash": 119617.4027723841
+            }
+          ]
+        },
+        {
+          "from": 4840,
+          "to": 4940,
+          "seconds": 100,
+          "layer": 5,
+          "next": [
+            {
+              "id": "resonator",
+              "level": 15,
+              "price": 66465,
+              "cash": 109469.25858779287
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 13,
+      "worthlessSpend": 2771496,
+      "totalSpend": 51193080,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.5166666666666667,
+          "purchases": 1,
+          "purchaseDecisions": 1,
+          "decisions": 2,
+          "emptyDecisions": 1,
+          "spent": 90,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 5.8,
+          "purchases": 44,
+          "purchaseDecisions": 17,
+          "decisions": 17,
+          "emptyDecisions": 0,
+          "spent": 20112,
+          "biggest": [
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            },
+            {
+              "id": "sporeling",
+              "level": 6,
+              "price": 1205
+            },
+            {
+              "id": "crew",
+              "level": 3,
+              "price": 1084
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 11.516666666666667,
+          "purchases": 37,
+          "purchaseDecisions": 29,
+          "decisions": 35,
+          "emptyDecisions": 6,
+          "spent": 63932,
+          "biggest": [
+            {
+              "id": "toolNetwork",
+              "level": 2,
+              "price": 2772
+            },
+            {
+              "id": "fortune",
+              "level": 4,
+              "price": 2703
+            },
+            {
+              "id": "logistics",
+              "level": 3,
+              "price": 2687
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 17.483333333333334,
+          "purchases": 50,
+          "purchaseDecisions": 38,
+          "decisions": 52,
+          "emptyDecisions": 14,
+          "spent": 239874,
+          "biggest": [
+            {
+              "id": "toolNetwork",
+              "level": 4,
+              "price": 10868
+            },
+            {
+              "id": "coordination",
+              "level": 3,
+              "price": 8280
+            },
+            {
+              "id": "engineer",
+              "level": 3,
+              "price": 8054
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 28.05,
+          "purchases": 76,
+          "purchaseDecisions": 56,
+          "decisions": 85,
+          "emptyDecisions": 29,
+          "spent": 1191500,
+          "biggest": [
+            {
+              "id": "rootkeeper",
+              "level": 4,
+              "price": 54258
+            },
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            },
+            {
+              "id": "engineer",
+              "level": 6,
+              "price": 43908
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 28.316666666666666,
+          "purchases": 82,
+          "purchaseDecisions": 45,
+          "decisions": 84,
+          "emptyDecisions": 39,
+          "spent": 6640862,
+          "biggest": [
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001
+            },
+            {
+              "id": "rootkeeper",
+              "level": 7,
+              "price": 327093
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 26.366666666666667,
+          "purchases": 80,
+          "purchaseDecisions": 35,
+          "decisions": 80,
+          "emptyDecisions": 45,
+          "spent": 43036710,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            },
+            {
+              "id": "rootkeeper",
+              "level": 10,
+              "price": 1971901
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "relaxed",
+      "seed": 8,
+      "minutes": 105.33333333333333,
+      "firstPurchase": 20,
+      "firstWorker": 20,
+      "totalPurchases": 375,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 20,
+      "purchaseGapMaxSeconds": 200,
+      "longestGaps": [
+        {
+          "from": 6120,
+          "to": 6320,
+          "seconds": 200,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 4920,
+          "to": 5100,
+          "seconds": 180,
+          "layer": 5,
+          "next": [
+            {
+              "id": "golem",
+              "level": 9,
+              "price": 462839,
+              "cash": 2938781.5003204136
+            },
+            {
+              "id": "routePlanning",
+              "level": 3,
+              "price": 279936,
+              "cash": 2475942.5003204136
+            },
+            {
+              "id": "rootkeeper",
+              "level": 8,
+              "price": 595309,
+              "cash": 2196006.5003204136
+            },
+            {
+              "id": "engineer",
+              "level": 11,
+              "price": 741481,
+              "cash": 1600697.5003204136
+            },
+            {
+              "id": "extractor",
+              "level": 8,
+              "price": 231581,
+              "cash": 859216.5003204136
+            },
+            {
+              "id": "badger",
+              "level": 12,
+              "price": 353124,
+              "cash": 627635.5003204136
+            },
+            {
+              "id": "hauler",
+              "level": 12,
+              "price": 202683,
+              "cash": 274511.5003204136
+            }
+          ]
+        },
+        {
+          "from": 5880,
+          "to": 6000,
+          "seconds": 120,
+          "layer": 6,
+          "next": [
+            {
+              "id": "scanner",
+              "level": 18,
+              "price": 874917,
+              "cash": 1173971.741167035
+            }
+          ]
+        },
+        {
+          "from": 6000,
+          "to": 6120,
+          "seconds": 120,
+          "layer": 6,
+          "next": [
+            {
+              "id": "breaker",
+              "level": 15,
+              "price": 1027218,
+              "cash": 1030850.3519902559
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 15,
+      "worthlessSpend": 4673631,
+      "totalSpend": 56214030,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.5166666666666667,
+          "purchases": 1,
+          "purchaseDecisions": 1,
+          "decisions": 2,
+          "emptyDecisions": 1,
+          "spent": 90,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 5.55,
+          "purchases": 44,
+          "purchaseDecisions": 17,
+          "decisions": 17,
+          "emptyDecisions": 0,
+          "spent": 21668,
+          "biggest": [
+            {
+              "id": "crew",
+              "level": 4,
+              "price": 1994
+            },
+            {
+              "id": "toolNetwork",
+              "level": 1,
+              "price": 1400
+            },
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 12.533333333333333,
+          "purchases": 37,
+          "purchaseDecisions": 32,
+          "decisions": 37,
+          "emptyDecisions": 5,
+          "spent": 61731,
+          "biggest": [
+            {
+              "id": "toolNetwork",
+              "level": 2,
+              "price": 2772
+            },
+            {
+              "id": "fortune",
+              "level": 4,
+              "price": 2703
+            },
+            {
+              "id": "logistics",
+              "level": 3,
+              "price": 2687
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 17.516666666666666,
+          "purchases": 52,
+          "purchaseDecisions": 38,
+          "decisions": 53,
+          "emptyDecisions": 15,
+          "spent": 272492,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 4,
+              "price": 16064
+            },
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            },
+            {
+              "id": "toolNetwork",
+              "level": 4,
+              "price": 10868
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 24.9,
+          "purchases": 66,
+          "purchaseDecisions": 50,
+          "decisions": 74,
+          "emptyDecisions": 24,
+          "spent": 948277,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            },
+            {
+              "id": "coordination",
+              "level": 5,
+              "price": 31163
+            },
+            {
+              "id": "rootkeeper",
+              "level": 3,
+              "price": 29812
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 23.883333333333333,
+          "purchases": 99,
+          "purchaseDecisions": 42,
+          "decisions": 72,
+          "emptyDecisions": 30,
+          "spent": 7826479,
+          "biggest": [
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001
+            },
+            {
+              "id": "rootkeeper",
+              "level": 7,
+              "price": 327093
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 20.433333333333334,
+          "purchases": 76,
+          "purchaseDecisions": 28,
+          "decisions": 61,
+          "emptyDecisions": 33,
+          "spent": 47083293,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            },
+            {
+              "id": "rootkeeper",
+              "level": 10,
+              "price": 1971901
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "relaxed",
+      "seed": 9,
+      "minutes": 95.7,
+      "firstPurchase": 20,
+      "firstWorker": 20,
+      "totalPurchases": 369,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 20,
+      "purchaseGapMaxSeconds": 342,
+      "longestGaps": [
+        {
+          "from": 5400,
+          "to": 5742,
+          "seconds": 342,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 4300,
+          "to": 4500,
+          "seconds": 200,
+          "layer": 5,
+          "next": [
+            {
+              "id": "golem",
+              "level": 9,
+              "price": 462839,
+              "cash": 2619282.834968194
+            },
+            {
+              "id": "routePlanning",
+              "level": 3,
+              "price": 279936,
+              "cash": 2156443.834968194
+            },
+            {
+              "id": "rootkeeper",
+              "level": 8,
+              "price": 595309,
+              "cash": 1876507.834968194
+            },
+            {
+              "id": "engineer",
+              "level": 11,
+              "price": 741481,
+              "cash": 1281198.834968194
+            },
+            {
+              "id": "extractor",
+              "level": 8,
+              "price": 231581,
+              "cash": 539717.8349681939
+            },
+            {
+              "id": "sporeling",
+              "level": 16,
+              "price": 215716,
+              "cash": 308136.8349681939
+            }
+          ]
+        },
+        {
+          "from": 5040,
+          "to": 5200,
+          "seconds": 160,
+          "layer": 6,
+          "next": [
+            {
+              "id": "breaker",
+              "level": 14,
+              "price": 611440,
+              "cash": 796148.299844139
+            }
+          ]
+        },
+        {
+          "from": 5200,
+          "to": 5320,
+          "seconds": 120,
+          "layer": 6,
+          "next": [
+            {
+              "id": "badger",
+              "level": 15,
+              "price": 1828372,
+              "cash": 2666048.384176123
+            },
+            {
+              "id": "capacitor",
+              "level": 12,
+              "price": 651167,
+              "cash": 837676.384176123
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 13,
+      "worthlessSpend": 2771496,
+      "totalSpend": 50901463,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.5,
+          "purchases": 1,
+          "purchaseDecisions": 1,
+          "decisions": 2,
+          "emptyDecisions": 1,
+          "spent": 90,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 5.466666666666667,
+          "purchases": 46,
+          "purchaseDecisions": 16,
+          "decisions": 16,
+          "emptyDecisions": 0,
+          "spent": 24359,
+          "biggest": [
+            {
+              "id": "crew",
+              "level": 4,
+              "price": 1994
+            },
+            {
+              "id": "hauler",
+              "level": 3,
+              "price": 1539
+            },
+            {
+              "id": "toolNetwork",
+              "level": 1,
+              "price": 1400
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 9.1,
+          "purchases": 38,
+          "purchaseDecisions": 25,
+          "decisions": 28,
+          "emptyDecisions": 3,
+          "spent": 78871,
+          "biggest": [
+            {
+              "id": "maintenance",
+              "level": 1,
+              "price": 6200
+            },
+            {
+              "id": "sporeTraining",
+              "level": 1,
+              "price": 4800
+            },
+            {
+              "id": "badger",
+              "level": 4,
+              "price": 4402
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 12.3,
+          "purchases": 47,
+          "purchaseDecisions": 30,
+          "decisions": 37,
+          "emptyDecisions": 7,
+          "spent": 248595,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 4,
+              "price": 16064
+            },
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            },
+            {
+              "id": "toolNetwork",
+              "level": 4,
+              "price": 10868
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 23.583333333333332,
+          "purchases": 75,
+          "purchaseDecisions": 54,
+          "decisions": 70,
+          "emptyDecisions": 16,
+          "spent": 1181834,
+          "biggest": [
+            {
+              "id": "golemAssembly",
+              "level": 3,
+              "price": 60570
+            },
+            {
+              "id": "rootkeeper",
+              "level": 4,
+              "price": 54258
+            },
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 23.866666666666667,
+          "purchases": 92,
+          "purchaseDecisions": 42,
+          "decisions": 72,
+          "emptyDecisions": 30,
+          "spent": 7689431,
+          "biggest": [
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001
+            },
+            {
+              "id": "rootkeeper",
+              "level": 7,
+              "price": 327093
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 20.883333333333333,
+          "purchases": 70,
+          "purchaseDecisions": 24,
+          "decisions": 63,
+          "emptyDecisions": 39,
+          "spent": 41678283,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            },
+            {
+              "id": "rootkeeper",
+              "level": 10,
+              "price": 1971901
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "relaxed",
+      "seed": 10,
+      "minutes": 94.5,
+      "firstPurchase": 20,
+      "firstWorker": 20,
+      "totalPurchases": 380,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 20,
+      "purchaseGapMaxSeconds": 200,
+      "longestGaps": [
+        {
+          "from": 5460,
+          "to": 5660,
+          "seconds": 200,
+          "layer": 6,
+          "next": [
+            {
+              "id": "breaker",
+              "level": 15,
+              "price": 1027218,
+              "cash": 1044277.1186393589
+            }
+          ]
+        },
+        {
+          "from": 4300,
+          "to": 4420,
+          "seconds": 120,
+          "layer": 5,
+          "next": [
+            {
+              "id": "routePlanning",
+              "level": 3,
+              "price": 279936,
+              "cash": 467362.8214893759
+            },
+            {
+              "id": "scanner",
+              "level": 13,
+              "price": 78414,
+              "cash": 187426.8214893759
+            },
+            {
+              "id": "resonator",
+              "level": 16,
+              "price": 105015,
+              "cash": 109012.8214893759
+            }
+          ]
+        },
+        {
+          "from": 5340,
+          "to": 5460,
+          "seconds": 120,
+          "layer": 6,
+          "next": [
+            {
+              "id": "crawler",
+              "level": 19,
+              "price": 2109463,
+              "cash": 2936134.9180525476
+            }
+          ]
+        },
+        {
+          "from": 4200,
+          "to": 4300,
+          "seconds": 100,
+          "layer": 5,
+          "next": [
+            {
+              "id": "capacitor",
+              "level": 8,
+              "price": 77965,
+              "cash": 88331.67173041843
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 15,
+      "worthlessSpend": 4673631,
+      "totalSpend": 67005685,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.48333333333333334,
+          "purchases": 1,
+          "purchaseDecisions": 1,
+          "decisions": 2,
+          "emptyDecisions": 1,
+          "spent": 90,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 4.183333333333334,
+          "purchases": 46,
+          "purchaseDecisions": 12,
+          "decisions": 12,
+          "emptyDecisions": 0,
+          "spent": 27322,
+          "biggest": [
+            {
+              "id": "crawler",
+              "level": 6,
+              "price": 2130
+            },
+            {
+              "id": "sporeling",
+              "level": 7,
+              "price": 2024
+            },
+            {
+              "id": "crew",
+              "level": 4,
+              "price": 1994
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 11.633333333333333,
+          "purchases": 36,
+          "purchaseDecisions": 31,
+          "decisions": 35,
+          "emptyDecisions": 4,
+          "spent": 61541,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 2,
+              "price": 4268
+            },
+            {
+              "id": "crew",
+              "level": 5,
+              "price": 3668
+            },
+            {
+              "id": "toolNetwork",
+              "level": 2,
+              "price": 2772
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 15.5,
+          "purchases": 45,
+          "purchaseDecisions": 37,
+          "decisions": 47,
+          "emptyDecisions": 10,
+          "spent": 219910,
+          "biggest": [
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            },
+            {
+              "id": "toolNetwork",
+              "level": 4,
+              "price": 10868
+            },
+            {
+              "id": "badgerBond",
+              "level": 1,
+              "price": 9000
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 18.716666666666665,
+          "purchases": 76,
+          "purchaseDecisions": 42,
+          "decisions": 56,
+          "emptyDecisions": 14,
+          "spent": 1133551,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            },
+            {
+              "id": "engineer",
+              "level": 6,
+              "price": 43908
+            },
+            {
+              "id": "badgerBond",
+              "level": 3,
+              "price": 39690
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 23.016666666666666,
+          "purchases": 94,
+          "purchaseDecisions": 41,
+          "decisions": 69,
+          "emptyDecisions": 28,
+          "spent": 8187745,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 9,
+              "price": 462839
+            },
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 20.966666666666665,
+          "purchases": 82,
+          "purchaseDecisions": 31,
+          "decisions": 63,
+          "emptyDecisions": 32,
+          "spent": 57375526,
+          "biggest": [
+            {
+              "id": "badger",
+              "level": 16,
+              "price": 3163083
+            },
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "active",
+      "seed": 1,
+      "minutes": 79.15,
+      "firstPurchase": 10,
+      "firstWorker": 10,
+      "totalPurchases": 365,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 10,
+      "purchaseGapMaxSeconds": 129,
+      "longestGaps": [
+        {
+          "from": 4620,
+          "to": 4749,
+          "seconds": 129,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 4320,
+          "to": 4410,
+          "seconds": 90,
+          "layer": 6,
+          "next": [
+            {
+              "id": "striker",
+              "level": 25,
+              "price": 555211,
+              "cash": 672856.1670152167
+            }
+          ]
+        },
+        {
+          "from": 3510,
+          "to": 3580,
+          "seconds": 70,
+          "layer": 5,
+          "next": [
+            {
+              "id": "striker",
+              "level": 20,
+              "price": 68429,
+              "cash": 90894.3315945418
+            }
+          ]
+        },
+        {
+          "from": 3680,
+          "to": 3750,
+          "seconds": 70,
+          "layer": 5,
+          "next": [
+            {
+              "id": "breaker",
+              "level": 10,
+              "price": 76757,
+              "cash": 94289.94912414238
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 12,
+      "worthlessSpend": 2755308,
+      "totalSpend": 44481789,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.3333333333333333,
+          "purchases": 1,
+          "purchaseDecisions": 1,
+          "decisions": 2,
+          "emptyDecisions": 1,
+          "spent": 90,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 2.966666666666667,
+          "purchases": 40,
+          "purchaseDecisions": 18,
+          "decisions": 18,
+          "emptyDecisions": 0,
+          "spent": 17576,
+          "biggest": [
+            {
+              "id": "toolNetwork",
+              "level": 1,
+              "price": 1400
+            },
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            },
+            {
+              "id": "sporeling",
+              "level": 6,
+              "price": 1205
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 9.55,
+          "purchases": 36,
+          "purchaseDecisions": 33,
+          "decisions": 57,
+          "emptyDecisions": 24,
+          "spent": 53892,
+          "biggest": [
+            {
+              "id": "toolNetwork",
+              "level": 2,
+              "price": 2772
+            },
+            {
+              "id": "badger",
+              "level": 3,
+              "price": 2544
+            },
+            {
+              "id": "tempo",
+              "level": 3,
+              "price": 2472
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 12.116666666666667,
+          "purchases": 52,
+          "purchaseDecisions": 42,
+          "decisions": 73,
+          "emptyDecisions": 31,
+          "spent": 234381,
+          "biggest": [
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            },
+            {
+              "id": "coordination",
+              "level": 3,
+              "price": 8280
+            },
+            {
+              "id": "engineer",
+              "level": 3,
+              "price": 8054
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 22.166666666666668,
+          "purchases": 73,
+          "purchaseDecisions": 60,
+          "decisions": 133,
+          "emptyDecisions": 73,
+          "spent": 950776,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 5,
+              "price": 31163
+            },
+            {
+              "id": "engineer",
+              "level": 5,
+              "price": 24948
+            },
+            {
+              "id": "maintenance",
+              "level": 3,
+              "price": 24800
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 19.233333333333334,
+          "purchases": 89,
+          "purchaseDecisions": 55,
+          "decisions": 116,
+          "emptyDecisions": 61,
+          "spent": 6093996,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 8,
+              "price": 257133
+            },
+            {
+              "id": "rootChorus",
+              "level": 4,
+              "price": 247732
+            },
+            {
+              "id": "engineer",
+              "level": 9,
+              "price": 239373
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 12.783333333333333,
+          "purchases": 74,
+          "purchaseDecisions": 31,
+          "decisions": 76,
+          "emptyDecisions": 45,
+          "spent": 37131078,
+          "biggest": [
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            },
+            {
+              "id": "rootkeeper",
+              "level": 10,
+              "price": 1971901
+            },
+            {
+              "id": "golem",
+              "level": 11,
+              "price": 1499597
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "active",
+      "seed": 2,
+      "minutes": 60.21666666666667,
+      "firstPurchase": 10,
+      "firstWorker": 10,
+      "totalPurchases": 373,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 10,
+      "purchaseGapMaxSeconds": 120,
+      "longestGaps": [
+        {
+          "from": 2850,
+          "to": 2970,
+          "seconds": 120,
+          "layer": 5,
+          "next": [
+            {
+              "id": "scanner",
+              "level": 13,
+              "price": 78414,
+              "cash": 81450.06867743278
+            }
+          ]
+        },
+        {
+          "from": 3520,
+          "to": 3613,
+          "seconds": 93,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 2760,
+          "to": 2830,
+          "seconds": 70,
+          "layer": 5,
+          "next": [
+            {
+              "id": "capacitor",
+              "level": 8,
+              "price": 77965,
+              "cash": 122383.839258233
+            }
+          ]
+        },
+        {
+          "from": 2460,
+          "to": 2520,
+          "seconds": 60,
+          "layer": 5,
+          "next": [
+            {
+              "id": "sporeling",
+              "level": 15,
+              "price": 128403,
+              "cash": 153511.6537899118
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 13,
+      "worthlessSpend": 2771496,
+      "totalSpend": 55494801,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.3333333333333333,
+          "purchases": 1,
+          "purchaseDecisions": 1,
+          "decisions": 2,
+          "emptyDecisions": 1,
+          "spent": 90,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 2.6,
+          "purchases": 44,
+          "purchaseDecisions": 16,
+          "decisions": 16,
+          "emptyDecisions": 0,
+          "spent": 22174,
+          "biggest": [
+            {
+              "id": "crew",
+              "level": 4,
+              "price": 1994
+            },
+            {
+              "id": "toolNetwork",
+              "level": 1,
+              "price": 1400
+            },
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 5.933333333333334,
+          "purchases": 39,
+          "purchaseDecisions": 28,
+          "decisions": 36,
+          "emptyDecisions": 8,
+          "spent": 70750,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 2,
+              "price": 4268
+            },
+            {
+              "id": "crew",
+              "level": 5,
+              "price": 3668
+            },
+            {
+              "id": "crawler",
+              "level": 7,
+              "price": 3621
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 8.166666666666666,
+          "purchases": 51,
+          "purchaseDecisions": 36,
+          "decisions": 49,
+          "emptyDecisions": 13,
+          "spent": 303533,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 4,
+              "price": 16064
+            },
+            {
+              "id": "engineer",
+              "level": 4,
+              "price": 14175
+            },
+            {
+              "id": "golemAssembly",
+              "level": 1,
+              "price": 14000
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 15.333333333333334,
+          "purchases": 72,
+          "purchaseDecisions": 55,
+          "decisions": 92,
+          "emptyDecisions": 37,
+          "spent": 1124398,
+          "biggest": [
+            {
+              "id": "golemAssembly",
+              "level": 3,
+              "price": 60570
+            },
+            {
+              "id": "rootkeeper",
+              "level": 4,
+              "price": 54258
+            },
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 17.45,
+          "purchases": 88,
+          "purchaseDecisions": 44,
+          "decisions": 104,
+          "emptyDecisions": 60,
+          "spent": 6663778,
+          "biggest": [
+            {
+              "id": "rootkeeper",
+              "level": 7,
+              "price": 327093
+            },
+            {
+              "id": "routePlanning",
+              "level": 3,
+              "price": 279936
+            },
+            {
+              "id": "golem",
+              "level": 8,
+              "price": 257133
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 10.4,
+          "purchases": 78,
+          "purchaseDecisions": 31,
+          "decisions": 63,
+          "emptyDecisions": 32,
+          "spent": 47310078,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            },
+            {
+              "id": "extractor",
+              "level": 12,
+              "price": 2026826
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "active",
+      "seed": 3,
+      "minutes": 62.15,
+      "firstPurchase": 10,
+      "firstWorker": 10,
+      "totalPurchases": 362,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 10,
+      "purchaseGapMaxSeconds": 140,
+      "longestGaps": [
+        {
+          "from": 3450,
+          "to": 3590,
+          "seconds": 140,
+          "layer": 6,
+          "next": [
+            {
+              "id": "striker",
+              "level": 25,
+              "price": 555211,
+              "cash": 765535.6429067996
+            }
+          ]
+        },
+        {
+          "from": 3590,
+          "to": 3729,
+          "seconds": 139,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 2880,
+          "to": 2990,
+          "seconds": 110,
+          "layer": 5,
+          "next": [
+            {
+              "id": "capacitor",
+              "level": 8,
+              "price": 77965,
+              "cash": 78959.57220320388
+            }
+          ]
+        },
+        {
+          "from": 2630,
+          "to": 2700,
+          "seconds": 70,
+          "layer": 5,
+          "next": [
+            {
+              "id": "breaker",
+              "level": 10,
+              "price": 76757,
+              "cash": 132388.31770544266
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 10,
+      "worthlessSpend": 1603796,
+      "totalSpend": 44426211,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.3333333333333333,
+          "purchases": 1,
+          "purchaseDecisions": 1,
+          "decisions": 2,
+          "emptyDecisions": 1,
+          "spent": 90,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 4.666666666666667,
+          "purchases": 40,
+          "purchaseDecisions": 24,
+          "decisions": 28,
+          "emptyDecisions": 4,
+          "spent": 16251,
+          "biggest": [
+            {
+              "id": "crew",
+              "level": 3,
+              "price": 1084
+            },
+            {
+              "id": "combo",
+              "level": 3,
+              "price": 969
+            },
+            {
+              "id": "hauler",
+              "level": 2,
+              "price": 895
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 7.883333333333334,
+          "purchases": 41,
+          "purchaseDecisions": 32,
+          "decisions": 48,
+          "emptyDecisions": 16,
+          "spent": 68113,
+          "biggest": [
+            {
+              "id": "crew",
+              "level": 5,
+              "price": 3668
+            },
+            {
+              "id": "toolNetwork",
+              "level": 2,
+              "price": 2772
+            },
+            {
+              "id": "logistics",
+              "level": 3,
+              "price": 2687
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 10.966666666666667,
+          "purchases": 48,
+          "purchaseDecisions": 39,
+          "decisions": 65,
+          "emptyDecisions": 26,
+          "spent": 246022,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 4,
+              "price": 16064
+            },
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            },
+            {
+              "id": "toolNetwork",
+              "level": 4,
+              "price": 10868
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 11.583333333333334,
+          "purchases": 79,
+          "purchaseDecisions": 48,
+          "decisions": 70,
+          "emptyDecisions": 22,
+          "spent": 1294706,
+          "biggest": [
+            {
+              "id": "golemAssembly",
+              "level": 3,
+              "price": 60570
+            },
+            {
+              "id": "rootkeeper",
+              "level": 4,
+              "price": 54258
+            },
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 14.883333333333333,
+          "purchases": 86,
+          "purchaseDecisions": 38,
+          "decisions": 89,
+          "emptyDecisions": 51,
+          "spent": 6948255,
+          "biggest": [
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "rootkeeper",
+              "level": 7,
+              "price": 327093
+            },
+            {
+              "id": "routePlanning",
+              "level": 3,
+              "price": 279936
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 11.833333333333334,
+          "purchases": 67,
+          "purchaseDecisions": 28,
+          "decisions": 71,
+          "emptyDecisions": 43,
+          "spent": 35852774,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            },
+            {
+              "id": "rootkeeper",
+              "level": 10,
+              "price": 1971901
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "active",
+      "seed": 4,
+      "minutes": 58.86666666666667,
+      "firstPurchase": 10,
+      "firstWorker": 10,
+      "totalPurchases": 376,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 10,
+      "purchaseGapMaxSeconds": 112,
+      "longestGaps": [
+        {
+          "from": 3420,
+          "to": 3532,
+          "seconds": 112,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 3300,
+          "to": 3400,
+          "seconds": 100,
+          "layer": 6,
+          "next": [
+            {
+              "id": "striker",
+              "level": 26,
+              "price": 843920,
+              "cash": 1003303.8834320247
+            }
+          ]
+        },
+        {
+          "from": 2700,
+          "to": 2780,
+          "seconds": 80,
+          "layer": 5,
+          "next": [
+            {
+              "id": "resonator",
+              "level": 16,
+              "price": 105015,
+              "cash": 108564.25662156756
+            }
+          ]
+        },
+        {
+          "from": 2580,
+          "to": 2640,
+          "seconds": 60,
+          "layer": 5,
+          "next": [
+            {
+              "id": "bulkSale",
+              "level": 2,
+              "price": 194400,
+              "cash": 218102.36222796806
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 16,
+      "worthlessSpend": 3694736,
+      "totalSpend": 58932017,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.3333333333333333,
+          "purchases": 1,
+          "purchaseDecisions": 1,
+          "decisions": 2,
+          "emptyDecisions": 1,
+          "spent": 90,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 3.283333333333333,
+          "purchases": 42,
+          "purchaseDecisions": 19,
+          "decisions": 20,
+          "emptyDecisions": 1,
+          "spent": 21109,
+          "biggest": [
+            {
+              "id": "crew",
+              "level": 4,
+              "price": 1994
+            },
+            {
+              "id": "hauler",
+              "level": 3,
+              "price": 1539
+            },
+            {
+              "id": "toolNetwork",
+              "level": 1,
+              "price": 1400
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 9.216666666666667,
+          "purchases": 38,
+          "purchaseDecisions": 34,
+          "decisions": 55,
+          "emptyDecisions": 21,
+          "spent": 59587,
+          "biggest": [
+            {
+              "id": "toolNetwork",
+              "level": 2,
+              "price": 2772
+            },
+            {
+              "id": "logistics",
+              "level": 3,
+              "price": 2687
+            },
+            {
+              "id": "hauler",
+              "level": 4,
+              "price": 2646
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 10.35,
+          "purchases": 48,
+          "purchaseDecisions": 40,
+          "decisions": 62,
+          "emptyDecisions": 22,
+          "spent": 238234,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 3,
+              "price": 13608
+            },
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            },
+            {
+              "id": "toolNetwork",
+              "level": 4,
+              "price": 10868
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 12.15,
+          "purchases": 71,
+          "purchaseDecisions": 50,
+          "decisions": 73,
+          "emptyDecisions": 23,
+          "spent": 1114743,
+          "biggest": [
+            {
+              "id": "golemAssembly",
+              "level": 3,
+              "price": 60570
+            },
+            {
+              "id": "rootkeeper",
+              "level": 4,
+              "price": 54258
+            },
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 12.266666666666667,
+          "purchases": 97,
+          "purchaseDecisions": 38,
+          "decisions": 74,
+          "emptyDecisions": 36,
+          "spent": 8222823,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 9,
+              "price": 462839
+            },
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 11.266666666666667,
+          "purchases": 79,
+          "purchaseDecisions": 35,
+          "decisions": 68,
+          "emptyDecisions": 33,
+          "spent": 49275431,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            },
+            {
+              "id": "extractor",
+              "level": 12,
+              "price": 2026826
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "active",
+      "seed": 5,
+      "minutes": 64.45,
+      "firstPurchase": 10,
+      "firstWorker": 10,
+      "totalPurchases": 371,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 10,
+      "purchaseGapMaxSeconds": 97,
+      "longestGaps": [
+        {
+          "from": 3770,
+          "to": 3867,
+          "seconds": 97,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 3090,
+          "to": 3160,
+          "seconds": 70,
+          "layer": 5,
+          "next": [
+            {
+              "id": "breaker",
+              "level": 10,
+              "price": 76757,
+              "cash": 112918.08595075135
+            }
+          ]
+        },
+        {
+          "from": 3180,
+          "to": 3250,
+          "seconds": 70,
+          "layer": 5,
+          "next": [
+            {
+              "id": "comboGuard",
+              "level": 3,
+              "price": 77876,
+              "cash": 110904.75113971182
+            }
+          ]
+        },
+        {
+          "from": 2430,
+          "to": 2480,
+          "seconds": 50,
+          "layer": 4,
+          "next": [
+            {
+              "id": "breaker",
+              "level": 7,
+              "price": 16188,
+              "cash": 18188.455880702917
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 13,
+      "worthlessSpend": 2785187,
+      "totalSpend": 54781939,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.3333333333333333,
+          "purchases": 1,
+          "purchaseDecisions": 1,
+          "decisions": 2,
+          "emptyDecisions": 1,
+          "spent": 90,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 3.35,
+          "purchases": 44,
+          "purchaseDecisions": 18,
+          "decisions": 20,
+          "emptyDecisions": 2,
+          "spent": 21404,
+          "biggest": [
+            {
+              "id": "crew",
+              "level": 4,
+              "price": 1994
+            },
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            },
+            {
+              "id": "sporeling",
+              "level": 6,
+              "price": 1205
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 9.983333333333333,
+          "purchases": 34,
+          "purchaseDecisions": 31,
+          "decisions": 60,
+          "emptyDecisions": 29,
+          "spent": 53959,
+          "biggest": [
+            {
+              "id": "toolNetwork",
+              "level": 2,
+              "price": 2772
+            },
+            {
+              "id": "badger",
+              "level": 3,
+              "price": 2544
+            },
+            {
+              "id": "tempo",
+              "level": 3,
+              "price": 2472
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 10.383333333333333,
+          "purchases": 54,
+          "purchaseDecisions": 39,
+          "decisions": 63,
+          "emptyDecisions": 24,
+          "spent": 274246,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 4,
+              "price": 16064
+            },
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            },
+            {
+              "id": "toolNetwork",
+              "level": 4,
+              "price": 10868
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 17.716666666666665,
+          "purchases": 77,
+          "purchaseDecisions": 57,
+          "decisions": 106,
+          "emptyDecisions": 49,
+          "spent": 1245568,
+          "biggest": [
+            {
+              "id": "golemAssembly",
+              "level": 3,
+              "price": 60570
+            },
+            {
+              "id": "rootkeeper",
+              "level": 4,
+              "price": 54258
+            },
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 13.933333333333334,
+          "purchases": 86,
+          "purchaseDecisions": 40,
+          "decisions": 84,
+          "emptyDecisions": 44,
+          "spent": 7242804,
+          "biggest": [
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001
+            },
+            {
+              "id": "rootkeeper",
+              "level": 7,
+              "price": 327093
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 8.75,
+          "purchases": 75,
+          "purchaseDecisions": 28,
+          "decisions": 52,
+          "emptyDecisions": 24,
+          "spent": 45943868,
+          "biggest": [
+            {
+              "id": "rootkeeper",
+              "level": 11,
+              "price": 3588859
+            },
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "active",
+      "seed": 6,
+      "minutes": 75.73333333333333,
+      "firstPurchase": 10,
+      "firstWorker": 10,
+      "totalPurchases": 368,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 10,
+      "purchaseGapMaxSeconds": 134,
+      "longestGaps": [
+        {
+          "from": 4410,
+          "to": 4544,
+          "seconds": 134,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 3600,
+          "to": 3710,
+          "seconds": 110,
+          "layer": 5,
+          "next": [
+            {
+              "id": "comboGuard",
+              "level": 3,
+              "price": 77876,
+              "cash": 79472.2164819044
+            }
+          ]
+        },
+        {
+          "from": 4150,
+          "to": 4250,
+          "seconds": 100,
+          "layer": 6,
+          "next": [
+            {
+              "id": "deepVault",
+              "level": 2,
+              "price": 572000,
+              "cash": 801546.7983617455
+            }
+          ]
+        },
+        {
+          "from": 3420,
+          "to": 3510,
+          "seconds": 90,
+          "layer": 5,
+          "next": [
+            {
+              "id": "hauler",
+              "level": 11,
+              "price": 117839,
+              "cash": 204904.87899998476
+            },
+            {
+              "id": "steadyHands",
+              "level": 4,
+              "price": 77537,
+              "cash": 87065.87899998476
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 12,
+      "worthlessSpend": 2755308,
+      "totalSpend": 48866264,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.31666666666666665,
+          "purchases": 1,
+          "purchaseDecisions": 1,
+          "decisions": 2,
+          "emptyDecisions": 1,
+          "spent": 90,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 3.4833333333333334,
+          "purchases": 42,
+          "purchaseDecisions": 20,
+          "decisions": 21,
+          "emptyDecisions": 1,
+          "spent": 18370,
+          "biggest": [
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            },
+            {
+              "id": "sporeling",
+              "level": 6,
+              "price": 1205
+            },
+            {
+              "id": "crew",
+              "level": 3,
+              "price": 1084
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 8.75,
+          "purchases": 40,
+          "purchaseDecisions": 32,
+          "decisions": 53,
+          "emptyDecisions": 21,
+          "spent": 70430,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 2,
+              "price": 4268
+            },
+            {
+              "id": "sporeling",
+              "level": 8,
+              "price": 3400
+            },
+            {
+              "id": "force",
+              "level": 7,
+              "price": 2908
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 8.616666666666667,
+          "purchases": 49,
+          "purchaseDecisions": 36,
+          "decisions": 51,
+          "emptyDecisions": 15,
+          "spent": 271648,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 4,
+              "price": 16064
+            },
+            {
+              "id": "engineer",
+              "level": 4,
+              "price": 14175
+            },
+            {
+              "id": "golem",
+              "level": 3,
+              "price": 13608
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 20.783333333333335,
+          "purchases": 71,
+          "purchaseDecisions": 56,
+          "decisions": 125,
+          "emptyDecisions": 69,
+          "spent": 959611,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            },
+            {
+              "id": "coordination",
+              "level": 5,
+              "price": 31163
+            },
+            {
+              "id": "rootkeeper",
+              "level": 3,
+              "price": 29812
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 20.866666666666667,
+          "purchases": 88,
+          "purchaseDecisions": 48,
+          "decisions": 125,
+          "emptyDecisions": 77,
+          "spent": 6525304,
+          "biggest": [
+            {
+              "id": "rootkeeper",
+              "level": 7,
+              "price": 327093
+            },
+            {
+              "id": "routePlanning",
+              "level": 3,
+              "price": 279936
+            },
+            {
+              "id": "golem",
+              "level": 8,
+              "price": 257133
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 12.916666666666666,
+          "purchases": 77,
+          "purchaseDecisions": 37,
+          "decisions": 78,
+          "emptyDecisions": 41,
+          "spent": 41020811,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            },
+            {
+              "id": "rootkeeper",
+              "level": 10,
+              "price": 1971901
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "active",
+      "seed": 7,
+      "minutes": 71.43333333333334,
+      "firstPurchase": 10,
+      "firstWorker": 10,
+      "totalPurchases": 365,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 10,
+      "purchaseGapMaxSeconds": 120,
+      "longestGaps": [
+        {
+          "from": 3360,
+          "to": 3480,
+          "seconds": 120,
+          "layer": 5,
+          "next": [
+            {
+              "id": "eventCompass",
+              "level": 2,
+              "price": 110240,
+              "cash": 114575.07739733208
+            }
+          ]
+        },
+        {
+          "from": 4170,
+          "to": 4286,
+          "seconds": 116,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 4080,
+          "to": 4170,
+          "seconds": 90,
+          "layer": 6,
+          "next": [
+            {
+              "id": "sporeling",
+              "level": 19,
+              "price": 1022845,
+              "cash": 1259674.487905548
+            }
+          ]
+        },
+        {
+          "from": 3270,
+          "to": 3350,
+          "seconds": 80,
+          "layer": 5,
+          "next": [
+            {
+              "id": "striker",
+              "level": 21,
+              "price": 104012,
+              "cash": 149758.48478805332
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 12,
+      "worthlessSpend": 2173747,
+      "totalSpend": 46385479,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.3333333333333333,
+          "purchases": 1,
+          "purchaseDecisions": 1,
+          "decisions": 2,
+          "emptyDecisions": 1,
+          "spent": 90,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 4.55,
+          "purchases": 40,
+          "purchaseDecisions": 24,
+          "decisions": 28,
+          "emptyDecisions": 4,
+          "spent": 16862,
+          "biggest": [
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            },
+            {
+              "id": "sporeling",
+              "level": 6,
+              "price": 1205
+            },
+            {
+              "id": "crew",
+              "level": 3,
+              "price": 1084
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 7.65,
+          "purchases": 40,
+          "purchaseDecisions": 30,
+          "decisions": 46,
+          "emptyDecisions": 16,
+          "spent": 66611,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 2,
+              "price": 4268
+            },
+            {
+              "id": "crew",
+              "level": 5,
+              "price": 3668
+            },
+            {
+              "id": "toolNetwork",
+              "level": 2,
+              "price": 2772
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 10.516666666666667,
+          "purchases": 51,
+          "purchaseDecisions": 36,
+          "decisions": 63,
+          "emptyDecisions": 27,
+          "spent": 270217,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 4,
+              "price": 16064
+            },
+            {
+              "id": "golem",
+              "level": 3,
+              "price": 13608
+            },
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 19.566666666666666,
+          "purchases": 77,
+          "purchaseDecisions": 65,
+          "decisions": 117,
+          "emptyDecisions": 52,
+          "spent": 1205106,
+          "biggest": [
+            {
+              "id": "golemAssembly",
+              "level": 3,
+              "price": 60570
+            },
+            {
+              "id": "rootkeeper",
+              "level": 4,
+              "price": 54258
+            },
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 15.666666666666666,
+          "purchases": 92,
+          "purchaseDecisions": 46,
+          "decisions": 94,
+          "emptyDecisions": 48,
+          "spent": 8083368,
+          "biggest": [
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001
+            },
+            {
+              "id": "rootkeeper",
+              "level": 7,
+              "price": 327093
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 13.15,
+          "purchases": 64,
+          "purchaseDecisions": 31,
+          "decisions": 79,
+          "emptyDecisions": 48,
+          "spent": 36743225,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            },
+            {
+              "id": "rootkeeper",
+              "level": 10,
+              "price": 1971901
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "active",
+      "seed": 8,
+      "minutes": 74.11666666666666,
+      "firstPurchase": 10,
+      "firstWorker": 10,
+      "totalPurchases": 370,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 10,
+      "purchaseGapMaxSeconds": 127,
+      "longestGaps": [
+        {
+          "from": 4320,
+          "to": 4447,
+          "seconds": 127,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 3630,
+          "to": 3720,
+          "seconds": 90,
+          "layer": 5,
+          "next": [
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297,
+              "cash": 1003331.8290053199
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001,
+              "cash": 582034.8290053199
+            },
+            {
+              "id": "scanner",
+              "level": 13,
+              "price": 78414,
+              "cash": 186033.82900531986
+            },
+            {
+              "id": "striker",
+              "level": 21,
+              "price": 104012,
+              "cash": 107619.82900531986
+            }
+          ]
+        },
+        {
+          "from": 3540,
+          "to": 3620,
+          "seconds": 80,
+          "layer": 5,
+          "next": [
+            {
+              "id": "cacheYield",
+              "level": 3,
+              "price": 77876,
+              "cash": 109780.82731070464
+            }
+          ]
+        },
+        {
+          "from": 4080,
+          "to": 4160,
+          "seconds": 80,
+          "layer": 6,
+          "next": [
+            {
+              "id": "breaker",
+              "level": 14,
+              "price": 611440,
+              "cash": 801840.0775473028
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 12,
+      "worthlessSpend": 2755308,
+      "totalSpend": 50398742,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.3333333333333333,
+          "purchases": 1,
+          "purchaseDecisions": 1,
+          "decisions": 2,
+          "emptyDecisions": 1,
+          "spent": 90,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 3.466666666666667,
+          "purchases": 41,
+          "purchaseDecisions": 20,
+          "decisions": 21,
+          "emptyDecisions": 1,
+          "spent": 18262,
+          "biggest": [
+            {
+              "id": "toolNetwork",
+              "level": 1,
+              "price": 1400
+            },
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            },
+            {
+              "id": "sporeling",
+              "level": 6,
+              "price": 1205
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 7.55,
+          "purchases": 38,
+          "purchaseDecisions": 28,
+          "decisions": 45,
+          "emptyDecisions": 17,
+          "spent": 61369,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 2,
+              "price": 4268
+            },
+            {
+              "id": "toolNetwork",
+              "level": 2,
+              "price": 2772
+            },
+            {
+              "id": "badger",
+              "level": 3,
+              "price": 2544
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 10.883333333333333,
+          "purchases": 47,
+          "purchaseDecisions": 38,
+          "decisions": 66,
+          "emptyDecisions": 28,
+          "spent": 214543,
+          "biggest": [
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            },
+            {
+              "id": "coordination",
+              "level": 3,
+              "price": 8280
+            },
+            {
+              "id": "engineer",
+              "level": 3,
+              "price": 8054
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 23.216666666666665,
+          "purchases": 76,
+          "purchaseDecisions": 61,
+          "decisions": 139,
+          "emptyDecisions": 78,
+          "spent": 1051094,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            },
+            {
+              "id": "coordination",
+              "level": 5,
+              "price": 31163
+            },
+            {
+              "id": "rootkeeper",
+              "level": 3,
+              "price": 29812
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 16.65,
+          "purchases": 96,
+          "purchaseDecisions": 54,
+          "decisions": 100,
+          "emptyDecisions": 46,
+          "spent": 7955075,
+          "biggest": [
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001
+            },
+            {
+              "id": "rootkeeper",
+              "level": 7,
+              "price": 327093
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 12.016666666666667,
+          "purchases": 71,
+          "purchaseDecisions": 31,
+          "decisions": 72,
+          "emptyDecisions": 41,
+          "spent": 41098309,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            },
+            {
+              "id": "rootkeeper",
+              "level": 10,
+              "price": 1971901
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "active",
+      "seed": 9,
+      "minutes": 67.1,
+      "firstPurchase": 10,
+      "firstWorker": 10,
+      "totalPurchases": 367,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 10,
+      "purchaseGapMaxSeconds": 125.99999999999955,
+      "longestGaps": [
+        {
+          "from": 3900,
+          "to": 4025.9999999999995,
+          "seconds": 125.99999999999955,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 3680,
+          "to": 3770,
+          "seconds": 90,
+          "layer": 6,
+          "next": [
+            {
+              "id": "scanner",
+              "level": 17,
+              "price": 540072,
+              "cash": 542046.6722919643
+            }
+          ]
+        },
+        {
+          "from": 3120,
+          "to": 3200,
+          "seconds": 80,
+          "layer": 5,
+          "next": [
+            {
+              "id": "comboGuard",
+              "level": 3,
+              "price": 77876,
+              "cash": 82831.65837311544
+            }
+          ]
+        },
+        {
+          "from": 2940,
+          "to": 3010,
+          "seconds": 70,
+          "layer": 5,
+          "next": [
+            {
+              "id": "surveyor",
+              "level": 9,
+              "price": 92425,
+              "cash": 105479.30533553186
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 13,
+      "worthlessSpend": 2771496,
+      "totalSpend": 49009435,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.3333333333333333,
+          "purchases": 1,
+          "purchaseDecisions": 1,
+          "decisions": 2,
+          "emptyDecisions": 1,
+          "spent": 90,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 3.45,
+          "purchases": 42,
+          "purchaseDecisions": 19,
+          "decisions": 21,
+          "emptyDecisions": 2,
+          "spent": 19734,
+          "biggest": [
+            {
+              "id": "crew",
+              "level": 4,
+              "price": 1994
+            },
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            },
+            {
+              "id": "sporeling",
+              "level": 6,
+              "price": 1205
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 9.933333333333334,
+          "purchases": 37,
+          "purchaseDecisions": 35,
+          "decisions": 60,
+          "emptyDecisions": 25,
+          "spent": 59488,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 8,
+              "price": 3400
+            },
+            {
+              "id": "toolNetwork",
+              "level": 2,
+              "price": 2772
+            },
+            {
+              "id": "logistics",
+              "level": 3,
+              "price": 2687
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 13.3,
+          "purchases": 49,
+          "purchaseDecisions": 40,
+          "decisions": 79,
+          "emptyDecisions": 39,
+          "spent": 235715,
+          "biggest": [
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            },
+            {
+              "id": "toolNetwork",
+              "level": 4,
+              "price": 10868
+            },
+            {
+              "id": "badgerBond",
+              "level": 1,
+              "price": 9000
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 13.883333333333333,
+          "purchases": 78,
+          "purchaseDecisions": 51,
+          "decisions": 84,
+          "emptyDecisions": 33,
+          "spent": 1234641,
+          "biggest": [
+            {
+              "id": "golemAssembly",
+              "level": 3,
+              "price": 60570
+            },
+            {
+              "id": "rootkeeper",
+              "level": 4,
+              "price": 54258
+            },
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 13.316666666666666,
+          "purchases": 89,
+          "purchaseDecisions": 40,
+          "decisions": 80,
+          "emptyDecisions": 40,
+          "spent": 7665878,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 9,
+              "price": 462839
+            },
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 12.883333333333326,
+          "purchases": 71,
+          "purchaseDecisions": 33,
+          "decisions": 77,
+          "emptyDecisions": 44,
+          "spent": 39793889,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            },
+            {
+              "id": "rootkeeper",
+              "level": 10,
+              "price": 1971901
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "active",
+      "seed": 10,
+      "minutes": 61.166666666666664,
+      "firstPurchase": 10,
+      "firstWorker": 10,
+      "totalPurchases": 373,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 10,
+      "purchaseGapMaxSeconds": 190,
+      "longestGaps": [
+        {
+          "from": 3480,
+          "to": 3670,
+          "seconds": 190,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 2940,
+          "to": 3060,
+          "seconds": 120,
+          "layer": 5,
+          "next": [
+            {
+              "id": "golem",
+              "level": 10,
+              "price": 833110,
+              "cash": 2456224.6281805797
+            },
+            {
+              "id": "nightShift",
+              "level": 3,
+              "price": 871201,
+              "cash": 1623114.6281805797
+            },
+            {
+              "id": "routePlanning",
+              "level": 4,
+              "price": 604662,
+              "cash": 751913.6281805797
+            },
+            {
+              "id": "archivist",
+              "level": 6,
+              "price": 121510,
+              "cash": 147251.62818057975
+            }
+          ]
+        },
+        {
+          "from": 2820,
+          "to": 2880,
+          "seconds": 60,
+          "layer": 5,
+          "next": [
+            {
+              "id": "hauler",
+              "level": 12,
+              "price": 202683,
+              "cash": 244788.2669872383
+            }
+          ]
+        },
+        {
+          "from": 2880,
+          "to": 2940,
+          "seconds": 60,
+          "layer": 5,
+          "next": [
+            {
+              "id": "engineer",
+              "level": 11,
+              "price": 741481,
+              "cash": 1261368.5462032387
+            },
+            {
+              "id": "sporeling",
+              "level": 16,
+              "price": 215716,
+              "cash": 519887.54620323866
+            },
+            {
+              "id": "earthbreaker",
+              "level": 2,
+              "price": 187001,
+              "cash": 304171.54620323866
+            },
+            {
+              "id": "eventCompass",
+              "level": 2,
+              "price": 110240,
+              "cash": 117170.54620323866
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 13,
+      "worthlessSpend": 2771496,
+      "totalSpend": 54311895,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.3333333333333333,
+          "purchases": 1,
+          "purchaseDecisions": 1,
+          "decisions": 2,
+          "emptyDecisions": 1,
+          "spent": 90,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 3.4,
+          "purchases": 44,
+          "purchaseDecisions": 20,
+          "decisions": 21,
+          "emptyDecisions": 1,
+          "spent": 21404,
+          "biggest": [
+            {
+              "id": "crew",
+              "level": 4,
+              "price": 1994
+            },
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            },
+            {
+              "id": "sporeling",
+              "level": 6,
+              "price": 1205
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 8.983333333333333,
+          "purchases": 33,
+          "purchaseDecisions": 32,
+          "decisions": 54,
+          "emptyDecisions": 22,
+          "spent": 51926,
+          "biggest": [
+            {
+              "id": "toolNetwork",
+              "level": 2,
+              "price": 2772
+            },
+            {
+              "id": "badger",
+              "level": 3,
+              "price": 2544
+            },
+            {
+              "id": "tempo",
+              "level": 3,
+              "price": 2472
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 12.2,
+          "purchases": 53,
+          "purchaseDecisions": 42,
+          "decisions": 73,
+          "emptyDecisions": 31,
+          "spent": 252387,
+          "biggest": [
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            },
+            {
+              "id": "toolNetwork",
+              "level": 4,
+              "price": 10868
+            },
+            {
+              "id": "badgerBond",
+              "level": 1,
+              "price": 9000
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 11.633333333333333,
+          "purchases": 80,
+          "purchaseDecisions": 46,
+          "decisions": 70,
+          "emptyDecisions": 24,
+          "spent": 1456178,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 6,
+              "price": 79362
+            },
+            {
+              "id": "engineer",
+              "level": 7,
+              "price": 77277
+            },
+            {
+              "id": "golemAssembly",
+              "level": 3,
+              "price": 60570
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 14.45,
+          "purchases": 97,
+          "purchaseDecisions": 41,
+          "decisions": 86,
+          "emptyDecisions": 45,
+          "spent": 10618422,
+          "biggest": [
+            {
+              "id": "engineer",
+              "level": 11,
+              "price": 741481
+            },
+            {
+              "id": "rootkeeper",
+              "level": 8,
+              "price": 595309
+            },
+            {
+              "id": "golem",
+              "level": 9,
+              "price": 462839
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 10.166666666666666,
+          "purchases": 65,
+          "purchaseDecisions": 24,
+          "decisions": 61,
+          "emptyDecisions": 37,
+          "spent": 41911488,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            },
+            {
+              "id": "rootkeeper",
+              "level": 10,
+              "price": 1971901
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "continuous",
+      "seed": 1,
+      "minutes": 45.63333333333333,
+      "firstPurchase": 0,
+      "firstWorker": 12,
+      "totalPurchases": 366,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 9,
+      "purchaseGapMaxSeconds": 84,
+      "longestGaps": [
+        {
+          "from": 2280,
+          "to": 2364,
+          "seconds": 84,
+          "layer": 5,
+          "next": [
+            {
+              "id": "resonator",
+              "level": 16,
+              "price": 105015,
+              "cash": 119698.14783959414
+            }
+          ]
+        },
+        {
+          "from": 2700,
+          "to": 2738,
+          "seconds": 38,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 1530,
+          "to": 1563,
+          "seconds": 33,
+          "layer": 4,
+          "next": [
+            {
+              "id": "hauler",
+              "level": 8,
+              "price": 23159,
+              "cash": 23782.825476737336
+            }
+          ]
+        },
+        {
+          "from": 2220,
+          "to": 2253,
+          "seconds": 33,
+          "layer": 5,
+          "next": [
+            {
+              "id": "steadyHands",
+              "level": 4,
+              "price": 77537,
+              "cash": 100351.24924013784
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 12,
+      "worthlessSpend": 2755308,
+      "totalSpend": 46996919,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.21666666666666667,
+          "purchases": 4,
+          "purchaseDecisions": 3,
+          "decisions": 4,
+          "emptyDecisions": 1,
+          "spent": 202,
+          "biggest": [
+            {
+              "id": "striker",
+              "level": 4,
+              "price": 85
+            },
+            {
+              "id": "striker",
+              "level": 3,
+              "price": 56
+            },
+            {
+              "id": "striker",
+              "level": 2,
+              "price": 37
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 2.3,
+          "purchases": 42,
+          "purchaseDecisions": 25,
+          "decisions": 46,
+          "emptyDecisions": 21,
+          "spent": 21994,
+          "biggest": [
+            {
+              "id": "crew",
+              "level": 4,
+              "price": 1994
+            },
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            },
+            {
+              "id": "sporeling",
+              "level": 6,
+              "price": 1205
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 4.533333333333333,
+          "purchases": 36,
+          "purchaseDecisions": 31,
+          "decisions": 91,
+          "emptyDecisions": 60,
+          "spent": 68006,
+          "biggest": [
+            {
+              "id": "maintenance",
+              "level": 1,
+              "price": 6200
+            },
+            {
+              "id": "coordination",
+              "level": 2,
+              "price": 4268
+            },
+            {
+              "id": "crew",
+              "level": 5,
+              "price": 3668
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 10.9,
+          "purchases": 49,
+          "purchaseDecisions": 45,
+          "decisions": 218,
+          "emptyDecisions": 173,
+          "spent": 230097,
+          "biggest": [
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            },
+            {
+              "id": "badgerBond",
+              "level": 1,
+              "price": 9000
+            },
+            {
+              "id": "coordination",
+              "level": 3,
+              "price": 8280
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 11.533333333333333,
+          "purchases": 80,
+          "purchaseDecisions": 58,
+          "decisions": 231,
+          "emptyDecisions": 173,
+          "spent": 1253586,
+          "biggest": [
+            {
+              "id": "golemAssembly",
+              "level": 3,
+              "price": 60570
+            },
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            },
+            {
+              "id": "engineer",
+              "level": 6,
+              "price": 43908
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 10.016666666666667,
+          "purchases": 80,
+          "purchaseDecisions": 48,
+          "decisions": 200,
+          "emptyDecisions": 152,
+          "spent": 6636973,
+          "biggest": [
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001
+            },
+            {
+              "id": "rootkeeper",
+              "level": 7,
+              "price": 327093
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 6.133333333333334,
+          "purchases": 75,
+          "purchaseDecisions": 41,
+          "decisions": 123,
+          "emptyDecisions": 82,
+          "spent": 38786061,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            },
+            {
+              "id": "rootkeeper",
+              "level": 10,
+              "price": 1971901
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "continuous",
+      "seed": 2,
+      "minutes": 47.31666666666667,
+      "firstPurchase": 0,
+      "firstWorker": 12,
+      "totalPurchases": 371,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 9,
+      "purchaseGapMaxSeconds": 48,
+      "longestGaps": [
+        {
+          "from": 2466,
+          "to": 2514,
+          "seconds": 48,
+          "layer": 5,
+          "next": [
+            {
+              "id": "extractor",
+              "level": 8,
+              "price": 231581,
+              "cash": 339325.86466671765
+            }
+          ]
+        },
+        {
+          "from": 1776,
+          "to": 1821,
+          "seconds": 45,
+          "layer": 4,
+          "next": [
+            {
+              "id": "scanner",
+              "level": 10,
+              "price": 18444,
+              "cash": 18553.962273669622
+            }
+          ]
+        },
+        {
+          "from": 2280,
+          "to": 2319,
+          "seconds": 39,
+          "layer": 5,
+          "next": [
+            {
+              "id": "resonator",
+              "level": 16,
+              "price": 105015,
+              "cash": 153249.10355410053
+            }
+          ]
+        },
+        {
+          "from": 1620,
+          "to": 1656,
+          "seconds": 36,
+          "layer": 4,
+          "next": [
+            {
+              "id": "cacheHunting",
+              "level": 4,
+              "price": 13973,
+              "cash": 14791.35626886939
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 12,
+      "worthlessSpend": 2755308,
+      "totalSpend": 56995956,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.21666666666666667,
+          "purchases": 4,
+          "purchaseDecisions": 3,
+          "decisions": 4,
+          "emptyDecisions": 1,
+          "spent": 202,
+          "biggest": [
+            {
+              "id": "striker",
+              "level": 4,
+              "price": 85
+            },
+            {
+              "id": "striker",
+              "level": 3,
+              "price": 56
+            },
+            {
+              "id": "striker",
+              "level": 2,
+              "price": 37
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 2.7333333333333334,
+          "purchases": 39,
+          "purchaseDecisions": 26,
+          "decisions": 55,
+          "emptyDecisions": 29,
+          "spent": 18162,
+          "biggest": [
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            },
+            {
+              "id": "sporeling",
+              "level": 6,
+              "price": 1205
+            },
+            {
+              "id": "crew",
+              "level": 3,
+              "price": 1084
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 6.883333333333334,
+          "purchases": 38,
+          "purchaseDecisions": 33,
+          "decisions": 138,
+          "emptyDecisions": 105,
+          "spent": 64003,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 2,
+              "price": 4268
+            },
+            {
+              "id": "toolNetwork",
+              "level": 2,
+              "price": 2772
+            },
+            {
+              "id": "hauler",
+              "level": 4,
+              "price": 2646
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 8.35,
+          "purchases": 52,
+          "purchaseDecisions": 43,
+          "decisions": 167,
+          "emptyDecisions": 124,
+          "spent": 255937,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 4,
+              "price": 16064
+            },
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            },
+            {
+              "id": "coordination",
+              "level": 3,
+              "price": 8280
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 12.883333333333333,
+          "purchases": 79,
+          "purchaseDecisions": 60,
+          "decisions": 257,
+          "emptyDecisions": 197,
+          "spent": 1292789,
+          "biggest": [
+            {
+              "id": "golemAssembly",
+              "level": 3,
+              "price": 60570
+            },
+            {
+              "id": "rootkeeper",
+              "level": 4,
+              "price": 54258
+            },
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 10.733333333333333,
+          "purchases": 89,
+          "purchaseDecisions": 52,
+          "decisions": 215,
+          "emptyDecisions": 163,
+          "spent": 8319180,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 9,
+              "price": 462839
+            },
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 5.516666666666667,
+          "purchases": 70,
+          "purchaseDecisions": 43,
+          "decisions": 110,
+          "emptyDecisions": 67,
+          "spent": 47045683,
+          "biggest": [
+            {
+              "id": "engineer",
+              "level": 14,
+              "price": 4042389
+            },
+            {
+              "id": "rootkeeper",
+              "level": 11,
+              "price": 3588859
+            },
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "continuous",
+      "seed": 3,
+      "minutes": 44.4,
+      "firstPurchase": 0,
+      "firstWorker": 12,
+      "totalPurchases": 372,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 9,
+      "purchaseGapMaxSeconds": 105,
+      "longestGaps": [
+        {
+          "from": 2190,
+          "to": 2295,
+          "seconds": 105,
+          "layer": 5,
+          "next": [
+            {
+              "id": "scanner",
+              "level": 14,
+              "price": 127031,
+              "cash": 141511.70529490846
+            }
+          ]
+        },
+        {
+          "from": 2100,
+          "to": 2160,
+          "seconds": 60,
+          "layer": 5,
+          "next": [
+            {
+              "id": "bulkSale",
+              "level": 2,
+              "price": 194400,
+              "cash": 323616.7831120918
+            },
+            {
+              "id": "eventCompass",
+              "level": 2,
+              "price": 110240,
+              "cash": 129216.78311209183
+            }
+          ]
+        },
+        {
+          "from": 2610,
+          "to": 2664,
+          "seconds": 54,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 1548,
+          "to": 1590,
+          "seconds": 42,
+          "layer": 4,
+          "next": [
+            {
+              "id": "fortune",
+              "level": 7,
+              "price": 17392,
+              "cash": 18000.070922012306
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 12,
+      "worthlessSpend": 2755308,
+      "totalSpend": 53467975,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.23333333333333334,
+          "purchases": 6,
+          "purchaseDecisions": 4,
+          "decisions": 5,
+          "emptyDecisions": 1,
+          "spent": 442,
+          "biggest": [
+            {
+              "id": "crawler",
+              "level": 1,
+              "price": 150
+            },
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            },
+            {
+              "id": "striker",
+              "level": 4,
+              "price": 85
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 3.5833333333333335,
+          "purchases": 34,
+          "purchaseDecisions": 26,
+          "decisions": 71,
+          "emptyDecisions": 45,
+          "spent": 14380,
+          "biggest": [
+            {
+              "id": "hauler",
+              "level": 2,
+              "price": 895
+            },
+            {
+              "id": "fortune",
+              "level": 2,
+              "price": 782
+            },
+            {
+              "id": "logistics",
+              "level": 1,
+              "price": 760
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 6.283333333333333,
+          "purchases": 42,
+          "purchaseDecisions": 32,
+          "decisions": 126,
+          "emptyDecisions": 94,
+          "spent": 72341,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 2,
+              "price": 4268
+            },
+            {
+              "id": "crew",
+              "level": 5,
+              "price": 3668
+            },
+            {
+              "id": "overdrive",
+              "level": 1,
+              "price": 3600
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 7.9,
+          "purchases": 54,
+          "purchaseDecisions": 44,
+          "decisions": 158,
+          "emptyDecisions": 114,
+          "spent": 282583,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 4,
+              "price": 16064
+            },
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            },
+            {
+              "id": "toolNetwork",
+              "level": 4,
+              "price": 10868
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 8.633333333333333,
+          "purchases": 71,
+          "purchaseDecisions": 49,
+          "decisions": 173,
+          "emptyDecisions": 124,
+          "spent": 1074274,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            },
+            {
+              "id": "engineer",
+              "level": 6,
+              "price": 43908
+            },
+            {
+              "id": "coordination",
+              "level": 5,
+              "price": 31163
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 11.716666666666667,
+          "purchases": 94,
+          "purchaseDecisions": 49,
+          "decisions": 234,
+          "emptyDecisions": 185,
+          "spent": 8066625,
+          "biggest": [
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001
+            },
+            {
+              "id": "rootkeeper",
+              "level": 7,
+              "price": 327093
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 6.05,
+          "purchases": 71,
+          "purchaseDecisions": 42,
+          "decisions": 121,
+          "emptyDecisions": 79,
+          "spent": 43957330,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            },
+            {
+              "id": "rootkeeper",
+              "level": 10,
+              "price": 1971901
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "continuous",
+      "seed": 4,
+      "minutes": 53.18333333333333,
+      "firstPurchase": 0,
+      "firstWorker": 12,
+      "totalPurchases": 375,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 9,
+      "purchaseGapMaxSeconds": 63,
+      "longestGaps": [
+        {
+          "from": 2760,
+          "to": 2823,
+          "seconds": 63,
+          "layer": 5,
+          "next": [
+            {
+              "id": "scanner",
+              "level": 13,
+              "price": 78414,
+              "cash": 78462.58787576028
+            }
+          ]
+        },
+        {
+          "from": 2679,
+          "to": 2724,
+          "seconds": 45,
+          "layer": 5,
+          "next": [
+            {
+              "id": "cacheYield",
+              "level": 3,
+              "price": 77876,
+              "cash": 79813.3411698406
+            }
+          ]
+        },
+        {
+          "from": 2130,
+          "to": 2172,
+          "seconds": 42,
+          "layer": 4,
+          "next": [
+            {
+              "id": "resonator",
+              "level": 12,
+              "price": 16851,
+              "cash": 17253.86225840004
+            }
+          ]
+        },
+        {
+          "from": 2172,
+          "to": 2214,
+          "seconds": 42,
+          "layer": 4,
+          "next": [
+            {
+              "id": "breaker",
+              "level": 7,
+              "price": 16188,
+              "cash": 16370.512703200046
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 14,
+      "worthlessSpend": 2833591,
+      "totalSpend": 63126049,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.21666666666666667,
+          "purchases": 4,
+          "purchaseDecisions": 3,
+          "decisions": 4,
+          "emptyDecisions": 1,
+          "spent": 202,
+          "biggest": [
+            {
+              "id": "striker",
+              "level": 4,
+              "price": 85
+            },
+            {
+              "id": "striker",
+              "level": 3,
+              "price": 56
+            },
+            {
+              "id": "striker",
+              "level": 2,
+              "price": 37
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 3.066666666666667,
+          "purchases": 39,
+          "purchaseDecisions": 29,
+          "decisions": 62,
+          "emptyDecisions": 33,
+          "spent": 17917,
+          "biggest": [
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            },
+            {
+              "id": "crew",
+              "level": 3,
+              "price": 1084
+            },
+            {
+              "id": "appraisal",
+              "level": 1,
+              "price": 960
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 6.7,
+          "purchases": 33,
+          "purchaseDecisions": 30,
+          "decisions": 134,
+          "emptyDecisions": 104,
+          "spent": 49688,
+          "biggest": [
+            {
+              "id": "badger",
+              "level": 3,
+              "price": 2544
+            },
+            {
+              "id": "coordination",
+              "level": 1,
+              "price": 2200
+            },
+            {
+              "id": "crawler",
+              "level": 6,
+              "price": 2130
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 10.416666666666666,
+          "purchases": 54,
+          "purchaseDecisions": 45,
+          "decisions": 208,
+          "emptyDecisions": 163,
+          "spent": 236755,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 3,
+              "price": 8280
+            },
+            {
+              "id": "engineer",
+              "level": 3,
+              "price": 8054
+            },
+            {
+              "id": "golem",
+              "level": 2,
+              "price": 7560
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 16.9,
+          "purchases": 71,
+          "purchaseDecisions": 58,
+          "decisions": 338,
+          "emptyDecisions": 280,
+          "spent": 953003,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 5,
+              "price": 31163
+            },
+            {
+              "id": "golemAssembly",
+              "level": 2,
+              "price": 29120
+            },
+            {
+              "id": "rootChorus",
+              "level": 1,
+              "price": 26000
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 10.266666666666667,
+          "purchases": 96,
+          "purchaseDecisions": 54,
+          "decisions": 205,
+          "emptyDecisions": 151,
+          "spent": 7568532,
+          "biggest": [
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001
+            },
+            {
+              "id": "rootkeeper",
+              "level": 7,
+              "price": 327093
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 5.616666666666666,
+          "purchases": 78,
+          "purchaseDecisions": 42,
+          "decisions": 113,
+          "emptyDecisions": 71,
+          "spent": 54299952,
+          "biggest": [
+            {
+              "id": "engineer",
+              "level": 14,
+              "price": 4042389
+            },
+            {
+              "id": "rootkeeper",
+              "level": 11,
+              "price": 3588859
+            },
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "continuous",
+      "seed": 5,
+      "minutes": 44.983333333333334,
+      "firstPurchase": 0,
+      "firstWorker": 12,
+      "totalPurchases": 372,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 9,
+      "purchaseGapMaxSeconds": 89,
+      "longestGaps": [
+        {
+          "from": 2610,
+          "to": 2699,
+          "seconds": 89,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 1764,
+          "to": 1800,
+          "seconds": 36,
+          "layer": 4,
+          "next": [
+            {
+              "id": "faultBurst",
+              "level": 2,
+              "price": 16800,
+              "cash": 17002.03901146099
+            }
+          ]
+        },
+        {
+          "from": 2298,
+          "to": 2331,
+          "seconds": 33,
+          "layer": 5,
+          "next": [
+            {
+              "id": "sporeling",
+              "level": 16,
+              "price": 215716,
+              "cash": 348547.9216573357
+            },
+            {
+              "id": "striker",
+              "level": 21,
+              "price": 104012,
+              "cash": 132831.9216573357
+            }
+          ]
+        },
+        {
+          "from": 1590,
+          "to": 1620,
+          "seconds": 30,
+          "layer": 4,
+          "next": [
+            {
+              "id": "rootkeeper",
+              "level": 4,
+              "price": 54258,
+              "cash": 130864.43145626105
+            },
+            {
+              "id": "badgerBond",
+              "level": 3,
+              "price": 39690,
+              "cash": 76606.43145626105
+            },
+            {
+              "id": "sporeling",
+              "level": 12,
+              "price": 27080,
+              "cash": 36916.43145626105
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 13,
+      "worthlessSpend": 2803712,
+      "totalSpend": 53467975,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.21666666666666667,
+          "purchases": 4,
+          "purchaseDecisions": 3,
+          "decisions": 4,
+          "emptyDecisions": 1,
+          "spent": 202,
+          "biggest": [
+            {
+              "id": "striker",
+              "level": 4,
+              "price": 85
+            },
+            {
+              "id": "striker",
+              "level": 3,
+              "price": 56
+            },
+            {
+              "id": "striker",
+              "level": 2,
+              "price": 37
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 2.9166666666666665,
+          "purchases": 39,
+          "purchaseDecisions": 31,
+          "decisions": 59,
+          "emptyDecisions": 28,
+          "spent": 17917,
+          "biggest": [
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            },
+            {
+              "id": "crew",
+              "level": 3,
+              "price": 1084
+            },
+            {
+              "id": "appraisal",
+              "level": 1,
+              "price": 960
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 7.35,
+          "purchases": 34,
+          "purchaseDecisions": 32,
+          "decisions": 147,
+          "emptyDecisions": 115,
+          "spent": 52460,
+          "biggest": [
+            {
+              "id": "toolNetwork",
+              "level": 2,
+              "price": 2772
+            },
+            {
+              "id": "badger",
+              "level": 3,
+              "price": 2544
+            },
+            {
+              "id": "coordination",
+              "level": 1,
+              "price": 2200
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 9,
+          "purchases": 60,
+          "purchaseDecisions": 50,
+          "decisions": 180,
+          "emptyDecisions": 130,
+          "spent": 311311,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 4,
+              "price": 16064
+            },
+            {
+              "id": "golem",
+              "level": 3,
+              "price": 13608
+            },
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 10.833333333333334,
+          "purchases": 76,
+          "purchaseDecisions": 55,
+          "decisions": 216,
+          "emptyDecisions": 161,
+          "spent": 1299369,
+          "biggest": [
+            {
+              "id": "golemAssembly",
+              "level": 3,
+              "price": 60570
+            },
+            {
+              "id": "rootkeeper",
+              "level": 4,
+              "price": 54258
+            },
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 8.4,
+          "purchases": 89,
+          "purchaseDecisions": 50,
+          "decisions": 168,
+          "emptyDecisions": 118,
+          "spent": 8599266,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 9,
+              "price": 462839
+            },
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 6.266666666666667,
+          "purchases": 70,
+          "purchaseDecisions": 36,
+          "decisions": 126,
+          "emptyDecisions": 90,
+          "spent": 43187450,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            },
+            {
+              "id": "rootkeeper",
+              "level": 10,
+              "price": 1971901
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "continuous",
+      "seed": 6,
+      "minutes": 47.2,
+      "firstPurchase": 0,
+      "firstWorker": 12,
+      "totalPurchases": 369,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 9,
+      "purchaseGapMaxSeconds": 72,
+      "longestGaps": [
+        {
+          "from": 2760,
+          "to": 2832,
+          "seconds": 72,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 2400,
+          "to": 2457,
+          "seconds": 57,
+          "layer": 5,
+          "next": [
+            {
+              "id": "capacitor",
+              "level": 8,
+              "price": 77965,
+              "cash": 78964.25058248905
+            }
+          ]
+        },
+        {
+          "from": 2325,
+          "to": 2364,
+          "seconds": 39,
+          "layer": 5,
+          "next": [
+            {
+              "id": "comboGuard",
+              "level": 3,
+              "price": 77876,
+              "cash": 84415.29233608846
+            }
+          ]
+        },
+        {
+          "from": 2190,
+          "to": 2226,
+          "seconds": 36,
+          "layer": 5,
+          "next": [
+            {
+              "id": "rareMap",
+              "level": 4,
+              "price": 57697,
+              "cash": 86672.27560648818
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 13,
+      "worthlessSpend": 2785187,
+      "totalSpend": 49713460,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.23333333333333334,
+          "purchases": 4,
+          "purchaseDecisions": 3,
+          "decisions": 5,
+          "emptyDecisions": 2,
+          "spent": 207,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            },
+            {
+              "id": "striker",
+              "level": 3,
+              "price": 56
+            },
+            {
+              "id": "striker",
+              "level": 2,
+              "price": 37
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 2.4833333333333334,
+          "purchases": 39,
+          "purchaseDecisions": 23,
+          "decisions": 49,
+          "emptyDecisions": 26,
+          "spent": 18253,
+          "biggest": [
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            },
+            {
+              "id": "sporeling",
+              "level": 6,
+              "price": 1205
+            },
+            {
+              "id": "crew",
+              "level": 3,
+              "price": 1084
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 8.033333333333333,
+          "purchases": 34,
+          "purchaseDecisions": 34,
+          "decisions": 161,
+          "emptyDecisions": 127,
+          "spent": 51993,
+          "biggest": [
+            {
+              "id": "hauler",
+              "level": 4,
+              "price": 2646
+            },
+            {
+              "id": "badger",
+              "level": 3,
+              "price": 2544
+            },
+            {
+              "id": "coordination",
+              "level": 1,
+              "price": 2200
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 9.216666666666667,
+          "purchases": 54,
+          "purchaseDecisions": 44,
+          "decisions": 184,
+          "emptyDecisions": 140,
+          "spent": 243582,
+          "biggest": [
+            {
+              "id": "badgerBond",
+              "level": 1,
+              "price": 9000
+            },
+            {
+              "id": "coordination",
+              "level": 3,
+              "price": 8280
+            },
+            {
+              "id": "engineer",
+              "level": 3,
+              "price": 8054
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 11.216666666666667,
+          "purchases": 76,
+          "purchaseDecisions": 55,
+          "decisions": 225,
+          "emptyDecisions": 170,
+          "spent": 1130605,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            },
+            {
+              "id": "engineer",
+              "level": 6,
+              "price": 43908
+            },
+            {
+              "id": "coordination",
+              "level": 5,
+              "price": 31163
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 10.016666666666667,
+          "purchases": 90,
+          "purchaseDecisions": 48,
+          "decisions": 200,
+          "emptyDecisions": 152,
+          "spent": 7987637,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 9,
+              "price": 462839
+            },
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 6,
+          "purchases": 72,
+          "purchaseDecisions": 37,
+          "decisions": 120,
+          "emptyDecisions": 83,
+          "spent": 40281183,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            },
+            {
+              "id": "rootkeeper",
+              "level": 10,
+              "price": 1971901
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "continuous",
+      "seed": 7,
+      "minutes": 51,
+      "firstPurchase": 0,
+      "firstWorker": 12,
+      "totalPurchases": 368,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 9,
+      "purchaseGapMaxSeconds": 96,
+      "longestGaps": [
+        {
+          "from": 2460,
+          "to": 2556,
+          "seconds": 96,
+          "layer": 5,
+          "next": [
+            {
+              "id": "breaker",
+              "level": 10,
+              "price": 76757,
+              "cash": 77629.42556240635
+            }
+          ]
+        },
+        {
+          "from": 2970,
+          "to": 3060,
+          "seconds": 90,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 2400,
+          "to": 2457,
+          "seconds": 57,
+          "layer": 5,
+          "next": [
+            {
+              "id": "hauler",
+              "level": 11,
+              "price": 117839,
+              "cash": 121729.98493904655
+            }
+          ]
+        },
+        {
+          "from": 2286,
+          "to": 2331,
+          "seconds": 45,
+          "layer": 5,
+          "next": [
+            {
+              "id": "resonator",
+              "level": 16,
+              "price": 105015,
+              "cash": 106548.90866544658
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 12,
+      "worthlessSpend": 2755308,
+      "totalSpend": 49062293,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.23333333333333334,
+          "purchases": 4,
+          "purchaseDecisions": 3,
+          "decisions": 5,
+          "emptyDecisions": 2,
+          "spent": 207,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            },
+            {
+              "id": "striker",
+              "level": 3,
+              "price": 56
+            },
+            {
+              "id": "striker",
+              "level": 2,
+              "price": 37
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 2.45,
+          "purchases": 41,
+          "purchaseDecisions": 26,
+          "decisions": 49,
+          "emptyDecisions": 23,
+          "spent": 20075,
+          "biggest": [
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            },
+            {
+              "id": "sporeling",
+              "level": 6,
+              "price": 1205
+            },
+            {
+              "id": "crew",
+              "level": 3,
+              "price": 1084
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 7.716666666666667,
+          "purchases": 34,
+          "purchaseDecisions": 32,
+          "decisions": 154,
+          "emptyDecisions": 122,
+          "spent": 56367,
+          "biggest": [
+            {
+              "id": "crew",
+              "level": 5,
+              "price": 3668
+            },
+            {
+              "id": "toolNetwork",
+              "level": 2,
+              "price": 2772
+            },
+            {
+              "id": "badger",
+              "level": 3,
+              "price": 2544
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 6.2,
+          "purchases": 49,
+          "purchaseDecisions": 40,
+          "decisions": 124,
+          "emptyDecisions": 84,
+          "spent": 247257,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 4,
+              "price": 16064
+            },
+            {
+              "id": "golem",
+              "level": 3,
+              "price": 13608
+            },
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 9.866666666666667,
+          "purchases": 79,
+          "purchaseDecisions": 53,
+          "decisions": 197,
+          "emptyDecisions": 144,
+          "spent": 1230856,
+          "biggest": [
+            {
+              "id": "golemAssembly",
+              "level": 3,
+              "price": 60570
+            },
+            {
+              "id": "rootkeeper",
+              "level": 4,
+              "price": 54258
+            },
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 16.983333333333334,
+          "purchases": 77,
+          "purchaseDecisions": 57,
+          "decisions": 340,
+          "emptyDecisions": 283,
+          "spent": 4724846,
+          "biggest": [
+            {
+              "id": "engineer",
+              "level": 9,
+              "price": 239373
+            },
+            {
+              "id": "nightShift",
+              "level": 1,
+              "price": 180000
+            },
+            {
+              "id": "rootkeeper",
+              "level": 6,
+              "price": 179722
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 7.55,
+          "purchases": 84,
+          "purchaseDecisions": 43,
+          "decisions": 151,
+          "emptyDecisions": 108,
+          "spent": 42782685,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            },
+            {
+              "id": "rootkeeper",
+              "level": 10,
+              "price": 1971901
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "continuous",
+      "seed": 8,
+      "minutes": 52.833333333333336,
+      "firstPurchase": 0,
+      "firstWorker": 12,
+      "totalPurchases": 369,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 9,
+      "purchaseGapMaxSeconds": 114,
+      "longestGaps": [
+        {
+          "from": 2700,
+          "to": 2814,
+          "seconds": 114,
+          "layer": 5,
+          "next": [
+            {
+              "id": "resonator",
+              "level": 17,
+              "price": 165923,
+              "cash": 172389.74611838252
+            }
+          ]
+        },
+        {
+          "from": 2643,
+          "to": 2700,
+          "seconds": 57,
+          "layer": 5,
+          "next": [
+            {
+              "id": "eventCompass",
+              "level": 2,
+              "price": 110240,
+              "cash": 140771.58742743917
+            }
+          ]
+        },
+        {
+          "from": 3129,
+          "to": 3170,
+          "seconds": 41,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 2421,
+          "to": 2457,
+          "seconds": 36,
+          "layer": 5,
+          "next": [
+            {
+              "id": "steadyHands",
+              "level": 4,
+              "price": 77537,
+              "cash": 79388.91072503917
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 12,
+      "worthlessSpend": 2755308,
+      "totalSpend": 53632328,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.21666666666666667,
+          "purchases": 4,
+          "purchaseDecisions": 3,
+          "decisions": 4,
+          "emptyDecisions": 1,
+          "spent": 202,
+          "biggest": [
+            {
+              "id": "striker",
+              "level": 4,
+              "price": 85
+            },
+            {
+              "id": "striker",
+              "level": 3,
+              "price": 56
+            },
+            {
+              "id": "striker",
+              "level": 2,
+              "price": 37
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 2.35,
+          "purchases": 41,
+          "purchaseDecisions": 24,
+          "decisions": 47,
+          "emptyDecisions": 23,
+          "spent": 20440,
+          "biggest": [
+            {
+              "id": "toolNetwork",
+              "level": 1,
+              "price": 1400
+            },
+            {
+              "id": "crawler",
+              "level": 5,
+              "price": 1253
+            },
+            {
+              "id": "sporeling",
+              "level": 6,
+              "price": 1205
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 7.816666666666666,
+          "purchases": 33,
+          "purchaseDecisions": 33,
+          "decisions": 157,
+          "emptyDecisions": 124,
+          "spent": 53835,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 2,
+              "price": 4268
+            },
+            {
+              "id": "badger",
+              "level": 3,
+              "price": 2544
+            },
+            {
+              "id": "striker",
+              "level": 12,
+              "price": 2402
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 10.516666666666667,
+          "purchases": 51,
+          "purchaseDecisions": 45,
+          "decisions": 210,
+          "emptyDecisions": 165,
+          "spent": 221578,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 3,
+              "price": 8280
+            },
+            {
+              "id": "engineer",
+              "level": 3,
+              "price": 8054
+            },
+            {
+              "id": "golem",
+              "level": 2,
+              "price": 7560
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 11.816666666666666,
+          "purchases": 86,
+          "purchaseDecisions": 62,
+          "decisions": 236,
+          "emptyDecisions": 174,
+          "spent": 1471823,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 6,
+              "price": 79362
+            },
+            {
+              "id": "golemAssembly",
+              "level": 3,
+              "price": 60570
+            },
+            {
+              "id": "rootkeeper",
+              "level": 4,
+              "price": 54258
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 14.3,
+          "purchases": 84,
+          "purchaseDecisions": 56,
+          "decisions": 286,
+          "emptyDecisions": 230,
+          "spent": 6898485,
+          "biggest": [
+            {
+              "id": "rootkeeper",
+              "level": 7,
+              "price": 327093
+            },
+            {
+              "id": "golem",
+              "level": 8,
+              "price": 257133
+            },
+            {
+              "id": "rootChorus",
+              "level": 4,
+              "price": 247732
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 5.816666666666666,
+          "purchases": 70,
+          "purchaseDecisions": 37,
+          "decisions": 117,
+          "emptyDecisions": 80,
+          "spent": 44965965,
+          "biggest": [
+            {
+              "id": "rootkeeper",
+              "level": 11,
+              "price": 3588859
+            },
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "continuous",
+      "seed": 9,
+      "minutes": 47.38333333333333,
+      "firstPurchase": 0,
+      "firstWorker": 9,
+      "totalPurchases": 374,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 9,
+      "purchaseGapMaxSeconds": 48,
+      "longestGaps": [
+        {
+          "from": 2460,
+          "to": 2508,
+          "seconds": 48,
+          "layer": 5,
+          "next": [
+            {
+              "id": "eventCompass",
+              "level": 2,
+              "price": 110240,
+              "cash": 125103.06909203035
+            }
+          ]
+        },
+        {
+          "from": 1890,
+          "to": 1926,
+          "seconds": 36,
+          "layer": 4,
+          "next": [
+            {
+              "id": "cacheHunting",
+              "level": 4,
+              "price": 13973,
+              "cash": 14787.984654190515
+            }
+          ]
+        },
+        {
+          "from": 1926,
+          "to": 1962,
+          "seconds": 36,
+          "layer": 4,
+          "next": [
+            {
+              "id": "rareMap",
+              "level": 2,
+              "price": 14140,
+              "cash": 14831.998341230486
+            }
+          ]
+        },
+        {
+          "from": 1197,
+          "to": 1227,
+          "seconds": 30,
+          "layer": 4,
+          "next": [
+            {
+              "id": "golem",
+              "level": 3,
+              "price": 13608,
+              "cash": 14601.070128110681
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 14,
+      "worthlessSpend": 2801375,
+      "totalSpend": 58690607,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.21666666666666667,
+          "purchases": 4,
+          "purchaseDecisions": 3,
+          "decisions": 4,
+          "emptyDecisions": 1,
+          "spent": 207,
+          "biggest": [
+            {
+              "id": "sporeling",
+              "level": 1,
+              "price": 90
+            },
+            {
+              "id": "striker",
+              "level": 3,
+              "price": 56
+            },
+            {
+              "id": "striker",
+              "level": 2,
+              "price": 37
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 3.316666666666667,
+          "purchases": 35,
+          "purchaseDecisions": 28,
+          "decisions": 67,
+          "emptyDecisions": 39,
+          "spent": 14231,
+          "biggest": [
+            {
+              "id": "crew",
+              "level": 3,
+              "price": 1084
+            },
+            {
+              "id": "hauler",
+              "level": 2,
+              "price": 895
+            },
+            {
+              "id": "logistics",
+              "level": 1,
+              "price": 760
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 7.083333333333333,
+          "purchases": 40,
+          "purchaseDecisions": 35,
+          "decisions": 141,
+          "emptyDecisions": 106,
+          "spent": 62511,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 2,
+              "price": 4268
+            },
+            {
+              "id": "badger",
+              "level": 3,
+              "price": 2544
+            },
+            {
+              "id": "tempo",
+              "level": 3,
+              "price": 2472
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 7.716666666666667,
+          "purchases": 50,
+          "purchaseDecisions": 41,
+          "decisions": 155,
+          "emptyDecisions": 114,
+          "spent": 228244,
+          "biggest": [
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            },
+            {
+              "id": "coordination",
+              "level": 3,
+              "price": 8280
+            },
+            {
+              "id": "engineer",
+              "level": 3,
+              "price": 8054
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 14.583333333333334,
+          "purchases": 74,
+          "purchaseDecisions": 60,
+          "decisions": 291,
+          "emptyDecisions": 231,
+          "spent": 1092383,
+          "biggest": [
+            {
+              "id": "rootkeeper",
+              "level": 4,
+              "price": 54258
+            },
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            },
+            {
+              "id": "engineer",
+              "level": 6,
+              "price": 43908
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 8.983333333333333,
+          "purchases": 101,
+          "purchaseDecisions": 55,
+          "decisions": 180,
+          "emptyDecisions": 125,
+          "spent": 9060441,
+          "biggest": [
+            {
+              "id": "golem",
+              "level": 9,
+              "price": 462839
+            },
+            {
+              "id": "engineer",
+              "level": 10,
+              "price": 421297
+            },
+            {
+              "id": "nightShift",
+              "level": 2,
+              "price": 396001
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 5.483333333333333,
+          "purchases": 70,
+          "purchaseDecisions": 38,
+          "decisions": 110,
+          "emptyDecisions": 72,
+          "spent": 48232590,
+          "biggest": [
+            {
+              "id": "rootkeeper",
+              "level": 11,
+              "price": 3588859
+            },
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "continuous",
+      "seed": 10,
+      "minutes": 52.15,
+      "firstPurchase": 0,
+      "firstWorker": 12,
+      "totalPurchases": 366,
+      "maxBatch": 8,
+      "purchaseGapMedianSeconds": 9,
+      "purchaseGapMaxSeconds": 69,
+      "longestGaps": [
+        {
+          "from": 3060,
+          "to": 3129,
+          "seconds": 69,
+          "layer": 6,
+          "next": []
+        },
+        {
+          "from": 2580,
+          "to": 2640,
+          "seconds": 60,
+          "layer": 5,
+          "next": [
+            {
+              "id": "scanner",
+              "level": 13,
+              "price": 78414,
+              "cash": 79194.1044018421
+            }
+          ]
+        },
+        {
+          "from": 2640,
+          "to": 2694,
+          "seconds": 54,
+          "layer": 5,
+          "next": [
+            {
+              "id": "extractor",
+              "level": 8,
+              "price": 231581,
+              "cash": 339665.0525413621
+            },
+            {
+              "id": "striker",
+              "level": 21,
+              "price": 104012,
+              "cash": 108084.05254136212
+            }
+          ]
+        },
+        {
+          "from": 2328,
+          "to": 2379,
+          "seconds": 51,
+          "layer": 5,
+          "next": [
+            {
+              "id": "steadyHands",
+              "level": 4,
+              "price": 77537,
+              "cash": 93442.85916344046
+            }
+          ]
+        }
+      ],
+      "worthlessCount": 12,
+      "worthlessSpend": 2173747,
+      "totalSpend": 50158482,
+      "layerStats": [
+        {
+          "layer": 0,
+          "minutes": 0.21666666666666667,
+          "purchases": 4,
+          "purchaseDecisions": 3,
+          "decisions": 4,
+          "emptyDecisions": 1,
+          "spent": 202,
+          "biggest": [
+            {
+              "id": "striker",
+              "level": 4,
+              "price": 85
+            },
+            {
+              "id": "striker",
+              "level": 3,
+              "price": 56
+            },
+            {
+              "id": "striker",
+              "level": 2,
+              "price": 37
+            }
+          ]
+        },
+        {
+          "layer": 1,
+          "minutes": 3.3,
+          "purchases": 34,
+          "purchaseDecisions": 25,
+          "decisions": 66,
+          "emptyDecisions": 41,
+          "spent": 13341,
+          "biggest": [
+            {
+              "id": "crew",
+              "level": 3,
+              "price": 1084
+            },
+            {
+              "id": "logistics",
+              "level": 1,
+              "price": 760
+            },
+            {
+              "id": "crawler",
+              "level": 4,
+              "price": 737
+            }
+          ]
+        },
+        {
+          "layer": 2,
+          "minutes": 8.133333333333333,
+          "purchases": 40,
+          "purchaseDecisions": 37,
+          "decisions": 163,
+          "emptyDecisions": 126,
+          "spent": 60934,
+          "biggest": [
+            {
+              "id": "coordination",
+              "level": 2,
+              "price": 4268
+            },
+            {
+              "id": "badger",
+              "level": 3,
+              "price": 2544
+            },
+            {
+              "id": "striker",
+              "level": 12,
+              "price": 2402
+            }
+          ]
+        },
+        {
+          "layer": 3,
+          "minutes": 8.216666666666667,
+          "purchases": 53,
+          "purchaseDecisions": 40,
+          "decisions": 164,
+          "emptyDecisions": 124,
+          "spent": 245822,
+          "biggest": [
+            {
+              "id": "maintenance",
+              "level": 2,
+              "price": 12400
+            },
+            {
+              "id": "badgerBond",
+              "level": 1,
+              "price": 9000
+            },
+            {
+              "id": "coordination",
+              "level": 3,
+              "price": 8280
+            }
+          ]
+        },
+        {
+          "layer": 4,
+          "minutes": 12.683333333333334,
+          "purchases": 80,
+          "purchaseDecisions": 55,
+          "decisions": 254,
+          "emptyDecisions": 199,
+          "spent": 1245048,
+          "biggest": [
+            {
+              "id": "rootkeeper",
+              "level": 4,
+              "price": 54258
+            },
+            {
+              "id": "golem",
+              "level": 5,
+              "price": 44090
+            },
+            {
+              "id": "engineer",
+              "level": 6,
+              "price": 43908
+            }
+          ]
+        },
+        {
+          "layer": 5,
+          "minutes": 12.216666666666667,
+          "purchases": 86,
+          "purchaseDecisions": 51,
+          "decisions": 244,
+          "emptyDecisions": 193,
+          "spent": 7000777,
+          "biggest": [
+            {
+              "id": "rootkeeper",
+              "level": 7,
+              "price": 327093
+            },
+            {
+              "id": "routePlanning",
+              "level": 3,
+              "price": 279936
+            },
+            {
+              "id": "golem",
+              "level": 8,
+              "price": 257133
+            }
+          ]
+        },
+        {
+          "layer": 6,
+          "minutes": 7.383333333333334,
+          "purchases": 69,
+          "purchaseDecisions": 39,
+          "decisions": 148,
+          "emptyDecisions": 109,
+          "spent": 41592358,
+          "biggest": [
+            {
+              "id": "rootkeeper",
+              "level": 11,
+              "price": 3588859
+            },
+            {
+              "id": "golem",
+              "level": 12,
+              "price": 2699274
+            },
+            {
+              "id": "engineer",
+              "level": 13,
+              "price": 2296812
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
