@@ -36,4 +36,4 @@
 
 已发布：[20260905_175714](https://carljings.top/earthcore/?release=20260905_175714)，上一版 `20260905_164753` 保留可回退；7个发布文件的本地与远端SHA-256一致。
 
-线上30组场景及7组边界已完成验证。首轮29项通过；首次导航在应用加载前发生一次 `ERR_CONNECTION_CLOSED`，该项单独重跑通过，没有为此修改游戏或服务器配置。它属于仍需观察的连接问题，不宣称已经修好网络。各次页面脚本错误及控制台错误均为0。[线上首轮](2026-09-05-click-feel/browser-live-first.json)、[补测](2026-09-05-click-feel/browser-live-retest.json)、[线上边界](2026-09-05-click-feel/edges-live.json)。
+线上30组主场景已完成验证。首轮29项通过；首次导航在应用加载前发生一次 `ERR_CONNECTION_CLOSED`，该项单独重跑通过。线上边界脚本另遇一次导航超时，随后用Edge重新跑完7项，全部通过。没有为此修改游戏或服务器配置；连接问题仍需观察，不能宣称已经修好网络。各次主场景页面脚本错误及控制台错误均为0。[线上首轮](2026-09-05-click-feel/browser-live-first.json)、[补测](2026-09-05-click-feel/browser-live-retest.json)、[Edge线上边界](2026-09-05-click-feel/edges-live.json)。
