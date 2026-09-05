@@ -8,6 +8,8 @@ import { buildSkillTreeLayout, SKILL_TREE_WORLD } from "./skill-tree-layout";
 import { createTreasureIcon } from "./treasure-icons";
 import { getPixelToolSprite } from "../render/pixel-sprites";
 import type { ToolId } from "../game/types";
+import { productionSignature, purchaseBenefit } from "./purchase-preview";
+import { workerLedger } from "./worker-ledger";
 
 const PURCHASE_UNLOCKS: Partial<Record<PurchaseId, number>> = { scanner: 1, breaker: 2, capacitor: 3, extractor: 4, hauler: 1, badger: 2, surveyor: 2, golem: 3, engineer: 3, rootkeeper: 4, archivist: 4 };
 
@@ -50,10 +52,10 @@ export function createStore(onPurchase: (id: PurchaseId) => void, onResearch: (i
   const purchaseCards = new Map<PurchaseId, HTMLButtonElement>();
   const storeDirt = document.createElement("strong"); storeDirt.className = "store-balance"; storeDirt.setAttribute("data-store-dirt", ""); mustFind(element, ".shop-live").replaceWith(storeDirt);
   const nextGoal = document.createElement("div"); nextGoal.className = "next-goal"; nextGoal.setAttribute("data-next-goal", ""); mustFind(element, ".store-intro").after(nextGoal);
-  addSection(element, "[data-tools]", "实体工具", "拥有数量全额生效 · 场景限量展示", TOOLS, purchaseCards, onPurchase);
-  addSection(element, "[data-workers]", "作业队", "全员产能生效 · 场景限量展示", WORKERS, purchaseCards, onPurchase);
+  addSection(element, "[data-tools]", "6 种实体工具", "逐层解锁 · 拥有数量全额生效", TOOLS, purchaseCards, onPurchase);
+  addSection(element, "[data-workers]", "9 种工人", "4 种挖土 · 5 种辅助 · 逐层解锁", WORKERS, purchaseCards, onPurchase);
   const skillInspector = addSkillTree(element, purchaseCards, onPurchase);
-  const workerPanel = mustFind(element, "[data-workers]"), crewLedger = document.createElement("section"); crewLedger.className = "crew-ledger"; crewLedger.innerHTML = `<div class="store-heading"><b>现场调度</b><span>谁在干活，一眼看清</span></div><div data-crew-ledger></div>`; workerPanel.append(crewLedger);
+  const workerPanel = mustFind(element, "[data-workers]"), crewLedger = document.createElement("details"); crewLedger.className = "crew-ledger"; crewLedger.innerHTML = `<summary><b>我的作业队</b><span data-crew-summary></span></summary><p class="crew-ledger-note">全员生效，场景限量展示。产能按 ×1 显示；行走和可挖地块影响实际效率。</p><div data-crew-ledger></div>`; workerPanel.querySelector(".store-heading")?.after(crewLedger);
   const commandCards = new Map<FieldCommandId, HTMLButtonElement>(), commandZone = document.createElement("section"); commandZone.className = "command-zone"; commandZone.innerHTML = `<div class="store-heading"><b>现场指令</b><span>花泥土换短时爆发</span></div><div class="command-grid"></div>`; const commandGrid = mustFind(commandZone, ".command-grid");
   for (const command of FIELD_COMMANDS) { const card = document.createElement("button"); card.type = "button"; card.className = `command-card command-${command.id}`; card.innerHTML = `<span class="command-mark" aria-hidden="true"></span><span><b>${command.name}</b><small>${command.description}</small></span><em></em>`; card.addEventListener("click", () => onCommand(command.id)); commandCards.set(command.id, card); commandGrid.append(card); } workerPanel.append(commandZone);
   const researchCards = new Map<ResearchId, HTMLButtonElement>(), researchList = mustFind(element, "[data-research]");
@@ -76,7 +78,7 @@ export function createStore(onPurchase: (id: PurchaseId) => void, onResearch: (i
 
 function addSection(root: HTMLElement, selector: string, title: string, note: string, items: PurchaseDefinition[], cards: Map<PurchaseId, HTMLButtonElement>, onPurchase: (id: PurchaseId) => void): void {
   const section = mustFind(root, selector); section.className = "store-section"; section.innerHTML = `<div class="store-heading"><b>${title}</b><span>${note}</span></div><div class="card-grid"></div>`; const grid = mustFind(section, ".card-grid");
-  for (const item of items) { const card = document.createElement("button"); card.className = `store-card branch-${item.tag}`; card.type = "button"; card.dataset.purchase = item.id; card.innerHTML = `<span class="card-mark" aria-hidden="true"></span><span class="card-copy"><b>${item.name}</b><small>${item.description}</small></span><em></em>`;
+  for (const item of items) { const card = document.createElement("button"); card.className = `store-card branch-${item.tag}`; card.type = "button"; card.dataset.purchase = item.id; card.innerHTML = `<span class="card-mark" aria-hidden="true"></span><span class="card-copy"><b>${item.name}</b><small>${item.description}</small><span class="purchase-benefit" data-purchase-benefit></span></span><em></em>`;
     if (TOOLS.some((tool) => tool.id === item.id)) {
       const mark = mustFind(card, ".card-mark"); mark.classList.add("shared-tool-mark");
       const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("viewBox", "-13 -23 26 48"); svg.setAttribute("aria-hidden", "true");
@@ -141,6 +143,8 @@ function renderSkillInspector(inspector: HTMLElement, item: PurchaseDefinition, 
 }
 
 export function renderStore(refs: StoreRefs, state: GameState): void {
+  const signature = productionSignature(state), productionChanged = refs.element.dataset.productionSignature !== signature;
+  if (productionChanged) refs.element.dataset.productionSignature = signature;
   refs.storeDirt.textContent = `泥土 ${formatNumber(state.dirt)}`;
   const rulesLabel = state.runRules === 1 ? "经典远征 · 本轮规则保留" : "深层远征";
   refs.storeDirt.title = `${rulesLabel} · 当前 ${state.dirt.toLocaleString("zh-CN", { maximumFractionDigits: 0 })} 泥土`;
@@ -166,7 +170,7 @@ export function renderStore(refs: StoreRefs, state: GameState): void {
       card.dataset.shortfall = formatNumber(shortfall);
       const priceLabel = maxed ? "已满级" : coreLocked ? `需抵达地心 ${item.minCores} 次` : unmet.length ? `需 ${unmet.map((requirement) => `${SKILLS.find((skill) => skill.id === requirement.id)?.name} L${requirement.level}`).join(" + ")}` : `${formatNumber(cost)} 泥土`;
       if (label.textContent !== priceLabel) label.textContent = priceLabel;
-      const levelMark = mustFind(card, "[data-skill-level]"); levelMark.textContent = `${level}/${item.maxLevel ?? "∞"}`;
+      const levelMark = mustFind(card, "[data-skill-level]"); levelMark.textContent = `${level}/${item.maxLevel ?? "∞"}${maxed ? " MAX" : ""}`;
       card.setAttribute("aria-label", `${item.name}，等级 ${level}/${item.maxLevel ?? "∞"}，${priceLabel}${shortfall > 0 ? `，还差 ${formatNumber(shortfall)} 泥土` : ""}`);
       card.title = `${item.name} · 等级 ${level}/${item.maxLevel ?? "∞"}\n${item.description}\n${priceLabel}${shortfall > 0 ? ` · 还差 ${formatNumber(shortfall)} 泥土` : ""}`;
     }
@@ -177,7 +181,9 @@ export function renderStore(refs: StoreRefs, state: GameState): void {
       const basePower = item.id in state.workers ? getWorkerBasePower(state, item.id as WorkerId) : 0;
       const description = basePower > 0 ? `${item.description.split("，")[0].replace(/\s*\+[\d.]+\s*力\/秒/u, "")} · 基础 ${basePower.toLocaleString("zh-CN")} 力/秒` : item.description;
       mustFind(card, ".card-copy small").textContent = description;
-      card.title = `${item.name} · ${description}\n${countLabel} · 价格 ${cost.toLocaleString("zh-CN")} 泥土${purchasable ? "" : ` · 还差 ${Math.ceil(cost - state.dirt).toLocaleString("zh-CN")}`}`;
+      const preview = mustFind(card, "[data-purchase-benefit]");
+      if (productionChanged) preview.textContent = `再添 1 ${item.id in state.workers ? "位" : "件"}：${purchaseBenefit(state, item.id)}`;
+      card.title = `${item.name} · ${description}\n${preview.textContent}\n${countLabel} · 价格 ${cost.toLocaleString("zh-CN")} 泥土${purchasable ? "" : ` · 还差 ${Math.ceil(cost - state.dirt).toLocaleString("zh-CN")}`}`;
     }
   }
   for (const link of refs.element.querySelectorAll<SVGPathElement>(".skill-link")) { const target = refs.purchaseCards.get(link.dataset.skillLinkTo as PurchaseId); link.dataset.skillState = target?.dataset.skillState ?? "locked"; link.dataset.skillRevealed = String(target?.dataset.revealed === "true"); }
@@ -187,7 +193,7 @@ export function renderStore(refs: StoreRefs, state: GameState): void {
   if (refs.skillReady.textContent !== readyText) refs.skillReady.textContent = readyText;
   if (refs.skillNext.textContent !== nextText) refs.skillNext.textContent = nextText;
   const dirtText = formatNumber(state.dirt); if (refs.skillDirt.textContent !== dirtText) refs.skillDirt.textContent = dirtText;
-  renderCrewLedger(refs.crewLedger, state);
+  if (productionChanged) { renderCrewLedger(refs.crewLedger, state); mustFind(refs.element, "[data-crew-summary]").textContent = `${Object.values(state.workers).reduce((sum, count) => sum + count, 0)} 位 · ${Object.values(state.workers).filter((count) => count > 0).length} 种`; }
   for (const command of FIELD_COMMANDS) { const card = refs.commandCards.get(command.id); if (!card) continue; const unlocked = state.workers[command.requires] > 0, activeSeconds = state.boosts[command.boost], cost = fieldCommandCost(state, command.id), ready = canActivateFieldCommand(state, command.id); card.disabled = !ready; card.classList.toggle("locked", !unlocked); card.classList.toggle("active", activeSeconds > 0); card.classList.toggle("affordable", ready); const label = card.querySelector("em"); if (label) label.textContent = activeSeconds > 0 ? `执行中 · ${Math.ceil(activeSeconds)}s` : !unlocked ? `需雇佣${WORKERS.find((worker) => worker.id === command.requires)?.name}` : `执行 · ${formatNumber(cost)}`; }
   for (const item of RESEARCH) { const card = refs.researchCards.get(item.id); if (!card) continue; const cost = researchCost(item.id, state.research[item.id]); card.disabled = state.coreData < cost; const label = card.querySelector("em"); if (label) label.textContent = `L${state.research[item.id]} · ${cost} 数据`; }
   for (const contract of CONTRACTS) { const card = refs.contractCards.get(contract.id); if (!card) continue; const claimed = state.claimedContracts.includes(contract.id), ready = isContractReady(state, contract.id), progress = contractProgress(state, contract.id); card.disabled = !ready; card.classList.toggle("claimed", claimed); card.classList.toggle("ready", ready); const detail = card.querySelector("small"); if (detail) detail.textContent = `${contract.description} · ${progress.current}/${progress.target}`; const reward = card.querySelector("em"); if (reward) reward.textContent = claimed ? "已领取" : ready ? `领取 · ${contract.reward}` : contract.reward; }
@@ -264,19 +270,22 @@ function renderArchiveProgress(refs: StoreRefs, state: GameState): void {
 }
 
 function renderCrewLedger(root: HTMLElement, state: GameState): void {
-  const signature = [...Object.values(state.workers), state.skills.crew, state.skills.maintenance, state.skills.coordination, state.research.automation, state.boosts.damage > 0 ? 1 : 0, state.activeEvent ?? ""].join("|"); if (root.dataset.signature === signature) return; root.dataset.signature = signature; root.replaceChildren(); const stats = getStats(state);
-  const rows: Array<{ id: WorkerId; status: string; contribution: string }> = [
-    { id: "crawler", status: "往返工具", contribution: `全队破岩 ${stats.autoDamage.toFixed(1)} 力/秒` },
-    { id: "sporeling", status: "弹跳追工具", contribution: `菌群基础 ${(state.workers.sporeling * 2.4).toFixed(1)} 力/秒` },
-    { id: "golem", status: "重踏硬土", contribution: `土偶基础 ${(state.workers.golem * 12).toFixed(1)} 力/秒` },
-    { id: "rootkeeper", status: "吟唱根脉", contribution: `全队自动 +${state.workers.rootkeeper * 8}%` },
-    { id: "badger", status: "叼工具刨土", contribution: `岩獾基础 ${(state.workers.badger * 5.2).toFixed(1)} 力/秒` },
-    { id: "hauler", status: "推车运土", contribution: `每块泥土 +${state.workers.hauler * 14}%` },
-    { id: "surveyor", status: "扫描异常", contribution: `寻宝 +${(state.workers.surveyor * 1.4).toFixed(1)}% · 售价 +${state.workers.surveyor * 8}%` },
-    { id: "engineer", status: "巡场校准", contribution: `工具 +${state.workers.engineer * 8}% · 自动 +${state.workers.engineer * 12}%` },
-    { id: "archivist", status: "整理样本", contribution: `容器概率 +${(state.workers.archivist * 1.2).toFixed(1)}%` }
-  ];
-  for (const row of rows) { const level = state.workers[row.id], item = WORKERS.find((worker) => worker.id === row.id), line = document.createElement("div"); line.className = `crew-ledger-row${level ? " working" : ""}`; line.innerHTML = `<span class="crew-avatar crew-${row.id}" aria-hidden="true"></span><span><b>${item?.name ?? row.id} · ${level || "待雇"}</b><small>${level ? row.status : "尚未加入作业队"}</small></span><em>${row.contribution}</em>`; root.append(line); }
+  const rows = workerLedger(state), owned = rows.filter((row) => row.count > 0), available = rows.filter((row) => row.count === 0), expanded = root.querySelector("details")?.open ?? false;
+  const signature = JSON.stringify(rows); if (root.dataset.signature === signature) return; root.dataset.signature = signature;
+  root.replaceChildren();
+  for (const direct of [true, false]) {
+    const group = owned.filter((row) => row.direct === direct), heading = document.createElement("p"); heading.className = "crew-group-label";
+    heading.textContent = direct ? `挖土组 · ${group.length}/4 种 · ${formatNumber(getStats(state).autoDamage)} 力/秒` : `辅助组 · ${group.length}/5 种`;
+    root.append(heading);
+    for (const row of group) { const line = document.createElement("div"); line.className = "crew-ledger-row working"; line.dataset.crewWorker = row.id; line.title = row.direct ? "按该工种贡献分摊全队自动产能，已计入当前技能、研究和增益。显示 ×1 基准；实际效率受行走和可挖地块影响。" : "辅助工不直接挖土；产土、概率、售价显示相比未雇该工种的实际增益，系数项目按所标基础计算。"; line.innerHTML = `<span class="crew-avatar crew-${row.id}" aria-hidden="true"></span><span><b>${row.name} ×${row.count}</b><small>${row.status}</small></span><em>${row.contribution}</em>`; root.append(line); }
+    if (!group.length) { const empty = document.createElement("small"); empty.className = "crew-empty"; empty.textContent = direct ? "雇一位挖土工，它会自己使用工具。" : "辅助工负责运土、寻宝与强化全队。"; root.append(empty); }
+  }
+  if (available.length) {
+    const preview = document.createElement("details"); preview.className = "crew-preview"; preview.open = expanded;
+    const summary = document.createElement("summary"); summary.textContent = `待加入 ${available.length} 种 · 查看分工`; preview.append(summary);
+    for (const row of available) { const line = document.createElement("p"); line.textContent = `${row.name} · ${row.direct ? "挖土" : "辅助"} · ${row.status}`; preview.append(line); }
+    root.append(preview);
+  }
 }
 
 function mustFind<T extends HTMLElement = HTMLElement>(element: ParentNode, selector: string): T { const found = element.querySelector<T>(selector); if (!found) throw new Error(`Store element missing: ${selector}`); return found; }

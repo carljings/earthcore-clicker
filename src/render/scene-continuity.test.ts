@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createInitialState } from "../game/state";
+import { advanceTime } from "../game/simulation";
 import { createTerrain, getTerrainStageHealth } from "../game/terrain";
 import type { DrillPoint, GameState } from "../game/types";
 import { DrillScene, spacedToolLanding, toolMotionAt, toolSwingDuration } from "./scene";
@@ -47,6 +48,62 @@ function createScene(state: GameState, width = 1_000, height = 700, recordRotati
 afterEach(() => vi.unstubAllGlobals());
 
 describe("actual scene continuity and contact", () => {
+  it.each<CrewKind>(["crawler", "badger", "sporeling", "golem"])("emits one sound contact per actual %s strike with its soil and tool", (kind) => {
+    const state = createInitialState(0); state.tools.striker = 2; state.workers[kind] = 1;
+    for (const tile of state.terrain) { tile.stage = 2; tile.health = getTerrainStageHealth(state.runRules)[2]; }
+    const { scene, snapshot } = createScene(state), key = ({ crawler: "workerAgents", badger: "badgerAgents", sporeling: "sporelingAgents", golem: "golemAgents" } as const)[kind];
+    const heard = new Set<YardTool>();
+    for (let frame = 0; frame < 900; frame += 1) {
+      scene.draw(1 / 60);
+      const agent = snapshot[key].get(0)!;
+      for (const contact of scene.drainAutoContacts()) {
+        expect(agent.phase).toBe("strike"); expect(agent.contact).toBeDefined();
+        expect(heard.has(agent.contact!)).toBe(false); heard.add(agent.contact!);
+        expect(contact.tileIndex).toBe(terrainTileIndexAtPoint(agent.contact!, 1_000, 700));
+        expect(contact.material).toBe(2); expect(contact.tool).toBe(agent.contact!.kind);
+        expect(scene.getAutoTargets().some((target) => target.tileIndex === contact.tileIndex && target.weight > 0)).toBe(true);
+      }
+      expect(scene.drainAutoContacts()).toHaveLength(0);
+    }
+    expect(heard.size).toBeGreaterThanOrEqual(2);
+  });
+
+  it("keeps empty terrain and the completed core silent without replaying old contacts", () => {
+    const state = createInitialState(0); state.workers.crawler = 1;
+    const { scene } = createScene(state); let heard = false;
+    for (let frame = 0; frame < 300; frame += 1) { scene.draw(1 / 60); if (scene.drainAutoContacts().length) { heard = true; break; } }
+    expect(heard).toBe(true);
+    scene.draw(0); expect(scene.drainAutoContacts()).toHaveLength(0);
+    for (const tile of state.terrain) { tile.stage = 4; tile.health = 0; }
+    state.awaitingDescent = true;
+    for (let frame = 0; frame < 300; frame += 1) { scene.draw(1 / 60); expect(scene.drainAutoContacts()).toHaveLength(0); }
+    state.layerIndex = 7; state.awaitingDescent = false;
+    for (let frame = 0; frame < 60; frame += 1) { scene.draw(1 / 60); expect(scene.drainAutoContacts()).toHaveLength(0); }
+  });
+
+  it.each([false, true])("sounds at effective contact even when the first working frame clears the tile (reduced motion: %s)", (reducedMotion) => {
+    const state = createInitialState(0); state.workers.golem = 1;
+    for (const tile of state.terrain) { tile.stage = 3; tile.health = .01; }
+    const { scene, snapshot } = createScene(state); scene.setReducedMotion(reducedMotion);
+    let effectiveContacts = 0, workingFrames = 0;
+    for (let frame = 0; frame < 900; frame += 1) {
+      scene.draw(1 / 60);
+      const targets = scene.getAutoTargets(), contacts = scene.drainAutoContacts(), before = state.terrain.map((tile) => ({ ...tile })), dirt = state.dirt;
+      advanceTime(state, 1 / 60, () => .99, targets);
+      if (snapshot.golemAgents.get(0)?.phase === "walk" && targets.length === 0) {
+        expect(contacts).toHaveLength(0); expect(state.dirt).toBe(dirt);
+      }
+      const worked = targets.some((target) => state.terrain[target.tileIndex].stage !== before[target.tileIndex].stage || state.terrain[target.tileIndex].health < before[target.tileIndex].health);
+      if (worked) workingFrames += 1;
+      for (const contact of contacts) {
+        expect(snapshot.golemAgents.get(0)?.phase).toBe("strike");
+        expect(before[contact.tileIndex].stage).toBe(3); expect(state.terrain[contact.tileIndex].stage).toBe(4);
+        expect(state.dirt).toBeGreaterThan(dirt); effectiveContacts += 1;
+      }
+    }
+    expect(workingFrames).toBeGreaterThan(2); expect(effectiveContacts).toBe(workingFrames);
+  });
+
   it.each<CrewKind>(["crawler", "badger", "sporeling", "golem"])("keeps %s on a continuous route across successive tool strikes", (kind) => {
     const state = createInitialState(0); state.tools.striker = 2; state.workers[kind] = 1;
     const { scene, snapshot } = createScene(state), key = ({ crawler: "workerAgents", badger: "badgerAgents", sporeling: "sporelingAgents", golem: "golemAgents" } as const)[kind];

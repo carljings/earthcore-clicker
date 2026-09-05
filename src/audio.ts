@@ -20,6 +20,7 @@ export class AudioEngine {
   private nextMusicTime = 0;
   private lastSaleTime = -1;
   private lastHitTime = -1;
+  private lastAutomaticHitTime = -1;
   private hitVariant = 0;
   private readonly digBuffers = new Map<string, AudioBuffer>();
   private readonly impacts = new Set<AudioBufferSourceNode>();
@@ -27,15 +28,15 @@ export class AudioEngine {
   setEnabled(enabled: boolean): void {
     this.enabled = enabled;
     if (!enabled) { this.stopMusic(); this.stopImpacts(); this.context?.suspend().catch(() => undefined); }
-    else if (this.context) void this.context.resume().then(() => this.ensureMusic()).catch(() => undefined);
+    else if (this.context && this.pageVisible) void this.context.resume().then(() => this.ensureMusic()).catch(() => undefined);
   }
 
   setMusicEnabled(enabled: boolean): void { this.musicEnabled = enabled; if (!enabled) this.stopMusic(); else this.ensureMusic(); }
-  setPageVisible(visible: boolean): void { this.pageVisible = visible; if (!visible) { this.stopMusic(); this.stopImpacts(); } else this.ensureMusic(); }
+  setPageVisible(visible: boolean): void { this.pageVisible = visible; if (!visible) { this.stopMusic(); this.stopImpacts(); } else if (this.context) this.unlock(); }
 
   unlock(): void {
-    if (!this.enabled) return;
-    try { this.context ??= new AudioContext(); if (this.context.state === "suspended") void this.context.resume().then(() => this.ensureMusic()); else this.ensureMusic(); }
+    if (!this.enabled || !this.pageVisible) return;
+    try { this.context ??= new AudioContext(); if (this.context.state === "suspended") void this.context.resume().then(() => this.ensureMusic()).catch(() => undefined); else this.ensureMusic(); }
     catch { this.context = null; }
   }
 
@@ -45,6 +46,14 @@ export class AudioEngine {
     this.lastHitTime = this.context.currentTime;
     const weight = ({ striker: 1.12, resonator: 1, scanner: 1.16, breaker: .86, capacitor: .95, extractor: .8 })[tool];
     this.digImpact(material, false, weight * (1 + Math.min(25, Math.max(0, combo)) * .003) * (precision ? 1.08 : 1), delay);
+  }
+  automaticHit(material = 0, tool: ToolId = "striker"): void {
+    const context = this.context;
+    if (!this.enabled || !this.pageVisible || !context || context.state !== "running") return;
+    if (context.currentTime - this.lastAutomaticHitTime < .15 || context.currentTime - this.lastHitTime < .1) return;
+    this.lastAutomaticHitTime = context.currentTime;
+    const weight = ({ striker: 1.12, resonator: 1, scanner: 1.16, breaker: .86, capacitor: .95, extractor: .8 })[tool];
+    this.digImpact(material, false, weight, 0, .45);
   }
   block(material = 1, delay = 0): void { if (this.enabled && this.pageVisible) this.digImpact(material, true, .92, delay); }
   treasure(): void { this.tone(520, 880, .18, "sine"); }
@@ -63,14 +72,14 @@ export class AudioEngine {
 
   private stopImpacts(): void { for (const source of this.impacts) source.stop(); this.impacts.clear(); }
 
-  private digImpact(material: number, broken: boolean, rate: number, delay: number): void {
+  private digImpact(material: number, broken: boolean, rate: number, delay: number, volume = 1): void {
     const context = this.context; if (!context) return;
     const variant = this.hitVariant++ % 4, stage = Math.max(0, Math.min(3, Math.floor(material))), key = `${stage}:${variant}:${broken}`;
     let buffer = this.digBuffers.get(key);
     if (!buffer) { const samples = synthesizeDigImpact(context.sampleRate, stage, variant, broken); buffer = context.createBuffer(1, samples.length, context.sampleRate); buffer.copyToChannel(samples, 0); this.digBuffers.set(key, buffer); }
     while (this.impacts.size >= 6) { const oldest = this.impacts.values().next().value!; oldest.stop(); this.impacts.delete(oldest); }
     const source = context.createBufferSource(), gain = context.createGain(), at = context.currentTime + Math.max(0, Math.min(.15, delay));
-    source.buffer = buffer; source.playbackRate.setValueAtTime(rate, at); gain.gain.setValueAtTime(broken ? .15 : .2, at);
+    source.buffer = buffer; source.playbackRate.setValueAtTime(rate, at); gain.gain.setValueAtTime((broken ? .15 : .2) * volume, at);
     source.connect(gain); gain.connect(context.destination); this.impacts.add(source); source.start(at);
     source.onended = () => { source.disconnect(); gain.disconnect(); this.impacts.delete(source); };
   }

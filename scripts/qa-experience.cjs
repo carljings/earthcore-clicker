@@ -125,6 +125,28 @@ async function check(name,fn){if(process.env.QA_FILTER&&!new RegExp(process.env.
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
   await context.close();return {dockVisible:true,tapSelectsBeforeBuying:true,inspectorOutsideMap:true,mapHeight:map.height,digDoesNotCoverProgress:true};
  });
+ for(const width of [320,390,768,1280]) await check(`field commands and truthful crew ledger ${width}px`,async()=>{
+  const fixture=structuredClone(fixtures.rich);fixture.dirt=1000000;fixture.workers={...fixture.workers,crawler:2,sporeling:1,golem:1,badger:1,hauler:2,surveyor:1,engineer:1,rootkeeper:1,archivist:1};
+  const {page,context}=await open(fixture,{viewport:{width,height:844},hasTouch:width<920});
+  const bar=page.locator('.field-commands');await bar.waitFor();assert.equal(await bar.locator('button').count(),3);
+  const canvas=await page.locator('.drill-canvas').boundingBox(),commandBox=await bar.boundingBox();assert(commandBox.y>=canvas.y+canvas.height-1);
+  for(const button of await bar.locator('button').all()){const box=await button.boundingBox();assert(box.width>=44&&box.height>=44);assert((await button.locator('.field-command-effect').textContent()).length>0);}
+  const rally=bar.locator('[data-field-command="rally"]');assert(await rally.isEnabled());await rally.click();assert((await save(page)).boosts.damage>0);assert((await rally.textContent()).includes('执行中'));
+  if(width<920)await page.locator('[data-mobile-tab="workers"]').click();else await tab(page,'workers');
+  const ledger=page.locator('.crew-ledger');assert(!await ledger.evaluate(e=>e.open));
+  const purchase=await page.locator('[data-purchase="crawler"]').boundingBox(),scroll=await page.locator('.store-scroll').boundingBox();assert(purchase.y+purchase.height<=Math.min(scroll.y+scroll.height,width<920?760:844),'The crew ledger must not push the first purchase out of view');
+  await ledger.locator('summary').first().click();const rows=page.locator('.crew-ledger-row.working');assert.equal(await rows.count(),9);assert(await rows.first().isVisible());
+  const crawler=rows.filter({hasText:'搬运工'}).first(),hauler=rows.filter({hasText:'推车工'}).first();assert((await crawler.locator('em').textContent()).includes('力/秒'));assert((await hauler.locator('em').textContent()).includes('产土'));
+  const preview=page.locator('[data-purchase="crawler"] [data-purchase-benefit]');assert((await preview.textContent()).includes('再添 1'));
+  const crewRows = await rows.count();await ledger.locator('summary').first().click();assert(!await ledger.evaluate(e=>e.open));assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);await context.close();return {fieldCommandVisible:true,damageBoost:true,crewRows,ledgerSeparated:true,preview:true,purchaseVisibleBeforeScroll:true,ledgerOpensAndCloses:true};
+ });
+ await check('field command locked, insufficient, active and refreshed states',async()=>{
+  let {page,context}=await open();assert(await page.locator('.field-commands').isHidden());await context.close();
+  const seed=structuredClone(fixtures.live);seed.dirt=0;
+  ({page,context}=await open(seed));const rally=page.locator('[data-field-command="rally"]'),haul=page.locator('[data-field-command="haulRush"]');assert(await rally.isDisabled());assert((await rally.getAttribute('title')).includes('还差'));assert(await haul.isDisabled());assert((await haul.textContent()).includes('需推车工'));await context.close();
+  seed.dirt=10000;({page,context}=await open(seed));const active=page.locator('[data-field-command="rally"]');await active.focus();await active.press('Enter');assert(await active.isDisabled());assert((await active.textContent()).includes('执行中'));const before=await save(page);await page.reload({waitUntil:'networkidle'});const after=await save(page);assert(after.boosts.damage>0&&after.boosts.damage<=before.boosts.damage);assert(await page.locator('[data-field-command="rally"]').isDisabled());await context.close();
+  return {hiddenWithoutCrew:true,lockedRole:true,insufficientFunds:true,keyboardActivation:true,activePersists:true};
+ });
  await check('classic helper strikes add visible dirt without a broken block',async()=>{
   const seed=structuredClone(fixtures.live);seed.runRules=1;seed.dirt=12345;seed.layerIndex=2;seed.blockIndex=10;seed.blockHealth=100000;seed.terrain=seed.terrain.map(()=>({stage:3,health:232640}));seed.badges=['firstDig','toolRack','crewFormed','deepDiver'];seed.relicFragments=[];
   const {page,context}=await open(seed);const before=await save(page),label=await page.locator('#dirt').textContent();

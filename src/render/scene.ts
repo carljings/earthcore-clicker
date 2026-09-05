@@ -25,6 +25,7 @@ type DiggingCrew = "crawler" | "badger" | "sporeling" | "golem";
 interface FloatingDirt extends DrillPoint { value: number; life: number; precision: boolean; combo: number; }
 interface ImpactPulse extends DrillPoint { age: number; burst: boolean; marked: boolean; markGround: boolean; precision: boolean; automatic: boolean; color: string; secondaryColor: string; power: number; combo: number; }
 interface ToolJump { from: DrillPoint; to: DrillPoint; }
+export interface AutoContact extends DrillPoint { tileIndex: number; material: TerrainStage; tool: ToolId; }
 
 export class DrillScene {
   private readonly context: CanvasRenderingContext2D;
@@ -51,6 +52,7 @@ export class DrillScene {
   private activeContactPoint?: DrillPoint;
   private lastManualPressAge = Number.POSITIVE_INFINITY;
   private autoTargets: AutoStrikeTarget[] = [];
+  private readonly autoContacts: AutoContact[] = [];
   private readonly autoImpactTimes = new Map<number, number>();
   private knownToolIds = new Set<string>();
   private readonly groundSurfaces = new Map<TerrainStage, HTMLCanvasElement>();
@@ -65,6 +67,7 @@ export class DrillScene {
   setState(state: GameState): void { this.state = state; }
   setReducedMotion(enabled: boolean): void { this.reducedMotion = enabled; }
   getAutoTargets(): AutoStrikeTarget[] { return this.autoTargets.map((target) => ({ ...target })); }
+  drainAutoContacts(): AutoContact[] { return this.autoContacts.splice(0); }
 
   resolveDigTarget(point?: DrillPoint): DrillPoint | undefined {
     const tools = this.yardTools(), tool = point ? this.hitToolAt(tools, point) : tools[0];
@@ -101,6 +104,7 @@ export class DrillScene {
   }
 
   draw(delta: number): void {
+    this.autoContacts.length = 0;
     const rect = this.canvas.getBoundingClientRect(), ratio = window.devicePixelRatio || 1, width = Math.max(1, Math.floor(rect.width * ratio)), height = Math.max(1, Math.floor(rect.height * ratio));
     if (this.canvas.width !== width || this.canvas.height !== height) { this.canvas.width = width; this.canvas.height = height; this.groundSurfaces.clear(); }
     const ctx = this.context, w = rect.width, h = rect.height, field = { x: 0, y: 0, w, h }, layer = LAYERS[Math.min(this.state.layerIndex, LAYERS.length - 1)], stats = getStats(this.state);
@@ -272,6 +276,11 @@ export class DrillScene {
       }
       const contact = agent.contact ?? target; if (!contact) continue;
       const strikeDelta = Math.min(stepDelta, (1 - agent.progress) * timing.strikeSeconds);
+      // Work starts on the first contact frame; a strong crew may clear this tile before the jump.
+      if (agent.progress === 0 && strikeDelta > 0) {
+        const tileIndex = terrainTileIndexAtPoint(contact, this.canvas.clientWidth, this.canvas.clientHeight), tile = this.state.terrain[tileIndex];
+        if (tile && tile.stage < 4) this.autoContacts.push({ x: contact.x, y: contact.y, tileIndex, material: tile.stage, tool: contact.kind });
+      }
       agent.progress = Math.min(1, agent.progress + stepDelta / timing.strikeSeconds);
       if (!agent.didJump && agent.progress >= .32) {
         // Another click may already have moved this tool, especially with reduced motion.

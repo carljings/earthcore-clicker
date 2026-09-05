@@ -27,6 +27,15 @@ describe("game math", () => {
     expect(improved.findChance).toBeGreaterThan(base.findChance);
   });
 
+  it("counts the starter spoon once in tool networking, regardless of quantity", () => {
+    const state = createInitialState(); state.workers.crawler = 1; state.skills.toolNetwork = 4;
+    const base = getStats(state).autoDamage;
+    state.tools.striker = 20; expect(getStats(state).autoDamage).toBeCloseTo(base);
+    state.tools.resonator = 1; expect(getStats(state).autoDamage / base).toBeCloseTo(1.2 / 1.1);
+    Object.assign(state.tools, { scanner: 1, breaker: 1, capacitor: 1, extractor: 1 });
+    expect(getStats(state).autoDamage / base).toBeCloseTo(1.6 / 1.1);
+  });
+
   it("adds independent automatic power for the rock badger helper", () => {
     const state = createInitialState();
     const before = getStats(state).autoDamage;

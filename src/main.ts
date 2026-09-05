@@ -47,6 +47,7 @@ function startGame(root: HTMLElement, control: TabControl): void {
   let autoFlightDirt = 0, lastAutoFlight = 0;
   const audio = new AudioEngine(); audio.setEnabled(preferences.soundEnabled);
   audio.setMusicEnabled(musicEnabled);
+  audio.setPageVisible(!document.hidden);
   const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.DEV ? "http://127.0.0.1:48080/app-api" : `${location.origin}/app-api`);
   const cloud = new CloudSaveClient(apiBaseUrl), memberAuth = new MemberAuthClient(apiBaseUrl); let memberSession = restoreMemberSession();
 
@@ -68,7 +69,7 @@ function startGame(root: HTMLElement, control: TabControl): void {
     onDescend: () => { if (descend(state)) { audio.descend(); view.toast("竖井闸门开启 · 新地层与限时事件已发现"); refresh(); } },
     onPrestige: () => { const result = performPrestige(state); if (result) { audio.descend(); state = result.state; view.toast(`地核数据上传完成 · +${result.earned} 数据`); refresh(); } },
     onReducedMotion: (enabled) => { savePresentationPreference(localStorage, "reducedMotion", enabled); reducedMotion = enabled; scene.setReducedMotion(enabled); },
-    onSound: (enabled) => { savePresentationPreference(localStorage, "soundEnabled", enabled); audio.setEnabled(enabled); },
+    onSound: (enabled) => { savePresentationPreference(localStorage, "soundEnabled", enabled); audio.setEnabled(enabled); if (enabled) audio.unlock(); },
     onMusic: (enabled) => { musicEnabled = enabled; localStorage.setItem(MUSIC_STORAGE, String(enabled)); audio.setMusicEnabled(enabled); },
     initialMusicEnabled: musicEnabled,
     initialSoundEnabled: preferences.soundEnabled,
@@ -94,6 +95,8 @@ function startGame(root: HTMLElement, control: TabControl): void {
     onCloudUpload: async () => { const accessToken = requireMemberToken(); saveGame(state); const local = readLocalEnvelope(); if (!local) throw new Error("本地存档尚未准备好"); const remote = await cloud.pull(accessToken), saved = await cloud.push(accessToken, local, remote?.serverRevision ?? 0); writeLocalEnvelope(saved.envelope); return "本地进度已上传到云端"; }
   });
   const scene = new DrillScene(view.canvas, state); scene.setReducedMotion(reducedMotion);
+  const unlockAudio = (event: Event) => { if (event.isTrusted) audio.unlock(); };
+  for (const event of ["pointerdown", "keydown", "click"]) root.addEventListener(event, unlockAudio, { capture: true });
 
   function hitRock(): void {
     if (!lastTarget) return;
@@ -125,7 +128,12 @@ function startGame(root: HTMLElement, control: TabControl): void {
   function frame(now: number): void {
     const visualDelta = Math.max(0, (now - lastFrame) / 1000), gameDelta = scaleGameDelta(visualDelta, gameSpeed); lastFrame = now; scene.setState(state); scene.draw(visualDelta);
     const autoTargets = scene.getAutoTargets(), origin = autoTargets.find((target) => state.terrain[target.tileIndex]?.stage < 4), dirt = state.dirt;
+    const wasAwaiting = state.awaitingDescent, autoContacts = scene.drainAutoContacts().filter((contact) => autoTargets.some((target) => target.tileIndex === contact.tileIndex && target.weight > 0)).map((contact) => ({ ...contact, health: state.terrain[contact.tileIndex].health }));
     advanceTime(state, gameDelta, Math.random, autoTargets); autoFlightDirt += Math.max(0, state.dirt - dirt);
+    for (const contact of autoContacts) {
+      const tile = state.terrain[contact.tileIndex];
+      if (tile.stage !== contact.material || tile.health < contact.health || wasAwaiting && state.dirt > dirt) audio.automaticHit(contact.material, contact.tool);
+    }
     if (origin && autoFlightDirt >= 1 && now - lastAutoFlight >= 200) { const value = Math.floor(autoFlightDirt); autoFlightDirt -= value; lastAutoFlight = now; view.animateDirtGain(origin, value); }
     if (now - lastUi > 100) { if (settleProgress()) saveGame(state); view.render(state); lastUi = now; } requestAnimationFrame(frame);
   }

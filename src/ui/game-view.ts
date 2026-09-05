@@ -3,6 +3,8 @@ import { createSaleFeedback } from "./sale-feedback";
 import { createStore, renderStore, type StoreRefs } from "./upgrades";
 import { comboFeedbackTier, formatNumber, getStats } from "../game/math";
 import { GAME_SPEEDS, type GameSpeed } from "../game/speed";
+import { canActivateFieldCommand, fieldCommandCost } from "../game/actions";
+import { FIELD_COMMANDS, WORKERS } from "../game/content";
 import { layoutYardTools, toolName } from "../render/tool-yard";
 import type { CacheChoice, ContractId, DrillPoint, EventChoice, FieldCommandId, GameState, PurchaseId, ResearchId, TreasureId } from "../game/types";
 
@@ -63,6 +65,29 @@ export function createGameView(root: HTMLElement, actions: GameViewActions): Gam
   let completionDismissed = false;
   mustFind(completion, "[data-completion-dismiss]").addEventListener("click", () => { completionDismissed = true; completion.hidden = true; completionToggle.hidden = false; completionToggle.focus(); });
   completionToggle.addEventListener("click", () => { completionDismissed = false; completion.hidden = false; completionToggle.hidden = true; mustFind(completion, "[data-completion-archive]").focus(); });
+  const fieldSurface = document.createElement("div"); fieldSurface.className = "field-surface";
+  while (drillBay.firstChild) fieldSurface.append(drillBay.firstChild);
+  const fieldCommands = document.createElement("nav"); fieldCommands.className = "field-commands"; fieldCommands.hidden = true; fieldCommands.setAttribute("aria-label", "现场指令，消耗泥土换取短时增益");
+  const fieldCommandCards = new Map<FieldCommandId, HTMLButtonElement>();
+  for (const command of FIELD_COMMANDS) {
+    const button = document.createElement("button"); button.type = "button"; button.dataset.fieldCommand = command.id;
+    button.innerHTML = `<b>${command.name}</b><span class="field-command-effect">${command.description.replace(/^\d+ 秒内/, "")}</span><small></small>`; button.addEventListener("click", () => actions.onCommand(command.id));
+    fieldCommandCards.set(command.id, button); fieldCommands.append(button);
+  }
+  drillBay.append(fieldSurface, fieldCommands);
+  const renderFieldCommands = (state: GameState) => {
+    fieldCommands.hidden = state.layerIndex >= 7 || !FIELD_COMMANDS.some((command) => state.workers[command.requires] > 0);
+    for (const command of FIELD_COMMANDS) {
+      const button = fieldCommandCards.get(command.id)!;
+      const unlocked = state.workers[command.requires] > 0, seconds = state.boosts[command.boost], duration = command.duration * (1 + state.skills.timeDilation * .2 + state.skills.echoCast * .15), cost = fieldCommandCost(state, command.id);
+      button.disabled = !canActivateFieldCommand(state, command.id); button.classList.toggle("active", seconds > 0); button.classList.toggle("ready", !button.disabled); button.classList.toggle("locked", !unlocked);
+      const status = seconds > 0 ? `执行中 ${Math.ceil(seconds)}s` : !unlocked ? `需${WORKERS.find((worker) => worker.id === command.requires)?.name}` : `${formatNumber(cost)} 土 · ${Math.round(duration)}s`;
+      mustFind(button, "small").textContent = status;
+      button.setAttribute("aria-label", `${command.name}，${command.description.replace(/^\d+ 秒内/, "")}，${status}`);
+      button.title = `${command.description}；当前持续 ${Math.round(duration)} 秒，消耗 ${formatNumber(cost)} 泥土${seconds <= 0 && unlocked && button.disabled ? `，还差 ${formatNumber(Math.max(0, cost - state.dirt))} 泥土` : ""}`;
+      button.style.setProperty("--command-remaining", `${Math.min(100, seconds / duration * 100)}%`);
+    }
+  };
   const canvas = mustFind<HTMLCanvasElement>(shell, ".drill-canvas"), instruction = mustFind<HTMLButtonElement>(shell, ".drill-instruction"), descend = mustFind<HTMLButtonElement>(shell, ".descend-button"), toolAccess = mustFind<HTMLElement>(shell, ".tool-access-list");
   const start = (event?: Event) => { event?.preventDefault(); if (event instanceof PointerEvent && event.currentTarget === canvas) { if (event.pointerType === "touch") navigator.vibrate?.(8); const rect = canvas.getBoundingClientRect(); actions.onDrillStart({ x: Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)), y: Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height)) }); } else actions.onDrillStart(); };
   canvas.addEventListener("pointermove", (event) => { const rect = canvas.getBoundingClientRect(); actions.onAim({ x: Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)), y: Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height)) }); });
@@ -131,7 +156,7 @@ export function createGameView(root: HTMLElement, actions: GameViewActions): Gam
   };
   const celebrate = (kind: "badge" | "relic", title: string, detail: string) => { window.clearTimeout(milestoneTimer); milestone.dataset.kind = kind; milestoneKind.textContent = kind === "badge" ? "徽章解锁" : "遗迹入库"; milestoneTitle.textContent = title; milestoneDetail.textContent = detail; milestone.hidden = false; milestone.classList.remove("visible"); void milestone.offsetWidth; milestone.classList.add("visible"); milestoneTimer = window.setTimeout(() => { milestone.classList.remove("visible"); milestone.hidden = true; }, 3_800); };
   const renderToolAccess = (state: GameState) => { const tools = layoutYardTools(state.tools), signature = tools.map((tool) => tool.id).join("|"); if (toolAccess.dataset.signature === signature) return; toolAccess.dataset.signature = signature; toolAccess.replaceChildren(); for (const tool of tools) { const button = document.createElement("button"); button.type = "button"; button.textContent = `${toolName(tool.kind)} ${tool.index + 1}`; button.addEventListener("click", () => actions.onDrillTool(tool.id)); toolAccess.append(button); } };
-  return { canvas, animateDirtGain, animateSale, celebrate, render: (state) => { renderHud(hudRefs as HudRefs, state, selectedSpeed); renderStore(storeRefs as StoreRefs, state); renderToolAccess(state); const stats = getStats(state); if (!stats.atCore) completionDismissed = false; completion.hidden = !stats.atCore || completionDismissed; completionToggle.hidden = !stats.atCore || !completionDismissed; shell.classList.toggle("core-complete", stats.atCore); shell.dataset.comboTier = String(comboFeedbackTier(state.combo)); descend.hidden = !state.awaitingDescent; quickDirt.textContent = formatNumber(state.dirt); backpackDirt.textContent = formatNumber(state.dirt); quickCargo.textContent = `${stats.inventorySlotsUsed}/${stats.inventoryCapacity}`; quickAuto.textContent = `${(stats.autoDamage * selectedSpeed).toFixed(1)}力/s`; }, toast: (message) => { toast.textContent = message; toast.classList.add("visible"); window.setTimeout(() => toast.classList.remove("visible"), 3500); } };
+  return { canvas, animateDirtGain, animateSale, celebrate, render: (state) => { renderHud(hudRefs as HudRefs, state, selectedSpeed); renderStore(storeRefs as StoreRefs, state); renderToolAccess(state); renderFieldCommands(state); const stats = getStats(state); if (!stats.atCore) completionDismissed = false; completion.hidden = !stats.atCore || completionDismissed; completionToggle.hidden = !stats.atCore || !completionDismissed; shell.classList.toggle("core-complete", stats.atCore); shell.dataset.comboTier = String(comboFeedbackTier(state.combo)); descend.hidden = !state.awaitingDescent; quickDirt.textContent = formatNumber(state.dirt); backpackDirt.textContent = formatNumber(state.dirt); quickCargo.textContent = `${stats.inventorySlotsUsed}/${stats.inventoryCapacity}`; quickAuto.textContent = `${(stats.autoDamage * selectedSpeed).toFixed(1)}力/s`; }, toast: (message) => { toast.textContent = message; toast.classList.add("visible"); window.setTimeout(() => toast.classList.remove("visible"), 3500); } };
 }
 
 function mustFind<T extends HTMLElement = HTMLElement>(element: ParentNode, selector: string): T { const found = element.querySelector<T>(selector); if (!found) throw new Error(`View element missing: ${selector}`); return found; }

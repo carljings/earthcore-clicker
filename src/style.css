@@ -65,7 +65,18 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .save-button.cloud-authenticated { border-color: var(--gold); color: var(--gold); }
 
 .game-grid { display: grid; grid-template-columns: minmax(0, 1fr) 334px; min-height: 0; background: #101615; }
-.drill-bay { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: var(--moss-dark); box-shadow: inset -10px 0 24px rgba(12,21,17,.2); }
+.drill-bay { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; min-height: 0; overflow: hidden; background: var(--moss-dark); box-shadow: inset -10px 0 24px rgba(12,21,17,.2); }
+.field-surface { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.field-commands { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px 10px; border-top: 1px solid #526858; background: #171e1d; }
+.field-commands[hidden] { display: none; }
+.field-commands button { position: relative; display: grid; align-content: center; gap: 2px; min-width: 0; min-height: 48px; padding: 5px; border: 1px solid #526858; border-radius: 5px; color: #b8c6ba; background: #25322b; text-align: center; }
+.field-commands b { font-size: 14px; }
+.field-command-effect { font-size: 12px; line-height: 1.4; }
+.field-commands small { font-size: 12px; font-variant-numeric: tabular-nums; }
+.field-commands button.ready { border-color: #d7b966; color: #ffe6a0; background: #394333; }
+.field-commands button.ready:hover { background: #4b5640; }
+.field-commands button.active { border-color: #a8d4af; color: #ddf5df; background: linear-gradient(90deg, #416048 var(--command-remaining), #25322b var(--command-remaining)); }
+.field-commands button.locked { color: #9aaba0; background: #1d2822; }
 .drill-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: none; }
 .dirt-flight-layer { position: absolute; z-index: 18; inset: 0; overflow: hidden; pointer-events: none; }
 .dirt-flight-particle, .dirt-flight-value { position: absolute; top: 0; left: 0; display: block; will-change: transform, opacity; }
@@ -186,6 +197,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .store-card:not(.skill-node) .card-mark { grid-row: 1 / span 2; align-self: center; }
 .store-card:not(.skill-node) .card-copy b { font-size: 17px; font-weight: 850; }
 .store-card:not(.skill-node) .card-copy small { display: block; margin-top: 4px; color: #b8c6ba; font-size: 13px; line-height: 1.55; }
+.purchase-benefit { display: block; margin-top: 5px; color: #d5e9b5; font-size: 12px; line-height: 1.5; font-variant-numeric: tabular-nums; }
 .store-card:not(.skill-node) > em { display: flex; grid-column: 2; justify-content: space-between; align-items: center; gap: 6px; margin-top: 2px; font-size: 13px; }
 .card-owned { color: #a8cab0; }
 .card-price { color: #f4e4af; font-size: 15px; }
@@ -433,7 +445,20 @@ button.treasure-slot:hover { border-color: var(--treasure); background: #28342f;
 .contract-card.claimed { opacity: .42; }
 
 .crew-ledger, .command-zone { margin-top: 13px; padding: 8px; border-radius: 9px; background: rgba(12,21,17,.34); }
+.crew-ledger { margin-bottom: 10px; }
+.crew-ledger > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; }
+.crew-ledger > summary::-webkit-details-marker { display: none; }
+.crew-ledger > summary b { color: var(--cream); font-size: 14px; }
+.crew-ledger > summary span { margin-left: auto; color: #b8c6ba; font-size: 12px; }
+.crew-ledger > summary::after { content: "展开"; color: var(--gold); font-size: 12px; }
+.crew-ledger[open] > summary::after { content: "收起"; }
+.crew-ledger-note { margin: 4px 0 8px; color: #b8c6ba; font-size: 12px; line-height: 1.5; }
 [data-crew-ledger], .command-grid { display: grid; gap: 4px; }
+.crew-group-label { margin: 8px 0 2px; color: #d5e9b5; font-size: 13px; font-weight: 800; }
+.crew-empty { padding: 3px 0 7px; color: #b8c6ba; font-size: 12px; line-height: 1.5; }
+.crew-preview { margin-top: 7px; border-top: 1px solid #435849; }
+.crew-preview summary { display: flex; align-items: center; min-height: 44px; color: #b8c6ba; cursor: pointer; font-size: 12px; }
+.crew-preview p { margin: 0 0 7px; color: #b8c6ba; font-size: 12px; line-height: 1.5; }
 .crew-ledger-row { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 8px; min-height: 52px; padding: 6px; border-bottom: 1px solid rgba(255, 236, 187, .1); color: #b8c6ba; }
 .crew-ledger-row.working { color: #f5e3b3; }
 .crew-ledger-row > span:nth-child(2) { display: grid; align-content: center; min-width: 0; }

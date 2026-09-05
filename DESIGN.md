@@ -126,6 +126,10 @@ Controls use small rounded rectangles, typically 4–8px; drawers use 12px. Pixe
 
 Rows group a shared tool sprite, name, effect, owned count and price. Affordable rows gain a muted green surface and a gold price tag. Unaffordable text remains readable. The five shop tabs are tools, workers, skills, backpack and collection; mobile adds the separate persistent five-entry field dock described above.
 
+Tool and worker rows preview the real gain from one more purchase. The crew contribution ledger opens on request, keeping the first hire visible on desktop and mobile. Its four digging roles share the actual automatic production total; five support roles explain their own gains. A visible note identifies the ×1 reference and the effect of walking and available terrain.
+
+Unlocked field commands sit in a separate row below the canvas. Their effect, price, duration, unavailable state and active countdown are readable without hovering. The row must not overlap the terrain, progress, cache controls or completion actions.
+
 ### Skill tree
 
 The 48 nodes grow from manual, automatic and exploration roots into the shared final branch. Hidden branches reveal when their prerequisites reach the required level. Locked nodes show a lock and requirement or shortage; available purchases are gold; maxed points are mint. Level and price update with the balance.
@@ -145,6 +149,8 @@ The same 140 saved cells rearrange as 14×10 or 10×14 without changing identity
 At normal speed the spoon's authored sequence lasts 780ms: brief compression, impact timing at 70ms, a single full turn with a 104px peak lift, landing compression and a small settling rebound. The nominal relocation is 0.29–0.39 in normalized field distance; a whole-arc headroom limit keeps top-edge jumps visible. Heavier tools keep their lower, faster arcs. Dirt feedback starts at the contact point; relocation alone neither damages nor pays out. A quick click keeps its independent 156ms hand press/release after pointer-up.
 
 The four digging crew types follow continuous routes from their current positions to tools. Shared reservations favor free tools with distance-weighted variety among nearby candidates. Arms grasp the real handle at contact and retract after release. Automatic work is released at contact using measured route timing; walking does not damage another cell. Other helper roles remain visually distinct. Scene counts may be capped without reducing owned production; tools on exhausted cells relocate to remaining terrain, including the edges.
+
+Automatic impact audio follows the first effective work frame, including a tile broken immediately by a strong crew. It uses 45% of the manual impact gain, a shared 150ms interval and manual-hit priority. Muting or hiding the page cancels pending impacts; a revealed page resumes an already unlocked audio context without replaying missed work.
 
 ### Settings and save drawer
 

@@ -1,0 +1,6553 @@
+{
+  "startedAt": "2026-09-05T17:23:17.558Z",
+  "baseUrl": "http://127.0.0.1:4175/earthcore/",
+  "methodology": "Isolated Chromium contexts; real native Web Audio nodes with observational wrappers; trusted Playwright clicks; normal game speed; no fake AudioContext.",
+  "cases": [
+    {
+      "width": 1280,
+      "scenario": "single",
+      "pass": true,
+      "pageErrors": [],
+      "steps": [
+        {
+          "name": "uninteracted",
+          "contexts": 0,
+          "starts": 0,
+          "dirt": 226.1652355193458
+        },
+        {
+          "name": "productive-audio",
+          "starts": 3,
+          "gains": [
+            0.09000000000000001
+          ],
+          "minGapSeconds": 1.8346666666666667,
+          "dirtGain": 168.88740583142885
+        },
+        {
+          "name": "muted",
+          "noNewSources": true,
+          "contextStates": [
+            "suspended"
+          ],
+          "dirtGain": 113.39272332599984
+        },
+        {
+          "name": "resumed",
+          "newSources": 3,
+          "contextStates": [
+            "running"
+          ]
+        }
+      ],
+      "scriptUrl": "/earthcore/assets/index-ChCUa1AD.js",
+      "final": {
+        "audio": {
+          "contexts": [
+            {
+              "id": 0,
+              "at": 3340.5,
+              "sampleRate": 48000,
+              "nativeInstance": true
+            }
+          ],
+          "starts": [
+            {
+              "contextId": 0,
+              "at": 5159.899999976158,
+              "audioTime": 1.8026666666666666,
+              "scheduledAt": 1.8026666666666666,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 1.8026666666666666,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 6992.699999988079,
+              "audioTime": 3.6373333333333333,
+              "scheduledAt": 3.6373333333333333,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 3.6373333333333333,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 8827.800000011921,
+              "audioTime": 5.472,
+              "scheduledAt": 5.472,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 5.472,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 16195.699999988079,
+              "audioTime": 7.786666666666667,
+              "scheduledAt": 7.786666666666667,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 7.786666666666667,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 18045.099999964237,
+              "audioTime": 9.637333333333334,
+              "scheduledAt": 9.637333333333334,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 9.637333333333334,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 19895.5,
+              "audioTime": 11.488,
+              "scheduledAt": 11.488,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 11.488,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            }
+          ],
+          "stops": [],
+          "operations": [
+            {
+              "id": 0,
+              "method": "suspend",
+              "at": 10447,
+              "state": "running"
+            },
+            {
+              "id": 0,
+              "method": "resume",
+              "at": 15497.899999976158,
+              "state": "suspended"
+            },
+            {
+              "id": 0,
+              "method": "resume",
+              "at": 15497.899999976158,
+              "state": "suspended"
+            }
+          ],
+          "gestures": [
+            {
+              "at": 3163.899999976158,
+              "trusted": true,
+              "target": "H1"
+            },
+            {
+              "at": 10446.699999988079,
+              "trusted": true,
+              "target": "INPUT"
+            },
+            {
+              "at": 15497.699999988079,
+              "trusted": true,
+              "target": "INPUT"
+            }
+          ]
+        },
+        "contextStates": [
+          "running"
+        ],
+        "dirt": 629.8374595507745,
+        "terrain": [
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 169.00000000000006
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          }
+        ],
+        "workers": {
+          "crawler": 1,
+          "sporeling": 0,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "layerIndex": 0,
+        "awaitingDescent": true,
+        "soundEnabled": true
+      }
+    },
+    {
+      "width": 390,
+      "scenario": "single",
+      "pass": true,
+      "pageErrors": [],
+      "steps": [
+        {
+          "name": "uninteracted",
+          "contexts": 0,
+          "starts": 0,
+          "dirt": 226.2982526125168
+        },
+        {
+          "name": "productive-audio",
+          "starts": 3,
+          "gains": [
+            0.09000000000000001
+          ],
+          "minGapSeconds": 1.8346666666666667,
+          "dirtGain": 168.69429233567993
+        },
+        {
+          "name": "muted",
+          "noNewSources": true,
+          "contextStates": [
+            "suspended"
+          ],
+          "dirtGain": 113.34024758399983
+        },
+        {
+          "name": "resumed",
+          "newSources": 3,
+          "contextStates": [
+            "running"
+          ]
+        }
+      ],
+      "scriptUrl": "/earthcore/assets/index-ChCUa1AD.js",
+      "final": {
+        "audio": {
+          "contexts": [
+            {
+              "id": 0,
+              "at": 3341.5,
+              "sampleRate": 48000,
+              "nativeInstance": true
+            }
+          ],
+          "starts": [
+            {
+              "contextId": 0,
+              "at": 5143.200000047684,
+              "audioTime": 1.7866666666666666,
+              "scheduledAt": 1.7866666666666666,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 1.7866666666666666,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 6975.600000023842,
+              "audioTime": 3.6213333333333333,
+              "scheduledAt": 3.6213333333333333,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 3.6213333333333333,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 8812.600000023842,
+              "audioTime": 5.456,
+              "scheduledAt": 5.456,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 5.456,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 16161.100000023842,
+              "audioTime": 7.765333333333333,
+              "scheduledAt": 7.765333333333333,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 7.765333333333333,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 18011,
+              "audioTime": 9.616,
+              "scheduledAt": 9.616,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 9.616,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 19844.400000035763,
+              "audioTime": 11.450666666666667,
+              "scheduledAt": 11.450666666666667,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 11.450666666666667,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            }
+          ],
+          "stops": [],
+          "operations": [
+            {
+              "id": 0,
+              "method": "suspend",
+              "at": 10428.700000047684,
+              "state": "running"
+            },
+            {
+              "id": 0,
+              "method": "resume",
+              "at": 15465.300000011921,
+              "state": "suspended"
+            },
+            {
+              "id": 0,
+              "method": "resume",
+              "at": 15465.400000035763,
+              "state": "suspended"
+            }
+          ],
+          "gestures": [
+            {
+              "at": 3163.100000023842,
+              "trusted": true,
+              "target": "H1"
+            },
+            {
+              "at": 10428.5,
+              "trusted": true,
+              "target": "INPUT"
+            },
+            {
+              "at": 15465.200000047684,
+              "trusted": true,
+              "target": "INPUT"
+            }
+          ]
+        },
+        "contextStates": [
+          "running"
+        ],
+        "dirt": 629.6733543421971,
+        "terrain": [
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 168.99999999999991
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          }
+        ],
+        "workers": {
+          "crawler": 1,
+          "sporeling": 0,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "layerIndex": 0,
+        "awaitingDescent": true,
+        "soundEnabled": true
+      }
+    },
+    {
+      "width": 390,
+      "scenario": "crew",
+      "pass": true,
+      "pageErrors": [],
+      "steps": [
+        {
+          "name": "uninteracted",
+          "contexts": 0,
+          "starts": 0,
+          "dirt": 1015360.6645816274
+        },
+        {
+          "name": "productive-audio",
+          "starts": 45,
+          "gains": [
+            0.09000000000000001
+          ],
+          "minGapSeconds": 0.1546666666666665,
+          "dirtGain": 1410.455035669147
+        }
+      ],
+      "scriptUrl": "/earthcore/assets/index-ChCUa1AD.js",
+      "final": {
+        "audio": {
+          "contexts": [
+            {
+              "id": 0,
+              "at": 3138.800000011921,
+              "sampleRate": 48000,
+              "nativeInstance": true
+            }
+          ],
+          "starts": [
+            {
+              "contextId": 0,
+              "at": 3236.7000000476837,
+              "audioTime": 0.096,
+              "scheduledAt": 0.096,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 0.096,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 3567.100000023842,
+              "audioTime": 0.4266666666666667,
+              "scheduledAt": 0.4266666666666667,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 0.4266666666666667,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 3784.5,
+              "audioTime": 0.64,
+              "scheduledAt": 0.64,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 0.64,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 4050.100000023842,
+              "audioTime": 0.9066666666666666,
+              "scheduledAt": 0.9066666666666666,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 0.9066666666666666,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 4215.5,
+              "audioTime": 1.072,
+              "scheduledAt": 1.072,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 1.072,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 4416.700000047684,
+              "audioTime": 1.2746666666666666,
+              "scheduledAt": 1.2746666666666666,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 1.2746666666666666,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 4700.200000047684,
+              "audioTime": 1.5573333333333332,
+              "scheduledAt": 1.5573333333333332,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 1.5573333333333332,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 4882.400000035763,
+              "audioTime": 1.7386666666666666,
+              "scheduledAt": 1.7386666666666666,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 1.7386666666666666,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 5134,
+              "audioTime": 1.9893333333333334,
+              "scheduledAt": 1.9893333333333334,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 1.9893333333333334,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 5382.700000047684,
+              "audioTime": 2.24,
+              "scheduledAt": 2.24,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 2.24,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 5583.100000023842,
+              "audioTime": 2.4426666666666668,
+              "scheduledAt": 2.4426666666666668,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 2.4426666666666668,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 5816,
+              "audioTime": 2.672,
+              "scheduledAt": 2.672,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 2.672,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 5968.700000047684,
+              "audioTime": 2.8266666666666667,
+              "scheduledAt": 2.8266666666666667,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 2.8266666666666667,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 6149.400000035763,
+              "audioTime": 3.008,
+              "scheduledAt": 3.008,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 3.008,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 6517,
+              "audioTime": 3.376,
+              "scheduledAt": 3.376,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 3.376,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 6683.5,
+              "audioTime": 3.541333333333333,
+              "scheduledAt": 3.541333333333333,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 3.541333333333333,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 6849.700000047684,
+              "audioTime": 3.7066666666666666,
+              "scheduledAt": 3.7066666666666666,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 3.7066666666666666,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 7033.600000023842,
+              "audioTime": 3.8933333333333335,
+              "scheduledAt": 3.8933333333333335,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 3.8933333333333335,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 7265.900000035763,
+              "audioTime": 4.1226666666666665,
+              "scheduledAt": 4.1226666666666665,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 4.1226666666666665,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 7483.400000035763,
+              "audioTime": 4.341333333333333,
+              "scheduledAt": 4.341333333333333,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 4.341333333333333,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 7649.900000035763,
+              "audioTime": 4.506666666666667,
+              "scheduledAt": 4.506666666666667,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 4.506666666666667,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 8016.600000023842,
+              "audioTime": 4.874666666666666,
+              "scheduledAt": 4.874666666666666,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 4.874666666666666,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 8184.100000023842,
+              "audioTime": 5.04,
+              "scheduledAt": 5.04,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 5.04,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 8418.300000011921,
+              "audioTime": 5.274666666666667,
+              "scheduledAt": 5.274666666666667,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 5.274666666666667,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 8585.600000023842,
+              "audioTime": 5.445333333333333,
+              "scheduledAt": 5.445333333333333,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 5.445333333333333,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 8766.900000035763,
+              "audioTime": 5.626666666666667,
+              "scheduledAt": 5.626666666666667,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 5.626666666666667,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 8950.600000023842,
+              "audioTime": 5.808,
+              "scheduledAt": 5.808,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 5.808,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 9117.300000011921,
+              "audioTime": 5.973333333333334,
+              "scheduledAt": 5.973333333333334,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 5.973333333333334,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 9287.600000023842,
+              "audioTime": 6.144,
+              "scheduledAt": 6.144,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 6.144,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 9684.900000035763,
+              "audioTime": 6.544,
+              "scheduledAt": 6.544,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 6.544,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 9900.700000047684,
+              "audioTime": 6.757333333333333,
+              "scheduledAt": 6.757333333333333,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 6.757333333333333,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 10084,
+              "audioTime": 6.944,
+              "scheduledAt": 6.944,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 6.944,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 10335.600000023842,
+              "audioTime": 7.1946666666666665,
+              "scheduledAt": 7.1946666666666665,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 7.1946666666666665,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 10501.800000011921,
+              "audioTime": 7.36,
+              "scheduledAt": 7.36,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 7.36,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 10735.200000047684,
+              "audioTime": 7.594666666666667,
+              "scheduledAt": 7.594666666666667,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 7.594666666666667,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 10902.300000011921,
+              "audioTime": 7.76,
+              "scheduledAt": 7.76,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 7.76,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 11084,
+              "audioTime": 7.941333333333334,
+              "scheduledAt": 7.941333333333334,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 7.941333333333334,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 11335.300000011921,
+              "audioTime": 8.192,
+              "scheduledAt": 8.192,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 8.192,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 11535.400000035763,
+              "audioTime": 8.394666666666666,
+              "scheduledAt": 8.394666666666666,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 8.394666666666666,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 11836,
+              "audioTime": 8.693333333333333,
+              "scheduledAt": 8.693333333333333,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 8.693333333333333,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 12051.300000011921,
+              "audioTime": 8.906666666666666,
+              "scheduledAt": 8.906666666666666,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 8.906666666666666,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 12218.5,
+              "audioTime": 9.077333333333334,
+              "scheduledAt": 9.077333333333334,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 9.077333333333334,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 12519.400000035763,
+              "audioTime": 9.376,
+              "scheduledAt": 9.376,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 9.376,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 12684.300000011921,
+              "audioTime": 9.541333333333334,
+              "scheduledAt": 9.541333333333334,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 9.541333333333334,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 12917.800000011921,
+              "audioTime": 9.776,
+              "scheduledAt": 9.776,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 9.776,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            }
+          ],
+          "stops": [],
+          "operations": [],
+          "gestures": [
+            {
+              "at": 3136.900000035763,
+              "trusted": true,
+              "target": "H1"
+            }
+          ]
+        },
+        "contextStates": [
+          "running"
+        ],
+        "dirt": 1016773.4730345198,
+        "terrain": [
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99996949.26896916
+          },
+          {
+            "stage": 3,
+            "health": 99999202.26807433
+          },
+          {
+            "stage": 3,
+            "health": 99999090.80528891
+          },
+          {
+            "stage": 3,
+            "health": 99998555.16539647
+          },
+          {
+            "stage": 3,
+            "health": 99999253.76784253
+          },
+          {
+            "stage": 3,
+            "health": 99999285.21991576
+          },
+          {
+            "stage": 3,
+            "health": 99999099.8344691
+          },
+          {
+            "stage": 3,
+            "health": 99999207.06705913
+          },
+          {
+            "stage": 3,
+            "health": 99999501.07991695
+          },
+          {
+            "stage": 3,
+            "health": 99998760.60425457
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99996337.35122548
+          },
+          {
+            "stage": 3,
+            "health": 99998506.59899898
+          },
+          {
+            "stage": 3,
+            "health": 99999467.24121337
+          },
+          {
+            "stage": 3,
+            "health": 99999103.64164492
+          },
+          {
+            "stage": 3,
+            "health": 99998816.1998811
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99999008.9681611
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99999448.62549643
+          },
+          {
+            "stage": 3,
+            "health": 99998916.43835782
+          },
+          {
+            "stage": 3,
+            "health": 99998969.41815425
+          },
+          {
+            "stage": 3,
+            "health": 99998074.31796476
+          },
+          {
+            "stage": 3,
+            "health": 99999152.74334978
+          },
+          {
+            "stage": 3,
+            "health": 99998359.8332749
+          },
+          {
+            "stage": 3,
+            "health": 99999416.6875223
+          },
+          {
+            "stage": 3,
+            "health": 99999205.24636026
+          },
+          {
+            "stage": 3,
+            "health": 99998986.54241012
+          },
+          {
+            "stage": 3,
+            "health": 99998467.76613379
+          },
+          {
+            "stage": 3,
+            "health": 99995247.60721008
+          },
+          {
+            "stage": 3,
+            "health": 99998904.18142767
+          },
+          {
+            "stage": 3,
+            "health": 99999207.10421641
+          },
+          {
+            "stage": 3,
+            "health": 99999551.09625848
+          },
+          {
+            "stage": 3,
+            "health": 99995586.96890405
+          },
+          {
+            "stage": 3,
+            "health": 99999441.69998087
+          },
+          {
+            "stage": 3,
+            "health": 99995759.00922762
+          },
+          {
+            "stage": 3,
+            "health": 99996967.75606516
+          },
+          {
+            "stage": 3,
+            "health": 99996058.70998259
+          },
+          {
+            "stage": 3,
+            "health": 99998136.95915264
+          },
+          {
+            "stage": 3,
+            "health": 99999725.50606325
+          },
+          {
+            "stage": 3,
+            "health": 99998671.90449283
+          },
+          {
+            "stage": 3,
+            "health": 99999470.88832769
+          },
+          {
+            "stage": 3,
+            "health": 99997984.22909847
+          },
+          {
+            "stage": 3,
+            "health": 99999012.58097668
+          },
+          {
+            "stage": 3,
+            "health": 99998421.57411733
+          },
+          {
+            "stage": 3,
+            "health": 99999175.21483274
+          },
+          {
+            "stage": 3,
+            "health": 99999270.98588024
+          },
+          {
+            "stage": 3,
+            "health": 99997516.34092672
+          },
+          {
+            "stage": 3,
+            "health": 99999694.07113981
+          },
+          {
+            "stage": 3,
+            "health": 99999245.17597307
+          },
+          {
+            "stage": 3,
+            "health": 99999271.00302967
+          },
+          {
+            "stage": 3,
+            "health": 99998489.76029095
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99999785.5805518
+          },
+          {
+            "stage": 3,
+            "health": 99998372.45981376
+          },
+          {
+            "stage": 3,
+            "health": 99996029.69027174
+          },
+          {
+            "stage": 3,
+            "health": 99998109.11989526
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99999127.79663107
+          },
+          {
+            "stage": 3,
+            "health": 99999725.52321278
+          },
+          {
+            "stage": 3,
+            "health": 99998816.32850161
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99995913.7411764
+          },
+          {
+            "stage": 3,
+            "health": 99999544.14216071
+          },
+          {
+            "stage": 3,
+            "health": 99995051.15865333
+          },
+          {
+            "stage": 3,
+            "health": 99998832.81768852
+          },
+          {
+            "stage": 3,
+            "health": 99999544.14216071
+          },
+          {
+            "stage": 3,
+            "health": 99998926.38503288
+          },
+          {
+            "stage": 3,
+            "health": 99995397.00455664
+          },
+          {
+            "stage": 3,
+            "health": 99998970.2190016
+          },
+          {
+            "stage": 3,
+            "health": 99999207.1042164
+          },
+          {
+            "stage": 3,
+            "health": 99998908.0008333
+          },
+          {
+            "stage": 3,
+            "health": 99998919.42236032
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99999269.66537361
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99999516.7973786
+          },
+          {
+            "stage": 3,
+            "health": 99999018.82337293
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99998746.08439532
+          },
+          {
+            "stage": 3,
+            "health": 99999416.06156813
+          },
+          {
+            "stage": 3,
+            "health": 99998682.03981195
+          },
+          {
+            "stage": 3,
+            "health": 99999721.20155385
+          },
+          {
+            "stage": 3,
+            "health": 99998481.9830195
+          },
+          {
+            "stage": 3,
+            "health": 99999545.37692042
+          },
+          {
+            "stage": 3,
+            "health": 99996309.54055046
+          },
+          {
+            "stage": 3,
+            "health": 99998676.66060399
+          },
+          {
+            "stage": 3,
+            "health": 99999751.28167166
+          },
+          {
+            "stage": 3,
+            "health": 99999545.40264456
+          },
+          {
+            "stage": 3,
+            "health": 99999545.37692042
+          },
+          {
+            "stage": 3,
+            "health": 99999268.99654542
+          },
+          {
+            "stage": 3,
+            "health": 99999541.10670978
+          },
+          {
+            "stage": 3,
+            "health": 99999201.0075904
+          },
+          {
+            "stage": 3,
+            "health": 99999406.90376708
+          },
+          {
+            "stage": 3,
+            "health": 99999638.47265531
+          },
+          {
+            "stage": 3,
+            "health": 99999236.66127622
+          },
+          {
+            "stage": 3,
+            "health": 99999433.87983613
+          },
+          {
+            "stage": 3,
+            "health": 99998516.18186107
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99999725.52321273
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99999262.46832517
+          },
+          {
+            "stage": 3,
+            "health": 99998929.74346521
+          },
+          {
+            "stage": 3,
+            "health": 99998705.26015365
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99998723.95875975
+          },
+          {
+            "stage": 3,
+            "health": 99998521.6170903
+          },
+          {
+            "stage": 3,
+            "health": 99997042.4676006
+          },
+          {
+            "stage": 3,
+            "health": 99999725.5403622
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99999200.86182016
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99999725.50606334
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          }
+        ],
+        "workers": {
+          "crawler": 12,
+          "sporeling": 10,
+          "golem": 4,
+          "rootkeeper": 2,
+          "badger": 6,
+          "hauler": 2,
+          "surveyor": 1,
+          "engineer": 1,
+          "archivist": 1
+        },
+        "layerIndex": 5,
+        "awaitingDescent": false,
+        "soundEnabled": true
+      }
+    },
+    {
+      "width": 1280,
+      "scenario": "crew",
+      "pass": true,
+      "pageErrors": [],
+      "steps": [
+        {
+          "name": "uninteracted",
+          "contexts": 0,
+          "starts": 0,
+          "dirt": 1015360.7845550106
+        },
+        {
+          "name": "productive-audio",
+          "starts": 46,
+          "gains": [
+            0.09000000000000001
+          ],
+          "minGapSeconds": 0.15466666666666562,
+          "dirtGain": 1407.354711897904
+        }
+      ],
+      "scriptUrl": "/earthcore/assets/index-ChCUa1AD.js",
+      "final": {
+        "audio": {
+          "contexts": [
+            {
+              "id": 0,
+              "at": 3123.399999976158,
+              "sampleRate": 48000,
+              "nativeInstance": true
+            }
+          ],
+          "starts": [
+            {
+              "contextId": 0,
+              "at": 3267.600000023842,
+              "audioTime": 0.13866666666666666,
+              "scheduledAt": 0.13866666666666666,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 0.13866666666666666,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 3501.199999988079,
+              "audioTime": 0.368,
+              "scheduledAt": 0.368,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 0.368,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 3767.100000023842,
+              "audioTime": 0.6346666666666667,
+              "scheduledAt": 0.6346666666666667,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 0.6346666666666667,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 3949.199999988079,
+              "audioTime": 0.816,
+              "scheduledAt": 0.816,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 0.816,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 4150.199999988079,
+              "audioTime": 1.0186666666666666,
+              "scheduledAt": 1.0186666666666666,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 1.0186666666666666,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 4333.5,
+              "audioTime": 1.2,
+              "scheduledAt": 1.2,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 1.2,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 4565.800000011921,
+              "audioTime": 1.4346666666666668,
+              "scheduledAt": 1.4346666666666668,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 1.4346666666666668,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 4749.300000011921,
+              "audioTime": 1.616,
+              "scheduledAt": 1.616,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 1.616,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 4983.399999976158,
+              "audioTime": 1.8506666666666667,
+              "scheduledAt": 1.8506666666666667,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 1.8506666666666667,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 5149.399999976158,
+              "audioTime": 2.016,
+              "scheduledAt": 2.016,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 2.016,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 5516.600000023842,
+              "audioTime": 2.384,
+              "scheduledAt": 2.384,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 2.384,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 5733.300000011921,
+              "audioTime": 2.6026666666666665,
+              "scheduledAt": 2.6026666666666665,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 2.6026666666666665,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 5916,
+              "audioTime": 2.784,
+              "scheduledAt": 2.784,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 2.784,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 6067.199999988079,
+              "audioTime": 2.9386666666666668,
+              "scheduledAt": 2.9386666666666668,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 2.9386666666666668,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 6234.800000011921,
+              "audioTime": 3.104,
+              "scheduledAt": 3.104,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 3.104,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 6499.800000011921,
+              "audioTime": 3.3706666666666667,
+              "scheduledAt": 3.3706666666666667,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 3.3706666666666667,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 6716.600000023842,
+              "audioTime": 3.584,
+              "scheduledAt": 3.584,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 3.584,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 6916.600000023842,
+              "audioTime": 3.7866666666666666,
+              "scheduledAt": 3.7866666666666666,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 3.7866666666666666,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 7266.699999988079,
+              "audioTime": 4.133333333333334,
+              "scheduledAt": 4.133333333333334,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 4.133333333333334,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 7417,
+              "audioTime": 4.288,
+              "scheduledAt": 4.288,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 4.288,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 7649.699999988079,
+              "audioTime": 4.517333333333333,
+              "scheduledAt": 4.517333333333333,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 4.517333333333333,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 7983.399999976158,
+              "audioTime": 4.8533333333333335,
+              "scheduledAt": 4.8533333333333335,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 4.8533333333333335,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 8200.600000023842,
+              "audioTime": 5.072,
+              "scheduledAt": 5.072,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 5.072,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 8383.5,
+              "audioTime": 5.253333333333333,
+              "scheduledAt": 5.253333333333333,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 5.253333333333333,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 8600.399999976158,
+              "audioTime": 5.472,
+              "scheduledAt": 5.472,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 5.472,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 8851,
+              "audioTime": 5.717333333333333,
+              "scheduledAt": 5.717333333333333,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 5.717333333333333,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 9152.199999988079,
+              "audioTime": 6.021333333333334,
+              "scheduledAt": 6.021333333333334,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 6.021333333333334,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 9317.100000023842,
+              "audioTime": 6.1866666666666665,
+              "scheduledAt": 6.1866666666666665,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 6.1866666666666665,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 9500.800000011921,
+              "audioTime": 6.368,
+              "scheduledAt": 6.368,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 6.368,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 9783.399999976158,
+              "audioTime": 6.650666666666667,
+              "scheduledAt": 6.650666666666667,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 6.650666666666667,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 9983.5,
+              "audioTime": 6.8533333333333335,
+              "scheduledAt": 6.8533333333333335,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 6.8533333333333335,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 10151.600000023842,
+              "audioTime": 7.018666666666666,
+              "scheduledAt": 7.018666666666666,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 7.018666666666666,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 10417.399999976158,
+              "audioTime": 7.285333333333333,
+              "scheduledAt": 7.285333333333333,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 7.285333333333333,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 10584.300000011921,
+              "audioTime": 7.450666666666667,
+              "scheduledAt": 7.450666666666667,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 7.450666666666667,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 10785,
+              "audioTime": 7.653333333333333,
+              "scheduledAt": 7.653333333333333,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 7.653333333333333,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 11018.399999976158,
+              "audioTime": 7.888,
+              "scheduledAt": 7.888,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 7.888,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 11250.699999988079,
+              "audioTime": 8.117333333333333,
+              "scheduledAt": 8.117333333333333,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 8.117333333333333,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 11452.699999988079,
+              "audioTime": 8.32,
+              "scheduledAt": 8.32,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 8.32,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 11618.800000011921,
+              "audioTime": 8.485333333333333,
+              "scheduledAt": 8.485333333333333,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 8.485333333333333,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 11818.399999976158,
+              "audioTime": 8.688,
+              "scheduledAt": 8.688,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 8.688,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 12018.399999976158,
+              "audioTime": 8.885333333333334,
+              "scheduledAt": 8.885333333333334,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 8.885333333333334,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 12169.300000011921,
+              "audioTime": 9.04,
+              "scheduledAt": 9.04,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 9.04,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 12384.800000011921,
+              "audioTime": 9.253333333333334,
+              "scheduledAt": 9.253333333333334,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 9.253333333333334,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 12567.100000023842,
+              "audioTime": 9.434666666666667,
+              "scheduledAt": 9.434666666666667,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 9.434666666666667,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 12736,
+              "audioTime": 9.605333333333334,
+              "scheduledAt": 9.605333333333334,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 9.605333333333334,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            },
+            {
+              "contextId": 0,
+              "at": 13018.399999976158,
+              "audioTime": 9.888,
+              "scheduledAt": 9.888,
+              "gain": 0.09000000000000001,
+              "gainScheduledAt": 9.888,
+              "gainBeforeRenderQuantum": 1,
+              "rate": 1,
+              "duration": 0.15,
+              "contextState": "running",
+              "hidden": false,
+              "nativeSource": true
+            }
+          ],
+          "stops": [],
+          "operations": [],
+          "gestures": [
+            {
+              "at": 3120.399999976158,
+              "trusted": true,
+              "target": "H1"
+            }
+          ]
+        },
+        "contextStates": [
+          "running"
+        ],
+        "dirt": 1016771.0596703087,
+        "terrain": [
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99999400.84143989
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99999090.8052889
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99998799.6106559
+          },
+          {
+            "stage": 3,
+            "health": 99999686.91124868
+          },
+          {
+            "stage": 3,
+            "health": 99999206.88127339
+          },
+          {
+            "stage": 3,
+            "health": 99999562.55208446
+          },
+          {
+            "stage": 3,
+            "health": 99998771.96121554
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99999545.40264454
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99998341.49194883
+          },
+          {
+            "stage": 3,
+            "health": 99998517.40194134
+          },
+          {
+            "stage": 3,
+            "health": 99999802.7128423
+          },
+          {
+            "stage": 3,
+            "health": 99999125.09559427
+          },
+          {
+            "stage": 3,
+            "health": 99998329.11033902
+          },
+          {
+            "stage": 3,
+            "health": 99995818.49262393
+          },
+          {
+            "stage": 3,
+            "health": 99997033.97576955
+          },
+          {
+            "stage": 3,
+            "health": 99999834.1649152
+          },
+          {
+            "stage": 3,
+            "health": 99999725.57466103
+          },
+          {
+            "stage": 3,
+            "health": 99999725.45461503
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99999493.92860027
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99998172.53852434
+          },
+          {
+            "stage": 3,
+            "health": 99999296.6242932
+          },
+          {
+            "stage": 3,
+            "health": 99998718.28229484
+          },
+          {
+            "stage": 3,
+            "health": 99995699.45208052
+          },
+          {
+            "stage": 3,
+            "health": 99997255.06063373
+          },
+          {
+            "stage": 3,
+            "health": 99998725.69085318
+          },
+          {
+            "stage": 3,
+            "health": 99996230.5384767
+          },
+          {
+            "stage": 3,
+            "health": 99998183.14545275
+          },
+          {
+            "stage": 3,
+            "health": 99998812.4584447
+          },
+          {
+            "stage": 3,
+            "health": 99997416.43686382
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99999475.15568012
+          },
+          {
+            "stage": 3,
+            "health": 99998752.43254656
+          },
+          {
+            "stage": 3,
+            "health": 99998817.17577401
+          },
+          {
+            "stage": 3,
+            "health": 99996488.85795325
+          },
+          {
+            "stage": 3,
+            "health": 99999249.59155199
+          },
+          {
+            "stage": 3,
+            "health": 99995252.50337559
+          },
+          {
+            "stage": 3,
+            "health": 99996134.05890559
+          },
+          {
+            "stage": 3,
+            "health": 99998126.62947348
+          },
+          {
+            "stage": 3,
+            "health": 99997567.6177522
+          },
+          {
+            "stage": 3,
+            "health": 99996503.63445263
+          },
+          {
+            "stage": 3,
+            "health": 99998422.17720589
+          },
+          {
+            "stage": 3,
+            "health": 99998996.45764479
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99999090.57377166
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99998756.1425079
+          },
+          {
+            "stage": 3,
+            "health": 99998802.88725072
+          },
+          {
+            "stage": 3,
+            "health": 99999068.73395978
+          },
+          {
+            "stage": 3,
+            "health": 99997787.04197927
+          },
+          {
+            "stage": 3,
+            "health": 99997350.36864643
+          },
+          {
+            "stage": 3,
+            "health": 99996960.86708733
+          },
+          {
+            "stage": 3,
+            "health": 99997654.31787458
+          },
+          {
+            "stage": 3,
+            "health": 99998242.64217459
+          },
+          {
+            "stage": 3,
+            "health": 99999541.10670985
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99999512.34995697
+          },
+          {
+            "stage": 3,
+            "health": 99998177.79196906
+          },
+          {
+            "stage": 3,
+            "health": 99998713.36326402
+          },
+          {
+            "stage": 3,
+            "health": 99998131.32841976
+          },
+          {
+            "stage": 3,
+            "health": 99998407.81740807
+          },
+          {
+            "stage": 3,
+            "health": 99998842.1870008
+          },
+          {
+            "stage": 3,
+            "health": 99997719.60466442
+          },
+          {
+            "stage": 3,
+            "health": 99996752.2599404
+          },
+          {
+            "stage": 3,
+            "health": 99998266.62606823
+          },
+          {
+            "stage": 3,
+            "health": 99999193.7533772
+          },
+          {
+            "stage": 3,
+            "health": 99999566.8308699
+          },
+          {
+            "stage": 3,
+            "health": 99999625.47337985
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99998021.31190392
+          },
+          {
+            "stage": 3,
+            "health": 99999546.5859557
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99998623.11433603
+          },
+          {
+            "stage": 3,
+            "health": 99995393.50495449
+          },
+          {
+            "stage": 3,
+            "health": 99999481.04079607
+          },
+          {
+            "stage": 3,
+            "health": 99996973.3982309
+          },
+          {
+            "stage": 3,
+            "health": 99998187.51856023
+          },
+          {
+            "stage": 3,
+            "health": 99998631.75765377
+          },
+          {
+            "stage": 3,
+            "health": 99999788.42735875
+          },
+          {
+            "stage": 3,
+            "health": 99999725.5232127
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99999268.86792456
+          },
+          {
+            "stage": 3,
+            "health": 99998473.0853182
+          },
+          {
+            "stage": 3,
+            "health": 99999725.52321286
+          },
+          {
+            "stage": 3,
+            "health": 99998042.70297219
+          },
+          {
+            "stage": 3,
+            "health": 99999439.31620854
+          },
+          {
+            "stage": 3,
+            "health": 99999640.94217476
+          },
+          {
+            "stage": 3,
+            "health": 99994839.30476794
+          },
+          {
+            "stage": 3,
+            "health": 99999305.173289
+          },
+          {
+            "stage": 3,
+            "health": 99999541.10670984
+          },
+          {
+            "stage": 3,
+            "health": 99999283.12768397
+          },
+          {
+            "stage": 3,
+            "health": 99999546.5859557
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 99999593.98700798
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          },
+          {
+            "stage": 3,
+            "health": 100000000
+          }
+        ],
+        "workers": {
+          "crawler": 12,
+          "sporeling": 10,
+          "golem": 4,
+          "rootkeeper": 2,
+          "badger": 6,
+          "hauler": 2,
+          "surveyor": 1,
+          "engineer": 1,
+          "archivist": 1
+        },
+        "layerIndex": 5,
+        "awaitingDescent": false,
+        "soundEnabled": true
+      }
+    },
+    {
+      "width": 390,
+      "scenario": "no-diggers",
+      "pass": true,
+      "pageErrors": [],
+      "steps": [
+        {
+          "name": "uninteracted",
+          "contexts": 0,
+          "starts": 0,
+          "dirt": 75
+        },
+        {
+          "name": "unproductive-silent",
+          "starts": 0,
+          "unchangedDirt": true,
+          "contextStates": [
+            "running"
+          ]
+        }
+      ],
+      "scriptUrl": "/earthcore/assets/index-ChCUa1AD.js",
+      "final": {
+        "audio": {
+          "contexts": [
+            {
+              "id": 0,
+              "at": 3122.900000035763,
+              "sampleRate": 48000,
+              "nativeInstance": true
+            }
+          ],
+          "starts": [],
+          "stops": [],
+          "operations": [],
+          "gestures": [
+            {
+              "at": 3121.100000023842,
+              "trusted": true,
+              "target": "H1"
+            }
+          ]
+        },
+        "contextStates": [
+          "running"
+        ],
+        "dirt": 75,
+        "terrain": [
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          }
+        ],
+        "workers": {
+          "crawler": 0,
+          "sporeling": 0,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "layerIndex": 0,
+        "awaitingDescent": false,
+        "soundEnabled": true
+      }
+    },
+    {
+      "width": 1280,
+      "scenario": "no-diggers",
+      "pass": true,
+      "pageErrors": [],
+      "steps": [
+        {
+          "name": "uninteracted",
+          "contexts": 0,
+          "starts": 0,
+          "dirt": 75
+        },
+        {
+          "name": "unproductive-silent",
+          "starts": 0,
+          "unchangedDirt": true,
+          "contextStates": [
+            "running"
+          ]
+        }
+      ],
+      "scriptUrl": "/earthcore/assets/index-ChCUa1AD.js",
+      "final": {
+        "audio": {
+          "contexts": [
+            {
+              "id": 0,
+              "at": 3121.400000035763,
+              "sampleRate": 48000,
+              "nativeInstance": true
+            }
+          ],
+          "starts": [],
+          "stops": [],
+          "operations": [],
+          "gestures": [
+            {
+              "at": 3118.5,
+              "trusted": true,
+              "target": "H1"
+            }
+          ]
+        },
+        "contextStates": [
+          "running"
+        ],
+        "dirt": 75,
+        "terrain": [
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          },
+          {
+            "stage": 0,
+            "health": 480
+          }
+        ],
+        "workers": {
+          "crawler": 0,
+          "sporeling": 0,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "layerIndex": 0,
+        "awaitingDescent": false,
+        "soundEnabled": true
+      }
+    },
+    {
+      "width": 1280,
+      "scenario": "empty",
+      "pass": true,
+      "pageErrors": [],
+      "steps": [
+        {
+          "name": "uninteracted",
+          "contexts": 0,
+          "starts": 0,
+          "dirt": 75
+        },
+        {
+          "name": "unproductive-silent",
+          "starts": 0,
+          "unchangedDirt": true,
+          "contextStates": [
+            "running"
+          ]
+        }
+      ],
+      "scriptUrl": "/earthcore/assets/index-ChCUa1AD.js",
+      "final": {
+        "audio": {
+          "contexts": [
+            {
+              "id": 0,
+              "at": 3119.599999964237,
+              "sampleRate": 48000,
+              "nativeInstance": true
+            }
+          ],
+          "starts": [],
+          "stops": [],
+          "operations": [],
+          "gestures": [
+            {
+              "at": 3117.099999964237,
+              "trusted": true,
+              "target": "H1"
+            }
+          ]
+        },
+        "contextStates": [
+          "running"
+        ],
+        "dirt": 75,
+        "terrain": [
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          }
+        ],
+        "workers": {
+          "crawler": 1,
+          "sporeling": 0,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "layerIndex": 0,
+        "awaitingDescent": false,
+        "soundEnabled": true
+      }
+    },
+    {
+      "width": 390,
+      "scenario": "empty",
+      "pass": true,
+      "pageErrors": [],
+      "steps": [
+        {
+          "name": "uninteracted",
+          "contexts": 0,
+          "starts": 0,
+          "dirt": 75
+        },
+        {
+          "name": "unproductive-silent",
+          "starts": 0,
+          "unchangedDirt": true,
+          "contextStates": [
+            "running"
+          ]
+        }
+      ],
+      "scriptUrl": "/earthcore/assets/index-ChCUa1AD.js",
+      "final": {
+        "audio": {
+          "contexts": [
+            {
+              "id": 0,
+              "at": 3118.800000011921,
+              "sampleRate": 48000,
+              "nativeInstance": true
+            }
+          ],
+          "starts": [],
+          "stops": [],
+          "operations": [],
+          "gestures": [
+            {
+              "at": 3115.300000011921,
+              "trusted": true,
+              "target": "H1"
+            }
+          ]
+        },
+        "contextStates": [
+          "running"
+        ],
+        "dirt": 75,
+        "terrain": [
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          },
+          {
+            "stage": 4,
+            "health": 0
+          }
+        ],
+        "workers": {
+          "crawler": 1,
+          "sporeling": 0,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "layerIndex": 0,
+        "awaitingDescent": false,
+        "soundEnabled": true
+      }
+    }
+  ],
+  "browserVersion": "147.0.7727.15",
+  "finishedAt": "2026-09-05T17:24:12.985Z",
+  "passed": 8,
+  "failed": 0,
+  "observerNotes": [
+    "AudioParam.value immediately before the first render quantum can still be its default value. The corrected observer records actual native setValueAtTime calls; observer-v1 contains the first observation run with four false gain failures.",
+    "The final 8-case run used native Chromium Web Audio and passed. It verifies scheduling/lifecycle rather than subjective speaker loudness."
+  ]
+}

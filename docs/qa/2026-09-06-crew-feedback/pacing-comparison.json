@@ -1,0 +1,59 @@
+{
+  "method": "Each profile uses seeds 1-10. Standard median averages fifth/sixth sorted values; qa-pacing.ts original summary reports the upper middle observation. Baseline keeps current source except intercepting src/game/math.ts using git show HEAD:src/game/math.ts while bundling. Only resulting gameplay difference is spoon category de-duplication. No runtime path or human timing measured.",
+  "comparisons": [
+    {
+      "profile": "relaxed",
+      "completedBefore": 10,
+      "completedAfter": 10,
+      "beforeMedian": 99.81666666666666,
+      "afterMedian": 105.53333333333333,
+      "medianChangeMinutes": 5.716666666666669,
+      "medianChangePercent": 5.727166471865086,
+      "pairedMedianChangeMinutes": 0.4750000000000014,
+      "beforeRange": [
+        84.9,
+        111.03333333333333
+      ],
+      "afterRange": [
+        94.5,
+        119.9
+      ]
+    },
+    {
+      "profile": "active",
+      "completedBefore": 10,
+      "completedAfter": 10,
+      "beforeMedian": 60.766666666666666,
+      "afterMedian": 65.775,
+      "medianChangeMinutes": 5.00833333333334,
+      "medianChangePercent": 8.241908941305542,
+      "pairedMedianChangeMinutes": 5.274999999999999,
+      "beforeRange": [
+        53.78333333333333,
+        71.7
+      ],
+      "afterRange": [
+        58.86666666666667,
+        79.15
+      ]
+    },
+    {
+      "profile": "continuous",
+      "completedBefore": 10,
+      "completedAfter": 10,
+      "beforeMedian": 46.11666666666667,
+      "afterMedian": 47.35,
+      "medianChangeMinutes": 1.2333333333333343,
+      "medianChangePercent": 2.6743765811348075,
+      "pairedMedianChangeMinutes": 2.9166666666666643,
+      "beforeRange": [
+        36.03333333333333,
+        54.81666666666667
+      ],
+      "afterRange": [
+        44.4,
+        53.18333333333333
+      ]
+    }
+  ]
+}

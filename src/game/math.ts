@@ -65,7 +65,8 @@ export function getStats(state: GameState): GameStats {
   const directClickDamage = (3 + state.tools.striker * 3 * toolEfficiency) * manualTraining * comboMultiplier * overdrive * spellPower * eventDamage * boostDamage * modifierDamage;
   const workerKinds = Object.values(state.workers).filter((level) => level > 0).length;
   const coordination = 1 + workerKinds * state.skills.coordination * .035;
-  const toolKinds = Object.values(state.tools).filter((level) => level > 0).length + 1;
+  // The starter spoon always exists. Extra spoons improve clicks, not the number of tool categories.
+  const toolKinds = 1 + Object.entries(state.tools).filter(([id, level]) => id !== "striker" && level > 0).length;
   const workerPower = Object.values(getAutoWorkerContributions(state)).reduce((sum, contribution) => sum + contribution, 0);
   const toolNetwork = 1 + toolKinds * state.skills.toolNetwork * .025;
   const rootAura = 1 + state.workers.rootkeeper * .08 * (1 + state.skills.rootChorus * .15);
