@@ -1,0 +1,1353 @@
+{
+  "base": "http://127.0.0.1:4175/earthcore/",
+  "method": "Independent fixture contexts, real UI inputs; native RAF/timer observation only",
+  "results": [
+    {
+      "name": "layout 320px collapsed and expanded",
+      "status": "PASS",
+      "evidence": [
+        {
+          "expanded": false,
+          "canvas": {
+            "x": 0,
+            "y": 113,
+            "right": 320,
+            "bottom": 633,
+            "width": 320,
+            "height": 520
+          },
+          "actions": {
+            "x": 0,
+            "y": 633,
+            "right": 320,
+            "bottom": 853.953125,
+            "width": 320,
+            "height": 220.953125
+          },
+          "descend": {
+            "x": 18,
+            "y": 509.46160888671875,
+            "right": 302,
+            "bottom": 571.4616088867188,
+            "width": 284,
+            "height": 62
+          },
+          "actionOverflow": 0,
+          "overlapCanvas": 0,
+          "overlapDescend": 0,
+          "overflow": 0,
+          "targets": [
+            {
+              "text": "异常宝箱 3可稍后开启",
+              "width": 304,
+              "height": 61.390625
+            },
+            {
+              "text": "化石富集120 游戏秒",
+              "width": 304,
+              "height": 58
+            }
+          ],
+          "fonts": [
+            {
+              "text": "超载 · 伤害 ×2",
+              "px": 12
+            },
+            {
+              "text": "120 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "物资 · 产土 ×1.75",
+              "px": 12
+            },
+            {
+              "text": "110 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "勘探 · 寻宝率 26%",
+              "px": 12
+            },
+            {
+              "text": "100 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "异常宝箱 3",
+              "px": 15
+            },
+            {
+              "text": "可稍后开启",
+              "px": 12
+            },
+            {
+              "text": "",
+              "px": 12
+            }
+          ],
+          "cacheOpen": false,
+          "eventOpen": false,
+          "boosts": 3
+        },
+        {
+          "expanded": true,
+          "canvas": {
+            "x": 0,
+            "y": -608,
+            "right": 320,
+            "bottom": -88,
+            "width": 320,
+            "height": 520
+          },
+          "actions": {
+            "x": 0,
+            "y": -88,
+            "right": 320,
+            "bottom": 580.90625,
+            "width": 320,
+            "height": 668.90625
+          },
+          "descend": {
+            "x": 18,
+            "y": -211.87173461914062,
+            "right": 302,
+            "bottom": -149.87173461914062,
+            "width": 284,
+            "height": 62
+          },
+          "actionOverflow": 0,
+          "overlapCanvas": 0,
+          "overlapDescend": 0,
+          "overflow": 0,
+          "targets": [
+            {
+              "text": "异常宝箱 3可稍后开启",
+              "width": 304,
+              "height": 61.390625
+            },
+            {
+              "text": "超载伤害 ×260 游戏秒 · 保留已有更长强化",
+              "width": 138,
+              "height": 127.078125
+            },
+            {
+              "text": "物资+144 泥土产土 ×1.75 · 45 游戏秒 · 保留已有更长强化",
+              "width": 138,
+              "height": 127.078125
+            },
+            {
+              "text": "勘探1 件宝物 · 寻宝率 26%75 游戏秒 · 宝物无法收入时不扣箱 · 保留更长强化",
+              "width": 138,
+              "height": 147.375
+            },
+            {
+              "text": "校准对准中心，锁定频率完美最多 2 件宝物 · 偏移返土",
+              "width": 138,
+              "height": 147.375
+            },
+            {
+              "text": "化石富集120 游戏秒",
+              "width": 304,
+              "height": 58
+            },
+            {
+              "text": "封存样本保底宝物",
+              "width": 90,
+              "height": 61
+            },
+            {
+              "text": "超限开采高收益或扰动",
+              "width": 90,
+              "height": 61
+            },
+            {
+              "text": "频谱解码记忆序列",
+              "width": 90,
+              "height": 61
+            }
+          ],
+          "fonts": [
+            {
+              "text": "超载 · 伤害 ×2",
+              "px": 12
+            },
+            {
+              "text": "120 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "物资 · 产土 ×1.75",
+              "px": 12
+            },
+            {
+              "text": "110 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "勘探 · 寻宝率 26%",
+              "px": 12
+            },
+            {
+              "text": "100 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "异常宝箱 3",
+              "px": 15
+            },
+            {
+              "text": "可稍后开启",
+              "px": 12
+            },
+            {
+              "text": "",
+              "px": 12
+            },
+            {
+              "text": "每次消耗 1 箱，任选一种开启方式。",
+              "px": 13
+            },
+            {
+              "text": "超载",
+              "px": 15
+            },
+            {
+              "text": "伤害 ×2",
+              "px": 14
+            },
+            {
+              "text": "60 游戏秒 · 保留已有更长强化",
+              "px": 12
+            },
+            {
+              "text": "物资",
+              "px": 15
+            },
+            {
+              "text": "+144 泥土",
+              "px": 14
+            },
+            {
+              "text": "产土 ×1.75 · 45 游戏秒 · 保留已有更长强化",
+              "px": 12
+            },
+            {
+              "text": "勘探",
+              "px": 15
+            },
+            {
+              "text": "1 件宝物 · 寻宝率 26%",
+              "px": 14
+            },
+            {
+              "text": "75 游戏秒 · 宝物无法收入时不扣箱 · 保留更长强化",
+              "px": 12
+            },
+            {
+              "text": "校准",
+              "px": 15
+            },
+            {
+              "text": "对准中心，锁定频率",
+              "px": 14
+            },
+            {
+              "text": "完美最多 2 件宝物 · 偏移返土",
+              "px": 12
+            },
+            {
+              "text": "泥土 ×1.5。可选择一种处理方式，收起后事件继续计时。",
+              "px": 13
+            },
+            {
+              "text": "保底宝物",
+              "px": 12
+            },
+            {
+              "text": "高收益或扰动",
+              "px": 12
+            },
+            {
+              "text": "记忆序列",
+              "px": 12
+            }
+          ],
+          "cacheOpen": true,
+          "eventOpen": true,
+          "boosts": 3
+        }
+      ],
+      "seconds": 1.506
+    },
+    {
+      "name": "layout 390px collapsed and expanded",
+      "status": "PASS",
+      "evidence": [
+        {
+          "expanded": false,
+          "canvas": {
+            "x": 0,
+            "y": 113,
+            "right": 390,
+            "bottom": 633,
+            "width": 390,
+            "height": 520
+          },
+          "actions": {
+            "x": 0,
+            "y": 633,
+            "right": 390,
+            "bottom": 828.765625,
+            "width": 390,
+            "height": 195.765625
+          },
+          "descend": {
+            "x": 18,
+            "y": 509.4945068359375,
+            "right": 372,
+            "bottom": 571.4945068359375,
+            "width": 354,
+            "height": 62
+          },
+          "actionOverflow": 0,
+          "overlapCanvas": 0,
+          "overlapDescend": 0,
+          "overflow": 0,
+          "targets": [
+            {
+              "text": "异常宝箱 3可稍后开启",
+              "width": 374,
+              "height": 61.390625
+            },
+            {
+              "text": "化石富集120 游戏秒",
+              "width": 374,
+              "height": 58
+            }
+          ],
+          "fonts": [
+            {
+              "text": "超载 · 伤害 ×2",
+              "px": 12
+            },
+            {
+              "text": "120 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "物资 · 产土 ×1.75",
+              "px": 12
+            },
+            {
+              "text": "110 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "勘探 · 寻宝率 26%",
+              "px": 12
+            },
+            {
+              "text": "100 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "异常宝箱 3",
+              "px": 15
+            },
+            {
+              "text": "可稍后开启",
+              "px": 12
+            },
+            {
+              "text": "",
+              "px": 12
+            }
+          ],
+          "cacheOpen": false,
+          "eventOpen": false,
+          "boosts": 3
+        },
+        {
+          "expanded": true,
+          "canvas": {
+            "x": 0,
+            "y": -525,
+            "right": 390,
+            "bottom": -5,
+            "width": 390,
+            "height": 520
+          },
+          "actions": {
+            "x": 0,
+            "y": -5,
+            "right": 390,
+            "bottom": 561.734375,
+            "width": 390,
+            "height": 566.734375
+          },
+          "descend": {
+            "x": 18,
+            "y": -128.7843017578125,
+            "right": 372,
+            "bottom": -66.7843017578125,
+            "width": 354,
+            "height": 62
+          },
+          "actionOverflow": 0,
+          "overlapCanvas": 0,
+          "overlapDescend": 0,
+          "overflow": 0,
+          "targets": [
+            {
+              "text": "异常宝箱 3可稍后开启",
+              "width": 374,
+              "height": 61.390625
+            },
+            {
+              "text": "超载伤害 ×260 游戏秒 · 保留已有更长强化",
+              "width": 173,
+              "height": 108.484375
+            },
+            {
+              "text": "物资+144 泥土产土 ×1.75 · 45 游戏秒 · 保留已有更长强化",
+              "width": 173,
+              "height": 108.484375
+            },
+            {
+              "text": "勘探1 件宝物 · 寻宝率 26%75 游戏秒 · 宝物无法收入时不扣箱 · 保留更长强化",
+              "width": 173,
+              "height": 108.484375
+            },
+            {
+              "text": "校准对准中心，锁定频率完美最多 2 件宝物 · 偏移返土",
+              "width": 173,
+              "height": 108.484375
+            },
+            {
+              "text": "化石富集120 游戏秒",
+              "width": 374,
+              "height": 58
+            },
+            {
+              "text": "封存样本保底宝物",
+              "width": 113.328125,
+              "height": 61
+            },
+            {
+              "text": "超限开采高收益或扰动",
+              "width": 113.328125,
+              "height": 61
+            },
+            {
+              "text": "频谱解码记忆序列",
+              "width": 113.34375,
+              "height": 61
+            }
+          ],
+          "fonts": [
+            {
+              "text": "超载 · 伤害 ×2",
+              "px": 12
+            },
+            {
+              "text": "120 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "物资 · 产土 ×1.75",
+              "px": 12
+            },
+            {
+              "text": "110 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "勘探 · 寻宝率 26%",
+              "px": 12
+            },
+            {
+              "text": "100 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "异常宝箱 3",
+              "px": 15
+            },
+            {
+              "text": "可稍后开启",
+              "px": 12
+            },
+            {
+              "text": "",
+              "px": 12
+            },
+            {
+              "text": "每次消耗 1 箱，任选一种开启方式。",
+              "px": 13
+            },
+            {
+              "text": "超载",
+              "px": 15
+            },
+            {
+              "text": "伤害 ×2",
+              "px": 14
+            },
+            {
+              "text": "60 游戏秒 · 保留已有更长强化",
+              "px": 12
+            },
+            {
+              "text": "物资",
+              "px": 15
+            },
+            {
+              "text": "+144 泥土",
+              "px": 14
+            },
+            {
+              "text": "产土 ×1.75 · 45 游戏秒 · 保留已有更长强化",
+              "px": 12
+            },
+            {
+              "text": "勘探",
+              "px": 15
+            },
+            {
+              "text": "1 件宝物 · 寻宝率 26%",
+              "px": 14
+            },
+            {
+              "text": "75 游戏秒 · 宝物无法收入时不扣箱 · 保留更长强化",
+              "px": 12
+            },
+            {
+              "text": "校准",
+              "px": 15
+            },
+            {
+              "text": "对准中心，锁定频率",
+              "px": 14
+            },
+            {
+              "text": "完美最多 2 件宝物 · 偏移返土",
+              "px": 12
+            },
+            {
+              "text": "泥土 ×1.5。可选择一种处理方式，收起后事件继续计时。",
+              "px": 13
+            },
+            {
+              "text": "保底宝物",
+              "px": 12
+            },
+            {
+              "text": "高收益或扰动",
+              "px": 12
+            },
+            {
+              "text": "记忆序列",
+              "px": 12
+            }
+          ],
+          "cacheOpen": true,
+          "eventOpen": true,
+          "boosts": 3
+        }
+      ],
+      "seconds": 1.023
+    },
+    {
+      "name": "layout 768px collapsed and expanded",
+      "status": "PASS",
+      "evidence": [
+        {
+          "expanded": false,
+          "canvas": {
+            "x": 0,
+            "y": 122.71875,
+            "right": 768,
+            "bottom": 662.71875,
+            "width": 768,
+            "height": 540
+          },
+          "actions": {
+            "x": 0,
+            "y": 662.71875,
+            "right": 768,
+            "bottom": 771.296875,
+            "width": 768,
+            "height": 108.578125
+          },
+          "descend": {
+            "x": 204,
+            "y": 539.1806030273438,
+            "right": 564,
+            "bottom": 601.1806030273438,
+            "width": 360,
+            "height": 62
+          },
+          "actionOverflow": 0,
+          "overlapCanvas": 0,
+          "overlapDescend": 0,
+          "overflow": 0,
+          "targets": [
+            {
+              "text": "异常宝箱 3可稍后开启",
+              "width": 370,
+              "height": 61.390625
+            },
+            {
+              "text": "化石富集120 游戏秒",
+              "width": 370,
+              "height": 58
+            }
+          ],
+          "fonts": [
+            {
+              "text": "超载 · 伤害 ×2",
+              "px": 12
+            },
+            {
+              "text": "120 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "物资 · 产土 ×1.75",
+              "px": 12
+            },
+            {
+              "text": "110 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "勘探 · 寻宝率 26%",
+              "px": 12
+            },
+            {
+              "text": "100 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "异常宝箱 3",
+              "px": 15
+            },
+            {
+              "text": "可稍后开启",
+              "px": 12
+            },
+            {
+              "text": "",
+              "px": 12
+            }
+          ],
+          "cacheOpen": false,
+          "eventOpen": false,
+          "boosts": 3
+        },
+        {
+          "expanded": true,
+          "canvas": {
+            "x": 0,
+            "y": 122.71875,
+            "right": 768,
+            "bottom": 662.71875,
+            "width": 768,
+            "height": 540
+          },
+          "actions": {
+            "x": 0,
+            "y": 662.71875,
+            "right": 768,
+            "bottom": 1039.765625,
+            "width": 768,
+            "height": 377.046875
+          },
+          "descend": {
+            "x": 204,
+            "y": 538.8798828125,
+            "right": 564,
+            "bottom": 600.8798828125,
+            "width": 360,
+            "height": 62
+          },
+          "actionOverflow": 0,
+          "overlapCanvas": 0,
+          "overlapDescend": 0,
+          "overflow": 0,
+          "targets": [
+            {
+              "text": "异常宝箱 3可稍后开启",
+              "width": 370,
+              "height": 61.390625
+            },
+            {
+              "text": "超载伤害 ×260 游戏秒 · 保留已有更长强化",
+              "width": 169,
+              "height": 108.484375
+            },
+            {
+              "text": "物资+144 泥土产土 ×1.75 · 45 游戏秒 · 保留已有更长强化",
+              "width": 169,
+              "height": 108.484375
+            },
+            {
+              "text": "勘探1 件宝物 · 寻宝率 26%75 游戏秒 · 宝物无法收入时不扣箱 · 保留更长强化",
+              "width": 169,
+              "height": 108.484375
+            },
+            {
+              "text": "校准对准中心，锁定频率完美最多 2 件宝物 · 偏移返土",
+              "width": 169,
+              "height": 108.484375
+            },
+            {
+              "text": "化石富集120 游戏秒",
+              "width": 370,
+              "height": 58
+            },
+            {
+              "text": "封存样本保底宝物",
+              "width": 110.65625,
+              "height": 68
+            },
+            {
+              "text": "超限开采高收益或扰动",
+              "width": 110.671875,
+              "height": 68
+            },
+            {
+              "text": "频谱解码记忆序列",
+              "width": 110.65625,
+              "height": 68
+            }
+          ],
+          "fonts": [
+            {
+              "text": "超载 · 伤害 ×2",
+              "px": 12
+            },
+            {
+              "text": "120 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "物资 · 产土 ×1.75",
+              "px": 12
+            },
+            {
+              "text": "110 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "勘探 · 寻宝率 26%",
+              "px": 12
+            },
+            {
+              "text": "100 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "异常宝箱 3",
+              "px": 15
+            },
+            {
+              "text": "可稍后开启",
+              "px": 12
+            },
+            {
+              "text": "",
+              "px": 12
+            },
+            {
+              "text": "每次消耗 1 箱，任选一种开启方式。",
+              "px": 13
+            },
+            {
+              "text": "超载",
+              "px": 15
+            },
+            {
+              "text": "伤害 ×2",
+              "px": 14
+            },
+            {
+              "text": "60 游戏秒 · 保留已有更长强化",
+              "px": 12
+            },
+            {
+              "text": "物资",
+              "px": 15
+            },
+            {
+              "text": "+144 泥土",
+              "px": 14
+            },
+            {
+              "text": "产土 ×1.75 · 45 游戏秒 · 保留已有更长强化",
+              "px": 12
+            },
+            {
+              "text": "勘探",
+              "px": 15
+            },
+            {
+              "text": "1 件宝物 · 寻宝率 26%",
+              "px": 14
+            },
+            {
+              "text": "75 游戏秒 · 宝物无法收入时不扣箱 · 保留更长强化",
+              "px": 12
+            },
+            {
+              "text": "校准",
+              "px": 15
+            },
+            {
+              "text": "对准中心，锁定频率",
+              "px": 14
+            },
+            {
+              "text": "完美最多 2 件宝物 · 偏移返土",
+              "px": 12
+            },
+            {
+              "text": "泥土 ×1.5。可选择一种处理方式，收起后事件继续计时。",
+              "px": 13
+            },
+            {
+              "text": "保底宝物",
+              "px": 12
+            },
+            {
+              "text": "高收益或扰动",
+              "px": 12
+            },
+            {
+              "text": "记忆序列",
+              "px": 12
+            }
+          ],
+          "cacheOpen": true,
+          "eventOpen": true,
+          "boosts": 3
+        }
+      ],
+      "seconds": 1.138
+    },
+    {
+      "name": "layout 1280px collapsed and expanded",
+      "status": "PASS",
+      "evidence": [
+        {
+          "expanded": false,
+          "canvas": {
+            "x": 0,
+            "y": 66,
+            "right": 946,
+            "bottom": 711.421875,
+            "width": 946,
+            "height": 645.421875
+          },
+          "actions": {
+            "x": 0,
+            "y": 711.421875,
+            "right": 946,
+            "bottom": 820,
+            "width": 946,
+            "height": 108.578125
+          },
+          "descend": {
+            "x": 293,
+            "y": 587.8836669921875,
+            "right": 653,
+            "bottom": 649.8836669921875,
+            "width": 360,
+            "height": 62
+          },
+          "actionOverflow": 0,
+          "overlapCanvas": 0,
+          "overlapDescend": 0,
+          "overflow": 0,
+          "targets": [
+            {
+              "text": "异常宝箱 3可稍后开启",
+              "width": 459,
+              "height": 61.390625
+            },
+            {
+              "text": "化石富集120 游戏秒",
+              "width": 459,
+              "height": 58
+            }
+          ],
+          "fonts": [
+            {
+              "text": "超载 · 伤害 ×2",
+              "px": 12
+            },
+            {
+              "text": "120 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "物资 · 产土 ×1.75",
+              "px": 12
+            },
+            {
+              "text": "110 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "勘探 · 寻宝率 26%",
+              "px": 12
+            },
+            {
+              "text": "100 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "异常宝箱 3",
+              "px": 15
+            },
+            {
+              "text": "可稍后开启",
+              "px": 12
+            },
+            {
+              "text": "",
+              "px": 12
+            }
+          ],
+          "cacheOpen": false,
+          "eventOpen": false,
+          "boosts": 3
+        },
+        {
+          "expanded": true,
+          "canvas": {
+            "x": 0,
+            "y": 66,
+            "right": 946,
+            "bottom": 442.953125,
+            "width": 946,
+            "height": 376.953125
+          },
+          "actions": {
+            "x": 0,
+            "y": 442.953125,
+            "right": 946,
+            "bottom": 820,
+            "width": 946,
+            "height": 377.046875
+          },
+          "descend": {
+            "x": 293,
+            "y": 319.1688537597656,
+            "right": 653,
+            "bottom": 381.1688537597656,
+            "width": 360,
+            "height": 62
+          },
+          "actionOverflow": 0,
+          "overlapCanvas": 0,
+          "overlapDescend": 0,
+          "overflow": 0,
+          "targets": [
+            {
+              "text": "异常宝箱 3可稍后开启",
+              "width": 459,
+              "height": 61.390625
+            },
+            {
+              "text": "超载伤害 ×260 游戏秒 · 保留已有更长强化",
+              "width": 213.5,
+              "height": 108.484375
+            },
+            {
+              "text": "物资+144 泥土产土 ×1.75 · 45 游戏秒 · 保留已有更长强化",
+              "width": 213.5,
+              "height": 108.484375
+            },
+            {
+              "text": "勘探1 件宝物 · 寻宝率 26%75 游戏秒 · 宝物无法收入时不扣箱 · 保留更长强化",
+              "width": 213.5,
+              "height": 108.484375
+            },
+            {
+              "text": "校准对准中心，锁定频率完美最多 2 件宝物 · 偏移返土",
+              "width": 213.5,
+              "height": 108.484375
+            },
+            {
+              "text": "化石富集120 游戏秒",
+              "width": 459,
+              "height": 58
+            },
+            {
+              "text": "封存样本保底宝物",
+              "width": 140.328125,
+              "height": 68
+            },
+            {
+              "text": "超限开采高收益或扰动",
+              "width": 140.328125,
+              "height": 68
+            },
+            {
+              "text": "频谱解码记忆序列",
+              "width": 140.328125,
+              "height": 68
+            }
+          ],
+          "fonts": [
+            {
+              "text": "超载 · 伤害 ×2",
+              "px": 12
+            },
+            {
+              "text": "120 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "物资 · 产土 ×1.75",
+              "px": 12
+            },
+            {
+              "text": "110 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "勘探 · 寻宝率 26%",
+              "px": 12
+            },
+            {
+              "text": "100 游戏秒",
+              "px": 12
+            },
+            {
+              "text": "异常宝箱 3",
+              "px": 15
+            },
+            {
+              "text": "可稍后开启",
+              "px": 12
+            },
+            {
+              "text": "",
+              "px": 12
+            },
+            {
+              "text": "每次消耗 1 箱，任选一种开启方式。",
+              "px": 13
+            },
+            {
+              "text": "超载",
+              "px": 15
+            },
+            {
+              "text": "伤害 ×2",
+              "px": 14
+            },
+            {
+              "text": "60 游戏秒 · 保留已有更长强化",
+              "px": 12
+            },
+            {
+              "text": "物资",
+              "px": 15
+            },
+            {
+              "text": "+144 泥土",
+              "px": 14
+            },
+            {
+              "text": "产土 ×1.75 · 45 游戏秒 · 保留已有更长强化",
+              "px": 12
+            },
+            {
+              "text": "勘探",
+              "px": 15
+            },
+            {
+              "text": "1 件宝物 · 寻宝率 26%",
+              "px": 14
+            },
+            {
+              "text": "75 游戏秒 · 宝物无法收入时不扣箱 · 保留更长强化",
+              "px": 12
+            },
+            {
+              "text": "校准",
+              "px": 15
+            },
+            {
+              "text": "对准中心，锁定频率",
+              "px": 14
+            },
+            {
+              "text": "完美最多 2 件宝物 · 偏移返土",
+              "px": 12
+            },
+            {
+              "text": "泥土 ×1.5。可选择一种处理方式，收起后事件继续计时。",
+              "px": 13
+            },
+            {
+              "text": "保底宝物",
+              "px": 12
+            },
+            {
+              "text": "高收益或扰动",
+              "px": 12
+            },
+            {
+              "text": "记忆序列",
+              "px": 12
+            }
+          ],
+          "cacheOpen": true,
+          "eventOpen": true,
+          "boosts": 3
+        }
+      ],
+      "seconds": 1.038
+    },
+    {
+      "name": "keyboard Space toggles discovery summaries without digging and mines on canvas",
+      "status": "PASS",
+      "evidence": [
+        {
+          "selector": ".cache-console",
+          "keyboardToggle": true,
+          "dirtUnchanged": 5000
+        },
+        {
+          "selector": ".event-line",
+          "keyboardToggle": true,
+          "dirtUnchanged": 5000
+        },
+        {
+          "selector": ".drill-canvas",
+          "spaceMined": true,
+          "dirtGain": 7.75
+        }
+      ],
+      "seconds": 0.981
+    },
+    {
+      "name": "load existing inventory without discovery; folding preserves inventory",
+      "status": "PASS",
+      "evidence": {
+        "existingCaches": 3,
+        "collapsedInventoryPreserved": true,
+        "reloadAnnouncement": ""
+      },
+      "seconds": 1.676
+    },
+    {
+      "name": "three cache rewards preserve longer boosts and exact wealth settlement",
+      "status": "PASS",
+      "evidence": [
+        {
+          "choice": "wealth",
+          "label": "物资\n+252 泥土\n产土 ×2.05 · 45 游戏秒 · 保留已有更长强化",
+          "message": "物资协议：获得 252 泥土；挖掘产土 ×2.05，强化剩余 120 游戏秒",
+          "before": 119.40000000000003,
+          "after": 119.23333333333338,
+          "dirtDelta": 252
+        },
+        {
+          "choice": "power",
+          "label": "超载\n伤害 ×2.45\n60 游戏秒 · 保留已有更长强化",
+          "message": "超载协议：伤害 ×2.45，强化剩余 120 游戏秒",
+          "before": 119.21666666666671,
+          "after": 119.16666666666671,
+          "dirtDelta": 0
+        },
+        {
+          "choice": "survey",
+          "label": "勘探\n1 件宝物 · 寻宝率 35%\n75 游戏秒 · 宝物无法收入时不扣箱 · 保留更长强化",
+          "message": "勘探协议：获得 L2 根脉雕像；宝物发现率 35%，强化剩余 120 游戏秒",
+          "before": 119.15000000000005,
+          "after": 119.11666666666672,
+          "dirtDelta": 0
+        }
+      ],
+      "seconds": 1.109
+    },
+    {
+      "name": "calibration locks four choices beyond HUD refresh and cancels cleanly",
+      "status": "PASS",
+      "evidence": {
+        "fourChoicesDisabledAfter550ms": true,
+        "canceledFrames": 1,
+        "pendingFrames": 0
+      },
+      "seconds": 1.632
+    },
+    {
+      "name": "calibration completion consumes once and empty inventory cleans focus",
+      "status": "PASS",
+      "evidence": {
+        "cachesOpened": 1,
+        "staleStopNoEffect": true,
+        "focus": "cargo-toggle",
+        "canceledFrames": 1,
+        "pendingFrames": 0
+      },
+      "seconds": 1.662
+    },
+    {
+      "name": "folding calibration stops animation and restores summary focus",
+      "status": "PASS",
+      "evidence": {
+        "canceledFrames": 1,
+        "pendingFrames": 0
+      },
+      "seconds": 1.976,
+      "previousFailure": "AssertionError [ERR_ASSERTION]: Hidden stop must be disabled\n    at assertCalibrationStopped (/Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-encounters.cjs:53:3)\n    at async /Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-encounters.cjs:183:114\n    at async check (/Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-encounters.cjs:92:56)\n    at async /Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-encounters.cjs:181:3",
+      "confirmation": "Targeted retry after test waited up to 350 ms for native details toggle; original full-run failure preserved in encounter-results.json. Stale lock click while folded did not consume a cache."
+    },
+    {
+      "name": "importing empty inventory cancels active calibration",
+      "status": "PASS",
+      "evidence": {
+        "method": "Public migration-code import into isolated context",
+        "canceledFrames": 1,
+        "pendingFrames": 0
+      },
+      "seconds": 1.382
+    },
+    {
+      "name": "decode locks alternatives and real successful sequence discovers two caches",
+      "status": "PASS",
+      "evidence": {
+        "method": "Read displayed sequence and click matching tone buttons; no state manipulation",
+        "sequence": [
+          2,
+          0,
+          1
+        ],
+        "added": 2,
+        "announcement": "+2 新发现",
+        "alternativesLocked": true
+      },
+      "seconds": 2.197
+    },
+    {
+      "name": "decode cancellation clears pending timer and retry does not refill event",
+      "status": "PASS",
+      "evidence": {
+        "canceledTimer": {
+          "id": 5,
+          "delay": 1200,
+          "at": 680.6000000238419,
+          "fired": false,
+          "canceled": true
+        },
+        "secondsBeforeRetry": 28.533333333333417,
+        "secondsAfterRetry": 28.500000000000085
+      },
+      "seconds": 2.332
+    },
+    {
+      "name": "folding decode clears hidden input and memory timer",
+      "status": "PASS",
+      "evidence": {
+        "id": 5,
+        "delay": 1200,
+        "at": 699.9000000357628,
+        "fired": false,
+        "canceled": true
+      },
+      "seconds": 2.344
+    },
+    {
+      "name": "event expiry during decode removes controls and stale input cannot reward",
+      "status": "PASS",
+      "evidence": {
+        "method": "Natural 30 game-second decode grace expires at x4",
+        "staleInputNoEffect": true,
+        "activeEvent": null
+      },
+      "seconds": 8.43
+    },
+    {
+      "name": "import replacement during decode clears memory timer and hidden inputs",
+      "status": "PASS",
+      "evidence": {
+        "method": "Public migration-code import into isolated context",
+        "timer": {
+          "id": 5,
+          "delay": 1200,
+          "at": 769.6000000238419,
+          "fired": false,
+          "canceled": true
+        }
+      },
+      "seconds": 2.403
+    },
+    {
+      "name": "x1 and x4 countdowns use game seconds with real-time estimate",
+      "status": "PASS",
+      "evidence": [
+        {
+          "speed": 1,
+          "wall": 1.113,
+          "eventRate": 0.9883198562443284,
+          "boostRate": 0.9883198562443284,
+          "countdown": "119 游戏秒",
+          "boost": "119 游戏秒"
+        },
+        {
+          "speed": 4,
+          "wall": 1.106,
+          "eventRate": 3.9783001808316,
+          "boostRate": 3.9783001808316,
+          "countdown": "115 游戏秒 · 约 29 秒",
+          "boost": "115 游戏秒 · 约 29 秒"
+        }
+      ],
+      "seconds": 3.003
+    },
+    {
+      "name": "reduced motion keeps real discovery readable without movement",
+      "status": "PASS",
+      "evidence": {
+        "animations": [],
+        "transform": "none",
+        "announcement": "+2 新发现"
+      },
+      "seconds": 2.276
+    },
+    {
+      "name": "new toast survives old timeout and explicit close works",
+      "status": "PASS",
+      "evidence": {
+        "firstText": "超载协议：伤害 ×2，强化剩余 60 游戏秒",
+        "secondText": "物资协议：获得 144 泥土；挖掘产土 ×1.75，强化剩余 45 游戏秒",
+        "oldTimer": {
+          "id": 5,
+          "delay": 4000,
+          "at": 681.8000000119209,
+          "fired": false,
+          "canceled": true
+        },
+        "keyboardDismissed": true,
+        "keyboardReturnFocus": "wealth",
+        "autoHideReturnFocus": "canvas"
+      },
+      "seconds": 9.053
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:4175/favicon.ico"
+  ],
+  "verificationRounds": [
+    "encounter-results.json: 18 pass, 1 native details toggle timing assertion failure",
+    "fold-confirm/encounter-results.json: only that scenario rerun; pass after bounded scheduling wait"
+  ]
+}

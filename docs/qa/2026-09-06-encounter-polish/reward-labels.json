@@ -1,0 +1,50 @@
+{
+  "base": "http://127.0.0.1:4175/earthcore/",
+  "results": [
+    {
+      "name": "wealth cache displayed amount equals settled dirt",
+      "status": "PASS",
+      "evidence": {
+        "title": "立即获得 158,760 泥土，并获得45游戏秒产量强化，产土 ×1.75；已有更长强化时保留原剩余时间",
+        "advertised": 158760,
+        "settled": 158760,
+        "message": "物资协议：获得 158,760 泥土；挖掘产土 ×1.75，强化剩余 45 游戏秒"
+      },
+      "seconds": 1.274
+    },
+    {
+      "name": "amplified command and cache labels 320px",
+      "status": "PASS",
+      "evidence": {
+        "rally": "主动与自动破岩 ×2.45",
+        "haul": "挖掘产土 ×2.05",
+        "cache": "伤害 ×2.45",
+        "before": 1945.4,
+        "after": 4766.2,
+        "actualMultiplier": 2.449984579006888,
+        "toast": "超载协议：伤害 ×2.45，强化剩余 60 游戏秒",
+        "store": "主动与自动破岩 ×2.45 · 28 游戏秒"
+      },
+      "seconds": 1.23
+    },
+    {
+      "name": "amplified command and cache labels 1280px",
+      "status": "PASS",
+      "evidence": {
+        "rally": "主动与自动破岩 ×2.45",
+        "haul": "挖掘产土 ×2.05",
+        "cache": "伤害 ×2.45",
+        "before": 1945.4,
+        "after": 4766.2,
+        "actualMultiplier": 2.449984579006888,
+        "toast": "超载协议：伤害 ×2.45，强化剩余 60 游戏秒",
+        "store": "主动与自动破岩 ×2.45 · 28 游戏秒"
+      },
+      "seconds": 1.082
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

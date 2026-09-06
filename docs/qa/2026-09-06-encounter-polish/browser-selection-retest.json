@@ -1,0 +1,19 @@
+{
+  "base": "http://127.0.0.1:4175/earthcore/",
+  "results": [
+    {
+      "name": "inventory refresh preserves inspected treasure",
+      "status": "PASS",
+      "seconds": 5.726,
+      "evidence": {
+        "focusedTreasure": "amber",
+        "inspectedTreasure": "seedLocket",
+        "selectionSurvivesReward": true,
+        "correctItemSold": true
+      }
+    }
+  ],
+  "issues": [],
+  "pageErrors": [],
+  "consoleErrors": []
+}

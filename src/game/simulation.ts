@@ -103,10 +103,10 @@ function guaranteeLayerTreasure(state: GameState): void {
 
 export function openCache(state: GameState, choice: CacheChoice, random: RandomSource = Math.random): string | null {
   if (state.sealedCaches <= 0) return null;
-  if (choice === "survey") { const treasure = chooseTreasure(state, random, .22); if (!storeTreasure(state, treasure)) return `背包新格不足，L${treasure.tier} ${treasure.name} 未收入，宝箱没有消耗`; state.sealedCaches -= 1; state.runStats.cachesOpened += 1; state.boosts.find = Math.max(state.boosts.find, 75); return `勘探协议：获得 L${treasure.tier} ${treasure.name}，75 秒内寻宝率提高`; }
+  if (choice === "survey") { const treasure = chooseTreasure(state, random, .22); if (!storeTreasure(state, treasure)) return `背包新格不足，L${treasure.tier} ${treasure.name} 未收入，宝箱没有消耗`; state.sealedCaches -= 1; state.runStats.cachesOpened += 1; state.boosts.find = Math.max(state.boosts.find, 75); return `勘探协议：获得 L${treasure.tier} ${treasure.name}；宝物发现率 ${(getStats(state).findChance * 100).toLocaleString("zh-CN", { maximumFractionDigits: 2 })}%，强化剩余 ${Math.ceil(state.boosts.find)} 游戏秒`; }
   state.sealedCaches -= 1; state.runStats.cachesOpened += 1;
   if (choice === "power") { state.boosts.damage = Math.max(state.boosts.damage, 60); return `超载协议：伤害 ×${boostEffectValue(state, "damage").toLocaleString("zh-CN", { maximumFractionDigits: 2 })}，强化剩余 ${Math.ceil(state.boosts.damage)} 游戏秒`; }
-  if (choice === "wealth") { const reward = getCacheWealthReward(state); state.dirt += reward; state.boosts.yield = Math.max(state.boosts.yield, 45); return `物资协议：获得 ${reward.toLocaleString("zh-CN")} 泥土，45 秒产量提高`; }
+  if (choice === "wealth") { const reward = getCacheWealthReward(state); state.dirt += reward; state.boosts.yield = Math.max(state.boosts.yield, 45); return `物资协议：获得 ${reward.toLocaleString("zh-CN")} 泥土；挖掘产土 ×${boostEffectValue(state, "yield").toLocaleString("zh-CN", { maximumFractionDigits: 2 })}，强化剩余 ${Math.ceil(state.boosts.yield)} 游戏秒`; }
   return null;
 }
 
@@ -116,9 +116,9 @@ export function calibrateCache(state: GameState, score: number, random: RandomSo
   if (accuracy >= .85) {
     const treasures = [chooseTreasure(state, random, .38), chooseTreasure(state, random, .3)], stored = treasures.filter((treasure) => storeTreasure(state, treasure)), missed = treasures.length - stored.length;
     state.boosts.damage = Math.max(state.boosts.damage, 90); state.boosts.find = Math.max(state.boosts.find, 90);
-    return `完美校准：${stored.length ? `获得 ${stored.map((treasure) => `L${treasure.tier} ${treasure.name}`).join("、")}；` : ""}${missed ? `背包已满，${missed} 件宝物未收入；` : ""}90 秒超载与勘探强化`;
+    return `完美校准：${stored.length ? `获得 ${stored.map((treasure) => `L${treasure.tier} ${treasure.name}`).join("、")}；` : ""}${missed ? `背包已满，${missed} 件宝物未收入；` : ""}伤害 ×${boostEffectValue(state, "damage").toLocaleString("zh-CN", { maximumFractionDigits: 2 })}，剩余 ${Math.ceil(state.boosts.damage)} 游戏秒；宝物发现率 ${(getStats(state).findChance * 100).toLocaleString("zh-CN", { maximumFractionDigits: 2 })}%，剩余 ${Math.ceil(state.boosts.find)} 游戏秒`;
   }
-  if (accuracy >= .55) { const treasure = chooseTreasure(state, random, .2), stored = storeTreasure(state, treasure); state.boosts.find = Math.max(state.boosts.find, 60); return `校准成功：${stored ? `获得 L${treasure.tier} ${treasure.name}` : "背包已满，宝物未收入"}；60 秒寻宝强化`; }
+  if (accuracy >= .55) { const treasure = chooseTreasure(state, random, .2), stored = storeTreasure(state, treasure); state.boosts.find = Math.max(state.boosts.find, 60); return `校准成功：${stored ? `获得 L${treasure.tier} ${treasure.name}` : "背包已满，宝物未收入"}；宝物发现率 ${(getStats(state).findChance * 100).toLocaleString("zh-CN", { maximumFractionDigits: 2 })}%，强化剩余 ${Math.ceil(state.boosts.find)} 游戏秒`; }
   const fallback = Math.round(getLayerDirt(state) * 8); state.dirt += fallback; return `校准偏移：回收 ${fallback.toLocaleString("zh-CN")} 泥土`;
 }
 

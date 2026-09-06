@@ -134,6 +134,14 @@ Unlocked field commands sit in a separate row below the canvas. Their effect, pr
 
 In the lower mantle and later, when no upgrade is affordable and rally can be used, a quiet optional hint identifies that existing action. It never spends currency. At 601–920px the header wraps whole control groups and the field reserves space above the bottom dock.
 
+### Discoveries and event choices
+
+Caches and timed events sit below the field in native, initially collapsed disclosures. The field remains free of decision overlays. Ivory names, gold outcomes and mint active boosts keep choices legible; each cache option states its one-box cost, actual reward and game-second duration. Existing stronger or longer effects and inventory constraints are explained before the choice. On phones the controls flow below a stable-height field with two cache columns; desktop allows a bounded scroll region on short screens, while ordinary expanded layouts show all four choices. Existing boosts occupy a separate status row. Timed events also show approximate real seconds at faster speeds; caches can wait.
+
+A newly earned cache gives one brief original pixel-chest motion and a polite count announcement. Loading a save is not a new discovery, and reduced motion keeps the count without the movement. Calibration and decoding have exclusive in-progress controls, explicit cancellation and focus recovery. Calibration green covers 42.5–57.5%, yellow covers the remaining successful 27.5–72.5%; these intervals match real reward thresholds.
+
+Receipts stay readable for a message-length-dependent interval and have an explicit 44px dismissal control. New receipts replace the old timer, and dismissal only restores focus when the player was interacting with the receipt. Space on native controls keeps its ordinary action; field Space still digs.
+
 ### Skill tree
 
 The 48 nodes grow from manual, automatic and exploration roots into the shared final branch. Hidden branches reveal when their prerequisites reach the required level. Locked nodes show a lock and requirement or shortage; available purchases are gold; maxed points are mint. Level and price update with the balance.

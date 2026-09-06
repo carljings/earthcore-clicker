@@ -1,0 +1,218 @@
+{
+  "base": "http://127.0.0.1:4175/earthcore/",
+  "method": "Independent fixture contexts, real UI inputs; native RAF/timer observation only",
+  "results": [
+    {
+      "name": "layout 320px collapsed and expanded",
+      "status": "FAIL",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 6994.65ms exceeded.\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    2 × waiting for element to be stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying scroll into view action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying scroll into view action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    13 × waiting for element to be stable\u001b[22m\n\u001b[2m       - element is not stable\u001b[22m\n\u001b[2m     - retrying scroll into view action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-encounters.cjs:126:43\n    at async check (/Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-encounters.cjs:92:56)\n    at async /Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-encounters.cjs:105:46",
+      "screenshot": "failed-1-layout_320px_collapsed_and_expanded.png"
+    },
+    {
+      "name": "layout 390px collapsed and expanded",
+      "status": "FAIL",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 6997.278ms exceeded.\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    2 × waiting for element to be stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying scroll into view action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying scroll into view action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    13 × waiting for element to be stable\u001b[22m\n\u001b[2m       - element is not stable\u001b[22m\n\u001b[2m     - retrying scroll into view action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-encounters.cjs:126:43\n    at async check (/Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-encounters.cjs:92:56)\n    at async /Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-encounters.cjs:105:46",
+      "screenshot": "failed-2-layout_390px_collapsed_and_expanded.png"
+    },
+    {
+      "name": "layout 768px collapsed and expanded",
+      "status": "FAIL",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 6991.706000000002ms exceeded.\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    2 × waiting for element to be stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying scroll into view action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying scroll into view action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    13 × waiting for element to be stable\u001b[22m\n\u001b[2m       - element is not stable\u001b[22m\n\u001b[2m     - retrying scroll into view action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-encounters.cjs:126:43\n    at async check (/Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-encounters.cjs:92:56)\n    at async /Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-encounters.cjs:105:46",
+      "screenshot": "failed-3-layout_768px_collapsed_and_expanded.png"
+    },
+    {
+      "name": "layout 1280px collapsed and expanded",
+      "status": "FAIL",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 6997.110999999997ms exceeded.\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    2 × waiting for element to be stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying scroll into view action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying scroll into view action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    13 × waiting for element to be stable\u001b[22m\n\u001b[2m       - element is not stable\u001b[22m\n\u001b[2m     - retrying scroll into view action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-encounters.cjs:126:43\n    at async check (/Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-encounters.cjs:92:56)\n    at async /Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-encounters.cjs:105:46",
+      "screenshot": "failed-4-layout_1280px_collapsed_and_expanded.png"
+    },
+    {
+      "name": "load existing inventory without discovery; folding preserves inventory",
+      "status": "PASS",
+      "evidence": {
+        "existingCaches": 3,
+        "collapsedInventoryPreserved": true,
+        "reloadAnnouncement": ""
+      },
+      "seconds": 1.707
+    },
+    {
+      "name": "three cache rewards preserve longer boosts and exact wealth settlement",
+      "status": "PASS",
+      "evidence": [
+        {
+          "choice": "wealth",
+          "label": "物资\n+252 泥土\n产土 ×2.05 · 45 游戏秒 · 保留已有更长强化",
+          "message": "物资协议：获得 252 泥土；挖掘产土 ×2.05，强化剩余 120 游戏秒",
+          "before": 119.40000000000003,
+          "after": 119.25000000000004,
+          "dirtDelta": 252
+        },
+        {
+          "choice": "power",
+          "label": "超载\n伤害 ×2.45\n60 游戏秒 · 保留已有更长强化",
+          "message": "超载协议：伤害 ×2.45，强化剩余 120 游戏秒",
+          "before": 119.21666666666671,
+          "after": 119.18333333333338,
+          "dirtDelta": 0
+        },
+        {
+          "choice": "survey",
+          "label": "勘探\n1 件宝物 · 寻宝率 35%\n75 游戏秒 · 宝物无法收入时不扣箱 · 保留更长强化",
+          "message": "勘探协议：获得 L3 旧站铜扣；宝物发现率 35%，强化剩余 120 游戏秒",
+          "before": 119.16666666666671,
+          "after": 119.13333333333338,
+          "dirtDelta": 0
+        }
+      ],
+      "seconds": 1.104
+    },
+    {
+      "name": "calibration locks four choices beyond HUD refresh and cancels cleanly",
+      "status": "PASS",
+      "evidence": {
+        "fourChoicesDisabledAfter550ms": true,
+        "canceledFrames": 1,
+        "pendingFrames": 0
+      },
+      "seconds": 1.654
+    },
+    {
+      "name": "calibration completion consumes once and empty inventory cleans focus",
+      "status": "PASS",
+      "evidence": {
+        "cachesOpened": 1,
+        "staleStopNoEffect": true,
+        "focus": "cargo-toggle",
+        "canceledFrames": 1,
+        "pendingFrames": 0
+      },
+      "seconds": 1.649
+    },
+    {
+      "name": "folding calibration stops animation and restores summary focus",
+      "status": "PASS",
+      "evidence": {
+        "canceledFrames": 1,
+        "pendingFrames": 0
+      },
+      "seconds": 1.326
+    },
+    {
+      "name": "importing empty inventory cancels active calibration",
+      "status": "PASS",
+      "evidence": {
+        "method": "Public migration-code import into isolated context",
+        "canceledFrames": 1,
+        "pendingFrames": 0
+      },
+      "seconds": 1.444
+    },
+    {
+      "name": "decode locks alternatives and real successful sequence discovers two caches",
+      "status": "PASS",
+      "evidence": {
+        "method": "Read displayed sequence and click matching tone buttons; no state manipulation",
+        "sequence": [
+          1,
+          0,
+          1
+        ],
+        "added": 2,
+        "announcement": "+2 新发现",
+        "alternativesLocked": true
+      },
+      "seconds": 2.256
+    },
+    {
+      "name": "decode cancellation clears pending timer and retry does not refill event",
+      "status": "PASS",
+      "evidence": {
+        "canceledTimer": {
+          "id": 5,
+          "delay": 1200,
+          "at": 685.8999999761581,
+          "fired": false,
+          "canceled": true
+        },
+        "secondsBeforeRetry": 28.533333333333417,
+        "secondsAfterRetry": 28.48333333333342
+      },
+      "seconds": 2.414
+    },
+    {
+      "name": "folding decode clears hidden input and memory timer",
+      "status": "PASS",
+      "evidence": {
+        "id": 5,
+        "delay": 1200,
+        "at": 715,
+        "fired": false,
+        "canceled": true
+      },
+      "seconds": 2.368
+    },
+    {
+      "name": "event expiry during decode removes controls and stale input cannot reward",
+      "status": "PASS",
+      "evidence": {
+        "method": "Natural 30 game-second decode grace expires at x4",
+        "staleInputNoEffect": true,
+        "activeEvent": null
+      },
+      "seconds": 8.491
+    },
+    {
+      "name": "import replacement during decode clears memory timer and hidden inputs",
+      "status": "PASS",
+      "evidence": {
+        "method": "Public migration-code import into isolated context",
+        "timer": {
+          "id": 5,
+          "delay": 1200,
+          "at": 832.9000000357628,
+          "fired": false,
+          "canceled": true
+        }
+      },
+      "seconds": 2.475
+    },
+    {
+      "name": "x1 and x4 countdowns use game seconds with real-time estimate",
+      "status": "FAIL",
+      "error": "locator.click: Error: strict mode violation: locator('[data-game-speed=\"1\"]') resolved to 2 elements:\n    1) <main data-game-speed=\"1\" data-combo-tier=\"0\" class=\"station-shell\">…</main> aka getByRole('main')\n    2) <button type=\"button\" class=\"active\" data-game-speed=\"1\" aria-pressed=\"true\">×1</button> aka getByRole('button', { name: '×1', exact: true })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-game-speed=\"1\"]')\u001b[22m\n\n    at /Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-encounters.cjs:220:58\n    at async check (/Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-encounters.cjs:92:56)\n    at async /Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-encounters.cjs:217:3",
+      "screenshot": "failed-16-x1_and_x4_countdowns_use_game_seconds_with_real-time_estimate.png"
+    },
+    {
+      "name": "reduced motion keeps real discovery readable without movement",
+      "status": "PASS",
+      "evidence": {
+        "animations": [],
+        "transform": "none",
+        "announcement": "+2 新发现"
+      },
+      "seconds": 2.245
+    },
+    {
+      "name": "new toast survives old timeout and explicit close works",
+      "status": "PASS",
+      "evidence": {
+        "firstText": "超载协议：伤害 ×2，强化剩余 60 游戏秒",
+        "secondText": "物资协议：获得 144 泥土；挖掘产土 ×1.75，强化剩余 45 游戏秒",
+        "oldTimer": {
+          "id": 5,
+          "delay": 4000,
+          "at": 699.5,
+          "fired": false,
+          "canceled": true
+        },
+        "dismissed": true
+      },
+      "seconds": 5.044
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

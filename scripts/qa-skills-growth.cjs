@@ -26,6 +26,7 @@ function requireSkill(state, id) {
 function skillSeed(id, level = 0) {
   const state = fresh(); requireSkill(state, id); state.skills[id] = level; return state;
 }
+async function openDiscoveries(page) { for (const selector of ['.cache-console', '.event-line']) { const panel = page.locator(selector); if (await panel.isVisible() && !await panel.evaluate(element => element.open)) await panel.locator('summary').click(); } }
 async function open(seed, width = 1280) {
   const context = await browser.newContext({ viewport: { width, height: 844 }, hasTouch: width < 920 });
   await context.addInitScript(state => {
@@ -161,7 +162,7 @@ async function check(name, action) {
     const seed = skillSeed('cacheYield', 3); seed.sealedCaches = 1; seed.dirt = 5000; seed.layerIndex = 4; seed.blockIndex = 0; seed.blockHealth = 1000000;
     const { page } = await open(seed, 390), button = page.locator('[data-cache="wealth"]');
     const title = await button.getAttribute('title'), advertised = Number(title.match(/立即获得 ([\d,]+) 泥土/)[1].replaceAll(',', ''));
-    const before = await saved(page); await button.click(); const after = await saved(page), settled = after.dirt - before.dirt;
+    await openDiscoveries(page); const before = await saved(page); await button.click(); const after = await saved(page), settled = after.dirt - before.dirt;
     assert.equal(settled, advertised); assert.equal(after.sealedCaches, 0); assert(after.boosts.yield > 0);
     const message = await page.locator('.toast').textContent(); assert(message.includes(advertised.toLocaleString('zh-CN')));
     return { title, advertised, settled, message };
@@ -169,9 +170,10 @@ async function check(name, action) {
   for (const width of [320, 1280]) await check(`amplified command and cache labels ${width}px`, async () => {
     const seed = skillSeed('commandAmplifier', 3); seed.workers.crawler = 1; seed.workers.hauler = 1; seed.workers.surveyor = 1; seed.layerIndex = 4; seed.blockHealth = 1e12; seed.terrain = seed.terrain.map(() => ({ stage: 3, health: 1e12 })); seed.sealedCaches = 1;
     const { page } = await open(seed, width), before = Number(await page.locator('#dps').textContent());
+    await openDiscoveries(page);
     const rally = await page.locator('[data-field-command="rally"] .field-command-effect').textContent(), haul = await page.locator('[data-field-command="haulRush"] .field-command-effect').textContent(), cache = await page.locator('[data-cache="power"] i').textContent();
     assert(rally.includes('2.45')); assert(haul.includes('2.05')); assert(cache.includes('2.45'));
-    await page.locator('[data-cache="power"]').click(); await page.waitForTimeout(150);
+    await openDiscoveries(page); await page.locator('[data-cache="power"]').click(); await page.waitForTimeout(150);
     const after = Number(await page.locator('#dps').textContent()), toast = await page.locator('.toast').textContent(); assert(Math.abs(after / before - 2.45) < .005); assert(toast.includes('2.45'));
     await tab(page, 'workers'); const store = await page.locator('.command-rally small').textContent(); assert(store.includes('2.45') && store.includes('28'));
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);

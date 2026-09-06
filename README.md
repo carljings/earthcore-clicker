@@ -69,6 +69,7 @@ npx esbuild scripts/qa-fixtures.ts --bundle --platform=node --format=cjs --outfi
 node "$QA_OUTPUT/fixtures.cjs"
 node scripts/qa-experience.cjs
 node scripts/qa-edge-cases.cjs
+node scripts/qa-encounters.cjs
 node scripts/qa-audio-feedback.cjs
 ```
 
@@ -125,3 +126,5 @@ QA_SPEED=4 RUN_LABEL=deep-x4 node scripts/qa-playthrough.cjs
 ## 内部视觉参考
 
 [内部参考目录](./docs/references/dirt-clicker/) 保存少量官方截图、预告关键帧、来源与观察笔记，仅用于设计研究，不作为游戏或宣传素材发布。
+
+宝箱与事件采用默认收起的原生详情入口，奖励、代价与游戏秒在展开后可见；可随时取消校准/解码，原始奖励数值和存档规则不变。新增 `qa-encounters.cjs` 覆盖发现、布局、奖励、生命周期和键盘/焦点；结果写入 `QA_OUTPUT/encounter-results.json`，可用 `QA_FILTER` 做限定复验。

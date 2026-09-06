@@ -1,0 +1,19 @@
+{
+  "base": "http://127.0.0.1:4175/earthcore/",
+  "method": "Independent fixture contexts, real UI inputs; native RAF/timer observation only",
+  "results": [
+    {
+      "name": "folding calibration stops animation and restores summary focus",
+      "status": "PASS",
+      "evidence": {
+        "canceledFrames": 1,
+        "pendingFrames": 0
+      },
+      "seconds": 1.976
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:4175/favicon.ico"
+  ]
+}
