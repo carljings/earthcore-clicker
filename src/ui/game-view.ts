@@ -1,6 +1,7 @@
 import { createHud, renderHud, type HudRefs } from "./hud";
 import { createSaleFeedback } from "./sale-feedback";
 import { DigIncomeMeter } from "./dig-income";
+import { commandEffectDescription } from "./command-effects";
 import { createStore, renderStore, type StoreRefs } from "./upgrades";
 import { comboFeedbackTier, formatNumber, getStats } from "../game/math";
 import { GAME_SPEEDS, type GameSpeed } from "../game/speed";
@@ -82,12 +83,13 @@ export function createGameView(root: HTMLElement, actions: GameViewActions): Gam
     fieldCommands.hidden = state.layerIndex >= 7 || !FIELD_COMMANDS.some((command) => state.workers[command.requires] > 0);
     for (const command of FIELD_COMMANDS) {
       const button = fieldCommandCards.get(command.id)!;
+      const effect = commandEffectDescription(state, command.id); mustFind(button, ".field-command-effect").textContent = effect;
       const unlocked = state.workers[command.requires] > 0, seconds = state.boosts[command.boost], duration = command.duration * (1 + state.skills.timeDilation * .2 + state.skills.echoCast * .15), cost = fieldCommandCost(state, command.id);
       button.disabled = !canActivateFieldCommand(state, command.id); button.classList.toggle("active", seconds > 0); button.classList.toggle("ready", !button.disabled); button.classList.toggle("locked", !unlocked);
       const status = seconds > 0 ? `执行中 ${Math.ceil(seconds)}s` : !unlocked ? `需${WORKERS.find((worker) => worker.id === command.requires)?.name}` : `${formatNumber(cost)} 土 · ${Math.round(duration)}s`;
       mustFind(button, "small").textContent = status;
-      button.setAttribute("aria-label", `${command.name}，${command.description.replace(/^\d+ 秒内/, "")}，${status}`);
-      button.title = `${command.description}；当前持续 ${Math.round(duration)} 秒，消耗 ${formatNumber(cost)} 泥土${seconds <= 0 && unlocked && button.disabled ? `，还差 ${formatNumber(Math.max(0, cost - state.dirt))} 泥土` : ""}`;
+      button.setAttribute("aria-label", `${command.name}，${effect}，${status}`);
+      button.title = `${effect}；当前持续 ${Math.round(duration)} 秒，消耗 ${formatNumber(cost)} 泥土${seconds <= 0 && unlocked && button.disabled ? `，还差 ${formatNumber(Math.max(0, cost - state.dirt))} 泥土` : ""}`;
       button.style.setProperty("--command-remaining", `${Math.min(100, seconds / duration * 100)}%`);
     }
     commandTip.hidden = state.layerIndex < 4 || state.layerIndex >= 7 || state.awaitingDescent || !canActivateFieldCommand(state, "rally") || [...storeRefs.purchaseCards.values()].some((card) => !card.hidden && (card.classList.contains("skill-node") ? card.getAttribute("aria-disabled") === "false" : !card.disabled));

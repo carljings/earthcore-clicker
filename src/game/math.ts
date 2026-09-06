@@ -3,6 +3,10 @@ import type { GameState, GameStats, Layer, ResearchId, RunRules, WorkerId } from
 
 export type AutoWorkerKind = "crawler" | "sporeling" | "golem" | "badger";
 
+export function boostEffectValue(state: Pick<GameState, "skills">, kind: "damage" | "yield" | "find"): number {
+  return ({ damage: 2, yield: 1.75, find: .18 })[kind] + state.skills.commandAmplifier * ({ damage: .15, yield: .1, find: .03 })[kind];
+}
+
 export function getWorkerBasePower(state: Pick<GameState, "runRules">, id: WorkerId): number {
   const base = { crawler: 3.6, sporeling: 2.4, golem: 12, badger: 5.2 }[id as AutoWorkerKind] ?? 0;
   return base * (state.runRules === 2 ? DEEP_EXPEDITION.workerPower : 1);
@@ -58,7 +62,7 @@ export function getStats(state: GameState): GameStats {
   const toolEfficiency = 1 + state.workers.engineer * .08;
   const overdrive = state.combo >= 18 ? 1 + state.skills.overdrive * .35 : 1;
   const comboMultiplier = 1 + Math.min(25, state.combo) * (.018 + state.tools.resonator * .005 * toolEfficiency + state.skills.combo * .004 + state.skills.shovelArc * .003);
-  const boostDamage = state.boosts.damage > 0 ? 2 + state.skills.commandAmplifier * .15 : 1;
+  const boostDamage = state.boosts.damage > 0 ? boostEffectValue(state, "damage") : 1;
   const globalMystic = (1 + state.skills.planetPulse * .6) * (state.skills.deepRitual ? 2 : 1) * (state.skills.earthSong ? 2 : 1) * (state.skills.coreMastery ? 5 : 1);
   const spellPower = (1 + state.skills.quake * .2 + state.skills.faultStorm * .35) * globalMystic;
   const manualTraining = (1 + state.skills.force * .15 + state.skills.tempo * .1 + state.skills.spoonBalance * .08 + state.skills.earthbreaker * .3 + collection.click) * (state.skills.manualMastery ? 2 : 1) * (1 + state.research.drive * .18) * relicClick;
@@ -74,10 +78,10 @@ export function getStats(state: GameState): GameStats {
   const teamStrikeDamage = state.runRules === 2 ? autoDamage * DEEP_EXPEDITION.teamStrike * manualTraining * (1 + (comboMultiplier - 1) * .25) * (1 + (overdrive - 1) * .25) : 0;
   const clickDamage = directClickDamage + teamStrikeDamage;
   const eventYield = state.activeEvent === "热脉喷涌" ? 1.6 : 1;
-  const boostYield = state.boosts.yield > 0 ? 1.75 + state.skills.commandAmplifier * .1 : 1;
+  const boostYield = state.boosts.yield > 0 ? boostEffectValue(state, "yield") : 1;
   const modifierYield = state.runModifier === "abundant" ? 1.2 : 1;
   const dirtMultiplier = (1 + state.workers.hauler * .14 + state.skills.logistics * .12 + state.skills.magneticHarvest * .25 + state.tools.extractor * .1 * toolEfficiency + collection.dirt) * (1 + state.research.geology * .12) * relicDirt * globalMystic * eventYield * boostYield * modifierYield;
-  const boostFind = state.boosts.find > 0 ? .18 + state.skills.commandAmplifier * .03 : 0;
+  const boostFind = state.boosts.find > 0 ? boostEffectValue(state, "find") : 0;
   const eventFind = state.activeEvent === "重力潮汐" ? .14 : 0;
   const modifierFind = state.runModifier === "abundant" ? .08 : 0;
   const findBase = .08 + state.tools.scanner * .022 * toolEfficiency + state.workers.surveyor * .014 + state.skills.fortune * .028 + state.skills.prospectorSpell * .04 + state.skills.eventCompass * .04 + state.research.geology * .01 + boostFind + eventFind + collection.find + modifierFind;

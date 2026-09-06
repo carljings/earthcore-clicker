@@ -1,5 +1,5 @@
 import { EVENTS, LAYERS, RELIC_FRAGMENTS, TREASURES, TREASURE_TIER_CHANCES } from "./content";
-import { blockHealth, getCollectionBonuses, getInventoryCapacity, getLayerDirt, getStats } from "./math";
+import { blockHealth, boostEffectValue, getCollectionBonuses, getInventoryCapacity, getLayerDirt, getStats } from "./math";
 import { getAutomaticMiningBaseIncome, getBlockDirtReward, getCacheWealthReward, getManualMiningBaseIncome, getProgressMiningIncome, MINING_PROGRESS_SHARE } from "./mining-income";
 import { createInitialState } from "./state";
 import { damageTerrainAutomatically, damageTerrainTile, emptyTerrain, isTerrainTileDepleted, terrainTileRemainingHealth } from "./terrain";
@@ -105,7 +105,7 @@ export function openCache(state: GameState, choice: CacheChoice, random: RandomS
   if (state.sealedCaches <= 0) return null;
   if (choice === "survey") { const treasure = chooseTreasure(state, random, .22); if (!storeTreasure(state, treasure)) return `背包新格不足，L${treasure.tier} ${treasure.name} 未收入，宝箱没有消耗`; state.sealedCaches -= 1; state.runStats.cachesOpened += 1; state.boosts.find = Math.max(state.boosts.find, 75); return `勘探协议：获得 L${treasure.tier} ${treasure.name}，75 秒内寻宝率提高`; }
   state.sealedCaches -= 1; state.runStats.cachesOpened += 1;
-  if (choice === "power") { state.boosts.damage = Math.max(state.boosts.damage, 60); return "超载协议：60 秒内全部伤害 ×2"; }
+  if (choice === "power") { state.boosts.damage = Math.max(state.boosts.damage, 60); return `超载协议：伤害 ×${boostEffectValue(state, "damage").toLocaleString("zh-CN", { maximumFractionDigits: 2 })}，强化剩余 ${Math.ceil(state.boosts.damage)} 游戏秒`; }
   if (choice === "wealth") { const reward = getCacheWealthReward(state); state.dirt += reward; state.boosts.yield = Math.max(state.boosts.yield, 45); return `物资协议：获得 ${reward.toLocaleString("zh-CN")} 泥土，45 秒产量提高`; }
   return null;
 }

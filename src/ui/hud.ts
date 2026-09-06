@@ -1,5 +1,5 @@
 import { LAYERS, RUN_MODIFIERS } from "../game/content";
-import { comboFeedbackTier, formatNumber, getStats } from "../game/math";
+import { boostEffectValue, comboFeedbackTier, formatNumber, getStats } from "../game/math";
 import { getCacheWealthReward } from "../game/mining-income";
 import type { GameSpeed } from "../game/speed";
 import type { CacheChoice, EventChoice, GameState } from "../game/types";
@@ -67,6 +67,8 @@ export function renderHud(refs: HudRefs, state: GameState, gameSpeed: GameSpeed 
   for (const button of refs.cacheButtons) button.disabled = state.sealedCaches === 0;
   const wealth = refs.cacheButtons.find((button) => button.dataset.cache === "wealth");
   if (wealth) { const reward = getCacheWealthReward(state), amount = wealth.querySelector("i"); if (amount) amount.textContent = `+${formatNumber(reward)} 泥土`; wealth.title = `立即获得 ${reward.toLocaleString("zh-CN")} 泥土，并获得45游戏秒产量强化`; }
+  const power = refs.cacheButtons.find((button) => button.dataset.cache === "power"), factor = boostEffectValue(state, "damage").toLocaleString("zh-CN", { maximumFractionDigits: 2 });
+  if (power) { const effect = power.querySelector("i"); if (effect) effect.textContent = `伤害 ×${factor}`; power.title = `破岩 ×${factor}，提供60游戏秒强化；已有更长强化时保留原剩余时间`; }
   if (state.sealedCaches === 0) refs.calibration.hidden = true;
   refs.eventActions.hidden = !state.activeEvent || state.eventSeconds <= 0;
   for (const button of refs.eventButtons) button.disabled = !state.activeEvent || state.eventSeconds <= 0;
