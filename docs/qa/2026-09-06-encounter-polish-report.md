@@ -44,3 +44,14 @@
 [桌面展开](2026-09-06-encounter-polish/encounters-1280-expanded.png) · [手机展开](2026-09-06-encounter-polish/encounters-390-expanded.png) · [平板最终检查](2026-09-06-encounter-polish/tablet-final.png)
 
 复现：按README生成隔离fixtures，设置QA_URL/QA_OUTPUT，执行 `node scripts/qa-encounters.cjs`；其余通用/边界/技能脚本保留原约定。测试脚本通过可见summary展开发现，不修改用户档。
+
+
+## 发布核验
+
+已发布：[打开本轮优化版](https://carljings.top/earthcore/?release=20260906_143541)。产品提交 `3a2df92` 已推送 GitHub；发布目录采用保护性原子切换，旧版本保留。
+
+- [线上19项专项](2026-09-06-encounter-polish/encounters-live.json) **单轮19/19通过**，页面JavaScript错误0、控制台错误0、进程退出码0，未重跑。
+- [公网7文件](2026-09-06-encounter-polish/http-live.json)均HTTP 200，SHA-256与本地验收构建、远端发布目录完全一致。
+- [发布记录](2026-09-06-encounter-polish/release.json)。首次GitHub推送连接异常，单次命令配置HTTP/1.1后推送成功；没有修改全局代理。
+
+最终产品资产为 `index-Bjm3egRa.js` 与 `index-CLDIy2rK.css`。线上测试使用隔离上下文，未触碰用户实际登录或存档。
