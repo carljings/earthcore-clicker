@@ -1,0 +1,1032 @@
+{
+  "startedAt": "2026-09-06T01:24:26.216Z",
+  "baseUrl": "http://127.0.0.1:4175/earthcore/",
+  "fixtureDirectory": "/Users/guchuan/Documents/Codex/2026-09-06/build-earthcore-clicker-directly/work/growth-qa",
+  "methodology": "Isolated real Chromium contexts, native requestAnimationFrame and Web Audio with observation-only wrappers; no extra damage multiplier or fake game clock. High-health layer/cells, one crawler and three spoons, no temporary boosts. Videos are native Playwright screen recordings without audio; audio evidence verifies native source scheduling, not listening quality.",
+  "cases": [
+    {
+      "kind": "manual",
+      "speed": 1,
+      "pass": true,
+      "pageErrors": [],
+      "script": "/earthcore/assets/index-Bkfsl441.js",
+      "measurement": {
+        "wallSeconds": 3.0095999999642373,
+        "nativeManualHits": 13,
+        "expected": 13,
+        "repeatRate": 3.9872408293934725,
+        "dirt": 18.21451105573534,
+        "damage": 42.358260000124574,
+        "delays": [
+          0.07000000000000006,
+          0.07000000000000006,
+          0.07000000000000006,
+          0.07000000000000006,
+          0.07000000000000006,
+          0.06999999999999984,
+          0.06999999999999984,
+          0.06999999999999984,
+          0.06999999999999984,
+          0.06999999999999984,
+          0.06999999999999984,
+          0.06999999999999984,
+          0.06999999999999984
+        ],
+        "shortcutHits": 1,
+        "stoppedWithoutExtraHits": true
+      },
+      "settlement": {
+        "held": {
+          "dirt": 18.21451105573534,
+          "health": 6896174.64174
+        },
+        "stopped": {
+          "dirt": 18.21451105573534,
+          "health": 6896174.64174
+        },
+        "shortcut": {
+          "dirt": 19.61572215174276,
+          "health": 6896171.10651
+        }
+      },
+      "final": {
+        "at": 5748,
+        "dirt": 19.61572215174276,
+        "blockHealth": 6896171.10651,
+        "layerIndex": 4,
+        "blockIndex": 10,
+        "blocksBroken": 0,
+        "terrainHealth": 167999954.10651,
+        "terrainStages": [
+          2
+        ],
+        "version": 7,
+        "runRules": 2,
+        "boosts": {
+          "damage": 0,
+          "yield": 0,
+          "find": 0
+        },
+        "activeEvent": null,
+        "combo": 10.755833333333346,
+        "workers": {
+          "crawler": 0,
+          "sporeling": 0,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "tools": {
+          "striker": 0,
+          "resonator": 0,
+          "scanner": 0,
+          "breaker": 0,
+          "capacitor": 0,
+          "extractor": 0
+        },
+        "skills": {
+          "force": 0,
+          "tempo": 0,
+          "combo": 0,
+          "critical": 0,
+          "faultBurst": 0,
+          "overdrive": 0,
+          "spoonBalance": 0,
+          "shovelArc": 0,
+          "steadyHands": 0,
+          "comboGuard": 0,
+          "earthbreaker": 0,
+          "manualMastery": 0,
+          "crew": 0,
+          "toolNetwork": 0,
+          "logistics": 0,
+          "coordination": 0,
+          "badgerBond": 0,
+          "maintenance": 0,
+          "sporeTraining": 0,
+          "golemAssembly": 0,
+          "rootChorus": 0,
+          "routePlanning": 0,
+          "nightShift": 0,
+          "autonomousSite": 0,
+          "fortune": 0,
+          "cacheHunting": 0,
+          "appraisal": 0,
+          "archaeology": 0,
+          "relicLore": 0,
+          "market": 0,
+          "rareMap": 0,
+          "cacheYield": 0,
+          "eventCompass": 0,
+          "bulkSale": 0,
+          "deepVault": 0,
+          "deepCatalogue": 0,
+          "commandReserve": 0,
+          "quake": 0,
+          "prospectorSpell": 0,
+          "timeDilation": 0,
+          "commandAmplifier": 0,
+          "magneticHarvest": 0,
+          "echoCast": 0,
+          "faultStorm": 0,
+          "planetPulse": 0,
+          "deepRitual": 0,
+          "earthSong": 0,
+          "coreMastery": 0
+        },
+        "research": {
+          "drive": 0,
+          "automation": 0,
+          "geology": 0
+        },
+        "relicFragments": [],
+        "discoveries": [],
+        "equipped": [],
+        "runModifier": "standard",
+        "speed": "×1",
+        "hud": "近5秒入账 3.9 土/秒",
+        "audio": [
+          {
+            "at": 1923.800000011921,
+            "gain": 0.2,
+            "delay": 0.07000000000000006,
+            "audioTime": 0.96,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 2169,
+            "gain": 0.2,
+            "delay": 0.07000000000000006,
+            "audioTime": 1.2053333333333334,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 2402.199999988079,
+            "gain": 0.2,
+            "delay": 0.07000000000000006,
+            "audioTime": 1.44,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 2653,
+            "gain": 0.2,
+            "delay": 0.07000000000000006,
+            "audioTime": 1.6906666666666668,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 2885.100000023842,
+            "gain": 0.2,
+            "delay": 0.07000000000000006,
+            "audioTime": 1.9253333333333333,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 3118.900000035763,
+            "gain": 0.2,
+            "delay": 0.06999999999999984,
+            "audioTime": 2.1546666666666665,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 3368.600000023842,
+            "gain": 0.2,
+            "delay": 0.06999999999999984,
+            "audioTime": 2.4053333333333335,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 3602,
+            "gain": 0.2,
+            "delay": 0.06999999999999984,
+            "audioTime": 2.64,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 3852.600000023842,
+            "gain": 0.2,
+            "delay": 0.06999999999999984,
+            "audioTime": 2.8906666666666667,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 4086.600000023842,
+            "gain": 0.2,
+            "delay": 0.06999999999999984,
+            "audioTime": 3.1253333333333333,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 4319.699999988079,
+            "gain": 0.2,
+            "delay": 0.06999999999999984,
+            "audioTime": 3.36,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 4569.400000035763,
+            "gain": 0.2,
+            "delay": 0.06999999999999984,
+            "audioTime": 3.6053333333333333,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 4803.5,
+            "gain": 0.2,
+            "delay": 0.06999999999999984,
+            "audioTime": 3.84,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 5560,
+            "gain": 0.2,
+            "delay": 0.07000000000000028,
+            "audioTime": 4.597333333333333,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          }
+        ],
+        "contexts": [
+          {
+            "native": true,
+            "sampleRate": 48000
+          }
+        ],
+        "gestures": [
+          {
+            "type": "pointerdown",
+            "at": 656.9000000357628,
+            "trusted": true,
+            "target": "H1"
+          },
+          {
+            "type": "pointerup",
+            "at": 931.1999999880791,
+            "trusted": true,
+            "target": "H1"
+          },
+          {
+            "type": "pointerdown",
+            "at": 1921.6000000238419,
+            "trusted": true,
+            "target": "CANVAS"
+          },
+          {
+            "type": "pointerup",
+            "at": 4931.199999988079,
+            "trusted": true,
+            "target": "CANVAS"
+          },
+          {
+            "type": "keydown",
+            "at": 5559.600000023842,
+            "trusted": true,
+            "target": "BUTTON",
+            "code": "Enter"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "manual",
+      "speed": 4,
+      "pass": true,
+      "pageErrors": [],
+      "script": "/earthcore/assets/index-Bkfsl441.js",
+      "measurement": {
+        "wallSeconds": 3.009399999976158,
+        "nativeManualHits": 51,
+        "expected": 51,
+        "repeatRate": 16.614607563100993,
+        "dirt": 71.4777244521276,
+        "damage": 226.88029124680907,
+        "delays": [
+          0.01749999999999996,
+          0.01750000000000007,
+          0.014833333333333476,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.012166666666666881,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007,
+          0.01750000000000007
+        ],
+        "shortcutHits": 1,
+        "stoppedWithoutExtraHits": true
+      },
+      "settlement": {
+        "held": {
+          "dirt": 71.4777244521276,
+          "health": 6895990.119708753
+        },
+        "stopped": {
+          "dirt": 71.4777244521276,
+          "health": 6895990.119708753
+        },
+        "shortcut": {
+          "dirt": 72.8792146713304,
+          "health": 6895985.769708754
+        }
+      },
+      "final": {
+        "at": 5388.699999988079,
+        "dirt": 72.8792146713304,
+        "blockHealth": 6895985.769708754,
+        "layerIndex": 4,
+        "blockIndex": 10,
+        "blocksBroken": 0,
+        "terrainHealth": 167999768.76970875,
+        "terrainStages": [
+          2
+        ],
+        "version": 7,
+        "runRules": 2,
+        "boosts": {
+          "damage": 0,
+          "yield": 0,
+          "find": 0
+        },
+        "activeEvent": null,
+        "combo": 39.84416666666681,
+        "workers": {
+          "crawler": 0,
+          "sporeling": 0,
+          "golem": 0,
+          "rootkeeper": 0,
+          "badger": 0,
+          "hauler": 0,
+          "surveyor": 0,
+          "engineer": 0,
+          "archivist": 0
+        },
+        "tools": {
+          "striker": 0,
+          "resonator": 0,
+          "scanner": 0,
+          "breaker": 0,
+          "capacitor": 0,
+          "extractor": 0
+        },
+        "skills": {
+          "force": 0,
+          "tempo": 0,
+          "combo": 0,
+          "critical": 0,
+          "faultBurst": 0,
+          "overdrive": 0,
+          "spoonBalance": 0,
+          "shovelArc": 0,
+          "steadyHands": 0,
+          "comboGuard": 0,
+          "earthbreaker": 0,
+          "manualMastery": 0,
+          "crew": 0,
+          "toolNetwork": 0,
+          "logistics": 0,
+          "coordination": 0,
+          "badgerBond": 0,
+          "maintenance": 0,
+          "sporeTraining": 0,
+          "golemAssembly": 0,
+          "rootChorus": 0,
+          "routePlanning": 0,
+          "nightShift": 0,
+          "autonomousSite": 0,
+          "fortune": 0,
+          "cacheHunting": 0,
+          "appraisal": 0,
+          "archaeology": 0,
+          "relicLore": 0,
+          "market": 0,
+          "rareMap": 0,
+          "cacheYield": 0,
+          "eventCompass": 0,
+          "bulkSale": 0,
+          "deepVault": 0,
+          "deepCatalogue": 0,
+          "commandReserve": 0,
+          "quake": 0,
+          "prospectorSpell": 0,
+          "timeDilation": 0,
+          "commandAmplifier": 0,
+          "magneticHarvest": 0,
+          "echoCast": 0,
+          "faultStorm": 0,
+          "planetPulse": 0,
+          "deepRitual": 0,
+          "earthSong": 0,
+          "coreMastery": 0
+        },
+        "research": {
+          "drive": 0,
+          "automation": 0,
+          "geology": 0
+        },
+        "relicFragments": [],
+        "discoveries": [],
+        "equipped": [],
+        "runModifier": "standard",
+        "speed": "×4",
+        "hud": "近5秒入账 14.6 土/秒",
+        "audio": [
+          {
+            "at": 1566.5,
+            "gain": 0.2,
+            "delay": 0.01749999999999996,
+            "audioTime": 0.9333333333333333,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 1626,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 0.992,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 1692.1000000238419,
+            "gain": 0.2,
+            "delay": 0.014833333333333476,
+            "audioTime": 1.0586666666666666,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 1742.6000000238419,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 1.1093333333333333,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 1808.300000011921,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 1.1733333333333333,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 1858.8999999761581,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 1.2266666666666666,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 1925.3999999761581,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 1.2906666666666666,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 1991.8999999761581,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 1.36,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 2059.300000011921,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 1.424,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 2108.899999976158,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 1.4773333333333334,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 2159.300000011921,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 1.5253333333333334,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 2226.199999988079,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 1.5946666666666667,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 2293.100000023842,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 1.6586666666666667,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 2343.100000023842,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 1.712,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 2409,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 1.776,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 2459.5,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 1.824,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 2526.300000011921,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 1.8933333333333333,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 2593.300000011921,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 1.9573333333333334,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 2642.899999976158,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 2.010666666666667,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 2709.5,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 2.074666666666667,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 2759.699999988079,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 2.128,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 2827,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 2.192,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 2892,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 2.256,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 2942.800000011921,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 2.3093333333333335,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 3009.899999976158,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 2.3786666666666667,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 3059.699999988079,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 2.4266666666666667,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 3126.199999988079,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 2.490666666666667,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 3193.100000023842,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 2.56,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 3243.5,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 2.608,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 3309.399999976158,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 2.6773333333333333,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 3359.100000023842,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 2.7253333333333334,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 3426.300000011921,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 2.7946666666666666,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 3492.899999976158,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 2.8586666666666667,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 3543.800000011921,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 2.912,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 3609.899999976158,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 2.976,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 3659.899999976158,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 3.024,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 3725.899999976158,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 3.0933333333333333,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 3793.600000023842,
+            "gain": 0.2,
+            "delay": 0.012166666666666881,
+            "audioTime": 3.1626666666666665,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 3843.5,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 3.2106666666666666,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 3909.699999988079,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 3.2746666666666666,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 3960.5,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 3.328,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 4026.800000011921,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 3.392,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 4094.399999976158,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 3.461333333333333,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 4143.300000011921,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 3.509333333333333,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 4210.199999988079,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 3.578666666666667,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 4260,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 3.6266666666666665,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 4327,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 3.696,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 4395,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 3.76,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 4442.899999976158,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 3.808,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 4509.899999976158,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 3.8773333333333335,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 4560.600000023842,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 3.925333333333333,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          },
+          {
+            "at": 5200.800000011921,
+            "gain": 0.2,
+            "delay": 0.01750000000000007,
+            "audioTime": 4.565333333333333,
+            "native": true,
+            "state": "running",
+            "hidden": false
+          }
+        ],
+        "contexts": [
+          {
+            "native": true,
+            "sampleRate": 48000
+          }
+        ],
+        "gestures": [
+          {
+            "type": "pointerdown",
+            "at": 629.1999999880791,
+            "trusted": true,
+            "target": "H1"
+          },
+          {
+            "type": "pointerup",
+            "at": 631.8000000119209,
+            "trusted": true,
+            "target": "H1"
+          },
+          {
+            "type": "pointerdown",
+            "at": 1563.800000011921,
+            "trusted": true,
+            "target": "CANVAS"
+          },
+          {
+            "type": "pointerup",
+            "at": 4573.199999988079,
+            "trusted": true,
+            "target": "CANVAS"
+          },
+          {
+            "type": "keydown",
+            "at": 5200.600000023842,
+            "trusted": true,
+            "target": "BUTTON",
+            "code": "Enter"
+          }
+        ]
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "kind": "manual",
+      "heldRepeatRateRatio": 4.166943576776213,
+      "shortcutHits": [
+        1,
+        1
+      ],
+      "pass": true
+    }
+  ],
+  "browserVersion": "147.0.7727.15",
+  "finishedAt": "2026-09-06T01:24:37.926Z",
+  "fullSuite": false,
+  "sameBuild": true,
+  "pass": true
+}

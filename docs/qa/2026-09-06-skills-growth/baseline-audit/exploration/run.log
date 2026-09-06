@@ -1,0 +1,448 @@
+{
+  "status": "PASS",
+  "skills": 12,
+  "purchaseLevels": 48,
+  "distributionEventTrials": 160000,
+  "rows": [
+    {
+      "id": "fortune",
+      "delta": {
+        "findChance": {
+          "before": 0.08,
+          "after": 0.108,
+          "delta": 0.028
+        }
+      },
+      "events": {
+        "roll": 0.094,
+        "before": {
+          "item": null,
+          "tier": null,
+          "caches": 1,
+          "relics": [
+            "surfaceRelic"
+          ]
+        },
+        "after": {
+          "item": "amber",
+          "tier": 1,
+          "caches": 0,
+          "relics": []
+        }
+      }
+    },
+    {
+      "id": "cacheHunting",
+      "delta": {
+        "cacheChance": {
+          "before": 0.018,
+          "after": 0.038,
+          "delta": 0.02
+        }
+      },
+      "events": {
+        "roll": 0.027999999999999997,
+        "before": {
+          "item": null,
+          "tier": null,
+          "caches": 0,
+          "relics": []
+        },
+        "after": {
+          "item": null,
+          "tier": null,
+          "caches": 1,
+          "relics": []
+        }
+      }
+    },
+    {
+      "id": "appraisal",
+      "delta": {
+        "saleMultiplier": {
+          "before": 1,
+          "after": 1.2,
+          "delta": 0.2
+        },
+        "inventoryCapacity": {
+          "before": 10,
+          "after": 13,
+          "delta": 3
+        }
+      },
+      "events": {
+        "before": {
+          "singleItemBatch": 1800,
+          "sellAll": 1800
+        },
+        "after": {
+          "singleItemBatch": 2100,
+          "sellAll": 2160
+        }
+      }
+    },
+    {
+      "id": "archaeology",
+      "delta": {
+        "cacheChance": {
+          "before": 0.018,
+          "after": 0.032,
+          "delta": 0.014
+        }
+      },
+      "events": {
+        "roll": 0.025,
+        "before": {
+          "item": null,
+          "tier": null,
+          "caches": 0,
+          "relics": []
+        },
+        "after": {
+          "item": null,
+          "tier": null,
+          "caches": 1,
+          "relics": []
+        }
+      }
+    },
+    {
+      "id": "relicLore",
+      "delta": {},
+      "events": {
+        "beforeDamage": 3.231354,
+        "afterDamage": 3.2375237375999997
+      }
+    },
+    {
+      "id": "market",
+      "delta": {
+        "saleMultiplier": {
+          "before": 1.4,
+          "after": 1.75,
+          "delta": 0.35
+        }
+      },
+      "events": {
+        "before": {
+          "singleItemBatch": 2500,
+          "sellAll": 2520
+        },
+        "after": {
+          "singleItemBatch": 3100,
+          "sellAll": 3150
+        }
+      }
+    },
+    {
+      "id": "rareMap",
+      "delta": {},
+      "events": {
+        "before": {
+          "samples": 10000,
+          "counts": [
+            6000,
+            2800,
+            950,
+            250
+          ],
+          "highTierPercent": 12
+        },
+        "after": {
+          "samples": 10000,
+          "counts": [
+            5750,
+            2800,
+            1112,
+            338
+          ],
+          "highTierPercent": 14.5
+        }
+      }
+    },
+    {
+      "id": "cacheYield",
+      "delta": {},
+      "events": {
+        "before": {
+          "dirt": 144,
+          "yieldSeconds": 45,
+          "message": "物资协议：获得 144 泥土，45 秒产量提高"
+        },
+        "after": {
+          "dirt": 180,
+          "yieldSeconds": 45,
+          "message": "物资协议：获得 180 泥土，45 秒产量提高"
+        }
+      }
+    },
+    {
+      "id": "eventCompass",
+      "delta": {
+        "findChance": {
+          "before": 0.136,
+          "after": 0.176,
+          "delta": 0.04
+        }
+      },
+      "events": {
+        "roll": 0.15600000000000003,
+        "before": {
+          "item": null,
+          "tier": null,
+          "caches": 1,
+          "relics": [
+            "surfaceRelic"
+          ]
+        },
+        "after": {
+          "item": "amber",
+          "tier": 1,
+          "caches": 0,
+          "relics": []
+        }
+      }
+    },
+    {
+      "id": "bulkSale",
+      "delta": {
+        "saleMultiplier": {
+          "before": 2.1,
+          "after": 2.55,
+          "delta": 0.45
+        }
+      },
+      "events": {
+        "before": {
+          "singleItemBatch": 3700,
+          "sellAll": 3779
+        },
+        "after": {
+          "singleItemBatch": 4500,
+          "sellAll": 4590
+        }
+      }
+    },
+    {
+      "id": "deepVault",
+      "delta": {
+        "cacheChance": {
+          "before": 0.046,
+          "after": 0.076,
+          "delta": 0.03
+        },
+        "inventoryCapacity": {
+          "before": 16,
+          "after": 21,
+          "delta": 5
+        }
+      },
+      "events": {
+        "roll": 0.061,
+        "before": {
+          "item": null,
+          "tier": null,
+          "caches": 0,
+          "relics": []
+        },
+        "after": {
+          "item": null,
+          "tier": null,
+          "caches": 1,
+          "relics": []
+        }
+      }
+    },
+    {
+      "id": "deepCatalogue",
+      "delta": {
+        "findChance": {
+          "before": 0.216,
+          "after": 0.432,
+          "delta": 0.216
+        },
+        "saleMultiplier": {
+          "before": 3.45,
+          "after": 6.9,
+          "delta": 3.45
+        }
+      },
+      "events": {
+        "roll": 0.32400000000000007,
+        "before": {
+          "item": null,
+          "tier": null,
+          "caches": 1,
+          "relics": [
+            "surfaceRelic"
+          ]
+        },
+        "after": {
+          "item": "amber",
+          "tier": 1,
+          "caches": 0,
+          "relics": []
+        }
+      }
+    }
+  ],
+  "edges": {
+    "fortune_findCap": {
+      "delta": {},
+      "beforeFind": 0.92,
+      "afterFind": 0.92,
+      "realPurchase": true
+    },
+    "eventCompass_findCap": {
+      "delta": {},
+      "beforeFind": 0.92,
+      "afterFind": 0.92,
+      "realPurchase": true
+    },
+    "deepCatalogue_findCap": {
+      "delta": {
+        "saleMultiplier": {
+          "before": 3.45,
+          "after": 6.9,
+          "delta": 3.45
+        }
+      },
+      "beforeFind": 0.92,
+      "afterFind": 0.92,
+      "realPurchase": true
+    },
+    "cacheHunting_cacheCap": {
+      "delta": {},
+      "before": 0.62,
+      "after": 0.62
+    },
+    "archaeology_cacheCap": {
+      "delta": {},
+      "before": 0.62,
+      "after": 0.62
+    },
+    "deepVault_cacheCap": {
+      "delta": {
+        "inventoryCapacity": {
+          "before": 16,
+          "after": 21,
+          "delta": 5
+        }
+      },
+      "before": 0.62,
+      "after": 0.62
+    },
+    "rareMap_rareCap": {
+      "before": {
+        "samples": 10000,
+        "counts": [
+          2600,
+          2800,
+          3160,
+          1440
+        ],
+        "highTierPercent": 46
+      },
+      "after": {
+        "samples": 10000,
+        "counts": [
+          2600,
+          2800,
+          3160,
+          1440
+        ],
+        "highTierPercent": 46
+      }
+    },
+    "rareMap_perfectFirstDrawCap": {
+      "before": {
+        "samples": 10000,
+        "counts": [
+          2600,
+          2800,
+          3160,
+          1440
+        ],
+        "highTierPercent": 46
+      },
+      "after": {
+        "samples": 10000,
+        "counts": [
+          2600,
+          2800,
+          3160,
+          1440
+        ],
+        "highTierPercent": 46
+      }
+    },
+    "archaeology_rareCap": {
+      "before": {
+        "samples": 10000,
+        "counts": [
+          2600,
+          2800,
+          3160,
+          1440
+        ],
+        "highTierPercent": 46
+      },
+      "after": {
+        "samples": 10000,
+        "counts": [
+          2600,
+          2800,
+          3160,
+          1440
+        ],
+        "highTierPercent": 46
+      }
+    },
+    "archaeology_perfectFirstDrawCap": {
+      "before": {
+        "samples": 10000,
+        "counts": [
+          2600,
+          2800,
+          3160,
+          1440
+        ],
+        "highTierPercent": 46
+      },
+      "after": {
+        "samples": 10000,
+        "counts": [
+          2600,
+          2800,
+          3160,
+          1440
+        ],
+        "highTierPercent": 46
+      }
+    },
+    "deepCatalogue_partialCap": {
+      "delta": {
+        "findChance": {
+          "before": 0.656,
+          "after": 0.92,
+          "delta": 0.264
+        },
+        "saleMultiplier": {
+          "before": 3.45,
+          "after": 6.9,
+          "delta": 3.45
+        }
+      },
+      "findRatio": 1.402439024390244,
+      "saleRatio": 2
+    },
+    "cacheYield_failedCalibration": {
+      "before": 64,
+      "after": 64
+    },
+    "archaeology_allRelics": {
+      "before": null,
+      "after": null
+    }
+  }
+}

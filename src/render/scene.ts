@@ -51,6 +51,7 @@ export class DrillScene {
   private readonly badgerAgents = new Map<number, WorkerAgent>();
   private readonly sporelingAgents = new Map<number, WorkerAgent>();
   private readonly golemAgents = new Map<number, WorkerAgent>();
+  private crewPoses: Record<DiggingCrew, WorkerPose[]> = { crawler: [], badger: [], sporeling: [], golem: [] };
   private crewRouteSequence = 0;
   private activeToolId?: string;
   private activeContactPoint?: DrillPoint;
@@ -104,42 +105,34 @@ export class DrillScene {
     const tileIndex = terrainTileIndexAtPoint(jump.from, this.canvas.clientWidth, this.canvas.clientHeight), impact = terrainTileCenter(tileIndex, this.canvas.clientWidth, this.canvas.clientHeight), depleted = isTerrainTileDepleted(this.state, tileIndex);
     const precision = getVeins(this.state).some((vein) => Math.hypot(vein.x - impact.x, vein.y - impact.y) < .075);
     const multiplier = tool?.power ?? 1, combo = Math.min(40, Math.floor(this.state.combo) + 1), impactPower = tool ? toolImpactProfile(tool.kind).shake : 1, palette = terrainImpactPalette(this.state.terrain[tileIndex]?.stage ?? 0), showFeedback = !depleted || this.state.awaitingDescent;
-    if (showFeedback) { this.floatingText.push({ ...impact, value: Math.max(1, Math.round(getStats(this.state).dirtMultiplier * multiplier * (precision ? getStats(this.state).precisionMultiplier : 1))), life: 1, precision, combo }); this.impactPulses.push({ ...impact, age: 0, burst: this.reducedMotion, marked: false, markGround: true, precision, automatic: false, color: palette.primary, secondaryColor: precision ? "#fff1a8" : palette.secondary, power: impactPower, combo }); }
+    if (showFeedback) this.impactPulses.push({ ...impact, age: 0, burst: this.reducedMotion, marked: false, markGround: true, precision, automatic: false, color: palette.primary, secondaryColor: precision ? "#fff1a8" : palette.secondary, power: impactPower, combo });
     if (this.impactPulses.length > 16) this.impactPulses.shift();
     return { precision, multiplier, point: impact, tileIndex, depleted, tool: tool?.kind, impactDelayMs: this.reducedMotion ? 0 : Math.round(TOOL_IMPACT_SECONDS * 1000) };
   }
 
-  draw(delta: number): void {
+  showDigIncome(point: DrillPoint, amount: number, precision: boolean, combo: number): void {
+    if (!Number.isFinite(amount) || amount <= 0) return;
+    this.floatingText.push({ ...point, value: Math.round(amount), life: 1, precision, combo: Math.min(40, Math.floor(combo)) });
+  }
+
+  advance(delta: number): void {
     this.autoContacts.length = 0;
-    const rect = this.canvas.getBoundingClientRect(), ratio = window.devicePixelRatio || 1, width = Math.max(1, Math.floor(rect.width * ratio)), height = Math.max(1, Math.floor(rect.height * ratio));
-    if (this.canvas.width !== width || this.canvas.height !== height) { this.canvas.width = width; this.canvas.height = height; this.groundSurfaces.clear(); }
-    const ctx = this.context, w = rect.width, h = rect.height, field = { x: 0, y: 0, w, h }, layer = LAYERS[Math.min(this.state.layerIndex, LAYERS.length - 1)], stats = getStats(this.state);
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     this.time += delta;
     this.updateTransient(delta);
-    ctx.clearRect(0, 0, w, h);
-    const shake = Math.max(0, ...this.impactPulses.map((pulse) => pulse.automatic ? 0 : impactShakeStrength(pulse.age, pulse.power, pulse.combo, pulse.precision, this.reducedMotion)));
-    ctx.save(); if (shake > 0) ctx.translate(Math.round(Math.sin(this.time * 137) * shake), Math.round(Math.cos(this.time * 173) * shake * .62));
-    drawGround(ctx, field, this.state, (stage) => this.groundSurface(stage, field));
-    if (stats.atCore) {
+    this.workerStrikes.clear();
+    if (getStats(this.state).atCore) {
       this.autoTargets = [];
-      drawDepthRibbon(ctx, field, layer, this.state, 0, stats.depthKm, false);
-      ctx.restore(); return;
+      this.crewPoses = { crawler: [], badger: [], sporeling: [], golem: [] };
+      return;
     }
-    drawEventAtmosphere(ctx, field, this.state.activeEvent, this.time, this.reducedMotion);
-    drawImpactMarks(ctx, field, this.impactMarks);
-    drawImpactPulses(ctx, field, this.impactPulses, this.reducedMotion);
-    drawVeins(ctx, field, this.state, this.time, this.reducedMotion);
-
-    const tools = this.yardTools();
+    const w = this.canvas.clientWidth, h = this.canvas.clientHeight, tools = this.yardTools();
     this.registerNewTools(tools);
     if (!this.state.awaitingDescent && this.state.layerIndex < LAYERS.length && this.state.terrain.some((tile) => tile.stage < 4)) {
       for (const tool of tools) if (!this.toolJumps.has(tool.id) && isTerrainTileDepleted(this.state, terrainTileIndexAtPoint(tool, w, h))) this.startToolJump(tool);
     }
-    const workerPoses = this.updateCrewAgents(tools, delta, "crawler"), badgerPoses = this.updateCrewAgents(tools, delta, "badger"), sporelingPoses = this.updateCrewAgents(tools, delta, "sporeling"), golemPoses = this.updateCrewAgents(tools, delta, "golem"), workerStrikes = this.workerStrikes;
-    workerStrikes.clear();
-    const allWorkerPoses = [...workerPoses, ...badgerPoses, ...sporelingPoses, ...golemPoses];
-    for (const pose of allWorkerPoses) if (pose.striking > 0) workerStrikes.set(pose.target.id, Math.max(workerStrikes.get(pose.target.id) ?? 0, pose.striking));
+    const workerPoses = this.updateCrewAgents(tools, delta, "crawler"), badgerPoses = this.updateCrewAgents(tools, delta, "badger"), sporelingPoses = this.updateCrewAgents(tools, delta, "sporeling"), golemPoses = this.updateCrewAgents(tools, delta, "golem");
+    this.crewPoses = { crawler: workerPoses, badger: badgerPoses, sporeling: sporelingPoses, golem: golemPoses };
+    for (const pose of [...workerPoses, ...badgerPoses, ...sporelingPoses, ...golemPoses]) if (pose.striking > 0) this.workerStrikes.set(pose.target.id, Math.max(this.workerStrikes.get(pose.target.id) ?? 0, pose.striking));
     const contributions = getAutoWorkerContributions(this.state), crawlerTiming = crawlerMotionTiming(this.state);
     this.autoTargets = summarizeAutoStrikes([
       { poses: workerPoses, contribution: contributions.crawler, duty: crawlerTiming.duty },
@@ -148,6 +141,27 @@ export class DrillScene {
       { poses: badgerPoses, contribution: contributions.badger, duty: .34 }
     ], w, h);
     this.emitAutomaticImpacts();
+  }
+
+  draw(): void {
+    const rect = this.canvas.getBoundingClientRect(), ratio = window.devicePixelRatio || 1, width = Math.max(1, Math.floor(rect.width * ratio)), height = Math.max(1, Math.floor(rect.height * ratio));
+    if (this.canvas.width !== width || this.canvas.height !== height) { this.canvas.width = width; this.canvas.height = height; this.groundSurfaces.clear(); }
+    const ctx = this.context, w = rect.width, h = rect.height, field = { x: 0, y: 0, w, h }, layer = LAYERS[Math.min(this.state.layerIndex, LAYERS.length - 1)], stats = getStats(this.state);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const shake = Math.max(0, ...this.impactPulses.map((pulse) => pulse.automatic ? 0 : impactShakeStrength(pulse.age, pulse.power, pulse.combo, pulse.precision, this.reducedMotion)));
+    ctx.save(); if (shake > 0) ctx.translate(Math.round(Math.sin(this.time * 137) * shake), Math.round(Math.cos(this.time * 173) * shake * .62));
+    drawGround(ctx, field, this.state, (stage) => this.groundSurface(stage, field));
+    if (stats.atCore) {
+      drawDepthRibbon(ctx, field, layer, this.state, 0, stats.depthKm, false);
+      ctx.restore(); return;
+    }
+    drawEventAtmosphere(ctx, field, this.state.activeEvent, this.time, this.reducedMotion);
+    drawImpactMarks(ctx, field, this.impactMarks);
+    drawImpactPulses(ctx, field, this.impactPulses, this.reducedMotion);
+    drawVeins(ctx, field, this.state, this.time, this.reducedMotion);
+
+    const tools = this.yardTools(), { crawler: workerPoses, badger: badgerPoses, sporeling: sporelingPoses, golem: golemPoses } = this.crewPoses;
     // Helpers stand behind their tools; even a busy crew cannot cover a clickable head.
     const fieldScale = yardPresentationScale(w, h, tools.length, this.state.workers), toolDraws = toolPaintOrder(tools, this.hoveredToolId, this.manualForegroundTool()).map((tool) => ({ tool, drawState: this.toolDrawState(tool, tools.length, fieldScale) }));
     drawCrew(ctx, field, this.state, workerPoses, badgerPoses, sporelingPoses, golemPoses, this.time, this.reducedMotion, fieldScale);

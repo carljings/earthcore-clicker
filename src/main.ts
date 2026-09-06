@@ -2,9 +2,10 @@ import "./style.css";
 import { AudioEngine } from "./audio";
 import { activateFieldCommand, claimContract, performPrestige, purchase, purchaseResearch, toggleEquippedTreasure, unlockBadges } from "./game/actions";
 import { CloudSaveClient, synchronizeSave } from "./game/cloud-save";
-import { RELIC_FRAGMENTS, TREASURES } from "./game/content";
+import { LAYERS, RELIC_FRAGMENTS, SKILLS, TREASURES } from "./game/content";
+import { getCacheWealthReward, getMiningIncomeProjection } from "./game/mining-income";
 import { MemberAuthClient, type MemberSession } from "./game/member-auth";
-import { normalizeGameSpeed, scaleGameDelta, type GameSpeed } from "./game/speed";
+import { GameClock, normalizeGameSpeed, type GameSpeed } from "./game/speed";
 import { getStats } from "./game/math";
 import { loadPresentationPreferences, savePresentationPreference } from "./game/preferences";
 import { createQaState } from "./game/qa-state";
@@ -13,9 +14,10 @@ import { exportPortableSave, importPortableSave, loadGame, readLocalEnvelope, re
 import { acquireTabControl, type TabControl } from "./game/tab-control";
 import { DrillScene } from "./render/scene";
 import { createGameView } from "./ui/game-view";
-import type { DrillPoint } from "./game/types";
+import { describeSkillUpgrade } from "./ui/skill-effects";
+import type { DrillPoint, SkillId } from "./game/types";
 
-const HOLD_INTERVAL_MS = 240, MEMBER_SESSION_STORAGE = "earthcore-clicker-member-session-v1", GAME_SPEED_STORAGE = "earthcore-clicker-game-speed-v1", MUSIC_STORAGE = "earthcore-clicker-music-v1";
+const HOLD_INTERVAL_SECONDS = .24, MEMBER_SESSION_STORAGE = "earthcore-clicker-member-session-v1", GAME_SPEED_STORAGE = "earthcore-clicker-game-speed-v1", MUSIC_STORAGE = "earthcore-clicker-music-v1";
 
 void bootstrap();
 
@@ -41,8 +43,8 @@ function waitForTabControl(root: HTMLElement): void {
 }
 
 function startGame(root: HTMLElement, control: TabControl): void {
-  const loaded = loadGame(), preferences = loadPresentationPreferences(localStorage);
-  let state = import.meta.env.DEV ? createQaState(new URLSearchParams(location.search).get("qaStage")) ?? loaded.state : loaded.state, reducedMotion = preferences.reducedMotion, gameSpeed: GameSpeed = normalizeGameSpeed(localStorage.getItem(GAME_SPEED_STORAGE)), musicEnabled = localStorage.getItem(MUSIC_STORAGE) !== "false", holdTimer: number | null = null, lastTarget: DrillPoint | undefined, lastFrame = performance.now(), lastUi = 0, exiting = false;
+  const loaded = loadGame(), preferences = loadPresentationPreferences(localStorage), gameClock = new GameClock();
+  let state = import.meta.env.DEV ? createQaState(new URLSearchParams(location.search).get("qaStage")) ?? loaded.state : loaded.state, reducedMotion = preferences.reducedMotion, gameSpeed: GameSpeed = normalizeGameSpeed(localStorage.getItem(GAME_SPEED_STORAGE)), musicEnabled = localStorage.getItem(MUSIC_STORAGE) !== "false", holdElapsed: number | null = null, lastTarget: DrillPoint | undefined, lastFrame = performance.now(), lastUi = 0, exiting = false;
   const knownRelics = new Set(state.relicFragments);
   let autoFlightDirt = 0, lastAutoFlight = 0;
   const audio = new AudioEngine(); audio.setEnabled(preferences.soundEnabled);
@@ -53,7 +55,18 @@ function startGame(root: HTMLElement, control: TabControl): void {
 
   const view = createGameView(root, {
     onDrillStart: drill, onDrillTool: drillToolOnce, onDrillEnd: stopDrilling,
-    onPurchase: (id) => { if (purchase(state, id)) { audio.purchase(); view.toast("采购完成 · 现场产能已更新"); refresh(); } },
+    onPurchase: (id) => {
+      const skill = SKILLS.find((entry) => entry.id === id), effect = skill ? describeSkillUpgrade(state, id as SkillId) : undefined, before = getMiningIncomeProjection(state);
+      if (purchase(state, id)) {
+        audio.purchase();
+        if (skill && effect) {
+          const after = getMiningIncomeProjection(state), value = (amount: number) => amount.toLocaleString("zh-CN", { maximumFractionDigits: 2 });
+          const income = after.automaticPerSecond > before.automaticPerSecond ? ` · 作业预计 ${value(before.automaticPerSecond)}→${value(after.automaticPerSecond)} 土/秒` : after.manualPerHit > before.manualPerHit ? ` · 普通勺击 ${value(before.manualPerHit)}→${value(after.manualPerHit)} 土/次` : "";
+          view.toast(`${skill.name} L${state.skills[id as SkillId]}/${skill.maxLevel} · ${effect.immediate ? effect.lines[0] : effect.note.split("；")[0] || effect.lines[0]}${income}`);
+        } else view.toast("采购完成 · 现场产能已更新");
+        refresh();
+      }
+    },
     onResearch: (id) => { if (purchaseResearch(state, id)) { audio.purchase(); view.toast("永久研究已写入地核档案"); refresh(); } },
     onSell: () => { const quantity = getStats(state).inventoryCount, value = sellAll(state); if (value) { audio.sell(quantity); view.animateSale(value, quantity); view.toast(`背包出售 · +${value.toLocaleString("zh-CN")} 泥土`); refresh(); } },
     onSellItem: (id, all = false) => { const item = TREASURES.find((entry) => entry.id === id), amount = all ? state.inventory[id] : 1, value = sellTreasure(state, id, amount); if (value) { audio.sell(amount); view.animateSale(value, amount, id); view.toast(`${all ? "整叠出售" : "出售"} ${item?.name ?? "宝物"} · +${value.toLocaleString("zh-CN")} 泥土`); refresh(); } },
@@ -66,7 +79,7 @@ function startGame(root: HTMLElement, control: TabControl): void {
     onContract: (id) => { if (claimContract(state, id)) { audio.purchase(); view.toast("远征合同已结算 · 奖励入库"); refresh(); } },
     onCommand: (id) => { if (activateFieldCommand(state, id)) { audio.cache(); view.toast("现场指令已执行 · 作业队进入强化状态"); refresh(); } },
     onEquip: (id) => { if (toggleEquippedTreasure(state, id)) { audio.purchase(); view.toast("地质陈列架已更新 · 装配藏品效果翻倍"); refresh(); } },
-    onDescend: () => { if (descend(state)) { audio.descend(); view.toast("竖井闸门开启 · 新地层与限时事件已发现"); refresh(); } },
+    onDescend: () => { if (descend(state)) { audio.descend(); view.toast(state.sealedCaches > 0 ? `${LAYERS[state.layerIndex].name} · 物资箱可得 ${getCacheWealthReward(state).toLocaleString("zh-CN")} 泥土，可补强队伍和技能` : "竖井闸门开启 · 新地层与限时事件已发现"); refresh(); } },
     onPrestige: () => { const result = performPrestige(state); if (result) { audio.descend(); state = result.state; view.toast(`地核数据上传完成 · +${result.earned} 数据`); refresh(); } },
     onReducedMotion: (enabled) => { savePresentationPreference(localStorage, "reducedMotion", enabled); reducedMotion = enabled; scene.setReducedMotion(enabled); },
     onSound: (enabled) => { savePresentationPreference(localStorage, "soundEnabled", enabled); audio.setEnabled(enabled); if (enabled) audio.unlock(); },
@@ -103,14 +116,15 @@ function startGame(root: HTMLElement, control: TabControl): void {
     const blocks = state.runStats.blocksBroken, inventoryBefore = TREASURES.map((entry) => state.inventory[entry.id]), dirt = state.dirt, impact = scene.hit(lastTarget); if (!impact) return;
     const material = state.terrain[impact.tileIndex]?.stage ?? 0;
     manualDrill(state, Math.random, impact.multiplier * (impact.precision ? getStats(state).precisionMultiplier : 1), impact.tileIndex);
-    const dirtGain = Math.max(0, Math.round(state.dirt - dirt)), animateGain = () => view.animateDirtGain(impact.point, dirtGain); if (dirtGain > 0) { if (impact.impactDelayMs) window.setTimeout(animateGain, impact.impactDelayMs); else animateGain(); }
-    if (!impact.depleted || state.awaitingDescent) audio.hit(material, impact.precision, state.combo, impact.tool, impact.impactDelayMs / 1000);
-    if (state.runStats.blocksBroken > blocks) audio.block(material, impact.impactDelayMs / 1000 + .025);
+    const digIncome = Math.max(0, state.dirt - dirt); if (digIncome > 0) { view.recordDigIncome(digIncome); scene.showDigIncome(impact.point, digIncome, impact.precision, state.combo); }
+    const dirtGain = Math.round(digIncome), impactDelayMs = impact.impactDelayMs / gameSpeed, animateGain = () => view.animateDirtGain(impact.point, dirtGain); if (dirtGain > 0) { if (impactDelayMs) window.setTimeout(animateGain, impactDelayMs); else animateGain(); }
+    if (!impact.depleted || state.awaitingDescent) audio.hit(material, impact.precision, state.combo, impact.tool, impactDelayMs / 1000);
+    if (state.runStats.blocksBroken > blocks) audio.block(material, impactDelayMs / 1000 + .025);
     const found = TREASURES.filter((entry, index) => state.inventory[entry.id] > inventoryBefore[index]); if (found.length) { audio.treasure(); const label = found.map((entry) => `L${entry.tier} ${entry.name}`).join("、"), stats = getStats(state); view.toast(`发现宝物 · ${label} · 背包 ${stats.inventorySlotsUsed}/${stats.inventoryCapacity}`); }
   }
   function drillToolOnce(toolId: string): void { const target = scene.resolveToolTarget(toolId); if (!target) return; lastTarget = target; hitRock(); lastTarget = undefined; scene.clearDigTarget(); refresh(); }
-  function drill(point?: DrillPoint): void { const target = scene.resolveDigTarget(point); if (!target) return; lastTarget = target; hitRock(); if (holdTimer === null) holdTimer = window.setInterval(hitRock, HOLD_INTERVAL_MS); refresh(); }
-  function stopDrilling(): void { if (holdTimer !== null) { clearInterval(holdTimer); holdTimer = null; } lastTarget = undefined; scene.clearDigTarget(); }
+  function drill(point?: DrillPoint): void { const target = scene.resolveDigTarget(point); if (!target) return; lastTarget = target; hitRock(); if (holdElapsed === null) holdElapsed = 0; refresh(); }
+  function stopDrilling(): void { holdElapsed = null; lastTarget = undefined; scene.clearDigTarget(); }
   function refresh(): void { autoFlightDirt = 0; settleProgress(); scene.setState(state); view.render(state); saveGame(state); }
   function settleProgress(): boolean {
     const newRelicIds = state.relicFragments.filter((id) => !knownRelics.has(id)); for (const id of newRelicIds) knownRelics.add(id); const newBadges = unlockBadges(state);
@@ -126,14 +140,25 @@ function startGame(root: HTMLElement, control: TabControl): void {
   if (loaded.offlineSeconds > 0 && (loaded.offlineDirt > 0 || loaded.offlineTreasures > 0)) view.toast(`离线挖土 ${Math.floor(loaded.offlineSeconds / 60)} 分钟 · +${loaded.offlineDirt} 泥土 · ${loaded.offlineTreasures} 件物品`);
   refresh();
   function frame(now: number): void {
-    const visualDelta = Math.max(0, (now - lastFrame) / 1000), gameDelta = scaleGameDelta(visualDelta, gameSpeed); lastFrame = now; scene.setState(state); scene.draw(visualDelta);
-    const autoTargets = scene.getAutoTargets(), origin = autoTargets.find((target) => state.terrain[target.tileIndex]?.stage < 4), dirt = state.dirt;
-    const wasAwaiting = state.awaitingDescent, autoContacts = scene.drainAutoContacts().filter((contact) => autoTargets.some((target) => target.tileIndex === contact.tileIndex && target.weight > 0)).map((contact) => ({ ...contact, health: state.terrain[contact.tileIndex].health }));
-    advanceTime(state, gameDelta, Math.random, autoTargets); autoFlightDirt += Math.max(0, state.dirt - dirt);
-    for (const contact of autoContacts) {
-      const tile = state.terrain[contact.tileIndex];
-      if (tile.stage !== contact.material || tile.health < contact.health || wasAwaiting && state.dirt > dirt) audio.automaticHit(contact.material, contact.tool);
-    }
+    const realDelta = Math.max(0, (now - lastFrame) / 1000); lastFrame = now; scene.setState(state);
+    let origin: DrillPoint | undefined;
+    gameClock.advance(realDelta, gameSpeed, (gameStep, realStep) => {
+      if (holdElapsed !== null) {
+        holdElapsed += gameStep;
+        while (holdElapsed + 1e-10 >= HOLD_INTERVAL_SECONDS) { holdElapsed -= HOLD_INTERVAL_SECONDS; hitRock(); }
+      }
+      scene.advance(gameStep);
+      const autoTargets = scene.getAutoTargets(), currentOrigin = autoTargets.find((target) => state.terrain[target.tileIndex]?.stage < 4), dirt = state.dirt;
+      const wasAwaiting = state.awaitingDescent, autoContacts = scene.drainAutoContacts().filter((contact) => autoTargets.some((target) => target.tileIndex === contact.tileIndex && target.weight > 0)).map((contact) => ({ ...contact, health: state.terrain[contact.tileIndex].health }));
+      advanceTime(state, gameStep, Math.random, autoTargets, realStep);
+      const digIncome = Math.max(0, state.dirt - dirt); autoFlightDirt += digIncome;
+      if (digIncome > 0) { view.recordDigIncome(digIncome); origin = currentOrigin ?? origin; }
+      for (const contact of autoContacts) {
+        const tile = state.terrain[contact.tileIndex];
+        if (tile.stage !== contact.material || tile.health < contact.health || wasAwaiting && state.dirt > dirt) audio.automaticHit(contact.material, contact.tool);
+      }
+    });
+    scene.draw();
     if (origin && autoFlightDirt >= 1 && now - lastAutoFlight >= 200) { const value = Math.floor(autoFlightDirt); autoFlightDirt -= value; lastAutoFlight = now; view.animateDirtGain(origin, value); }
     if (now - lastUi > 100) { if (settleProgress()) saveGame(state); view.render(state); lastUi = now; } requestAnimationFrame(frame);
   }

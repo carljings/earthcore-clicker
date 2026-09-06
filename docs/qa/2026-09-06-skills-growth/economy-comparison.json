@@ -1,0 +1,113 @@
+{
+  "medianMethod": "Average middle two for 10 seeds; fixed policy simulation, not player time.",
+  "summaries": [
+    {
+      "name": "caps-only-10",
+      "profile": "relaxed",
+      "finished": 10,
+      "min": 97.53333333333333,
+      "median": 105.46666666666667,
+      "max": 114.03333333333333,
+      "medianPurchases": 357
+    },
+    {
+      "name": "caps-only-10",
+      "profile": "active",
+      "finished": 10,
+      "min": 59.81666666666667,
+      "median": 64.43333333333334,
+      "max": 76.75,
+      "medianPurchases": 358.5
+    },
+    {
+      "name": "caps-only-10",
+      "profile": "continuous",
+      "finished": 10,
+      "min": 45.2,
+      "median": 46.99166666666667,
+      "max": 52.083333333333336,
+      "medianPurchases": 359
+    },
+    {
+      "name": "stream025-layer010-10",
+      "profile": "relaxed",
+      "finished": 10,
+      "min": 87.55,
+      "median": 91.475,
+      "max": 104.65,
+      "medianPurchases": 363.5
+    },
+    {
+      "name": "stream025-layer010-10",
+      "profile": "active",
+      "finished": 10,
+      "min": 50.36666666666667,
+      "median": 57.266666666666666,
+      "max": 64.86666666666666,
+      "medianPurchases": 361.5
+    },
+    {
+      "name": "stream025-layer010-10",
+      "profile": "continuous",
+      "finished": 10,
+      "min": 33.35,
+      "median": 38.325,
+      "max": 43.53333333333333,
+      "medianPurchases": 363.5
+    },
+    {
+      "name": "stream050-layer010-10",
+      "profile": "relaxed",
+      "finished": 10,
+      "min": 80,
+      "median": 86.68333333333334,
+      "max": 95.25,
+      "medianPurchases": 363
+    },
+    {
+      "name": "stream050-layer010-10",
+      "profile": "active",
+      "finished": 10,
+      "min": 46.583333333333336,
+      "median": 56.81666666666666,
+      "max": 60.43333333333333,
+      "medianPurchases": 365
+    },
+    {
+      "name": "stream050-layer010-10",
+      "profile": "continuous",
+      "finished": 10,
+      "min": 28.633333333333333,
+      "median": 35.475,
+      "max": 41.7,
+      "medianPurchases": 364.5
+    },
+    {
+      "name": "conserve075-10",
+      "profile": "relaxed",
+      "finished": 10,
+      "min": 87.08333333333333,
+      "median": 103.14166666666667,
+      "max": 117.58333333333333,
+      "medianPurchases": 361
+    },
+    {
+      "name": "conserve075-10",
+      "profile": "active",
+      "finished": 10,
+      "min": 53.28333333333333,
+      "median": 61.958333333333336,
+      "max": 75.35,
+      "medianPurchases": 360.5
+    },
+    {
+      "name": "conserve075-10",
+      "profile": "continuous",
+      "finished": 10,
+      "min": 35.35,
+      "median": 42.266666666666666,
+      "max": 50.36666666666667,
+      "medianPurchases": 360
+    }
+  ]
+}

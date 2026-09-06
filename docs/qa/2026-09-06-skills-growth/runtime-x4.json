@@ -1,0 +1,833 @@
+{
+  "type": "Real-browser scripted keyboard run at x4; policy timers scaled with speed; not a human playthrough or an unaccelerated time measurement",
+  "gameSpeed": 4,
+  "seconds": 1061.585,
+  "minutes": 17.693083333333334,
+  "completed": true,
+  "clicks": 6067,
+  "layer": 7,
+  "log": [
+    {
+      "seconds": 4.947,
+      "layer": 1,
+      "dirt": 178.29181188567503,
+      "clicks": 30,
+      "purchases": 1
+    },
+    {
+      "seconds": 51.832,
+      "layer": 2,
+      "dirt": 1615.832065189813,
+      "clicks": 297,
+      "purchases": 45
+    },
+    {
+      "seconds": 177.885,
+      "layer": 3,
+      "dirt": 1241.1709914179562,
+      "clicks": 1026,
+      "purchases": 84
+    },
+    {
+      "seconds": 328.975,
+      "layer": 4,
+      "dirt": 3808.9554174398418,
+      "clicks": 1918,
+      "purchases": 137
+    },
+    {
+      "seconds": 514.309,
+      "layer": 5,
+      "dirt": 136866.93408034992,
+      "clicks": 2947,
+      "purchases": 217
+    },
+    {
+      "seconds": 820.581,
+      "layer": 6,
+      "dirt": 64695.186901643836,
+      "clicks": 4689,
+      "purchases": 296
+    },
+    {
+      "seconds": 1061.498,
+      "layer": 7,
+      "dirt": 563766.3258141709,
+      "clicks": 6067,
+      "purchases": 356
+    }
+  ],
+  "state": {
+    "version": 7,
+    "runRules": 2,
+    "dirt": 563766.3258141709,
+    "coreData": 1,
+    "layerIndex": 7,
+    "blockIndex": 0,
+    "blockHealth": 0,
+    "awaitingDescent": false,
+    "combo": 37.9337000000001,
+    "terrain": [
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      },
+      {
+        "stage": 4,
+        "health": 0
+      }
+    ],
+    "terrainCursor": 0,
+    "tools": {
+      "striker": 26,
+      "resonator": 21,
+      "scanner": 12,
+      "breaker": 8,
+      "capacitor": 8,
+      "extractor": 11
+    },
+    "workers": {
+      "crawler": 18,
+      "sporeling": 19,
+      "golem": 11,
+      "rootkeeper": 10,
+      "badger": 14,
+      "hauler": 15,
+      "surveyor": 13,
+      "engineer": 13,
+      "archivist": 9
+    },
+    "skills": {
+      "force": 8,
+      "tempo": 5,
+      "combo": 6,
+      "critical": 5,
+      "faultBurst": 3,
+      "overdrive": 3,
+      "spoonBalance": 5,
+      "shovelArc": 4,
+      "steadyHands": 4,
+      "comboGuard": 4,
+      "earthbreaker": 3,
+      "manualMastery": 1,
+      "crew": 8,
+      "toolNetwork": 5,
+      "logistics": 6,
+      "coordination": 5,
+      "badgerBond": 4,
+      "maintenance": 3,
+      "sporeTraining": 4,
+      "golemAssembly": 4,
+      "rootChorus": 4,
+      "routePlanning": 4,
+      "nightShift": 3,
+      "autonomousSite": 1,
+      "fortune": 8,
+      "cacheHunting": 4,
+      "appraisal": 6,
+      "archaeology": 5,
+      "relicLore": 3,
+      "market": 3,
+      "rareMap": 4,
+      "cacheYield": 4,
+      "eventCompass": 4,
+      "bulkSale": 3,
+      "deepVault": 2,
+      "deepCatalogue": 0,
+      "commandReserve": 0,
+      "quake": 0,
+      "prospectorSpell": 0,
+      "timeDilation": 0,
+      "commandAmplifier": 0,
+      "magneticHarvest": 0,
+      "echoCast": 0,
+      "faultStorm": 0,
+      "planetPulse": 0,
+      "deepRitual": 0,
+      "earthSong": 0,
+      "coreMastery": 0
+    },
+    "research": {
+      "drive": 0,
+      "automation": 0,
+      "geology": 0
+    },
+    "inventory": {
+      "amber": 0,
+      "seedLocket": 0,
+      "rootIdol": 0,
+      "clayWhistle": 0,
+      "copperButton": 0,
+      "surveyToken": 0,
+      "fossil": 0,
+      "trilobiteComb": 0,
+      "pyriteRose": 0,
+      "tideBottle": 0,
+      "shellPlate": 0,
+      "chalkMap": 0,
+      "quartz": 0,
+      "emberDie": 0,
+      "olivineEgg": 0,
+      "pyroxeneFeather": 0,
+      "basaltLens": 0,
+      "thermalCoil": 0,
+      "spinel": 0,
+      "crystalStud": 0,
+      "pressurePearl": 0,
+      "redNeedle": 0,
+      "garnetGear": 0,
+      "phaseSlate": 0,
+      "mantleGlass": 0,
+      "mantleSpindle": 0,
+      "magmaThread": 0,
+      "igneousKite": 0,
+      "deepCoral": 0,
+      "seismicBone": 0,
+      "ironPearl": 0,
+      "ironRaindrop": 0,
+      "magneticInk": 0,
+      "magneticKey": 0,
+      "nickelCrown": 0,
+      "voidCompass": 0,
+      "coreSeed": 0,
+      "morningFlake": 0,
+      "sunMetal": 2,
+      "coreBell": 0,
+      "gravityEye": 1,
+      "earthHeart": 0
+    },
+    "discoveries": [
+      "rootIdol",
+      "copperButton",
+      "amber",
+      "fossil",
+      "chalkMap",
+      "tideBottle",
+      "pyriteRose",
+      "shellPlate",
+      "quartz",
+      "olivineEgg",
+      "emberDie",
+      "basaltLens",
+      "redNeedle",
+      "pressurePearl",
+      "garnetGear",
+      "crystalStud",
+      "mantleGlass",
+      "mantleSpindle",
+      "seismicBone",
+      "igneousKite",
+      "deepCoral",
+      "magmaThread",
+      "magneticKey",
+      "magneticInk",
+      "ironRaindrop",
+      "ironPearl",
+      "nickelCrown",
+      "gravityEye",
+      "coreSeed",
+      "morningFlake",
+      "earthHeart",
+      "coreBell",
+      "sunMetal"
+    ],
+    "equipped": [],
+    "sealedCaches": 2,
+    "boosts": {
+      "damage": 0,
+      "yield": 0,
+      "find": 0
+    },
+    "runStats": {
+      "blocksBroken": 176,
+      "itemsSold": 131,
+      "purchases": 356,
+      "cachesOpened": 38,
+      "layersCleared": 7,
+      "commandsUsed": 0
+    },
+    "claimedContracts": [
+      "firstSale",
+      "crewReady",
+      "cacheRunner",
+      "collector",
+      "deepDiver"
+    ],
+    "badges": [
+      "firstDig",
+      "toolRack",
+      "crewFormed",
+      "cacheExpert",
+      "collector",
+      "deepDiver",
+      "coreWitness"
+    ],
+    "relicFragments": [
+      "surfaceRelic",
+      "sedimentRelic",
+      "mantleRelic",
+      "transitionRelic",
+      "lowerMantleRelic",
+      "outerCoreRelic",
+      "innerCoreRelic"
+    ],
+    "runModifier": "standard",
+    "activeEvent": null,
+    "eventSeconds": 0,
+    "coresReached": 0,
+    "lastSavedAt": 1788657955158
+  },
+  "errors": []
+}

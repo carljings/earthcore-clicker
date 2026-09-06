@@ -104,6 +104,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .milestone-ribbon small { margin-top: 4px; font-size: .8rem; line-height: 1.35; }
 .left-column { position: absolute; z-index: 7; top: 14px; left: 16px; width: min(286px, calc(100% - 32px)); pointer-events: none; }
 .hud-panel { position: relative; display: flex; align-items: flex-start; gap: 7px; }
+.dig-income { display: inline-block; margin: 4px 0 0; padding: 2px 5px; border-radius: 4px; color: var(--cream); background: rgba(12,21,17,.72); font-size: 12px; line-height: 1.5; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cargo-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 3px 7px; border: 1px solid rgba(255, 237, 187, .24); border-radius: 6px; color: #f7e5b5; background: rgba(12,21,17,.72); font-size: .8rem; font-weight: 800; pointer-events: auto; }
 .cargo-toggle b { display: grid; place-items: center; min-width: 18px; height: 18px; padding-inline: 4px; border-radius: 4px; color: var(--ink); background: var(--gold); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .cargo-toggle:hover, .cargo-toggle[aria-expanded="true"] { color: var(--ink); background: var(--gold); }
@@ -287,7 +288,14 @@ button.treasure-slot:hover { border-color: var(--treasure); background: #28342f;
 .skill-map-toolbar button { min-width: 38px; min-height: 36px; padding: 6px 5px; flex-shrink: 0; white-space: nowrap; border: 0; border-radius: 7px; color: #edf2e9; background: #28342f; font-size: .8rem; font-weight: 800; }
 .skill-map-toolbar button:hover { color: #101615; background: var(--skill-ready); }
 .skill-map-toolbar output { min-width: 36px; color: var(--skill-ready-bright); text-align: center; font-size: .8rem; font-variant-numeric: tabular-nums; }
-.skill-inspector { position: relative; z-index: 9; grid-column: 2; grid-row: 1; align-self: start; display: grid; min-width: 0; gap: 8px; margin: 12px; padding: 14px; border: 1px solid #4f6759; border-radius: 6px; color: var(--skill-text); background: #1f2c25; }
+.skill-inspector { position: relative; z-index: 9; grid-column: 2; grid-row: 1; align-self: start; display: grid; min-width: 0; max-height: calc(100% - 24px); overflow-y: auto; gap: 8px; margin: 12px; padding: 14px; border: 1px solid #4f6759; border-radius: 6px; color: var(--skill-text); background: #1f2c25; }
+.skill-effect-preview { min-width: 0; }
+.skill-inspector .skill-effect-preview > b { display: block; margin-bottom: 6px; font: 800 12px/1.4 "Nunito Sans", sans-serif; color: var(--cream); }
+.skill-effect-preview p { margin: 4px 0; color: #d5e9b5; font-size: 12px; line-height: 1.5; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.skill-conditions summary { display: flex; align-items: center; min-height: 32px; color: var(--gold); font-size: 12px; cursor: pointer; }
+.skill-conditions small { display: block; margin: 4px 0; }
+.skill-effect-preview [data-skill-next-unlock] { display: block; margin-top: 7px; color: #b8c6ba; }
+.skill-effect-preview [hidden] { display: none; }
 .skill-inspector button { min-height: 44px; margin-top: 4px; padding: 9px; border: 0; border-radius: 5px; color: #18221d; background: var(--gold); font-size: 14px; font-weight: 800; }
 .skill-inspector span { color: #a9bcae; font-size: .8rem; font-weight: 800; }
 .skill-inspector b { font: 400 1.02rem/1.1 "Bree Serif", serif; }
@@ -640,15 +648,21 @@ button.treasure-slot:hover { border-color: var(--treasure); background: #28342f;
   .skill-close { min-height: 44px; }
   .skill-focus { align-items: flex-start; flex-direction: column; gap: 4px; }
   .skill-focus small { width: 100%; text-align: left; }
+  .skill-heading > div { width: 100%; justify-content: space-between; gap: 8px; }
+  .skill-heading > div > b { white-space: nowrap; }
+  .skill-heading > span { display: none; }
   .skill-map-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; }
   .skill-map-viewport { grid-column: 1; grid-row: 1; }
   .skill-map-toolbar { grid-column: 1; grid-row: 3; margin: 2px; }
   .skill-map-toolbar button { min-width: 44px; min-height: 44px; padding-inline: 7px; }
   .skill-map-toolbar output { min-width: 40px; }
-  .skill-inspector { grid-column: 1; grid-row: 2; grid-template-columns: minmax(0, 1fr) 108px; gap: 4px 8px; margin: 0; padding: 10px; border-radius: 0; }
+  .skill-inspector { grid-column: 1; grid-row: 2; grid-template-columns: minmax(0, 1fr) 108px; max-height: min(230px, 40svh); gap: 4px 8px; margin: 0; padding: 10px; border-radius: 0; }
   .skill-inspector > span { display: none; }
+  .skill-inspector > [data-skill-inspector-effect] { display: none; }
+  .skill-effect-preview { grid-column: 1 / -1; }
+  .skill-conditions summary { min-height: 44px; }
   .skill-inspector > b, .skill-inspector > small, .skill-inspector > em { grid-column: 1; }
-  .skill-inspector button { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin: 0; padding: 7px; font-size: 12px; }
+  .skill-inspector button { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; padding: 7px; font-size: 12px; }
   .skill-node { min-height: 92px; }
   .station-footer span:first-child, .station-footer span:last-child { display: none; }
 }

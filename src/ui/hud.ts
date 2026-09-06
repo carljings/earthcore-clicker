@@ -1,5 +1,6 @@
 import { LAYERS, RUN_MODIFIERS } from "../game/content";
 import { comboFeedbackTier, formatNumber, getStats } from "../game/math";
+import { getCacheWealthReward } from "../game/mining-income";
 import type { GameSpeed } from "../game/speed";
 import type { CacheChoice, EventChoice, GameState } from "../game/types";
 
@@ -64,6 +65,8 @@ export function renderHud(refs: HudRefs, state: GameState, gameSpeed: GameSpeed 
   if (state.sealedCaches > previousCaches) { refs.cacheConsole.classList.remove("cache-arrival"); requestAnimationFrame(() => refs.cacheConsole.classList.add("cache-arrival")); window.setTimeout(() => refs.cacheConsole.classList.remove("cache-arrival"), 780); }
   refs.cacheConsole.hidden = state.sealedCaches === 0 && refs.calibration.hidden;
   for (const button of refs.cacheButtons) button.disabled = state.sealedCaches === 0;
+  const wealth = refs.cacheButtons.find((button) => button.dataset.cache === "wealth");
+  if (wealth) { const reward = getCacheWealthReward(state), amount = wealth.querySelector("i"); if (amount) amount.textContent = `+${formatNumber(reward)} 泥土`; wealth.title = `立即获得 ${reward.toLocaleString("zh-CN")} 泥土，并获得45游戏秒产量强化`; }
   if (state.sealedCaches === 0) refs.calibration.hidden = true;
   refs.eventActions.hidden = !state.activeEvent || state.eventSeconds <= 0;
   for (const button of refs.eventButtons) button.disabled = !state.activeEvent || state.eventSeconds <= 0;

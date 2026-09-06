@@ -68,28 +68,38 @@ describe("versioned expedition rules", () => {
   });
 
   it("pays working income only for the actual applied strike share, including clipped cells", () => {
-    const state = createInitialState(); state.layerIndex = 2; state.blockHealth = blockHealth(LAYERS[2], 10); state.workers.crawler = 1;
+    const state = createInitialState(); state.layerIndex = 2; state.blockIndex = 10; state.blockHealth = blockHealth(LAYERS[2], state.blockIndex); state.workers.crawler = 1;
+    const chapterHealth = state.blockHealth, basePerSecond = 3 * (1 + state.layerIndex * .1), progressPerDamage = .75 * getLayerDirt(state) / chapterHealth;
     advanceTime(state, 1, () => 1, []); expect(state.dirt).toBe(0);
     advanceTime(state, 1, () => 1, [{ tileIndex: 9, weight: .5, x: .5, y: .5 }]);
-    expect(state.dirt).toBeCloseTo(1.5); expect(state.terrain[9].health).toBe(390);
+    expect(state.dirt).toBeCloseTo(basePerSecond * .5 + progressPerDamage * 90);
+    expect(state.blockHealth).toBe(chapterHealth - 90); expect(state.terrain[9].health).toBe(390);
     state.terrain[9] = { stage: 4, health: 0 }; const before = state.dirt;
     advanceTime(state, 1, () => 1, [{ tileIndex: 9, weight: 1, x: .5, y: .5 }]); expect(state.dirt).toBe(before);
     state.terrain[9] = { stage: 3, health: 1 };
-    advanceTime(state, 1, () => 1, [{ tileIndex: 9, weight: 1, x: .5, y: .5 }]); expect(state.dirt - before).toBeCloseTo(3 / 180);
-    state.runRules = 1; state.terrain = createTerrain(1); const legacyDirt = state.dirt;
-    advanceTime(state, 1, () => 1, [{ tileIndex: 2, weight: 1, x: .5, y: .5 }]); expect(state.dirt - legacyDirt).toBeCloseTo(1);
+    advanceTime(state, 1, () => 1, [{ tileIndex: 9, weight: 1, x: .5, y: .5 }]);
+    expect(state.dirt - before).toBeCloseTo(basePerSecond / 180 + progressPerDamage);
+    expect(state.blockHealth).toBe(chapterHealth - 91); expect(state.terrain[9]).toEqual({ stage: 4, health: 0 });
+    state.runRules = 1; state.terrain = createTerrain(1); state.blockHealth = blockHealth(LAYERS[2], state.blockIndex, 1);
+    const legacyDirt = state.dirt, legacyHealth = state.blockHealth, legacyBase = 1 * (1 + state.layerIndex * .1), legacyProgress = .75 * getLayerDirt(state) * 3.6 / legacyHealth;
+    advanceTime(state, 1, () => 1, [{ tileIndex: 2, weight: 1, x: .5, y: .5 }]);
+    expect(state.dirt - legacyDirt).toBeCloseTo(legacyBase + legacyProgress); expect(legacyHealth - state.blockHealth).toBeCloseTo(3.6);
+    expect(state.terrain[2].health).toBeCloseTo(8.4); expect(state.runStats.blocksBroken).toBe(0);
   });
 
   it("pays classic helpers on an effective strike without waiting for a broken block", () => {
-    const state = createInitialState(); state.runRules = 1; state.terrain = createTerrain(1); state.layerIndex = 2;
-    state.blockHealth = blockHealth(LAYERS[2], 10, 1); state.workers.crawler = 1;
-    const blocks = state.runStats.blocksBroken;
+    const state = createInitialState(); state.runRules = 1; state.terrain = createTerrain(1); state.layerIndex = 2; state.blockIndex = 10;
+    state.blockHealth = blockHealth(LAYERS[2], state.blockIndex, 1); state.workers.crawler = 1;
+    const blocks = state.runStats.blocksBroken, chapterHealth = state.blockHealth;
+    const baseIncome = 1 * (1 + state.layerIndex * .1), progressIncome = .75 * getLayerDirt(state) * 3.6 / chapterHealth;
+    const expectedIncome = baseIncome + progressIncome;
     advanceTime(state, 1, () => 1, []); expect(state.dirt).toBe(0);
     advanceTime(state, 1, () => 1, [{ tileIndex: 3, weight: 1, x: .5, y: .5 }]);
-    expect(state.dirt).toBeCloseTo(1); expect(state.runStats.blocksBroken).toBe(blocks);
+    expect(state.dirt).toBeCloseTo(expectedIncome); expect(chapterHealth - state.blockHealth).toBeCloseTo(3.6);
+    expect(state.terrain[3].health).toBeCloseTo(8.4); expect(state.runStats.blocksBroken).toBe(blocks);
     state.terrain[3] = { stage: 4, health: 0 };
-    advanceTime(state, 1, () => 1, [{ tileIndex: 3, weight: 1, x: .5, y: .5 }]); expect(state.dirt).toBeCloseTo(1);
-    state.layerIndex = 7; advanceTime(state, 10, () => 1); expect(state.dirt).toBeCloseTo(1);
+    advanceTime(state, 1, () => 1, [{ tileIndex: 3, weight: 1, x: .5, y: .5 }]); expect(state.dirt).toBeCloseTo(expectedIncome);
+    state.layerIndex = 7; advanceTime(state, 10, () => 1); expect(state.dirt).toBeCloseTo(expectedIncome);
   });
 
   it("keeps short offline work income consistent with online work without granting income after completion", () => {

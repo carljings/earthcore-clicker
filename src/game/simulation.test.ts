@@ -203,9 +203,10 @@ describe("expanded gameplay loop", () => {
   });
 
   it("makes a stronger physical tool produce visibly more dirt", () => {
-    const state = createInitialState();
+    const state = createInitialState(), spoon = createInitialState();
+    manualDrill(spoon, () => .99, 1);
     manualDrill(state, () => .99, 1.55);
-    expect(state.dirt).toBe(2);
+    expect(state.dirt).toBeGreaterThan(spoon.dirt);
   });
 
   it("starts later expeditions with rotating geological conditions", () => {

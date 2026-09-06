@@ -21,24 +21,24 @@ export const LAYERS: Layer[] = [
 ];
 
 export const TOOLS: PurchaseDefinition[] = [
-  { id: "striker", name: "旧餐勺", tag: "工具", description: "每次购买，点击挖土 +3 力量", baseCost: 24, scale: 1.52 },
-  { id: "resonator", name: "短柄铲", tag: "工具", description: "更快翻土并强化连击", baseCost: 110, scale: 1.58 },
-  { id: "scanner", name: "地质镐", tag: "工具", description: "敲开硬土并提高宝物发现率", baseCost: 240, scale: 1.62 },
-  { id: "breaker", name: "重型铁锹", tag: "工具", description: "增加三倍暴击概率", baseCost: 720, scale: 1.68 },
-  { id: "capacitor", name: "电动耙", tag: "工具", description: "延长地层事件时间", baseCost: 1900, scale: 1.7 },
-  { id: "extractor", name: "自动钻土机", tag: "工具", description: "提高每次挖土产量", baseCost: 5200, scale: 1.72 }
+  { id: "striker", name: "旧餐勺", tag: "工具", description: "每次购买，点击挖土 +3 力量", baseCost: 24, scale: 1.52, maxLevel: 30 },
+  { id: "resonator", name: "短柄铲", tag: "工具", description: "更快翻土并强化连击", baseCost: 110, scale: 1.58, maxLevel: 24 },
+  { id: "scanner", name: "地质镐", tag: "工具", description: "敲开硬土并提高宝物发现率", baseCost: 240, scale: 1.62, maxLevel: 12 },
+  { id: "breaker", name: "重型铁锹", tag: "工具", description: "增加三倍暴击概率", baseCost: 720, scale: 1.68, maxLevel: 8 },
+  { id: "capacitor", name: "电动耙", tag: "工具", description: "延长地层事件时间", baseCost: 1900, scale: 1.7, maxLevel: 8 },
+  { id: "extractor", name: "自动钻土机", tag: "工具", description: "提高每次挖土产量", baseCost: 5200, scale: 1.72, maxLevel: 16 }
 ];
 
 export const WORKERS: PurchaseDefinition[] = [
-  { id: "crawler", name: "搬运工", tag: "助手", description: "走向空闲工具并自动破岩 +3.6 力/秒", baseCost: 150, scale: 1.7 },
-  { id: "sporeling", name: "孢子工", tag: "菌灵", description: "弹跳追随工具，自动破岩 +2.4 力/秒", baseCost: 90, scale: 1.68 },
-  { id: "golem", name: "黏土偶", tag: "构装", description: "缓慢重踏工具，自动破岩 +12 力/秒", baseCost: 4200, scale: 1.8 },
-  { id: "rootkeeper", name: "根脉师", tag: "秘术助手", description: "不直接挖土，每名使全队自动效率 +8%", baseCost: 9000, scale: 1.82 },
-  { id: "badger", name: "岩獾助手", tag: "动物", description: "叼起空闲工具刨土 +5.2 力/秒", baseCost: 850, scale: 1.73 },
-  { id: "hauler", name: "推车工", tag: "助手", description: "搬走泥土，每块收益 +14%", baseCost: 520, scale: 1.72 },
-  { id: "surveyor", name: "寻宝工", tag: "助手", description: "翻找掉落物，提高寻宝与售价", baseCost: 1100, scale: 1.74 },
-  { id: "engineer", name: "工头", tag: "助手", description: "强化场上工具与自动产能", baseCost: 2600, scale: 1.76 },
-  { id: "archivist", name: "仓库管理员", tag: "助手", description: "提高稀有物品与宝箱概率", baseCost: 6800, scale: 1.78 }
+  { id: "crawler", name: "搬运工", tag: "助手", description: "走向空闲工具并自动破岩 +3.6 力/秒", baseCost: 150, scale: 1.7, maxLevel: 24 },
+  { id: "sporeling", name: "孢子工", tag: "菌灵", description: "弹跳追随工具，自动破岩 +2.4 力/秒", baseCost: 90, scale: 1.68, maxLevel: 24 },
+  { id: "golem", name: "黏土偶", tag: "构装", description: "缓慢重踏工具，自动破岩 +12 力/秒", baseCost: 4200, scale: 1.8, maxLevel: 16 },
+  { id: "rootkeeper", name: "根脉师", tag: "秘术助手", description: "不直接挖土，每名使全队自动效率 +8%", baseCost: 9000, scale: 1.82, maxLevel: 16 },
+  { id: "badger", name: "岩獾助手", tag: "动物", description: "叼起空闲工具刨土 +5.2 力/秒", baseCost: 850, scale: 1.73, maxLevel: 20 },
+  { id: "hauler", name: "推车工", tag: "助手", description: "搬走泥土，每块收益 +14%", baseCost: 520, scale: 1.72, maxLevel: 20 },
+  { id: "surveyor", name: "寻宝工", tag: "助手", description: "翻找掉落物，提高寻宝与售价", baseCost: 1100, scale: 1.74, maxLevel: 16 },
+  { id: "engineer", name: "工头", tag: "助手", description: "强化场上工具与自动产能", baseCost: 2600, scale: 1.76, maxLevel: 16 },
+  { id: "archivist", name: "仓库管理员", tag: "助手", description: "提高稀有物品与宝箱概率", baseCost: 6800, scale: 1.78, maxLevel: 12 }
 ];
 
 export const FIELD_COMMANDS: FieldCommandDefinition[] = [
@@ -93,7 +93,7 @@ export const SKILLS: PurchaseDefinition[] = [
   { id: "routePlanning", name: "最短工路", tag: "自动树", description: "全队自动破岩 +15%", baseCost: 60000, scale: 2.16, maxLevel: 4, requires: { id: "maintenance", level: 2 } },
   { id: "nightShift", name: "深夜轮班", tag: "自动树", description: "在线与离线自动破岩 +25%", baseCost: 180000, scale: 2.2, maxLevel: 3, requires: { id: "routePlanning", level: 2 } },
   { id: "autonomousSite", name: "自律工地", tag: "自动树", description: "自动破岩 ×2", baseCost: 1200000, scale: 1, maxLevel: 1, requires: [{ id: "nightShift", level: 3 }, { id: "rootChorus", level: 3 }] },
-  { id: "fortune", name: "异常光谱", tag: "勘探树", description: "宝物概率 +3%", baseCost: 420, scale: 1.86, maxLevel: 8 },
+  { id: "fortune", name: "异常光谱", tag: "勘探树", description: "基础宝物概率 +2.8 个百分点", baseCost: 420, scale: 1.86, maxLevel: 8 },
   { id: "cacheHunting", name: "容器嗅探", tag: "勘探树", description: "异常容器概率 +2%", baseCost: 1800, scale: 1.98, maxLevel: 4, requires: { id: "fortune", level: 2 } },
   { id: "appraisal", name: "样本定级", tag: "勘探树", description: "出售价值 +20%，背包 +3格", baseCost: 960, scale: 1.9, maxLevel: 6, requires: { id: "fortune", level: 2 } },
   { id: "archaeology", name: "深层考据", tag: "勘探树", description: "稀有掉落和容器概率提高", baseCost: 2800, scale: 1.96, maxLevel: 5, requires: { id: "appraisal", level: 2 } },

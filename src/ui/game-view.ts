@@ -1,5 +1,6 @@
 import { createHud, renderHud, type HudRefs } from "./hud";
 import { createSaleFeedback } from "./sale-feedback";
+import { DigIncomeMeter } from "./dig-income";
 import { createStore, renderStore, type StoreRefs } from "./upgrades";
 import { comboFeedbackTier, formatNumber, getStats } from "../game/math";
 import { GAME_SPEEDS, type GameSpeed } from "../game/speed";
@@ -38,7 +39,7 @@ export interface GameViewActions {
   onCloudUpload: () => Promise<string>;
 }
 
-export interface GameView { canvas: HTMLCanvasElement; render(state: GameState): void; toast(message: string): void; animateDirtGain(point: DrillPoint, value: number): void; animateSale(value: number, quantity: number, id?: TreasureId): void; celebrate(kind: "badge" | "relic", title: string, detail: string): void; }
+export interface GameView { canvas: HTMLCanvasElement; recordDigIncome(amount: number): void; render(state: GameState): void; toast(message: string): void; animateDirtGain(point: DrillPoint, value: number): void; animateSale(value: number, quantity: number, id?: TreasureId): void; celebrate(kind: "badge" | "relic", title: string, detail: string): void; }
 
 export function createGameView(root: HTMLElement, actions: GameViewActions): GameView {
   root.innerHTML = ""; const shell = document.createElement("main"); shell.className = "station-shell";
@@ -49,6 +50,7 @@ export function createGameView(root: HTMLElement, actions: GameViewActions): Gam
   const saleBalance = document.createElement("span"); saleBalance.className = "backpack-balance"; saleBalance.innerHTML = `泥土 <b data-backpack-dirt>0</b>`; storeRefs.treasureDetails.prepend(saleBalance);
   const backpackDirt = mustFind(saleBalance, "b");
   mustFind(shell, ".left-column").append(hud); mustFind(shell, ".right-column").append(storeRefs.element);
+  let incomeMeter = new DigIncomeMeter(), incomeState: GameState | undefined; const incomeLabel = document.createElement("p"); incomeLabel.className = "dig-income"; incomeLabel.title = "最近5秒手动与工人挖掘的实际入账，包含当前倍速；不含售宝、宝箱与云存档变化。"; mustFind(shell, ".left-column").append(incomeLabel);
   const drillBay = mustFind(shell, ".drill-bay"), stageActions = document.createElement("div"); stageActions.className = "stage-actions"; stageActions.append(hudRefs.cacheConsole, hudRefs.eventLine); drillBay.append(stageActions);
   const mobileDock = document.createElement("nav"); mobileDock.className = "mobile-dock"; mobileDock.setAttribute("aria-label", "游戏快捷导航");
   for (const [name, label] of [["field", "挖土"], ["tools", "工具"], ["workers", "工人"], ["skills", "技能"], ["backpack", "背包"]] as const) {
@@ -158,7 +160,7 @@ export function createGameView(root: HTMLElement, actions: GameViewActions): Gam
   };
   const celebrate = (kind: "badge" | "relic", title: string, detail: string) => { window.clearTimeout(milestoneTimer); milestone.dataset.kind = kind; milestoneKind.textContent = kind === "badge" ? "徽章解锁" : "遗迹入库"; milestoneTitle.textContent = title; milestoneDetail.textContent = detail; milestone.hidden = false; milestone.classList.remove("visible"); void milestone.offsetWidth; milestone.classList.add("visible"); milestoneTimer = window.setTimeout(() => { milestone.classList.remove("visible"); milestone.hidden = true; }, 3_800); };
   const renderToolAccess = (state: GameState) => { const tools = layoutYardTools(state.tools), signature = tools.map((tool) => tool.id).join("|"); if (toolAccess.dataset.signature === signature) return; toolAccess.dataset.signature = signature; toolAccess.replaceChildren(); for (const tool of tools) { const button = document.createElement("button"); button.type = "button"; button.textContent = `${toolName(tool.kind)} ${tool.index + 1}`; button.addEventListener("click", () => actions.onDrillTool(tool.id)); toolAccess.append(button); } };
-  return { canvas, animateDirtGain, animateSale, celebrate, render: (state) => { renderHud(hudRefs as HudRefs, state, selectedSpeed); renderStore(storeRefs as StoreRefs, state); renderToolAccess(state); renderFieldCommands(state); const stats = getStats(state); if (!stats.atCore) completionDismissed = false; completion.hidden = !stats.atCore || completionDismissed; completionToggle.hidden = !stats.atCore || !completionDismissed; shell.classList.toggle("core-complete", stats.atCore); shell.dataset.comboTier = String(comboFeedbackTier(state.combo)); descend.hidden = !state.awaitingDescent; shell.classList.toggle("awaiting-descent", state.awaitingDescent); quickDirt.textContent = formatNumber(state.dirt); backpackDirt.textContent = formatNumber(state.dirt); quickCargo.textContent = `${stats.inventorySlotsUsed}/${stats.inventoryCapacity}`; quickAuto.textContent = `${(stats.autoDamage * selectedSpeed).toFixed(1)}力/s`; }, toast: (message) => { toast.textContent = message; toast.classList.add("visible"); window.setTimeout(() => toast.classList.remove("visible"), 3500); } };
+  return { canvas, recordDigIncome: (amount) => incomeMeter.record(amount), animateDirtGain, animateSale, celebrate, render: (state) => { if (incomeState && incomeState !== state) incomeMeter = new DigIncomeMeter(); incomeState = state; const income = incomeMeter.perSecond(); incomeLabel.textContent = `近5秒入账 ${income < 100 ? income.toLocaleString("zh-CN", { maximumFractionDigits: 1 }) : formatNumber(income)} 土/秒`; renderHud(hudRefs as HudRefs, state, selectedSpeed); renderStore(storeRefs as StoreRefs, state); renderToolAccess(state); renderFieldCommands(state); const stats = getStats(state); if (!stats.atCore) completionDismissed = false; completion.hidden = !stats.atCore || completionDismissed; completionToggle.hidden = !stats.atCore || !completionDismissed; shell.classList.toggle("core-complete", stats.atCore); shell.dataset.comboTier = String(comboFeedbackTier(state.combo)); descend.hidden = !state.awaitingDescent; shell.classList.toggle("awaiting-descent", state.awaitingDescent); quickDirt.textContent = formatNumber(state.dirt); backpackDirt.textContent = formatNumber(state.dirt); quickCargo.textContent = `${stats.inventorySlotsUsed}/${stats.inventoryCapacity}`; quickAuto.textContent = `${(stats.autoDamage * selectedSpeed).toFixed(1)}力/s`; }, toast: (message) => { toast.textContent = message; toast.classList.add("visible"); window.setTimeout(() => toast.classList.remove("visible"), 3500); } };
 }
 
 function mustFind<T extends HTMLElement = HTMLElement>(element: ParentNode, selector: string): T { const found = element.querySelector<T>(selector); if (!found) throw new Error(`View element missing: ${selector}`); return found; }

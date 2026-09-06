@@ -37,6 +37,8 @@ export function createSkillMapController(root: HTMLElement): SkillMapController 
   const sizes = () => ({ viewport: { width: viewport.clientWidth, height: viewport.clientHeight }, world: { width: Math.max(1, canvas.scrollWidth), height: Math.max(1, canvas.scrollHeight) } });
   const apply = (candidate = view) => {
     const size = sizes(); if (size.viewport.width <= 0 || size.viewport.height <= 0) return;
+    // This map is panned by its transform; native focus scrolling must not add a second offset.
+    viewport.scrollLeft = 0; viewport.scrollTop = 0;
     view = clampSkillMapView(candidate, size.viewport, size.world); canvas.style.transform = `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`; canvas.style.setProperty("--skill-label-scale", String(Math.max(1, Math.min(1.8, 1 / view.scale)))); zoomOutput.value = `${Math.round(view.scale * 100)}%`; zoomOutput.textContent = zoomOutput.value;
   };
   const fit = () => { const size = sizes(); if (size.viewport.width <= 0 || size.viewport.height <= 0) return; view = fitSkillMap(size.viewport, size.world); initialized = true; userMoved = true; apply(); };
@@ -54,7 +56,12 @@ export function createSkillMapController(root: HTMLElement): SkillMapController 
     initialized = true; userMoved = markUserMoved; apply({ x: viewport.clientWidth / 2 - center.x * scale, y: viewport.clientHeight / 2 - center.y * scale, scale });
     if (markUserMoved) { ready.classList.remove("skill-target-pulse"); void ready.offsetWidth; ready.classList.add("skill-target-pulse"); window.setTimeout(() => ready.classList.remove("skill-target-pulse"), 700); }
   };
-  const focusCurrent = () => focusFrontier(true);
+  const centerNode = (node: HTMLElement, restoreReadableZoom: boolean) => {
+    const scale = restoreReadableZoom ? Math.max(view.scale, viewport.clientWidth < 600 ? .82 : .7) : view.scale;
+    const x = Number.parseFloat(node.style.left) || node.offsetLeft, y = Number.parseFloat(node.style.top) || node.offsetTop;
+    initialized = true; userMoved = true; apply({ x: viewport.clientWidth / 2 - x * scale, y: viewport.clientHeight / 2 - y * scale, scale });
+  };
+  const focusCurrent = () => { const selected = canvas.querySelector<HTMLElement>(".skill-node.selected:not([hidden])"); if (selected) centerNode(selected, true); else focusFrontier(true); };
 
   requireElement<HTMLButtonElement>(root, "[data-skill-zoom-in]").addEventListener("click", () => zoomBy(1.2));
   requireElement<HTMLButtonElement>(root, "[data-skill-zoom-out]").addEventListener("click", () => zoomBy(1 / 1.2));
@@ -70,6 +77,11 @@ export function createSkillMapController(root: HTMLElement): SkillMapController 
   viewport.addEventListener("pointerup", endPointer); viewport.addEventListener("pointercancel", endPointer);
   viewport.addEventListener("keydown", (event) => {
     if (event.key === "+" || event.key === "=") zoomBy(1.2); else if (event.key === "-") zoomBy(1 / 1.2); else if (event.key === "0") fit(); else if (event.key.toLowerCase() === "f") focusCurrent(); else if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) { const step = 42, dx = event.key === "ArrowLeft" ? step : event.key === "ArrowRight" ? -step : 0, dy = event.key === "ArrowUp" ? step : event.key === "ArrowDown" ? -step : 0; userMoved = true; apply({ x: view.x + dx, y: view.y + dy, scale: view.scale }); } else return; event.preventDefault();
+  });
+  viewport.addEventListener("focusin", (event) => {
+    const node = (event.target as Element).closest<HTMLElement>(".skill-node"); if (!node || !node.matches(":focus-visible")) return;
+    const bounds = viewport.getBoundingClientRect(), rect = node.getBoundingClientRect();
+    if (rect.left < bounds.left || rect.right > bounds.right || rect.top < bounds.top || rect.bottom > bounds.bottom) centerNode(node, false);
   });
   if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { if (!initialized) return; if (userMoved) apply(); else focusFrontier(false); }).observe(viewport);
   if (typeof MutationObserver !== "undefined") new MutationObserver(() => { if (!initialized || userMoved) return; window.requestAnimationFrame(() => focusFrontier(false)); }).observe(canvas, { subtree: true, attributes: true, attributeFilter: ["hidden"] });

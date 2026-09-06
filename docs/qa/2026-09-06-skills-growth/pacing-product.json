@@ -1,0 +1,556 @@
+{
+  "assumption": "Fixed policy simulation of current game rules at x1; automatic utilization is a chosen 65/85/100 percent budget, not a real worker-path playthrough; these are strategy estimates, NOT measured human completion times.",
+  "summaries": [
+    {
+      "profile": "relaxed",
+      "name": "relaxed",
+      "cps": 0.8,
+      "decision": 20,
+      "utilization": 0.65,
+      "finished": 10,
+      "min": 87.08333333333333,
+      "median": 105,
+      "max": 117.58333333333333,
+      "firstPurchaseSeconds": 20,
+      "firstWorkerSeconds": 20
+    },
+    {
+      "profile": "active",
+      "name": "active",
+      "cps": 2,
+      "decision": 10,
+      "utilization": 0.85,
+      "finished": 10,
+      "min": 53.28333333333333,
+      "median": 62.95,
+      "max": 75.35,
+      "firstPurchaseSeconds": 10,
+      "firstWorkerSeconds": 10
+    },
+    {
+      "profile": "continuous",
+      "name": "continuous",
+      "cps": 4.17,
+      "decision": 3,
+      "utilization": 1,
+      "finished": 10,
+      "min": 35.35,
+      "median": 42.36666666666667,
+      "max": 50.36666666666667,
+      "firstPurchaseSeconds": 0,
+      "firstWorkerSeconds": 9
+    }
+  ],
+  "runs": [
+    {
+      "profile": "relaxed",
+      "seed": 1,
+      "completed": true,
+      "minutes": 101.28333333333333,
+      "layers": [
+        0.4166666666666667,
+        6.266666666666667,
+        20.65,
+        34.71666666666667,
+        55.016666666666666,
+        78.73333333333333
+      ],
+      "firstPurchase": 20,
+      "firstWorker": 20,
+      "purchases": 357
+    },
+    {
+      "profile": "relaxed",
+      "seed": 2,
+      "completed": true,
+      "minutes": 110.28333333333333,
+      "layers": [
+        0.4,
+        5.6,
+        18.366666666666667,
+        33.11666666666667,
+        60.68333333333333,
+        88.93333333333334
+      ],
+      "firstPurchase": 20,
+      "firstWorker": 20,
+      "purchases": 357
+    },
+    {
+      "profile": "relaxed",
+      "seed": 3,
+      "completed": true,
+      "minutes": 96.43333333333334,
+      "layers": [
+        0.4166666666666667,
+        6.45,
+        17.633333333333333,
+        26.866666666666667,
+        51.333333333333336,
+        77
+      ],
+      "firstPurchase": 20,
+      "firstWorker": 20,
+      "purchases": 359
+    },
+    {
+      "profile": "relaxed",
+      "seed": 4,
+      "completed": true,
+      "minutes": 117.58333333333333,
+      "layers": [
+        0.4166666666666667,
+        6.35,
+        19.6,
+        37.03333333333333,
+        72.23333333333333,
+        99.41666666666667
+      ],
+      "firstPurchase": 20,
+      "firstWorker": 20,
+      "purchases": 364
+    },
+    {
+      "profile": "relaxed",
+      "seed": 5,
+      "completed": true,
+      "minutes": 110.81666666666666,
+      "layers": [
+        0.4166666666666667,
+        6.4,
+        19.016666666666666,
+        36.86666666666667,
+        60.583333333333336,
+        90.1
+      ],
+      "firstPurchase": 20,
+      "firstWorker": 20,
+      "purchases": 362
+    },
+    {
+      "profile": "relaxed",
+      "seed": 6,
+      "completed": true,
+      "minutes": 90.35,
+      "layers": [
+        0.4166666666666667,
+        4.65,
+        17.15,
+        27.416666666666668,
+        47.666666666666664,
+        69.13333333333334
+      ],
+      "firstPurchase": 20,
+      "firstWorker": 20,
+      "purchases": 361
+    },
+    {
+      "profile": "relaxed",
+      "seed": 7,
+      "completed": true,
+      "minutes": 111.43333333333334,
+      "layers": [
+        0.4166666666666667,
+        5.933333333333334,
+        18.6,
+        36.06666666666667,
+        59.333333333333336,
+        90.31666666666666
+      ],
+      "firstPurchase": 20,
+      "firstWorker": 20,
+      "purchases": 359
+    },
+    {
+      "profile": "relaxed",
+      "seed": 8,
+      "completed": true,
+      "minutes": 89.9,
+      "layers": [
+        0.4166666666666667,
+        6.016666666666667,
+        17.55,
+        29.383333333333333,
+        51.13333333333333,
+        71.9
+      ],
+      "firstPurchase": 20,
+      "firstWorker": 20,
+      "purchases": 362
+    },
+    {
+      "profile": "relaxed",
+      "seed": 9,
+      "completed": true,
+      "minutes": 87.08333333333333,
+      "layers": [
+        0.4,
+        6.016666666666667,
+        17.75,
+        29.2,
+        46.43333333333333,
+        69.86666666666666
+      ],
+      "firstPurchase": 20,
+      "firstWorker": 20,
+      "purchases": 362
+    },
+    {
+      "profile": "relaxed",
+      "seed": 10,
+      "completed": true,
+      "minutes": 105,
+      "layers": [
+        0.38333333333333336,
+        4.683333333333334,
+        16.3,
+        32,
+        58.6,
+        87.05
+      ],
+      "firstPurchase": 20,
+      "firstWorker": 20,
+      "purchases": 361
+    },
+    {
+      "profile": "active",
+      "seed": 1,
+      "completed": true,
+      "minutes": 62.95,
+      "layers": [
+        0.23333333333333334,
+        3.6666666666666665,
+        12.1,
+        21.816666666666666,
+        35.03333333333333,
+        53.36666666666667
+      ],
+      "firstPurchase": 10,
+      "firstWorker": 10,
+      "purchases": 362
+    },
+    {
+      "profile": "active",
+      "seed": 2,
+      "completed": true,
+      "minutes": 70.2,
+      "layers": [
+        0.23333333333333334,
+        3.1666666666666665,
+        12.166666666666666,
+        22.433333333333334,
+        39.78333333333333,
+        57.46666666666667
+      ],
+      "firstPurchase": 10,
+      "firstWorker": 10,
+      "purchases": 355
+    },
+    {
+      "profile": "active",
+      "seed": 3,
+      "completed": true,
+      "minutes": 66.95,
+      "layers": [
+        0.23333333333333334,
+        3.433333333333333,
+        11.25,
+        19.783333333333335,
+        37.96666666666667,
+        55.28333333333333
+      ],
+      "firstPurchase": 10,
+      "firstWorker": 10,
+      "purchases": 356
+    },
+    {
+      "profile": "active",
+      "seed": 4,
+      "completed": true,
+      "minutes": 60.96666666666667,
+      "layers": [
+        0.23333333333333334,
+        3.816666666666667,
+        11.866666666666667,
+        18.9,
+        31.2,
+        49.21666666666667
+      ],
+      "firstPurchase": 10,
+      "firstWorker": 10,
+      "purchases": 352
+    },
+    {
+      "profile": "active",
+      "seed": 5,
+      "completed": true,
+      "minutes": 55.71666666666667,
+      "layers": [
+        0.23333333333333334,
+        3.566666666666667,
+        12.766666666666667,
+        22.933333333333334,
+        37.8,
+        47.13333333333333
+      ],
+      "firstPurchase": 10,
+      "firstWorker": 10,
+      "purchases": 361
+    },
+    {
+      "profile": "active",
+      "seed": 6,
+      "completed": true,
+      "minutes": 57.06666666666667,
+      "layers": [
+        0.21666666666666667,
+        3.433333333333333,
+        11.9,
+        20.033333333333335,
+        35.35,
+        48.983333333333334
+      ],
+      "firstPurchase": 10,
+      "firstWorker": 10,
+      "purchases": 362
+    },
+    {
+      "profile": "active",
+      "seed": 7,
+      "completed": true,
+      "minutes": 66.03333333333333,
+      "layers": [
+        0.23333333333333334,
+        3.6,
+        12.116666666666667,
+        22.65,
+        34.38333333333333,
+        51.85
+      ],
+      "firstPurchase": 10,
+      "firstWorker": 10,
+      "purchases": 360
+    },
+    {
+      "profile": "active",
+      "seed": 8,
+      "completed": true,
+      "minutes": 75.35,
+      "layers": [
+        0.23333333333333334,
+        3.5833333333333335,
+        13.2,
+        25.533333333333335,
+        45.65,
+        61.61666666666667
+      ],
+      "firstPurchase": 10,
+      "firstWorker": 10,
+      "purchases": 360
+    },
+    {
+      "profile": "active",
+      "seed": 9,
+      "completed": true,
+      "minutes": 53.28333333333333,
+      "layers": [
+        0.23333333333333334,
+        3.1,
+        11.133333333333333,
+        19.933333333333334,
+        32.266666666666666,
+        45.43333333333333
+      ],
+      "firstPurchase": 10,
+      "firstWorker": 10,
+      "purchases": 365
+    },
+    {
+      "profile": "active",
+      "seed": 10,
+      "completed": true,
+      "minutes": 55.3,
+      "layers": [
+        0.23333333333333334,
+        3.7,
+        11.566666666666666,
+        20.566666666666666,
+        32.63333333333333,
+        46.95
+      ],
+      "firstPurchase": 10,
+      "firstWorker": 10,
+      "purchases": 362
+    },
+    {
+      "profile": "continuous",
+      "seed": 1,
+      "completed": true,
+      "minutes": 42.68333333333333,
+      "layers": [
+        0.11666666666666667,
+        2.533333333333333,
+        7.55,
+        14.666666666666666,
+        29.583333333333332,
+        36.28333333333333
+      ],
+      "firstPurchase": 0,
+      "firstWorker": 9,
+      "purchases": 360
+    },
+    {
+      "profile": "continuous",
+      "seed": 2,
+      "completed": true,
+      "minutes": 42.36666666666667,
+      "layers": [
+        0.11666666666666667,
+        2.7,
+        8.966666666666667,
+        17.65,
+        29.55,
+        36.5
+      ],
+      "firstPurchase": 0,
+      "firstWorker": 9,
+      "purchases": 361
+    },
+    {
+      "profile": "continuous",
+      "seed": 3,
+      "completed": true,
+      "minutes": 44.81666666666667,
+      "layers": [
+        0.13333333333333333,
+        3.466666666666667,
+        10.383333333333333,
+        17.716666666666665,
+        28.216666666666665,
+        38.516666666666666
+      ],
+      "firstPurchase": 0,
+      "firstWorker": 12,
+      "purchases": 355
+    },
+    {
+      "profile": "continuous",
+      "seed": 4,
+      "completed": true,
+      "minutes": 41.88333333333333,
+      "layers": [
+        0.11666666666666667,
+        3.35,
+        9.616666666666667,
+        16.733333333333334,
+        24.2,
+        36.06666666666667
+      ],
+      "firstPurchase": 0,
+      "firstWorker": 9,
+      "purchases": 357
+    },
+    {
+      "profile": "continuous",
+      "seed": 5,
+      "completed": true,
+      "minutes": 41.21666666666667,
+      "layers": [
+        0.11666666666666667,
+        3.033333333333333,
+        10,
+        17.7,
+        27.883333333333333,
+        36.083333333333336
+      ],
+      "firstPurchase": 0,
+      "firstWorker": 12,
+      "purchases": 360
+    },
+    {
+      "profile": "continuous",
+      "seed": 6,
+      "completed": true,
+      "minutes": 50.36666666666667,
+      "layers": [
+        0.13333333333333333,
+        2.566666666666667,
+        9.616666666666667,
+        18.266666666666666,
+        33.416666666666664,
+        44.166666666666664
+      ],
+      "firstPurchase": 0,
+      "firstWorker": 21,
+      "purchases": 360
+    },
+    {
+      "profile": "continuous",
+      "seed": 7,
+      "completed": true,
+      "minutes": 35.8,
+      "layers": [
+        0.13333333333333333,
+        2.5,
+        7.966666666666667,
+        15,
+        22.366666666666667,
+        30.016666666666666
+      ],
+      "firstPurchase": 0,
+      "firstWorker": 21,
+      "purchases": 365
+    },
+    {
+      "profile": "continuous",
+      "seed": 8,
+      "completed": true,
+      "minutes": 42.166666666666664,
+      "layers": [
+        0.11666666666666667,
+        2.4,
+        10.116666666666667,
+        15.983333333333333,
+        26.116666666666667,
+        36.75
+      ],
+      "firstPurchase": 0,
+      "firstWorker": 9,
+      "purchases": 366
+    },
+    {
+      "profile": "continuous",
+      "seed": 9,
+      "completed": true,
+      "minutes": 35.35,
+      "layers": [
+        0.11666666666666667,
+        2.4833333333333334,
+        7.483333333333333,
+        13.85,
+        21.8,
+        30.016666666666666
+      ],
+      "firstPurchase": 0,
+      "firstWorker": 9,
+      "purchases": 360
+    },
+    {
+      "profile": "continuous",
+      "seed": 10,
+      "completed": true,
+      "minutes": 44.916666666666664,
+      "layers": [
+        0.11666666666666667,
+        3.0833333333333335,
+        9.6,
+        19.55,
+        29.883333333333333,
+        39.416666666666664
+      ],
+      "firstPurchase": 0,
+      "firstWorker": 9,
+      "purchases": 361
+    }
+  ]
+}

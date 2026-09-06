@@ -1,0 +1,162 @@
+{
+  "allChecksPassed": true,
+  "stableMultiplierConservationCases": [
+    {
+      "rules": 1,
+      "layer": 0,
+      "awaiting": false,
+      "originalBlockReward": 8,
+      "fullPaid": 8,
+      "halfPaid": 3,
+      "existing60PercentProgressFuturePaid": 4.399999999999636
+    },
+    {
+      "rules": 1,
+      "layer": 0,
+      "awaiting": true,
+      "originalBlockReward": 8,
+      "fullPaid": 8,
+      "halfPaid": 3,
+      "existing60PercentProgressFuturePaid": 4.399999999999636
+    },
+    {
+      "rules": 1,
+      "layer": 2,
+      "awaiting": false,
+      "originalBlockReward": 95,
+      "fullPaid": 95,
+      "halfPaid": 35.625,
+      "existing60PercentProgressFuturePaid": 52.25
+    },
+    {
+      "rules": 1,
+      "layer": 2,
+      "awaiting": true,
+      "originalBlockReward": 95,
+      "fullPaid": 95,
+      "halfPaid": 35.625,
+      "existing60PercentProgressFuturePaid": 52.25
+    },
+    {
+      "rules": 1,
+      "layer": 4,
+      "awaiting": false,
+      "originalBlockReward": 1050,
+      "fullPaid": 1050,
+      "halfPaid": 393.75,
+      "existing60PercentProgressFuturePaid": 577.5
+    },
+    {
+      "rules": 1,
+      "layer": 4,
+      "awaiting": true,
+      "originalBlockReward": 1050,
+      "fullPaid": 1050,
+      "halfPaid": 393.75,
+      "existing60PercentProgressFuturePaid": 577.5
+    },
+    {
+      "rules": 1,
+      "layer": 6,
+      "awaiting": false,
+      "originalBlockReward": 10800,
+      "fullPaid": 10800,
+      "halfPaid": 4050,
+      "existing60PercentProgressFuturePaid": 5940
+    },
+    {
+      "rules": 1,
+      "layer": 6,
+      "awaiting": true,
+      "originalBlockReward": 10800,
+      "fullPaid": 10800,
+      "halfPaid": 4050,
+      "existing60PercentProgressFuturePaid": 5940
+    },
+    {
+      "rules": 2,
+      "layer": 0,
+      "awaiting": false,
+      "originalBlockReward": 8,
+      "fullPaid": 8,
+      "halfPaid": 3,
+      "existing60PercentProgressFuturePaid": 4.399999999999636
+    },
+    {
+      "rules": 2,
+      "layer": 0,
+      "awaiting": true,
+      "originalBlockReward": 8,
+      "fullPaid": 8,
+      "halfPaid": 3,
+      "existing60PercentProgressFuturePaid": 4.399999999999636
+    },
+    {
+      "rules": 2,
+      "layer": 2,
+      "awaiting": false,
+      "originalBlockReward": 285,
+      "fullPaid": 285,
+      "halfPaid": 106.875,
+      "existing60PercentProgressFuturePaid": 156.75
+    },
+    {
+      "rules": 2,
+      "layer": 2,
+      "awaiting": true,
+      "originalBlockReward": 285,
+      "fullPaid": 285,
+      "halfPaid": 106.875,
+      "existing60PercentProgressFuturePaid": 156.75
+    },
+    {
+      "rules": 2,
+      "layer": 4,
+      "awaiting": false,
+      "originalBlockReward": 3150,
+      "fullPaid": 3150,
+      "halfPaid": 1181.25,
+      "existing60PercentProgressFuturePaid": 1732.5
+    },
+    {
+      "rules": 2,
+      "layer": 4,
+      "awaiting": true,
+      "originalBlockReward": 3150,
+      "fullPaid": 3150,
+      "halfPaid": 1181.25,
+      "existing60PercentProgressFuturePaid": 1732.5
+    },
+    {
+      "rules": 2,
+      "layer": 6,
+      "awaiting": false,
+      "originalBlockReward": 32400,
+      "fullPaid": 32400,
+      "halfPaid": 12150,
+      "existing60PercentProgressFuturePaid": 17820
+    },
+    {
+      "rules": 2,
+      "layer": 6,
+      "awaiting": true,
+      "originalBlockReward": 32400,
+      "fullPaid": 32400,
+      "halfPaid": 12150,
+      "existing60PercentProgressFuturePaid": 17820
+    }
+  ],
+  "framePartitionIncome": [
+    4.38313953488372,
+    4.383139534883721
+  ],
+  "emptyTerrainIncome": 0,
+  "legacyOverCaps": {
+    "workers": 25,
+    "purchasedSpoons": 31,
+    "dirt": 987654,
+    "amber": 7,
+    "autoDamage": 4500,
+    "extraPurchaseRejected": true
+  }
+}

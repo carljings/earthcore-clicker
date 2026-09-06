@@ -128,6 +128,8 @@ Rows group a shared tool sprite, name, effect, owned count and price. Affordable
 
 Tool and worker rows preview the real gain from one more purchase. The crew contribution ledger opens on request, keeping the first hire visible on desktop and mobile. Its four digging roles share the actual automatic production total; five support roles explain their own gains. A visible note identifies the ×1 reference and the effect of walking and available terrain.
 
+Every tool and worker has a per-expedition purchase cap. Rows show owned/max, remaining stock and sold-out status. The starter spoon is included in ownership but does not consume purchase stock. Grandfathered excess counts stay effective and are labelled, rather than being truncated on load.
+
 Unlocked field commands sit in a separate row below the canvas. Their effect, price, duration, unavailable state and active countdown are readable without hovering. The row must not overlap the terrain, progress, cache controls or completion actions.
 
 In the lower mantle and later, when no upgrade is affordable and rally can be used, a quiet optional hint identifies that existing action. It never spends currency. At 601–920px the header wraps whole control groups and the field reserves space above the bottom dock.
@@ -137,6 +139,8 @@ In the lower mantle and later, when no upgrade is affordable and rally can be us
 The 48 nodes grow from manual, automatic and exploration roots into the shared final branch. Hidden branches reveal when their prerequisites reach the required level. Locked nodes show a lock and requirement or shortage; available purchases are gold; maxed points are mint. Level and price update with the balance.
 
 Mouse and keyboard can purchase a focused eligible node. A touch tap inspects first; the independent upgrade button performs the purchase. Moving the map does not purchase. Escape and the visible return button restore the previous shop category.
+
+The inspector presents current-to-next values, conditional or capped effects and the next prerequisite milestone. Theoretical current-block income is labelled as an estimate; the field counter separately measures real receipts. Conditions expand for inactive effects. On narrow screens, the inspector scrolls within 230px, leaving a separate map and toolbar; the heading stays on one line. Locate Current centres the selected node and removes native scrolling offsets from the transform-controlled map.
 
 ### Backpack
 
@@ -153,6 +157,10 @@ At normal speed the spoon's authored sequence lasts 780ms: brief compression, im
 The four digging crew types follow continuous routes from their current positions to tools. Shared reservations favor free tools with distance-weighted variety among nearby candidates. Arms grasp the real handle at contact and retract after release. Automatic work is released at contact using measured route timing; walking does not damage another cell. Other helper roles remain visually distinct. Scene counts may be capped without reducing owned production; tools on exhausted cells relocate to remaining terrain, including the edges.
 
 Automatic impact audio follows the first effective work frame, including a tile broken immediately by a strong crew. It uses 45% of the manual impact gain, a shared 150ms interval and manual-hit priority. Muting or hiding the page cancels pending impacts; a revealed page resumes an already unlocked audio context without replaying missed work.
+
+All active world motion and work advance in fixed 1/60 game-second steps, while rendering happens once per real frame. Hold-to-dig repeats every 240 game milliseconds; a discrete click remains one hit. Real-time combo tolerance, audio density and currency flight throttles do not get multiplied again. The usual 70 game-millisecond manual contact delay becomes 17.5 real milliseconds at ×4.
+
+The field shows a compact trailing five-real-second digging income counter below the wallet. It counts actual manual/automatic/progress receipts, not purchases, sales, cache openings or save synchronization. Impact numbers are supplied after settlement. Stage progress pays 75% of a normal rock's reward as work happens and 25% on completion; this describes payment timing rather than new decorative currency.
 
 ### Collection choices
 
