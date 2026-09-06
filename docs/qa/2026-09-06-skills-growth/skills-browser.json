@@ -11,7 +11,7 @@
         "lines": "手动破岩 6.15 → 6.6 力\n\n预计勺击 4.07 → 4.3 土/次",
         "capped": true
       },
-      "seconds": 1.153
+      "seconds": 1.133
     },
     {
       "name": "skill tempo: preview, explicit last upgrade, cap",
@@ -23,7 +23,7 @@
         "lines": "手动破岩 5.1 → 5.4 力\n\n预计勺击 3.55 → 3.7 土/次",
         "capped": true
       },
-      "seconds": 0.839
+      "seconds": 0.841
     },
     {
       "name": "skill combo: preview, explicit last upgrade, cap",
@@ -35,7 +35,7 @@
         "lines": "手动破岩 3.9 → 3.9 力\n\n每层连击增幅 3.8% → 4.2%",
         "capped": true
       },
-      "seconds": 0.835
+      "seconds": 0.831
     },
     {
       "name": "skill critical: preview, explicit last upgrade, cap",
@@ -47,7 +47,7 @@
         "lines": "暴击率 19% → 23%",
         "capped": true
       },
-      "seconds": 0.842
+      "seconds": 0.846
     },
     {
       "name": "skill faultBurst: preview, explicit last upgrade, cap",
@@ -59,7 +59,7 @@
         "lines": "暴击倍率 ×3.7 → ×4.05\n\n暴击破岩 14.43 → 15.8 力",
         "capped": true
       },
-      "seconds": 0.829
+      "seconds": 0.827
     },
     {
       "name": "skill overdrive: preview, explicit last upgrade, cap",
@@ -71,7 +71,7 @@
         "lines": "手动破岩 3.9 → 3.9 力\n\n18 连击时超载系数 ×1.7 → ×2.05",
         "capped": true
       },
-      "seconds": 0.848
+      "seconds": 0.831
     },
     {
       "name": "skill spoonBalance: preview, explicit last upgrade, cap",
@@ -83,7 +83,7 @@
         "lines": "手动破岩 5.46 → 5.7 力\n\n预计勺击 3.73 → 3.85 土/次",
         "capped": true
       },
-      "seconds": 0.849
+      "seconds": 0.848
     },
     {
       "name": "skill shovelArc: preview, explicit last upgrade, cap",
@@ -95,7 +95,7 @@
         "lines": "手动破岩 3.9 → 3.9 力\n\n每层连击增幅 3.5% → 3.8%",
         "capped": true
       },
-      "seconds": 0.83
+      "seconds": 0.846
     },
     {
       "name": "skill steadyHands: preview, explicit last upgrade, cap",
@@ -107,7 +107,7 @@
         "lines": "精准倍率 ×1.69 → ×1.77\n\n精准命中破岩 6.59 → 6.9 力",
         "capped": true
       },
-      "seconds": 0.833
+      "seconds": 0.832
     },
     {
       "name": "skill comboGuard: preview, explicit last upgrade, cap",
@@ -119,7 +119,7 @@
         "lines": "连击衰减 0.54 → 0.44 层/真实秒",
         "capped": true
       },
-      "seconds": 0.843
+      "seconds": 0.829
     },
     {
       "name": "skill earthbreaker: preview, explicit last upgrade, cap",
@@ -131,7 +131,7 @@
         "lines": "手动破岩 5.7 → 6.6 力\n\n预计勺击 3.85 → 4.3 土/次",
         "capped": true
       },
-      "seconds": 0.831
+      "seconds": 0.828
     },
     {
       "name": "skill manualMastery: preview, explicit last upgrade, cap",
@@ -143,7 +143,7 @@
         "lines": "手动破岩 6.6 → 13.2 力\n\n预计勺击 4.3 → 7.6 土/次",
         "capped": true
       },
-      "seconds": 0.834
+      "seconds": 0.851
     },
     {
       "name": "skill crew: preview, explicit last upgrade, cap",
@@ -155,7 +155,7 @@
         "lines": "自动破岩 0 → 0 力/秒\n\n手动破岩 3 → 3 力",
         "capped": true
       },
-      "seconds": 0.844
+      "seconds": 0.827
     },
     {
       "name": "skill toolNetwork: preview, explicit last upgrade, cap",
@@ -167,7 +167,7 @@
         "lines": "自动破岩 0 → 0 力/秒\n\n手动破岩 3 → 3 力\n\n工具联网系数 ×1.1 → ×1.13",
         "capped": true
       },
-      "seconds": 0.831
+      "seconds": 0.83
     },
     {
       "name": "skill logistics: preview, explicit last upgrade, cap",
@@ -179,7 +179,7 @@
         "lines": "产土系数 ×1.6 → ×1.72\n\n预计勺击 4.44 → 4.63 土/次",
         "capped": true
       },
-      "seconds": 0.827
+      "seconds": 0.848
     },
     {
       "name": "skill coordination: preview, explicit last upgrade, cap",
@@ -191,7 +191,7 @@
         "lines": "自动破岩 0 → 0 力/秒\n\n手动破岩 3 → 3 力\n\n多组协同系数 ×1 → ×1",
         "capped": true
       },
-      "seconds": 0.85
+      "seconds": 0.847
     },
     {
       "name": "skill badgerBond: preview, explicit last upgrade, cap",
@@ -203,7 +203,7 @@
         "lines": "自动破岩 0 → 0 力/秒\n\n手动破岩 3 → 3 力\n\n岩獾助手训练系数 ×1.9 → ×2.2",
         "capped": true
       },
-      "seconds": 0.831
+      "seconds": 0.83
     },
     {
       "name": "skill maintenance: preview, explicit last upgrade, cap",
@@ -215,7 +215,7 @@
         "lines": "自动破岩 0 → 0 力/秒\n\n手动破岩 3 → 3 力",
         "capped": true
       },
-      "seconds": 0.828
+      "seconds": 0.834
     },
     {
       "name": "skill sporeTraining: preview, explicit last upgrade, cap",
@@ -227,7 +227,7 @@
         "lines": "自动破岩 0 → 0 力/秒\n\n手动破岩 3 → 3 力\n\n孢子工训练系数 ×1.9 → ×2.2",
         "capped": true
       },
-      "seconds": 0.815
+      "seconds": 0.828
     },
     {
       "name": "skill golemAssembly: preview, explicit last upgrade, cap",
@@ -239,7 +239,7 @@
         "lines": "自动破岩 0 → 0 力/秒\n\n手动破岩 3 → 3 力\n\n黏土偶训练系数 ×1.9 → ×2.2",
         "capped": true
       },
-      "seconds": 0.834
+      "seconds": 0.832
     },
     {
       "name": "skill rootChorus: preview, explicit last upgrade, cap",
@@ -251,7 +251,7 @@
         "lines": "自动破岩 0 → 0 力/秒\n\n手动破岩 3 → 3 力\n\n根脉全队系数 ×1 → ×1",
         "capped": true
       },
-      "seconds": 0.832
+      "seconds": 0.834
     },
     {
       "name": "skill routePlanning: preview, explicit last upgrade, cap",
@@ -263,7 +263,7 @@
         "lines": "自动破岩 0 → 0 力/秒\n\n手动破岩 3 → 3 力",
         "capped": true
       },
-      "seconds": 0.83
+      "seconds": 0.829
     },
     {
       "name": "skill nightShift: preview, explicit last upgrade, cap",
@@ -275,7 +275,7 @@
         "lines": "自动破岩 0 → 0 力/秒\n\n手动破岩 3 → 3 力",
         "capped": true
       },
-      "seconds": 0.832
+      "seconds": 0.83
     },
     {
       "name": "skill autonomousSite: preview, explicit last upgrade, cap",
@@ -287,7 +287,7 @@
         "lines": "自动破岩 0 → 0 力/秒\n\n手动破岩 3 → 3 力",
         "capped": true
       },
-      "seconds": 0.831
+      "seconds": 0.835
     },
     {
       "name": "skill fortune: preview, explicit last upgrade, cap",
@@ -299,7 +299,7 @@
         "lines": "宝物发现率 27.6% → 30.4%",
         "capped": true
       },
-      "seconds": 0.831
+      "seconds": 0.842
     },
     {
       "name": "skill cacheHunting: preview, explicit last upgrade, cap",
@@ -311,7 +311,7 @@
         "lines": "容器发现率 7.8% → 9.8%",
         "capped": true
       },
-      "seconds": 0.831
+      "seconds": 0.837
     },
     {
       "name": "skill appraisal: preview, explicit last upgrade, cap",
@@ -323,7 +323,7 @@
         "lines": "出售系数 ×2 → ×2.2\n\n背包容量 25 → 28 格",
         "capped": true
       },
-      "seconds": 0.832
+      "seconds": 0.81
     },
     {
       "name": "skill archaeology: preview, explicit last upgrade, cap",
@@ -335,7 +335,7 @@
         "lines": "容器发现率 7.4% → 8.8%\n\n掉落中 L3+L4 占比 19.2% → 21%\n\n本层遗迹发现率 5% → 5.8%",
         "capped": true
       },
-      "seconds": 0.829
+      "seconds": 0.832
     },
     {
       "name": "skill relicLore: preview, explicit last upgrade, cap",
@@ -347,7 +347,7 @@
         "lines": "手动破岩 3 → 3 力\n\n自动破岩 0 → 0 力/秒\n\n产土系数 ×1 → ×1",
         "capped": true
       },
-      "seconds": 0.832
+      "seconds": 0.83
     },
     {
       "name": "skill market: preview, explicit last upgrade, cap",
@@ -359,7 +359,7 @@
         "lines": "出售系数 ×2.1 → ×2.45",
         "capped": true
       },
-      "seconds": 0.831
+      "seconds": 0.829
     },
     {
       "name": "skill rareMap: preview, explicit last upgrade, cap",
@@ -371,7 +371,7 @@
         "lines": "掉落中 L1 占比 52.5% → 50%\n\n掉落中 L3 占比 14.38% → 16%\n\n掉落中 L4 占比 5.13% → 6%",
         "capped": true
       },
-      "seconds": 0.831
+      "seconds": 0.834
     },
     {
       "name": "skill cacheYield: preview, explicit last upgrade, cap",
@@ -383,7 +383,7 @@
         "lines": "下次物资容器奖励 252 → 288 泥土",
         "capped": true
       },
-      "seconds": 0.85
+      "seconds": 0.83
     },
     {
       "name": "skill eventCompass: preview, explicit last upgrade, cap",
@@ -395,7 +395,7 @@
         "lines": "宝物发现率 25.6% → 29.6%",
         "capped": true
       },
-      "seconds": 0.829
+      "seconds": 0.846
     },
     {
       "name": "skill bulkSale: preview, explicit last upgrade, cap",
@@ -407,7 +407,7 @@
         "lines": "出售系数 ×3 → ×3.45",
         "capped": true
       },
-      "seconds": 0.813
+      "seconds": 0.831
     },
     {
       "name": "skill deepVault: preview, explicit last upgrade, cap",
@@ -419,7 +419,7 @@
         "lines": "容器发现率 10.6% → 13.6%\n\n背包容量 26 → 31 格",
         "capped": true
       },
-      "seconds": 0.814
+      "seconds": 0.832
     },
     {
       "name": "skill deepCatalogue: preview, explicit last upgrade, cap",
@@ -431,7 +431,7 @@
         "lines": "宝物发现率 21.6% → 43.2%\n\n出售系数 ×3.45 → ×6.9",
         "capped": true
       },
-      "seconds": 0.833
+      "seconds": 0.829
     },
     {
       "name": "skill commandReserve: preview, explicit last upgrade, cap",
@@ -443,7 +443,7 @@
         "lines": "全员冲刺消耗 123 → 108 泥土\n\n集中运土消耗 327 → 288 泥土\n\n精密勘探消耗 653 → 576 泥土",
         "capped": true
       },
-      "seconds": 0.848
+      "seconds": 0.836
     },
     {
       "name": "skill quake: preview, explicit last upgrade, cap",
@@ -455,7 +455,7 @@
         "lines": "手动破岩 18.48 → 21.12 力\n\n自动破岩 0 → 0 力/秒\n\n预计勺击 12.55 → 14.2 土/次",
         "capped": true
       },
-      "seconds": 0.882
+      "seconds": 0.861
     },
     {
       "name": "skill prospectorSpell: preview, explicit last upgrade, cap",
@@ -467,7 +467,7 @@
         "lines": "宝物发现率 59.2% → 67.2%\n\n容器发现率 18.6% → 21.1%",
         "capped": true
       },
-      "seconds": 0.861
+      "seconds": 0.847
     },
     {
       "name": "skill timeDilation: preview, explicit last upgrade, cap",
@@ -479,7 +479,7 @@
         "lines": "下次全员冲刺持续 28 → 32 秒\n\n下次集中运土持续 42 → 48 秒\n\n下次精密勘探持续 63 → 72 秒",
         "capped": true
       },
-      "seconds": 0.849
+      "seconds": 0.848
     },
     {
       "name": "skill commandAmplifier: preview, explicit last upgrade, cap",
@@ -491,7 +491,7 @@
         "lines": "下次破岩强化系数 ×2.3 → ×2.45\n\n下次产土强化系数 ×1.95 → ×2.05\n\n下次强化后宝物发现率 92% → 92%",
         "capped": true
       },
-      "seconds": 0.862
+      "seconds": 0.877
     },
     {
       "name": "skill magneticHarvest: preview, explicit last upgrade, cap",
@@ -503,7 +503,7 @@
         "lines": "产土系数 ×1.74 → ×1.99\n\n预计勺击 18.17 → 20.48 土/次",
         "capped": true
       },
-      "seconds": 0.85
+      "seconds": 0.835
     },
     {
       "name": "skill echoCast: preview, explicit last upgrade, cap",
@@ -515,7 +515,7 @@
         "lines": "下次全员冲刺持续 34 → 37 秒\n\n下次集中运土持续 51 → 55.5 秒\n\n下次精密勘探持续 76.5 → 83.25 秒",
         "capped": true
       },
-      "seconds": 0.828
+      "seconds": 0.849
     },
     {
       "name": "skill faultStorm: preview, explicit last upgrade, cap",
@@ -527,7 +527,7 @@
         "lines": "手动破岩 30.36 → 34.98 力\n\n自动破岩 0 → 0 力/秒\n\n预计勺击 19.97 → 22.86 土/次",
         "capped": true
       },
-      "seconds": 0.854
+      "seconds": 0.872
     },
     {
       "name": "skill planetPulse: preview, explicit last upgrade, cap",
@@ -539,7 +539,7 @@
         "lines": "手动破岩 55.97 → 76.96 力\n\n自动破岩 0 → 0 力/秒\n\n预计勺击 90.45 → 172.34 土/次",
         "capped": true
       },
-      "seconds": 0.874
+      "seconds": 0.853
     },
     {
       "name": "skill deepRitual: preview, explicit last upgrade, cap",
@@ -551,7 +551,7 @@
         "lines": "手动破岩 76.96 → 153.91 力\n\n自动破岩 0 → 0 力/秒\n\n预计勺击 172.34 → 682.37 土/次",
         "capped": true
       },
-      "seconds": 0.855
+      "seconds": 0.848
     },
     {
       "name": "skill earthSong: preview, explicit last upgrade, cap",
@@ -563,7 +563,7 @@
         "lines": "手动破岩 153.91 → 307.82 力\n\n自动破岩 0 → 0 力/秒\n\n预计勺击 682.37 → 2,711.46 土/次",
         "capped": true
       },
-      "seconds": 0.842
+      "seconds": 0.848
     },
     {
       "name": "skill coreMastery: preview, explicit last upgrade, cap",
@@ -575,7 +575,7 @@
         "lines": "手动破岩 307.82 → 1,539.12 力\n\n自动破岩 0 → 0 力/秒\n\n预计勺击 2,711.46 → 67,424.5 土/次",
         "capped": true
       },
-      "seconds": 0.831
+      "seconds": 0.846
     },
     {
       "name": "mobile condition crew",
@@ -585,7 +585,7 @@
         "note": "当前无挖土工，自动破岩暂不增加；同时缩短工人动作周期；手动变化来自现有队伍的协同破岩",
         "actualUpgrade": 1
       },
-      "seconds": 0.875
+      "seconds": 0.913
     },
     {
       "name": "mobile condition badgerBond",
@@ -595,7 +595,7 @@
         "note": "当前无挖土工，自动破岩暂不增加；尚未雇佣岩獾助手，雇佣后生效",
         "actualUpgrade": 1
       },
-      "seconds": 0.898
+      "seconds": 0.878
     },
     {
       "name": "mobile condition combo",
@@ -605,7 +605,7 @@
         "note": "当前 0 连击；加成最多计算 25 层，连击后生效",
         "actualUpgrade": 1
       },
-      "seconds": 0.865
+      "seconds": 0.883
     },
     {
       "name": "mobile condition overdrive",
@@ -615,7 +615,7 @@
         "note": "当前 0 连击；需达到 18 连击才生效",
         "actualUpgrade": 1
       },
-      "seconds": 0.899
+      "seconds": 0.881
     },
     {
       "name": "mobile condition steadyHands",
@@ -625,7 +625,7 @@
         "note": "仅命中矿脉精准点时生效；当前普通落点伤害不变",
         "actualUpgrade": 1
       },
-      "seconds": 0.895
+      "seconds": 0.897
     },
     {
       "name": "mobile condition critical",
@@ -635,7 +635,7 @@
         "note": "暴击率已封顶 65%",
         "actualUpgrade": 1
       },
-      "seconds": 0.883
+      "seconds": 0.882
     },
     {
       "name": "mobile condition commandAmplifier",
@@ -645,7 +645,7 @@
         "note": "宝物发现率已封顶 92%；已开启的对应强化立即更新，未开启的在下次生效；剩余时长不变",
         "actualUpgrade": 1
       },
-      "seconds": 0.882
+      "seconds": 0.898
     },
     {
       "name": "mobile condition commandAmplifier future cap",
@@ -655,7 +655,7 @@
         "note": "下次寻宝强化已封顶 92%，不会超出此上限；当前未开启强化；下次对应强化生效，包含容器与事件给予的强化",
         "actualUpgrade": 1
       },
-      "seconds": 0.881
+      "seconds": 0.914
     },
     {
       "name": "mobile condition timeDilation",
@@ -665,7 +665,7 @@
         "note": "仅下次激活指令采用新时长，当前强化剩余时间不延长；尚未雇佣指令所需工人",
         "actualUpgrade": 1
       },
-      "seconds": 0.881
+      "seconds": 0.898
     },
     {
       "name": "mobile condition echoCast",
@@ -675,7 +675,7 @@
         "note": "仅下次激活指令采用新时长，当前强化剩余时间不延长；尚未雇佣指令所需工人；延长持续时间，不会重复施放",
         "actualUpgrade": 1
       },
-      "seconds": 0.881
+      "seconds": 0.896
     },
     {
       "name": "responsive skill inspector 320px",
@@ -760,7 +760,7 @@
         "zoom": 0.82,
         "selectedNodeFont": 13.000034
       },
-      "seconds": 0.968
+      "seconds": 0.95
     },
     {
       "name": "responsive skill inspector 390px",
@@ -845,7 +845,7 @@
         "zoom": 0.82,
         "selectedNodeFont": 13.000034
       },
-      "seconds": 0.961
+      "seconds": 0.946
     },
     {
       "name": "responsive skill inspector 768px",
@@ -884,12 +884,12 @@
           "bottom": 746
         },
         "selected": {
-          "x": 224.743408203125,
-          "y": 466.010009765625,
-          "width": 48.51324462890625,
-          "height": 53.619873046875,
-          "right": 273.25665283203125,
-          "bottom": 519.6298828125
+          "x": 222.17401123046875,
+          "y": 463.9815673828125,
+          "width": 53.6519775390625,
+          "height": 59.29949951171875,
+          "right": 275.82598876953125,
+          "bottom": 523.2810668945312
         },
         "overlap": 0,
         "fonts": [
@@ -930,7 +930,7 @@
         "zoom": 0.82,
         "selectedNodeFont": 13.000034
       },
-      "seconds": 0.883
+      "seconds": 0.882
     },
     {
       "name": "responsive skill inspector 1280px",
@@ -969,12 +969,12 @@
           "bottom": 796
         },
         "selected": {
-          "x": 484.3721923828125,
-          "y": 525.5180053710938,
-          "width": 41.25555419921875,
-          "height": 45.5982666015625,
-          "right": 525.6277465820312,
-          "bottom": 571.1162719726562
+          "x": 484.03826904296875,
+          "y": 525.25439453125,
+          "width": 41.9234619140625,
+          "height": 46.33642578125,
+          "right": 525.9617309570312,
+          "bottom": 571.5908203125
         },
         "overlap": 0,
         "fonts": [
@@ -1015,7 +1015,7 @@
         "zoom": 0.7,
         "selectedNodeFont": 12.999979999999999
       },
-      "seconds": 0.866
+      "seconds": 0.865
     },
     {
       "name": "stock striker: last unit and sold out",
@@ -1025,7 +1025,7 @@
         "displayed": "拥有 31/31",
         "reloadedSoldOut": true
       },
-      "seconds": 1.309
+      "seconds": 1.296
     },
     {
       "name": "stock resonator: last unit and sold out",
@@ -1035,7 +1035,7 @@
         "displayed": "拥有 24/24",
         "reloadedSoldOut": true
       },
-      "seconds": 1.285
+      "seconds": 1.28
     },
     {
       "name": "stock scanner: last unit and sold out",
@@ -1045,7 +1045,7 @@
         "displayed": "拥有 12/12",
         "reloadedSoldOut": true
       },
-      "seconds": 1.298
+      "seconds": 1.28
     },
     {
       "name": "stock breaker: last unit and sold out",
@@ -1055,7 +1055,7 @@
         "displayed": "拥有 8/8",
         "reloadedSoldOut": true
       },
-      "seconds": 1.305
+      "seconds": 1.286
     },
     {
       "name": "stock capacitor: last unit and sold out",
@@ -1065,7 +1065,7 @@
         "displayed": "拥有 8/8",
         "reloadedSoldOut": true
       },
-      "seconds": 1.271
+      "seconds": 1.276
     },
     {
       "name": "stock extractor: last unit and sold out",
@@ -1075,7 +1075,7 @@
         "displayed": "拥有 16/16",
         "reloadedSoldOut": true
       },
-      "seconds": 1.286
+      "seconds": 1.301
     },
     {
       "name": "stock crawler: last unit and sold out",
@@ -1085,7 +1085,7 @@
         "displayed": "已雇 24/24",
         "reloadedSoldOut": true
       },
-      "seconds": 1.321
+      "seconds": 1.313
     },
     {
       "name": "stock sporeling: last unit and sold out",
@@ -1095,7 +1095,7 @@
         "displayed": "已雇 24/24",
         "reloadedSoldOut": true
       },
-      "seconds": 1.258
+      "seconds": 1.298
     },
     {
       "name": "stock golem: last unit and sold out",
@@ -1105,7 +1105,7 @@
         "displayed": "已雇 16/16",
         "reloadedSoldOut": true
       },
-      "seconds": 1.263
+      "seconds": 1.265
     },
     {
       "name": "stock rootkeeper: last unit and sold out",
@@ -1115,7 +1115,7 @@
         "displayed": "已雇 16/16",
         "reloadedSoldOut": true
       },
-      "seconds": 1.266
+      "seconds": 1.321
     },
     {
       "name": "stock badger: last unit and sold out",
@@ -1125,7 +1125,7 @@
         "displayed": "已雇 20/20",
         "reloadedSoldOut": true
       },
-      "seconds": 1.28
+      "seconds": 1.293
     },
     {
       "name": "stock hauler: last unit and sold out",
@@ -1135,7 +1135,7 @@
         "displayed": "已雇 20/20",
         "reloadedSoldOut": true
       },
-      "seconds": 1.268
+      "seconds": 1.294
     },
     {
       "name": "stock surveyor: last unit and sold out",
@@ -1145,7 +1145,7 @@
         "displayed": "已雇 16/16",
         "reloadedSoldOut": true
       },
-      "seconds": 1.297
+      "seconds": 1.284
     },
     {
       "name": "stock engineer: last unit and sold out",
@@ -1155,7 +1155,7 @@
         "displayed": "已雇 16/16",
         "reloadedSoldOut": true
       },
-      "seconds": 1.287
+      "seconds": 1.286
     },
     {
       "name": "stock archivist: last unit and sold out",
@@ -1165,7 +1165,7 @@
         "displayed": "已雇 12/12",
         "reloadedSoldOut": true
       },
-      "seconds": 1.276
+      "seconds": 1.298
     },
     {
       "name": "legacy excess quantities persist and retain production",
@@ -1182,7 +1182,7 @@
         "preservedKinds": 15,
         "allSoldOut": true
       },
-      "seconds": 1.896
+      "seconds": 1.954
     },
     {
       "name": "wealth cache displayed amount equals settled dirt",
@@ -1193,7 +1193,37 @@
         "settled": 158760,
         "message": "物资协议：获得 158,760 泥土，45 秒产量提高"
       },
-      "seconds": 1.076
+      "seconds": 1.07
+    },
+    {
+      "name": "amplified command and cache labels 320px",
+      "status": "PASS",
+      "evidence": {
+        "rally": "主动与自动破岩 ×2.45",
+        "haul": "挖掘产土 ×2.05",
+        "cache": "伤害 ×2.45",
+        "before": 1945.4,
+        "after": 4766.2,
+        "actualMultiplier": 2.449984579006888,
+        "toast": "超载协议：伤害 ×2.45，强化剩余 60 游戏秒",
+        "store": "主动与自动破岩 ×2.45 · 28 游戏秒"
+      },
+      "seconds": 1.108
+    },
+    {
+      "name": "amplified command and cache labels 1280px",
+      "status": "PASS",
+      "evidence": {
+        "rally": "主动与自动破岩 ×2.45",
+        "haul": "挖掘产土 ×2.05",
+        "cache": "伤害 ×2.45",
+        "before": 1945.4,
+        "after": 4766.2,
+        "actualMultiplier": 2.449984579006888,
+        "toast": "超载协议：伤害 ×2.45，强化剩余 60 游戏秒",
+        "store": "主动与自动破岩 ×2.45 · 28 游戏秒"
+      },
+      "seconds": 1.098
     }
   ],
   "pageErrors": [],

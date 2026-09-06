@@ -1,0 +1,14 @@
+{
+  "release": "20260906_123252",
+  "previousRelease": "20260906_112011",
+  "sourceCommit": "d3cf088",
+  "mainFeatureCommit": "cb1fce2",
+  "url": "https://carljings.top/earthcore/?release=20260906_123252",
+  "gitPushed": true,
+  "validatedStaticFiles": 7,
+  "localRemoteHttpHashesMatch": true,
+  "mainVersionLiveCasesPassed": 79,
+  "finalVersionUiCasesPassed": 7,
+  "finalVersionCommandCasesPassed": 2,
+  "deployment": "guarded atomic symlink replacement; static files only; previous versions retained"
+}

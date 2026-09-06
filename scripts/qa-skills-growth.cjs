@@ -166,6 +166,17 @@ async function check(name, action) {
     const message = await page.locator('.toast').textContent(); assert(message.includes(advertised.toLocaleString('zh-CN')));
     return { title, advertised, settled, message };
   });
+  for (const width of [320, 1280]) await check(`amplified command and cache labels ${width}px`, async () => {
+    const seed = skillSeed('commandAmplifier', 3); seed.workers.crawler = 1; seed.workers.hauler = 1; seed.workers.surveyor = 1; seed.layerIndex = 4; seed.blockHealth = 1e12; seed.terrain = seed.terrain.map(() => ({ stage: 3, health: 1e12 })); seed.sealedCaches = 1;
+    const { page } = await open(seed, width), before = Number(await page.locator('#dps').textContent());
+    const rally = await page.locator('[data-field-command="rally"] .field-command-effect').textContent(), haul = await page.locator('[data-field-command="haulRush"] .field-command-effect').textContent(), cache = await page.locator('[data-cache="power"] i').textContent();
+    assert(rally.includes('2.45')); assert(haul.includes('2.05')); assert(cache.includes('2.45'));
+    await page.locator('[data-cache="power"]').click(); await page.waitForTimeout(150);
+    const after = Number(await page.locator('#dps').textContent()), toast = await page.locator('.toast').textContent(); assert(Math.abs(after / before - 2.45) < .005); assert(toast.includes('2.45'));
+    await tab(page, 'workers'); const store = await page.locator('.command-rally small').textContent(); assert(store.includes('2.45') && store.includes('28'));
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+    return { rally, haul, cache, before, after, actualMultiplier: after / before, toast, store };
+  });
   await browser.close();
   const failures = results.filter(result => result.status === 'FAIL');
   console.log(JSON.stringify({ total: results.length, passed: results.length - failures.length, failed: failures.length, pageErrors, consoleErrors, output }));

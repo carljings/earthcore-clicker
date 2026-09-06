@@ -1,0 +1,378 @@
+{
+  "base": "https://carljings.top/earthcore/?release=20260906_123252",
+  "results": [
+    {
+      "name": "mobile condition commandAmplifier",
+      "status": "PASS",
+      "evidence": {
+        "lines": "下次破岩强化系数 ×2 → ×2.15\n\n下次产土强化系数 ×1.75 → ×1.85\n\n宝物发现率 92% → 92%",
+        "note": "宝物发现率已封顶 92%；已开启的对应强化立即更新，未开启的在下次生效；剩余时长不变",
+        "actualUpgrade": 1
+      },
+      "seconds": 2.761
+    },
+    {
+      "name": "mobile condition commandAmplifier future cap",
+      "status": "PASS",
+      "evidence": {
+        "lines": "下次破岩强化系数 ×2 → ×2.15\n\n下次产土强化系数 ×1.75 → ×1.85\n\n下次强化后宝物发现率 92% → 92%",
+        "note": "下次寻宝强化已封顶 92%，不会超出此上限；当前未开启强化；下次对应强化生效，包含容器与事件给予的强化",
+        "actualUpgrade": 1
+      },
+      "seconds": 1.836
+    },
+    {
+      "name": "responsive skill inspector 320px",
+      "status": "PASS",
+      "evidence": {
+        "inspector": {
+          "x": 23,
+          "y": 470,
+          "width": 274,
+          "height": 230,
+          "right": 297,
+          "bottom": 700
+        },
+        "map": {
+          "x": 23,
+          "y": 256,
+          "width": 274,
+          "height": 214,
+          "right": 297,
+          "bottom": 470
+        },
+        "upgrade": {
+          "x": 178,
+          "y": 481,
+          "width": 108,
+          "height": 48,
+          "right": 286,
+          "bottom": 529
+        },
+        "toolbar": {
+          "x": 25,
+          "y": 702,
+          "width": 270,
+          "height": 50,
+          "right": 295,
+          "bottom": 752
+        },
+        "selected": {
+          "x": 128.8399658203125,
+          "y": 328.55999755859375,
+          "width": 62.32000732421875,
+          "height": 68.8800048828125,
+          "right": 191.15997314453125,
+          "bottom": 397.44000244140625
+        },
+        "overlap": 0,
+        "fonts": [
+          {
+            "text": "时层延展",
+            "size": 16.32
+          },
+          {
+            "text": "等级 1/3 · 6.8M 泥土",
+            "size": 12.8
+          },
+          {
+            "text": "下次全员冲刺持续 24 → 28 秒",
+            "size": 12
+          },
+          {
+            "text": "下次集中运土持续 36 → 42 秒",
+            "size": 12
+          },
+          {
+            "text": "下次精密勘探持续 54 → 63 秒",
+            "size": 12
+          },
+          {
+            "text": "当前需满足条件 · 查看说明",
+            "size": 12
+          },
+          {
+            "text": "仅下次激活指令采用新时长，当前强化剩余时间不延长；尚未雇佣指令所需工人",
+            "size": 12.8
+          },
+          {
+            "text": "升级至 L2 · 6.8M 土",
+            "size": 12
+          }
+        ],
+        "overflow": 0,
+        "zoom": 0.82,
+        "selectedNodeFont": 13.000034
+      },
+      "seconds": 1.63
+    },
+    {
+      "name": "responsive skill inspector 390px",
+      "status": "PASS",
+      "evidence": {
+        "inspector": {
+          "x": 23,
+          "y": 470,
+          "width": 344,
+          "height": 230,
+          "right": 367,
+          "bottom": 700
+        },
+        "map": {
+          "x": 23,
+          "y": 256,
+          "width": 344,
+          "height": 214,
+          "right": 367,
+          "bottom": 470
+        },
+        "upgrade": {
+          "x": 248,
+          "y": 481,
+          "width": 108,
+          "height": 48,
+          "right": 356,
+          "bottom": 529
+        },
+        "toolbar": {
+          "x": 25,
+          "y": 702,
+          "width": 340,
+          "height": 50,
+          "right": 365,
+          "bottom": 752
+        },
+        "selected": {
+          "x": 163.8399658203125,
+          "y": 328.55999755859375,
+          "width": 62.32000732421875,
+          "height": 68.8800048828125,
+          "right": 226.15997314453125,
+          "bottom": 397.44000244140625
+        },
+        "overlap": 0,
+        "fonts": [
+          {
+            "text": "时层延展",
+            "size": 16.32
+          },
+          {
+            "text": "等级 1/3 · 6.8M 泥土",
+            "size": 12.8
+          },
+          {
+            "text": "下次全员冲刺持续 24 → 28 秒",
+            "size": 12
+          },
+          {
+            "text": "下次集中运土持续 36 → 42 秒",
+            "size": 12
+          },
+          {
+            "text": "下次精密勘探持续 54 → 63 秒",
+            "size": 12
+          },
+          {
+            "text": "当前需满足条件 · 查看说明",
+            "size": 12
+          },
+          {
+            "text": "仅下次激活指令采用新时长，当前强化剩余时间不延长；尚未雇佣指令所需工人",
+            "size": 12.8
+          },
+          {
+            "text": "升级至 L2 · 6.8M 土",
+            "size": 12
+          }
+        ],
+        "overflow": 0,
+        "zoom": 0.82,
+        "selectedNodeFont": 13.000034
+      },
+      "seconds": 1.475
+    },
+    {
+      "name": "responsive skill inspector 768px",
+      "status": "PASS",
+      "evidence": {
+        "inspector": {
+          "x": 484,
+          "y": 248,
+          "width": 246,
+          "height": 395.265625,
+          "right": 730,
+          "bottom": 643.265625
+        },
+        "map": {
+          "x": 26,
+          "y": 236,
+          "width": 446,
+          "height": 518,
+          "right": 472,
+          "bottom": 754
+        },
+        "upgrade": {
+          "x": 499,
+          "y": 584.265625,
+          "width": 216,
+          "height": 44,
+          "right": 715,
+          "bottom": 628.265625
+        },
+        "toolbar": {
+          "x": 480,
+          "y": 696,
+          "width": 254,
+          "height": 50,
+          "right": 734,
+          "bottom": 746
+        },
+        "selected": {
+          "x": 222.17242431640625,
+          "y": 463.9803466796875,
+          "width": 53.6551513671875,
+          "height": 59.3031005859375,
+          "right": 275.82757568359375,
+          "bottom": 523.283447265625
+        },
+        "overlap": 0,
+        "fonts": [
+          {
+            "text": "时层延展",
+            "size": 16.32
+          },
+          {
+            "text": "等级 1/3 · 6.8M 泥土",
+            "size": 12.8
+          },
+          {
+            "text": "下次全员冲刺持续 24 → 28 秒",
+            "size": 12
+          },
+          {
+            "text": "下次集中运土持续 36 → 42 秒",
+            "size": 12
+          },
+          {
+            "text": "下次精密勘探持续 54 → 63 秒",
+            "size": 12
+          },
+          {
+            "text": "当前需满足条件 · 查看说明",
+            "size": 12
+          },
+          {
+            "text": "仅下次激活指令采用新时长，当前强化剩余时间不延长；尚未雇佣指令所需工人",
+            "size": 12.8
+          },
+          {
+            "text": "升级至 L2 · 6.8M 土",
+            "size": 14
+          }
+        ],
+        "overflow": 0,
+        "zoom": 0.82,
+        "selectedNodeFont": 13.000034
+      },
+      "seconds": 1.447
+    },
+    {
+      "name": "responsive skill inspector 1280px",
+      "status": "PASS",
+      "evidence": {
+        "inspector": {
+          "x": 992,
+          "y": 308.203125,
+          "width": 246,
+          "height": 395.265625,
+          "right": 1238,
+          "bottom": 703.46875
+        },
+        "map": {
+          "x": 30,
+          "y": 296.203125,
+          "width": 950,
+          "height": 507.796875,
+          "right": 980,
+          "bottom": 804
+        },
+        "upgrade": {
+          "x": 1007,
+          "y": 644.46875,
+          "width": 216,
+          "height": 44,
+          "right": 1223,
+          "bottom": 688.46875
+        },
+        "toolbar": {
+          "x": 988,
+          "y": 754,
+          "width": 254,
+          "height": 42,
+          "right": 1242,
+          "bottom": 796
+        },
+        "selected": {
+          "x": 478.39996337890625,
+          "y": 520.8031005859375,
+          "width": 53.20001220703125,
+          "height": 58.79998779296875,
+          "right": 531.5999755859375,
+          "bottom": 579.6030883789062
+        },
+        "overlap": 0,
+        "fonts": [
+          {
+            "text": "时层延展",
+            "size": 16.32
+          },
+          {
+            "text": "等级 1/3 · 6.8M 泥土",
+            "size": 12.8
+          },
+          {
+            "text": "下次全员冲刺持续 24 → 28 秒",
+            "size": 12
+          },
+          {
+            "text": "下次集中运土持续 36 → 42 秒",
+            "size": 12
+          },
+          {
+            "text": "下次精密勘探持续 54 → 63 秒",
+            "size": 12
+          },
+          {
+            "text": "当前需满足条件 · 查看说明",
+            "size": 12
+          },
+          {
+            "text": "仅下次激活指令采用新时长，当前强化剩余时间不延长；尚未雇佣指令所需工人",
+            "size": 12.8
+          },
+          {
+            "text": "升级至 L2 · 6.8M 土",
+            "size": 14
+          }
+        ],
+        "overflow": 0,
+        "zoom": 0.7,
+        "selectedNodeFont": 12.999979999999999
+      },
+      "seconds": 1.521
+    },
+    {
+      "name": "wealth cache displayed amount equals settled dirt",
+      "status": "PASS",
+      "evidence": {
+        "title": "立即获得 158,760 泥土，并获得45游戏秒产量强化",
+        "advertised": 158760,
+        "settled": 158760,
+        "message": "物资协议：获得 158,760 泥土，45 秒产量提高"
+      },
+      "seconds": 1.515
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": []
+}

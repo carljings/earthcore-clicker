@@ -1,0 +1,37 @@
+{
+  "base": "https://carljings.top/earthcore/?release=20260906_123252",
+  "results": [
+    {
+      "name": "amplified command and cache labels 320px",
+      "status": "PASS",
+      "evidence": {
+        "rally": "主动与自动破岩 ×2.45",
+        "haul": "挖掘产土 ×2.05",
+        "cache": "伤害 ×2.45",
+        "before": 1945.4,
+        "after": 4766.2,
+        "actualMultiplier": 2.449984579006888,
+        "toast": "超载协议：伤害 ×2.45，强化剩余 60 游戏秒",
+        "store": "主动与自动破岩 ×2.45 · 28 游戏秒"
+      },
+      "seconds": 2.22
+    },
+    {
+      "name": "amplified command and cache labels 1280px",
+      "status": "PASS",
+      "evidence": {
+        "rally": "主动与自动破岩 ×2.45",
+        "haul": "挖掘产土 ×2.05",
+        "cache": "伤害 ×2.45",
+        "before": 1945.4,
+        "after": 4766.2,
+        "actualMultiplier": 2.449984579006888,
+        "toast": "超载协议：伤害 ×2.45，强化剩余 60 游戏秒",
+        "store": "主动与自动破岩 ×2.45 · 28 游戏秒"
+      },
+      "seconds": 1.935
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": []
+}
