@@ -2,8 +2,8 @@ import "./style.css";
 import { AudioEngine } from "./audio";
 import { activateFieldCommand, claimContract, performPrestige, purchase, purchaseResearch, toggleEquippedTreasure, unlockBadges } from "./game/actions";
 import { CloudSaveClient, synchronizeSave } from "./game/cloud-save";
-import { LAYERS, RELIC_FRAGMENTS, SKILLS, TREASURES } from "./game/content";
-import { getCacheWealthReward, getMiningIncomeProjection } from "./game/mining-income";
+import { RELIC_FRAGMENTS, SKILLS, TREASURES } from "./game/content";
+import { getMiningIncomeProjection } from "./game/mining-income";
 import { MemberAuthClient, type MemberSession } from "./game/member-auth";
 import { GameClock, normalizeGameSpeed, type GameSpeed } from "./game/speed";
 import { getStats } from "./game/math";
@@ -54,7 +54,7 @@ function startGame(root: HTMLElement, control: TabControl): void {
   const cloud = new CloudSaveClient(apiBaseUrl), memberAuth = new MemberAuthClient(apiBaseUrl); let memberSession = restoreMemberSession();
 
   const view = createGameView(root, {
-    onDrillStart: drill, onDrillTool: drillToolOnce, onDrillEnd: stopDrilling,
+    onDrillStart: (point) => { if (scene.isCacheTarget(point)) { stopDrilling(); view.openDiscovery("cache"); } else drill(point); }, onDrillTool: drillToolOnce, onDrillEnd: stopDrilling,
     onPurchase: (id) => {
       const skill = SKILLS.find((entry) => entry.id === id), effect = skill ? describeSkillUpgrade(state, id as SkillId) : undefined, before = getMiningIncomeProjection(state);
       if (purchase(state, id)) {
@@ -79,7 +79,7 @@ function startGame(root: HTMLElement, control: TabControl): void {
     onContract: (id) => { if (claimContract(state, id)) { audio.purchase(); view.toast("远征合同已结算 · 奖励入库"); refresh(); } },
     onCommand: (id) => { if (activateFieldCommand(state, id)) { audio.cache(); view.toast("现场指令已执行 · 作业队进入强化状态"); refresh(); } },
     onEquip: (id) => { if (toggleEquippedTreasure(state, id)) { audio.purchase(); view.toast("地质陈列架已更新 · 装配藏品效果翻倍"); refresh(); } },
-    onDescend: () => { if (descend(state)) { audio.descend(); view.toast(state.sealedCaches > 0 ? `${LAYERS[state.layerIndex].name} · 物资箱可得 ${getCacheWealthReward(state).toLocaleString("zh-CN")} 泥土，可补强队伍和技能` : "竖井闸门开启 · 新地层与限时事件已发现"); refresh(); } },
+    onDescend: () => { if (descend(state)) { audio.descend(); refresh(); view.openDiscovery("event"); } },
     onPrestige: () => { const result = performPrestige(state); if (result) { audio.descend(); state = result.state; view.toast(`地核数据上传完成 · +${result.earned} 数据`); refresh(); } },
     onReducedMotion: (enabled) => { savePresentationPreference(localStorage, "reducedMotion", enabled); reducedMotion = enabled; scene.setReducedMotion(enabled); },
     onSound: (enabled) => { savePresentationPreference(localStorage, "soundEnabled", enabled); audio.setEnabled(enabled); if (enabled) audio.unlock(); },

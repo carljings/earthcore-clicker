@@ -74,6 +74,11 @@ export class DrillScene {
   getAutoTargets(): AutoStrikeTarget[] { return this.autoTargets.map((target) => ({ ...target })); }
   drainAutoContacts(): AutoContact[] { return this.autoContacts.splice(0); }
 
+  isCacheTarget(point?: DrillPoint): boolean {
+    const { width, height } = this.canvas.getBoundingClientRect();
+    return hitTestCache(point, width, height, this.state.sealedCaches, this.state.layerIndex >= LAYERS.length);
+  }
+
   resolveDigTarget(point?: DrillPoint): DrillPoint | undefined {
     const tools = this.yardTools(), tool = point ? this.hitToolAt(tools, point) : tools[0];
     this.activeToolId = tool?.id; this.activeContactPoint = point;
@@ -90,7 +95,7 @@ export class DrillScene {
 
   setAim(point?: DrillPoint): void {
     this.aimPoint = point;
-    if (!point) { this.hoveredToolId = undefined; return; }
+    if (!point || this.isCacheTarget(point)) { this.hoveredToolId = undefined; return; }
     const tool = this.hitToolAt(this.yardTools(), point);
     this.hoveredToolId = tool?.id;
   }
@@ -171,7 +176,8 @@ export class DrillScene {
       return toolVisualPose(tool, field, progress <= .34 ? drawState : { ...drawState, manualProgress: undefined, workerStrike: 0, drop: 0 });
     });
     for (const { tool, drawState } of toolDraws) if (drawState.hovered) drawTool(ctx, field, tool, drawState);
-    drawCache(ctx, field, this.state.sealedCaches, this.time, this.reducedMotion);
+    const cacheHovered = hitTestCache(this.aimPoint, w, h, this.state.sealedCaches);
+    drawCache(ctx, field, this.state.sealedCaches, this.time, this.reducedMotion, cacheHovered);
     drawTreasureDrops(ctx, field, this.state, this.time);
     drawFloatingText(ctx, field, this.floatingText);
     this.particles.draw(ctx);
@@ -179,7 +185,7 @@ export class DrillScene {
     const isBoss = this.state.blockIndex === layer.blocks - 1 && !this.state.awaitingDescent && !stats.atCore;
     if (isBoss) drawBossCore(ctx, field, layer.accent, this.time, this.reducedMotion);
     drawDepthRibbon(ctx, field, layer, this.state, stats.blockMaxHealth, stats.depthKm, isBoss);
-    if (this.aimPoint) { const press = this.reducedMotion || this.lastManualPressAge >= .156 ? 0 : Math.sin(this.lastManualPressAge / .156 * Math.PI); drawPointer(ctx, field, this.aimPoint, tools.find((tool) => tool.id === this.hoveredToolId), this.time, press); }
+    if (this.aimPoint) { const press = this.reducedMotion || this.lastManualPressAge >= .156 ? 0 : Math.sin(this.lastManualPressAge / .156 * Math.PI); drawPointer(ctx, field, this.aimPoint, cacheHovered ? undefined : tools.find((tool) => tool.id === this.hoveredToolId), this.time, press); }
     ctx.restore();
   }
 
@@ -768,10 +774,29 @@ function drawCart(ctx: CanvasRenderingContext2D, x: number, y: number, index: nu
 
 function drawSurveyFlag(ctx: CanvasRenderingContext2D, x: number, y: number, time: number): void { ctx.save(); ctx.translate(Math.round(x), Math.round(y)); pixelRect(ctx, -2, -19, 4, 38, "#47392b"); pixelRect(ctx, 2, -17, 14, 3, "#29261f"); pixelRect(ctx, 2, -14, 18, 8, "#29261f"); pixelRect(ctx, 2, -13, 14, 6, Math.sin(time * 3) > 0 ? "#f0c66a" : "#d77b4f"); pixelRect(ctx, 16, -11, 3, 3, "#29261f"); ctx.restore(); }
 
-function drawCache(ctx: CanvasRenderingContext2D, field: Rect, count: number, time: number, reduced: boolean): void {
+function cacheGeometry(width: number, height: number, count: number) {
+  const x = width * .68, y = height * .24, halfWidth = Math.max(28, `×${count}`.length * 4) + 4;
+  // Include the original 56px chest, its ±2px bob and the count below it in one stable touch target.
+  return { x, y, left: x - halfWidth, right: x + halfWidth, top: y - 18, bottom: y + 40 };
+}
+
+export function hitTestCache(point: DrillPoint | undefined, width: number, height: number, count = 0, atCore = false): boolean {
+  if (!point || !(count > 0) || atCore || !Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) return false;
+  if (!Number.isFinite(point.x) || !Number.isFinite(point.y) || point.x < 0 || point.x > 1 || point.y < 0 || point.y > 1) return false;
+  const bounds = cacheGeometry(width, height, count);
+  return point.x >= bounds.left / width - Number.EPSILON && point.x <= bounds.right / width + Number.EPSILON && point.y >= bounds.top / height - Number.EPSILON && point.y <= bounds.bottom / height + Number.EPSILON;
+}
+
+function drawCache(ctx: CanvasRenderingContext2D, field: Rect, count: number, time: number, reduced: boolean, hovered = false): void {
   if (count <= 0) return;
-  const x = field.x + field.w * .68, y = field.y + field.h * .24, lift = reduced ? 0 : Math.sin(time * 2.5) * 2;
-  ctx.save(); ctx.translate(Math.round(x), Math.round(y + lift)); drawPixelShadow(ctx, 52, 24); pixelRect(ctx, -28, -12, 56, 34, "#29261f"); pixelRect(ctx, -25, -9, 50, 28, "#9e5e37"); pixelRect(ctx, -25, -9, 50, 7, "#c27d45"); pixelRect(ctx, -28, -3, 56, 4, "#29261f"); pixelRect(ctx, -4, -10, 8, 30, "#29261f"); pixelRect(ctx, -2, -8, 4, 26, "#d9ac5f"); pixelRect(ctx, -5, 2, 10, 9, "#e0b75e"); pixelRect(ctx, -2, 5, 4, 3, "#29261f"); ctx.fillStyle = "#f7df8e"; ctx.font = "800 11px system-ui"; ctx.textAlign = "center"; ctx.fillText(`×${count}`, 0, 34); ctx.restore();
+  const { x, y } = cacheGeometry(field.w, field.h, count), lift = reduced ? 0 : Math.sin(time * 2.5) * 2;
+  ctx.save(); ctx.translate(Math.round(field.x + x), Math.round(field.y + y + lift)); drawPixelShadow(ctx, 52, 24); pixelRect(ctx, -28, -12, 56, 34, "#29261f"); pixelRect(ctx, -25, -9, 50, 28, "#9e5e37"); pixelRect(ctx, -25, -9, 50, 7, "#c27d45"); pixelRect(ctx, -28, -3, 56, 4, "#29261f"); pixelRect(ctx, -4, -10, 8, 30, "#29261f"); pixelRect(ctx, -2, -8, 4, 26, "#d9ac5f"); pixelRect(ctx, -5, 2, 10, 9, "#e0b75e"); pixelRect(ctx, -2, 5, 4, 3, "#29261f"); ctx.fillStyle = "#f7df8e"; ctx.font = "800 11px system-ui"; ctx.textAlign = "center"; ctx.fillText(`×${count}`, 0, 34);
+  if (hovered) {
+    for (const edge of [-31, 22]) { pixelRect(ctx, edge, -15, 9, 2, "#ffdf89"); pixelRect(ctx, edge, 24, 9, 2, "#ffdf89"); }
+    pixelRect(ctx, -31, -15, 2, 9, "#ffdf89"); pixelRect(ctx, 29, -15, 2, 9, "#ffdf89"); pixelRect(ctx, -31, 17, 2, 9, "#ffdf89"); pixelRect(ctx, 29, 17, 2, 9, "#ffdf89");
+    pixelRect(ctx, -34, -42, 68, 21, "rgba(23,31,25,.94)"); ctx.fillStyle = "#fff0bc"; ctx.fillText("查看奖励", 0, -27);
+  }
+  ctx.restore();
 }
 
 function getVeins(state: GameState): DrillPoint[] {

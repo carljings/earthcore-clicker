@@ -9,7 +9,7 @@ export interface HudRefs {
   tiles: HTMLElement;
   combo: HTMLElement; find: HTMLElement; event: HTMLElement; progress: HTMLElement; cargoCount: HTMLElement; cargoValue: HTMLElement;
   cargoShortcutCount: HTMLElement; cacheCount: HTMLElement; cacheConsole: HTMLDetailsElement; cacheButtons: HTMLButtonElement[]; calibration: HTMLElement; eventLine: HTMLDetailsElement; eventActions: HTMLElement; eventButtons: HTMLButtonElement[]; spectrumPanel: HTMLElement;
-  eventCountdown: HTMLElement; eventEffect: HTMLElement; boostStatus: HTMLElement; calibrationHelp: HTMLElement;
+  eventCountdown: HTMLElement; eventEffect: HTMLElement; eventSummaryEffect: HTMLElement; boostStatus: HTMLElement; calibrationHelp: HTMLElement;
   syncInteractions: (state: GameState) => void;
 }
 
@@ -32,7 +32,7 @@ export function createHud(onOpenBackpack: () => void, onOpenCache: (choice: Cach
         <button type="button" data-calibrate><b>校准</b><i>对准中心，锁定频率</i><small>完美最多 2 件宝物 · 偏移返土</small></button>
       </section><div class="calibration-panel" hidden><p class="calibration-help"></p><div class="calibration-track" aria-hidden="true"><b></b><i></i></div><div class="calibration-actions"><button type="button" data-calibration-stop>锁定频率 · 消耗 1 箱</button><button type="button" data-calibration-cancel>取消 · 保留宝箱</button></div></div></div>
     </details>
-    <details class="event-line" hidden><summary class="event-summary"><span id="event">地层事件</span><span class="event-countdown"></span></summary><div class="event-body"><p class="event-effect"></p><section class="event-actions"><button type="button" data-event-choice="secure">封存样本<small>保底宝物</small></button><button type="button" data-event-choice="push">超限开采<small>高收益或扰动</small></button><button type="button" data-event-decode>频谱解码<small>记忆序列</small></button></section><div class="spectrum-panel" hidden><b>1 → 2 → 3</b><small>记住脉冲顺序</small><section><button type="button" data-tone="0">一</button><button type="button" data-tone="1">二</button><button type="button" data-tone="2">三</button></section><button type="button" data-decode-cancel>取消解码 · 事件继续计时</button></div></div></details>
+    <details class="event-line" hidden><summary class="event-summary"><span class="event-heading"><span id="event">地层事件</span><small class="event-summary-effect"></small></span><span class="event-countdown"></span></summary><div class="event-body"><p class="event-effect"></p><section class="event-actions"><button type="button" data-event-choice="secure">封存样本<small>保底宝物</small></button><button type="button" data-event-choice="push">超限开采<small>高收益或扰动</small></button><button type="button" data-event-decode>频谱解码<small>记忆序列</small></button></section><div class="spectrum-panel" hidden><b>1 → 2 → 3</b><small>记住脉冲顺序</small><section><button type="button" data-tone="0">一</button><button type="button" data-tone="1">二</button><button type="button" data-tone="2">三</button></section><button type="button" data-decode-cancel>取消解码 · 事件继续计时</button></div></div></details>
     <div class="boost-status" aria-label="当前强化" hidden><span class="boost-chip" data-boost="damage" hidden><b></b><small></small></span><span class="boost-chip" data-boost="yield" hidden><b></b><small></small></span><span class="boost-chip" data-boost="find" hidden><b></b><small></small></span></div>`;
   const query = <T extends HTMLElement>(selector: string): T => {
     const found = element.querySelector<T>(selector);
@@ -122,7 +122,7 @@ export function createHud(onOpenBackpack: () => void, onOpenCache: (choice: Cach
     }
     lastState = state; cacheConsole.dataset.count = String(availableCaches);
   };
-  return { element, refs: { depth: query("#depth"), layer: query("#layer"), dirt: query("#dirt"), coreData: query("#coreData"), click: query("#click"), dps: query("#dps"), tiles: query("#tiles"), combo: query("#combo"), find: query("#find"), event: query("#event"), progress: query("#progress"), cargoCount: query("#cargoCount"), cargoValue: query("#cargoValue"), cargoShortcutCount: query("[data-cargo-shortcut-count]"), cacheCount: query("#cacheCount"), cacheConsole, cacheButtons: [...cacheButtons, calibrationButton], calibration, eventLine, eventActions: query(".event-actions"), eventButtons: [...eventButtons, decodeButton], spectrumPanel, eventCountdown: query(".event-countdown"), eventEffect: query(".event-effect"), boostStatus: query(".boost-status"), calibrationHelp: query(".calibration-help"), syncInteractions } };
+  return { element, refs: { depth: query("#depth"), layer: query("#layer"), dirt: query("#dirt"), coreData: query("#coreData"), click: query("#click"), dps: query("#dps"), tiles: query("#tiles"), combo: query("#combo"), find: query("#find"), event: query("#event"), progress: query("#progress"), cargoCount: query("#cargoCount"), cargoValue: query("#cargoValue"), cargoShortcutCount: query("[data-cargo-shortcut-count]"), cacheCount: query("#cacheCount"), cacheConsole, cacheButtons: [...cacheButtons, calibrationButton], calibration, eventLine, eventActions: query(".event-actions"), eventButtons: [...eventButtons, decodeButton], spectrumPanel, eventCountdown: query(".event-countdown"), eventEffect: query(".event-effect"), eventSummaryEffect: query(".event-summary-effect"), boostStatus: query(".boost-status"), calibrationHelp: query(".calibration-help"), syncInteractions } };
 }
 
 function remainingTime(seconds: number, gameSpeed: GameSpeed): string { return `${Math.ceil(seconds)} 游戏秒${gameSpeed > 1 ? ` · 约 ${Math.ceil(seconds / gameSpeed)} 秒` : ""}`; }
@@ -142,6 +142,7 @@ export function renderHud(refs: HudRefs, state: GameState, gameSpeed: GameSpeed 
   if (comboMetric) { comboMetric.dataset.comboTier = String(comboTier); if (comboTier > previousTier) { comboMetric.classList.remove("combo-tier-up"); void comboMetric.offsetWidth; comboMetric.classList.add("combo-tier-up"); } }
   const effect = state.activeEvent === "化石富集" ? "泥土 ×1.5" : state.activeEvent === "地下空洞" ? "全伤害 ×1.5" : state.activeEvent === "磁暴前兆" ? "手动伤害 ×2" : state.activeEvent === "热脉喷涌" ? "泥土 ×1.6" : state.activeEvent === "重力潮汐" ? "伤害 ×0.7，稀有率提高" : "";
   refs.event.textContent = state.activeEvent || "地层事件"; refs.eventCountdown.textContent = state.activeEvent ? remainingTime(state.eventSeconds, gameSpeed) : "";
+  refs.eventSummaryEffect.textContent = effect;
   refs.eventEffect.textContent = `${effect}。可选择一种处理方式，收起后事件继续计时。`;
   const damageFactor = boostEffectValue(state, "damage").toLocaleString("zh-CN", { maximumFractionDigits: 2 }), yieldFactor = boostEffectValue(state, "yield").toLocaleString("zh-CN", { maximumFractionDigits: 2 });
   const boostedFind = getStats({ ...state, boosts: { ...state.boosts, find: Math.max(1, state.boosts.find) } }).findChance;

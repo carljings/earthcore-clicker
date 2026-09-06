@@ -1,0 +1,124 @@
+{
+  "base": "http://127.0.0.1:4175/earthcore/",
+  "method": "Isolated fixture contexts; real UI input and native wall-clock timing; existing export action only flushes read snapshots",
+  "results": [
+    {
+      "name": "layout 1280x720 discoveries and calibration",
+      "status": "PASS",
+      "evidence": [
+        {
+          "phase": "collapsed",
+          "canvas": {
+            "x": 0,
+            "y": 66,
+            "width": 946,
+            "height": 430.8125,
+            "right": 946,
+            "bottom": 496.8125
+          },
+          "screenshot": "discovery-1280x720-collapsed.png"
+        },
+        {
+          "phase": "expanded",
+          "canvas": {
+            "x": 0,
+            "y": 66,
+            "width": 946,
+            "height": 260,
+            "right": 946,
+            "bottom": 326
+          },
+          "screenshot": "discovery-1280x720-expanded.png"
+        },
+        {
+          "phase": "calibration",
+          "canvas": {
+            "x": 0,
+            "y": 66,
+            "width": 946,
+            "height": 260,
+            "right": 946,
+            "bottom": 326
+          },
+          "screenshot": "discovery-1280x720-calibration.png"
+        },
+        {
+          "phase": "inner-scroll",
+          "canvas": {
+            "x": 0,
+            "y": 66,
+            "width": 946,
+            "height": 260,
+            "right": 946,
+            "bottom": 326
+          }
+        }
+      ],
+      "seconds": 1.798
+    },
+    {
+      "name": "320px sixth dock item has full touch targets",
+      "status": "PASS",
+      "evidence": {
+        "dock": [
+          {
+            "tab": "field",
+            "text": "挖土",
+            "width": 46.15625,
+            "height": 44.59375
+          },
+          {
+            "tab": "tools",
+            "text": "工具",
+            "width": 46.171875,
+            "height": 44.59375
+          },
+          {
+            "tab": "workers",
+            "text": "工人",
+            "width": 46.171875,
+            "height": 44.59375
+          },
+          {
+            "tab": "skills",
+            "text": "技能",
+            "width": 46.15625,
+            "height": 44.59375
+          },
+          {
+            "tab": "backpack",
+            "text": "背包",
+            "width": 46.171875,
+            "height": 44.59375
+          },
+          {
+            "tab": "discoveries",
+            "text": "事件120秒",
+            "width": 46.171875,
+            "height": 44.59375
+          }
+        ],
+        "screenshot": "dock-320-six-items.png",
+        "sceneLabelHidden": true,
+        "canvasCacheOpenedWithoutSpending": true
+      },
+      "seconds": 0.829
+    },
+    {
+      "name": "expired event ignores stale discovery activation without hidden panel opening",
+      "status": "PASS",
+      "evidence": {
+        "naturalExpiryFocus": "field button",
+        "noBodyFocus": true,
+        "hiddenEventClosed": true,
+        "hiddenCacheClosed": true,
+        "dockCount": 5
+      },
+      "seconds": 2.222
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:4175/favicon.ico"
+  ]
+}

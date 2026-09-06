@@ -9,9 +9,9 @@ const harness = vi.hoisted(() => ({
   actions: undefined as GameViewActions | undefined,
   manualDrill: vi.fn<typeof import("./game/simulation").manualDrill>(),
   advanceTime: vi.fn<typeof import("./game/simulation").advanceTime>(),
-  view: { canvas: {}, render: vi.fn(), toast: vi.fn(), animateDirtGain: vi.fn(), animateSale: vi.fn(), celebrate: vi.fn(), recordDigIncome: vi.fn() },
+  view: { canvas: {}, openDiscovery: vi.fn(), render: vi.fn(), toast: vi.fn(), animateDirtGain: vi.fn(), animateSale: vi.fn(), celebrate: vi.fn(), recordDigIncome: vi.fn() },
   scene: {
-    setState: vi.fn(), setReducedMotion: vi.fn(), setAim: vi.fn(), clearDigTarget: vi.fn(), showDigIncome: vi.fn(),
+    isCacheTarget: vi.fn(() => false), setState: vi.fn(), setReducedMotion: vi.fn(), setAim: vi.fn(), clearDigTarget: vi.fn(), showDigIncome: vi.fn(),
     advance: vi.fn<(seconds: number) => void>(), draw: vi.fn(),
     getAutoTargets: vi.fn(() => [{ tileIndex: 0, weight: 1, x: .5, y: .5 }]),
     drainAutoContacts: vi.fn(() => []),
@@ -23,7 +23,7 @@ const harness = vi.hoisted(() => ({
 
 vi.mock("./audio", () => ({ AudioEngine: class {
   setEnabled() {} setMusicEnabled() {} setPageVisible() {} unlock() {}
-  hit() {} block() {} automaticHit() {} treasure() {} sell() {}
+  hit() {} block() {} automaticHit() {} treasure() {} sell() {} descend() {}
 } }));
 vi.mock("./render/scene", () => ({ DrillScene: class { constructor() { return harness.scene; } } }));
 vi.mock("./ui/game-view", () => ({ createGameView: (_root: HTMLElement, actions: GameViewActions) => { harness.actions = actions; return harness.view; } }));
@@ -42,6 +42,7 @@ let now = 0, frames: FrameRequestCallback[] = [];
 beforeEach(() => {
   vi.resetModules(); vi.clearAllMocks(); vi.useFakeTimers(); vi.setSystemTime(0);
   now = 0; frames = []; harness.state = createInitialState(0); harness.actions = undefined;
+  harness.scene.isCacheTarget.mockReturnValue(false);
   harness.manualDrill.mockImplementation((state) => { state.dirt += 1; return 1; });
   harness.advanceTime.mockImplementation(() => {});
   const values = new Map<string, string>();
@@ -74,6 +75,21 @@ function renderFrames(count: number, fps = 60): void {
 }
 
 describe("main game clock integration", () => {
+  it("opens a clicked cache without starting a held dig or spending it", async () => {
+    harness.state!.sealedCaches = 2;
+    const actions = await startGame(4); harness.scene.isCacheTarget.mockReturnValue(true);
+    actions.onDrillStart({ x: .68, y: .24 }); renderFrames(120);
+    expect(harness.view.openDiscovery).toHaveBeenCalledWith("cache");
+    expect(harness.manualDrill).not.toHaveBeenCalled(); expect(harness.state!.sealedCaches).toBe(2);
+  });
+
+  it("reveals a newly entered event without a blocking descent receipt", async () => {
+    harness.state!.awaitingDescent = true;
+    const actions = await startGame(4); actions.onDescend();
+    expect(harness.state!.layerIndex).toBe(1); expect(harness.state!.eventSeconds).toBe(18);
+    expect(harness.view.openDiscovery).toHaveBeenCalledWith("event"); expect(harness.view.toast).not.toHaveBeenCalled();
+  });
+
   it.each([1, 4] as const)("repeats a held tool in game time at ×%i while drawing once per real frame", async (speed) => {
     const actions = await startGame(speed);
     actions.onDrillStart({ x: .5, y: .5 });

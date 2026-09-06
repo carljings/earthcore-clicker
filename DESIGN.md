@@ -106,7 +106,7 @@ The base size is 16px. Store item names use 17px, descriptions 13px and prices 1
 
 Desktop uses a 66px header, a flexible field beside a 334px shop column, and a 24px footer. The field counter is compact and transparent; a separate shop balance and next goal keep purchase decisions close to prices. Extra field statistics expand on demand.
 
-At 920px and below the layout stacks. A fixed five-entry dock exposes digging, tools, workers, skills and backpack; it reserves bottom space and respects the device safe area. Collection remains available through the shop tabs. At 600px and below the header and controls compact further. Touch controls are at least 44px tall; narrow layouts are supported down to 320px.
+At 920px and below the layout stacks. A fixed dock exposes digging, tools, workers, skills and backpack; a sixth discovery entry appears only while a cache or timed event is pending; it reserves bottom space and respects the device safe area. Collection remains available through the shop tabs. At 600px and below the header and controls compact further. Touch controls are at least 44px tall; narrow layouts are supported down to 320px.
 
 The skill view expands across the window. Desktop gives the inspector its own 270px side column. On phones the map, inspector and map controls occupy three separate rows, so the inspector never covers a node. The camera opens around the visible growth frontier; panning, zoom, full-map and current-target controls preserve orientation.
 
@@ -124,7 +124,7 @@ Controls use small rounded rectangles, typically 4–8px; drawers use 12px. Pixe
 
 ### Shop and navigation
 
-Rows group a shared tool sprite, name, effect, owned count and price. Affordable rows gain a muted green surface and a gold price tag. Unaffordable text remains readable. The five shop tabs are tools, workers, skills, backpack and collection; mobile adds the separate persistent five-entry field dock described above.
+Rows group a shared tool sprite, name, effect, owned count and price. Affordable rows gain a muted green surface and a gold price tag. Unaffordable text remains readable. The five shop tabs are tools, workers, skills, backpack and collection; mobile adds the field dock described above, including the conditional discovery entry.
 
 Tool and worker rows preview the real gain from one more purchase. The crew contribution ledger opens on request, keeping the first hire visible on desktop and mobile. Its four digging roles share the actual automatic production total; five support roles explain their own gains. A visible note identifies the ×1 reference and the effect of walking and available terrain.
 
@@ -141,6 +141,16 @@ Caches and timed events sit below the field in native, initially collapsed discl
 A newly earned cache gives one brief original pixel-chest motion and a polite count announcement. Loading a save is not a new discovery, and reduced motion keeps the count without the movement. Calibration and decoding have exclusive in-progress controls, explicit cancellation and focus recovery. Calibration green covers 42.5–57.5%, yellow covers the remaining successful 27.5–72.5%; these intervals match real reward thresholds.
 
 Receipts stay readable for a message-length-dependent interval and have an explicit 44px dismissal control. New receipts replace the old timer, and dismissal only restores focus when the player was interacting with the receipt. Space on native controls keeps its ordinary action; field Space still digs.
+
+### Discovery access and return paths
+
+The drawn chest is a real inspection target: pointer or touch opens and locates the existing cache choices without consuming inventory or digging. Its 64×58px normal target includes the bobbing body and count; hover highlights the original pixel shape. The redundant field instruction moves out of the way while a chest is present. The native cache summary is the keyboard equivalent.
+
+The conditional mobile discovery item prioritizes a live event, showing approximate real seconds, then a cache count. It remains available in the shop or skill view and opens the existing disclosure; the separate digging item always returns to the field. Expiring discovery navigation only restores keyboard focus if it held that focus. Skill close and Escape return to the field top and select digging while preserving the previous shop category; an open confirmation dialog receives Escape first.
+
+An explicit descent opens its new event, with no toast covering the short decision window. The collapsed event summary also shows its active effect. Faster modes offer an explicit switch to ×1; this changes normal game speed without resetting the countdown. No automatic slowdown or event-duration change is applied.
+
+Desktop field layout keeps a 260px minimum during expanded discoveries; the decision region scrolls instead of collapsing the yard. Its expanded summaries remain visible during internal scrolling. Mobile keeps the field at its responsive height and lets the page flow below it.
 
 ### Skill tree
 

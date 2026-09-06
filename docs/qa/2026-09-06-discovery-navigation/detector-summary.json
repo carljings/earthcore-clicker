@@ -1,0 +1,31 @@
+{
+  "targets": [
+    "src/ui/game-view.ts",
+    "src/ui/hud.ts",
+    "src/style.css"
+  ],
+  "rawFindingCount": 270,
+  "rules": [
+    {
+      "id": "design-system-radius",
+      "count": 44,
+      "severity": "advisory",
+      "advisoryFlag": false
+    },
+    {
+      "id": "design-system-color",
+      "count": 184,
+      "severity": "advisory",
+      "advisoryFlag": false
+    },
+    {
+      "id": "design-system-font-size",
+      "count": 42,
+      "severity": "advisory",
+      "advisoryFlag": false
+    }
+  ],
+  "nonAdvisorySeverityFindings": [],
+  "reportedCliExitCode": 2,
+  "note": "All findings have registry severity advisory. This installed CLI partitions on a separate advisory === true flag, absent on these three rules, so it counted them as failures. No detector rerun or code change."
+}

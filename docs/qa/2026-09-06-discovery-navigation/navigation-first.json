@@ -1,0 +1,397 @@
+{
+  "base": "http://127.0.0.1:4175/earthcore/",
+  "method": "Isolated fixture contexts; real UI input and native wall-clock timing; existing export action only flushes read snapshots",
+  "results": [
+    {
+      "name": "layout 390x667 discoveries and calibration",
+      "status": "PASS",
+      "evidence": [
+        {
+          "phase": "collapsed",
+          "canvas": {
+            "x": 0,
+            "y": 113,
+            "width": 390,
+            "height": 402,
+            "right": 390,
+            "bottom": 515
+          },
+          "screenshot": "discovery-390x667-collapsed.png"
+        },
+        {
+          "phase": "expanded",
+          "canvas": {
+            "x": 0,
+            "y": -444,
+            "width": 390,
+            "height": 402,
+            "right": 390,
+            "bottom": -42
+          },
+          "screenshot": "discovery-390x667-expanded.png"
+        },
+        {
+          "phase": "calibration",
+          "canvas": {
+            "x": 0,
+            "y": -444,
+            "width": 390,
+            "height": 402,
+            "right": 390,
+            "bottom": -42
+          },
+          "screenshot": "discovery-390x667-calibration.png"
+        }
+      ],
+      "seconds": 1.425
+    },
+    {
+      "name": "layout 390x844 discoveries and calibration",
+      "status": "PASS",
+      "evidence": [
+        {
+          "phase": "collapsed",
+          "canvas": {
+            "x": 0,
+            "y": 113,
+            "width": 390,
+            "height": 520,
+            "right": 390,
+            "bottom": 633
+          },
+          "screenshot": "discovery-390x844-collapsed.png"
+        },
+        {
+          "phase": "expanded",
+          "canvas": {
+            "x": 0,
+            "y": -473,
+            "width": 390,
+            "height": 520,
+            "right": 390,
+            "bottom": 47
+          },
+          "screenshot": "discovery-390x844-expanded.png"
+        },
+        {
+          "phase": "calibration",
+          "canvas": {
+            "x": 0,
+            "y": -473,
+            "width": 390,
+            "height": 520,
+            "right": 390,
+            "bottom": 47
+          },
+          "screenshot": "discovery-390x844-calibration.png"
+        }
+      ],
+      "seconds": 0.952
+    },
+    {
+      "name": "layout 1280x720 discoveries and calibration",
+      "status": "PASS",
+      "evidence": [
+        {
+          "phase": "collapsed",
+          "canvas": {
+            "x": 0,
+            "y": 66,
+            "width": 946,
+            "height": 430.8125,
+            "right": 946,
+            "bottom": 496.8125
+          },
+          "screenshot": "discovery-1280x720-collapsed.png"
+        },
+        {
+          "phase": "expanded",
+          "canvas": {
+            "x": 0,
+            "y": 66,
+            "width": 946,
+            "height": 260,
+            "right": 946,
+            "bottom": 326
+          },
+          "screenshot": "discovery-1280x720-expanded.png"
+        },
+        {
+          "phase": "calibration",
+          "canvas": {
+            "x": 0,
+            "y": 66,
+            "width": 946,
+            "height": 260,
+            "right": 946,
+            "bottom": 326
+          },
+          "screenshot": "discovery-1280x720-calibration.png"
+        },
+        {
+          "phase": "inner-scroll",
+          "canvas": {
+            "x": 0,
+            "y": 66,
+            "width": 946,
+            "height": 260,
+            "right": 946,
+            "bottom": 326
+          }
+        }
+      ],
+      "seconds": 1.197
+    },
+    {
+      "name": "320px sixth dock item has full touch targets",
+      "status": "PASS",
+      "evidence": {
+        "dock": [
+          {
+            "tab": "field",
+            "text": "挖土",
+            "width": 46.15625,
+            "height": 44.59375
+          },
+          {
+            "tab": "tools",
+            "text": "工具",
+            "width": 46.171875,
+            "height": 44.59375
+          },
+          {
+            "tab": "workers",
+            "text": "工人",
+            "width": 46.171875,
+            "height": 44.59375
+          },
+          {
+            "tab": "skills",
+            "text": "技能",
+            "width": 46.15625,
+            "height": 44.59375
+          },
+          {
+            "tab": "backpack",
+            "text": "背包",
+            "width": 46.171875,
+            "height": 44.59375
+          },
+          {
+            "tab": "discoveries",
+            "text": "事件120秒",
+            "width": 46.171875,
+            "height": 44.59375
+          }
+        ],
+        "screenshot": "dock-320-six-items.png"
+      },
+      "seconds": 0.783
+    },
+    {
+      "name": "canvas cache click opens existing summary without digging or spending",
+      "status": "PASS",
+      "evidence": [
+        {
+          "viewport": "390x667",
+          "canvasClick": {
+            "x": 265.20000000000005,
+            "y": 209.48
+          },
+          "caches": 3,
+          "dirt": 5000,
+          "blockHealth": 12
+        },
+        {
+          "viewport": "390x844",
+          "canvasClick": {
+            "x": 265.20000000000005,
+            "y": 237.8
+          },
+          "caches": 3,
+          "dirt": 5000,
+          "blockHealth": 12
+        },
+        {
+          "viewport": "1280x720",
+          "canvasClick": {
+            "x": 643.2800000000001,
+            "y": 197.66625
+          },
+          "caches": 3,
+          "dirt": 5000,
+          "blockHealth": 12
+        }
+      ],
+      "seconds": 3.207
+    },
+    {
+      "name": "native summary remains operable with keyboard Space",
+      "status": "PASS",
+      "evidence": {
+        "nativeDisclosureToggled": true,
+        "noDigOrSpend": true
+      },
+      "seconds": 0.751
+    },
+    {
+      "name": "workers to skills then button returns to field",
+      "status": "PASS",
+      "evidence": {
+        "scrollY": 0,
+        "storeCategory": "workers",
+        "dock": "field",
+        "canvas": {
+          "x": 0,
+          "y": 113,
+          "width": 390,
+          "height": 402,
+          "right": 390,
+          "bottom": 515
+        }
+      },
+      "seconds": 0.88
+    },
+    {
+      "name": "workers to skills then Escape returns to field",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(!await page.locator('.store-panel').evaluate(n => n.classList.contains('skill-mode')))\n\n    at assertFieldReturn (/Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-discovery-navigation.cjs:63:3)\n    at async check (/Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-discovery-navigation.cjs:52:26)\n    at async /Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-discovery-navigation.cjs:111:46",
+      "screenshot": "failed-workers_to_skills_then_Escape_returns_to_field.png"
+    },
+    {
+      "name": "x4 first descent 390x667 opens reachable event",
+      "status": "FAIL",
+      "error": "locator.getAttribute: Error: strict mode violation: locator('[data-game-speed=\"4\"]') resolved to 2 elements:\n    1) <main data-game-speed=\"4\" data-combo-tier=\"0\" class=\"station-shell\">…</main> aka getByRole('main')\n    2) <button type=\"button\" class=\"active\" data-game-speed=\"4\" aria-pressed=\"true\">×4</button> aka getByRole('button', { name: '×4' })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-game-speed=\"4\"]')\u001b[22m\n\n    at /Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-discovery-navigation.cjs:123:62\n    at async check (/Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-discovery-navigation.cjs:52:26)\n    at async /Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-discovery-navigation.cjs:118:72",
+      "screenshot": "failed-x4_first_descent_390x667_opens_reachable_event.png"
+    },
+    {
+      "name": "x4 first descent 390x844 opens reachable event",
+      "status": "FAIL",
+      "error": "locator.getAttribute: Error: strict mode violation: locator('[data-game-speed=\"4\"]') resolved to 2 elements:\n    1) <main data-game-speed=\"4\" data-combo-tier=\"0\" class=\"station-shell\">…</main> aka getByRole('main')\n    2) <button type=\"button\" class=\"active\" data-game-speed=\"4\" aria-pressed=\"true\">×4</button> aka getByRole('button', { name: '×4' })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-game-speed=\"4\"]')\u001b[22m\n\n    at /Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-discovery-navigation.cjs:123:62\n    at async check (/Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-discovery-navigation.cjs:52:26)\n    at async /Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-discovery-navigation.cjs:118:72",
+      "screenshot": "failed-x4_first_descent_390x844_opens_reachable_event.png"
+    },
+    {
+      "name": "x4 first descent 1280x720 opens reachable event",
+      "status": "FAIL",
+      "error": "locator.getAttribute: Error: strict mode violation: locator('[data-game-speed=\"4\"]') resolved to 2 elements:\n    1) <main data-game-speed=\"4\" data-combo-tier=\"0\" class=\"station-shell\">…</main> aka getByRole('main')\n    2) <button type=\"button\" class=\"active\" data-game-speed=\"4\" aria-pressed=\"true\">×4</button> aka getByRole('button', { name: '×4' })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-game-speed=\"4\"]')\u001b[22m\n\n    at /Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-discovery-navigation.cjs:123:62\n    at async check (/Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-discovery-navigation.cjs:52:26)\n    at async /Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-discovery-navigation.cjs:118:72",
+      "screenshot": "failed-x4_first_descent_1280x720_opens_reachable_event.png"
+    },
+    {
+      "name": "explicit x1 reading speed preserves remaining time and x4 can resume",
+      "status": "PASS",
+      "evidence": [
+        {
+          "speed": 4,
+          "wall": 1.2583999999761581,
+          "rate": 4.026276753625535,
+          "remaining": 112.56666666666709
+        },
+        {
+          "speed": 1,
+          "wall": 1.2562000000476836,
+          "rate": 0.9950644801404878,
+          "remaining": 111.11666666666717
+        },
+        {
+          "speed": 4,
+          "wall": 1.2552999999523162,
+          "rate": 3.983111606938298,
+          "remaining": 105.9000000000008
+        }
+      ],
+      "seconds": 4.704
+    },
+    {
+      "name": "discovery navigation works from shop and skills and clears toast",
+      "status": "PASS",
+      "evidence": [
+        {
+          "from": "workers",
+          "event": {
+            "x": 195,
+            "y": 29.4453125,
+            "width": 374,
+            "height": 58.796875,
+            "hit": true,
+            "top": "",
+            "inViewport": true
+          }
+        },
+        {
+          "from": "skills",
+          "event": {
+            "x": 195,
+            "y": 29.4453125,
+            "width": 374,
+            "height": 58.796875,
+            "hit": true,
+            "top": "",
+            "inViewport": true
+          }
+        }
+      ],
+      "seconds": 1.036
+    },
+    {
+      "name": "consuming event and final cache restores five normal navigation items",
+      "status": "PASS",
+      "evidence": {
+        "dock": [
+          {
+            "tab": "field",
+            "text": "挖土",
+            "width": 70,
+            "height": 44
+          },
+          {
+            "tab": "tools",
+            "text": "工具",
+            "width": 70,
+            "height": 44
+          },
+          {
+            "tab": "workers",
+            "text": "工人",
+            "width": 70,
+            "height": 44
+          },
+          {
+            "tab": "skills",
+            "text": "技能",
+            "width": 70,
+            "height": 44
+          },
+          {
+            "tab": "backpack",
+            "text": "背包",
+            "width": 70,
+            "height": 44
+          }
+        ],
+        "caches": 0,
+        "opened": 1
+      },
+      "seconds": 0.957
+    },
+    {
+      "name": "expired event ignores stale discovery activation without hidden panel opening",
+      "status": "PASS",
+      "evidence": {
+        "hiddenEventClosed": true,
+        "hiddenCacheClosed": true,
+        "dockCount": 5
+      },
+      "seconds": 2.31
+    },
+    {
+      "name": "classic save money possessions and terrain survive discovery navigation and reload",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n123706 !== 123456\n\n    at /Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-discovery-navigation.cjs:172:114\n    at async check (/Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-discovery-navigation.cjs:52:26)\n    at async /Users/guchuan/DevCodes/earthcore-clicker/scripts/qa-discovery-navigation.cjs:168:3",
+      "screenshot": "failed-classic_save_money_possessions_and_terrain_survive_discovery_navigation_and_reload.png"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:4175/favicon.ico"
+  ]
+}

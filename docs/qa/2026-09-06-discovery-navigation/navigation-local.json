@@ -1,0 +1,473 @@
+{
+  "base": "http://127.0.0.1:4175/earthcore/",
+  "method": "Isolated fixture contexts; real UI input and native wall-clock timing; existing export action only flushes read snapshots",
+  "results": [
+    {
+      "name": "layout 390x667 discoveries and calibration",
+      "status": "PASS",
+      "evidence": [
+        {
+          "phase": "collapsed",
+          "canvas": {
+            "x": 0,
+            "y": 113,
+            "width": 390,
+            "height": 402,
+            "right": 390,
+            "bottom": 515
+          },
+          "screenshot": "discovery-390x667-collapsed.png"
+        },
+        {
+          "phase": "expanded",
+          "canvas": {
+            "x": 0,
+            "y": -444,
+            "width": 390,
+            "height": 402,
+            "right": 390,
+            "bottom": -42
+          },
+          "screenshot": "discovery-390x667-expanded.png"
+        },
+        {
+          "phase": "calibration",
+          "canvas": {
+            "x": 0,
+            "y": -444,
+            "width": 390,
+            "height": 402,
+            "right": 390,
+            "bottom": -42
+          },
+          "screenshot": "discovery-390x667-calibration.png"
+        }
+      ],
+      "seconds": 1.656
+    },
+    {
+      "name": "layout 390x844 discoveries and calibration",
+      "status": "PASS",
+      "evidence": [
+        {
+          "phase": "collapsed",
+          "canvas": {
+            "x": 0,
+            "y": 113,
+            "width": 390,
+            "height": 520,
+            "right": 390,
+            "bottom": 633
+          },
+          "screenshot": "discovery-390x844-collapsed.png"
+        },
+        {
+          "phase": "expanded",
+          "canvas": {
+            "x": 0,
+            "y": -473,
+            "width": 390,
+            "height": 520,
+            "right": 390,
+            "bottom": 47
+          },
+          "screenshot": "discovery-390x844-expanded.png"
+        },
+        {
+          "phase": "calibration",
+          "canvas": {
+            "x": 0,
+            "y": -473,
+            "width": 390,
+            "height": 520,
+            "right": 390,
+            "bottom": 47
+          },
+          "screenshot": "discovery-390x844-calibration.png"
+        }
+      ],
+      "seconds": 1.003
+    },
+    {
+      "name": "layout 1280x720 discoveries and calibration",
+      "status": "PASS",
+      "evidence": [
+        {
+          "phase": "collapsed",
+          "canvas": {
+            "x": 0,
+            "y": 66,
+            "width": 946,
+            "height": 430.8125,
+            "right": 946,
+            "bottom": 496.8125
+          },
+          "screenshot": "discovery-1280x720-collapsed.png"
+        },
+        {
+          "phase": "expanded",
+          "canvas": {
+            "x": 0,
+            "y": 66,
+            "width": 946,
+            "height": 260,
+            "right": 946,
+            "bottom": 326
+          },
+          "screenshot": "discovery-1280x720-expanded.png"
+        },
+        {
+          "phase": "calibration",
+          "canvas": {
+            "x": 0,
+            "y": 66,
+            "width": 946,
+            "height": 260,
+            "right": 946,
+            "bottom": 326
+          },
+          "screenshot": "discovery-1280x720-calibration.png"
+        },
+        {
+          "phase": "inner-scroll",
+          "canvas": {
+            "x": 0,
+            "y": 66,
+            "width": 946,
+            "height": 260,
+            "right": 946,
+            "bottom": 326
+          }
+        }
+      ],
+      "seconds": 1.206
+    },
+    {
+      "name": "320px sixth dock item has full touch targets",
+      "status": "PASS",
+      "evidence": {
+        "dock": [
+          {
+            "tab": "field",
+            "text": "挖土",
+            "width": 46.15625,
+            "height": 44.59375
+          },
+          {
+            "tab": "tools",
+            "text": "工具",
+            "width": 46.171875,
+            "height": 44.59375
+          },
+          {
+            "tab": "workers",
+            "text": "工人",
+            "width": 46.171875,
+            "height": 44.59375
+          },
+          {
+            "tab": "skills",
+            "text": "技能",
+            "width": 46.15625,
+            "height": 44.59375
+          },
+          {
+            "tab": "backpack",
+            "text": "背包",
+            "width": 46.171875,
+            "height": 44.59375
+          },
+          {
+            "tab": "discoveries",
+            "text": "事件120秒",
+            "width": 46.171875,
+            "height": 44.59375
+          }
+        ],
+        "screenshot": "dock-320-six-items.png"
+      },
+      "seconds": 0.797
+    },
+    {
+      "name": "canvas cache click opens existing summary without digging or spending",
+      "status": "PASS",
+      "evidence": [
+        {
+          "viewport": "390x667",
+          "canvasClick": {
+            "x": 265.20000000000005,
+            "y": 209.48
+          },
+          "caches": 3,
+          "dirt": 5000,
+          "blockHealth": 12
+        },
+        {
+          "viewport": "390x844",
+          "canvasClick": {
+            "x": 265.20000000000005,
+            "y": 237.8
+          },
+          "caches": 3,
+          "dirt": 5000,
+          "blockHealth": 12
+        },
+        {
+          "viewport": "1280x720",
+          "canvasClick": {
+            "x": 643.2800000000001,
+            "y": 197.66625
+          },
+          "caches": 3,
+          "dirt": 5000,
+          "blockHealth": 12
+        }
+      ],
+      "seconds": 3.216
+    },
+    {
+      "name": "native summary remains operable with keyboard Space",
+      "status": "PASS",
+      "evidence": {
+        "nativeDisclosureToggled": true,
+        "noDigOrSpend": true
+      },
+      "seconds": 0.749
+    },
+    {
+      "name": "workers to skills then button returns to field",
+      "status": "PASS",
+      "evidence": {
+        "scrollY": 0,
+        "storeCategory": "workers",
+        "dock": "field",
+        "canvas": {
+          "x": 0,
+          "y": 113,
+          "width": 390,
+          "height": 402,
+          "right": 390,
+          "bottom": 515
+        }
+      },
+      "seconds": 0.893
+    },
+    {
+      "name": "workers to skills then Escape returns to field",
+      "status": "PASS",
+      "evidence": {
+        "mobile": {
+          "scrollY": 0,
+          "storeCategory": "workers",
+          "dock": "field",
+          "canvas": {
+            "x": 0,
+            "y": 113,
+            "width": 390,
+            "height": 520,
+            "right": 390,
+            "bottom": 633
+          }
+        },
+        "dialogEscapePreservedSkills": true,
+        "afterDialog": {
+          "scrollY": 0,
+          "storeCategory": "workers",
+          "dock": "field",
+          "canvas": {
+            "x": 0,
+            "y": 66,
+            "width": 946,
+            "height": 548.609375,
+            "right": 946,
+            "bottom": 614.609375
+          }
+        }
+      },
+      "seconds": 1.773
+    },
+    {
+      "name": "x4 first descent 390x667 opens reachable event",
+      "status": "PASS",
+      "evidence": {
+        "entry": {
+          "x": 195,
+          "y": 29.7890625,
+          "width": 374,
+          "height": 58.796875,
+          "hit": true,
+          "top": "",
+          "inViewport": true
+        },
+        "before": 17.80000000000001,
+        "after": 17.600000000000023,
+        "screenshot": "descent-390x667-event.png"
+      },
+      "seconds": 0.923
+    },
+    {
+      "name": "x4 first descent 390x844 opens reachable event",
+      "status": "PASS",
+      "evidence": {
+        "entry": {
+          "x": 195,
+          "y": 29.7890625,
+          "width": 374,
+          "height": 58.796875,
+          "hit": true,
+          "top": "",
+          "inViewport": true
+        },
+        "before": 17.80000000000001,
+        "after": 17.600000000000023,
+        "screenshot": "descent-390x844-event.png"
+      },
+      "seconds": 0.907
+    },
+    {
+      "name": "x4 first descent 1280x720 opens reachable event",
+      "status": "PASS",
+      "evidence": {
+        "entry": {
+          "x": 706.5,
+          "y": 493.1015625,
+          "width": 459,
+          "height": 58.796875,
+          "hit": true,
+          "top": "",
+          "inViewport": true
+        },
+        "before": 17.73333333333335,
+        "after": 17.600000000000023,
+        "screenshot": "descent-1280x720-event.png"
+      },
+      "seconds": 0.923
+    },
+    {
+      "name": "explicit x1 reading speed preserves remaining time and x4 can resume",
+      "status": "PASS",
+      "evidence": [
+        {
+          "speed": 4,
+          "wall": 1.2573000000715255,
+          "rate": 4.029799305160379,
+          "remaining": 112.56666666666709
+        },
+        {
+          "speed": 1,
+          "wall": 1.2567000000476838,
+          "rate": 0.9946685763925355,
+          "remaining": 111.18333333333383
+        },
+        {
+          "speed": 4,
+          "wall": 1.2558999999761582,
+          "rate": 3.981208695035142,
+          "remaining": 105.96666666666746
+        }
+      ],
+      "seconds": 4.69
+    },
+    {
+      "name": "discovery navigation works from shop and skills and clears toast",
+      "status": "PASS",
+      "evidence": [
+        {
+          "from": "workers",
+          "event": {
+            "x": 195,
+            "y": 29.4453125,
+            "width": 374,
+            "height": 58.796875,
+            "hit": true,
+            "top": "",
+            "inViewport": true
+          }
+        },
+        {
+          "from": "skills",
+          "event": {
+            "x": 195,
+            "y": 29.4453125,
+            "width": 374,
+            "height": 58.796875,
+            "hit": true,
+            "top": "",
+            "inViewport": true
+          }
+        }
+      ],
+      "seconds": 1.103
+    },
+    {
+      "name": "consuming event and final cache restores five normal navigation items",
+      "status": "PASS",
+      "evidence": {
+        "dock": [
+          {
+            "tab": "field",
+            "text": "挖土",
+            "width": 70,
+            "height": 44
+          },
+          {
+            "tab": "tools",
+            "text": "工具",
+            "width": 70,
+            "height": 44
+          },
+          {
+            "tab": "workers",
+            "text": "工人",
+            "width": 70,
+            "height": 44
+          },
+          {
+            "tab": "skills",
+            "text": "技能",
+            "width": 70,
+            "height": 44
+          },
+          {
+            "tab": "backpack",
+            "text": "背包",
+            "width": 70,
+            "height": 44
+          }
+        ],
+        "caches": 0,
+        "opened": 1
+      },
+      "seconds": 0.953
+    },
+    {
+      "name": "expired event ignores stale discovery activation without hidden panel opening",
+      "status": "PASS",
+      "evidence": {
+        "hiddenEventClosed": true,
+        "hiddenCacheClosed": true,
+        "dockCount": 5
+      },
+      "seconds": 2.314
+    },
+    {
+      "name": "classic save money possessions and terrain survive discovery navigation and reload",
+      "status": "PASS",
+      "evidence": {
+        "runRules": 1,
+        "dirt": 123456,
+        "striker": 40,
+        "inventory": {
+          "amber": 7,
+          "seedLocket": 7
+        },
+        "terrainUnchanged": true
+      },
+      "seconds": 1.417
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:4175/favicon.ico"
+  ]
+}
