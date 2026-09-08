@@ -148,4 +148,6 @@ QA_SPEED=4 RUN_LABEL=deep-x4 node scripts/qa-playthrough.cjs
 
 下一目标可直接定位，首购显示真实成本与差额；完成页直达研究与下一轮，清楚列出保留和重置的内容。固定状态区使连续售卖不受提示显隐影响。延迟云响应、保存失败、重开失败及失去标签页控制时都会保护当前进度。Chrome、WebKit、Firefox 与无中断 ×4 通关已验证，详见[发布验收](./docs/qa/2026-09-09-release-95-report.md)。
 
+已发布为 [20260909_012813](https://carljings.top/earthcore/?release=20260909_012813)，线上三浏览器 30 项与界面 8 项复核通过，前一版本保留用于回滚。
+
 新增检查：`node scripts/qa-guidance.cjs`、`node scripts/qa-save-integrity.cjs`、`node scripts/qa-cross-browser.cjs`。继续使用隔离夹具，不以真实用户存档测试导入、重开或同步故障。

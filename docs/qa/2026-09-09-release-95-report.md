@@ -46,7 +46,11 @@ WebKit / Firefox 使用与锁定的 Playwright 1.59.1 匹配的运行时。Firef
 
 目标为 `https://carljings.top/earthcore/`，沿用已有 `/var/www/earthcore/releases/` 与 `current` 软链接。发布前核实当前基线为 `20260906_214031`，不采用较旧报告里的版本号。
 
-通过全部本地验收后，上传已验收构建、核对文件 SHA-256，在当前基线仍匹配时原子替换软链接；旧目录保留。发布编号、源码提交、资源哈希及线上复核将写入同目录的发布记录。
+已完成发布：[20260909_012813](https://carljings.top/earthcore/?release=20260909_012813)，源码提交 `15f70b9ca7a6dda3fca55632dc54fbf64e28c905` 已推送至 `codex/earthcore-95-release`。8 个公网文件 SHA-256 与已验收构建一致，不带版本参数的入口也已匹配，HTML 保持重新验证缓存。
+
+发布后的 Chrome、WebKit、Firefox 共 30/30 场景通过，额外线上界面复核 8/8 通过，实际加载 `index-BmNpYIdW.js`；页面异常与控制台错误均为 0。手机连续售卖、48px 说明热区、长回执阅读、研究直达和技能重置文案均已在隔离上下文验证，没有云端写请求。
+
+上一版 `20260906_214031` 仍保留，可在确认当前版本仍为本次发布后原子切回。完整版本元数据见[release.json](./2026-09-09-release-95/release.json)，资源证明见[HTTP 验证](./2026-09-09-release-95/http-verification.json)，线上案例见[三浏览器结果](./2026-09-09-release-95/live-cross-browser.json)和[界面结果](./2026-09-09-release-95/live-ui.json)。
 
 本轮不修改 Nginx、会员后端、真实账号数据或其他站点。真实会员成功登录/云档互通和真人长期体验仍未作为本次验收证据。
 

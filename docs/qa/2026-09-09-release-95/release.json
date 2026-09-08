@@ -1,0 +1,22 @@
+{
+  "release": "20260909_012813",
+  "previousRelease": "20260906_214031",
+  "sourceCommit": "15f70b9ca7a6dda3fca55632dc54fbf64e28c905",
+  "sourceBranch": "codex/earthcore-95-release",
+  "sourcePushed": true,
+  "url": "https://carljings.top/earthcore/?release=20260909_012813",
+  "validatedStaticFiles": 8,
+  "localRemoteHttpHashesMatch": true,
+  "unversionedEntryMatches": true,
+  "htmlRevalidates": true,
+  "unitTestsPassed": 516,
+  "onlineCasesPassed": 38,
+  "onlineCrossBrowserPassed": 30,
+  "onlineUiPassed": 8,
+  "onlinePageErrors": 0,
+  "onlineConsoleErrors": 0,
+  "deployedAt": "2026-09-08T17:30:26.485595Z",
+  "deployment": "guarded atomic static symlink replacement; previous release retained",
+  "subjectiveQualityScore": 9.5,
+  "qualityScope": "Implemented and tested paths; not a certification of all physical devices or long-term human play"
+}

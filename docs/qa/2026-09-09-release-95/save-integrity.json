@@ -1,0 +1,161 @@
+{
+  "base": "http://127.0.0.1:4187/earthcore/",
+  "browser": "152.0.7977.82",
+  "results": [
+    {
+      "name": "quota failure exports live progress and recovers visibly",
+      "status": "PASS",
+      "seconds": 3.078,
+      "build": "/earthcore/assets/index-Ckq7zzU8.js",
+      "evidence": {
+        "oldDirt": 100,
+        "exportedLiveDirt": 107.57794,
+        "recoveredDirt": 107.57794
+      }
+    },
+    {
+      "name": "failed confirmed reset preserves current and legacy saves",
+      "status": "PASS",
+      "seconds": 3.402,
+      "build": "/earthcore/assets/index-Ckq7zzU8.js",
+      "evidence": {
+        "currentDirt": 999,
+        "legacyDirt": 123,
+        "runningDirtAfterFailure": 1006.578705,
+        "navigations": 0
+      }
+    },
+    {
+      "name": "delayed local response preserves keyboard gains",
+      "status": "PASS",
+      "seconds": 2.081,
+      "build": "/earthcore/assets/index-Ckq7zzU8.js",
+      "evidence": {
+        "uploadedDirt": 100,
+        "preservedDirt": 107.5790875,
+        "message": "本地进度已同步到云端"
+      }
+    },
+    {
+      "name": "delayed equal response preserves keyboard gains",
+      "status": "PASS",
+      "seconds": 1.674,
+      "build": "/earthcore/assets/index-Ckq7zzU8.js",
+      "evidence": {
+        "uploadedDirt": 100,
+        "preservedDirt": 107.57947,
+        "message": "本地与云端已经一致"
+      }
+    },
+    {
+      "name": "delayed upload response preserves keyboard gains",
+      "status": "PASS",
+      "seconds": 1.228,
+      "build": "/earthcore/assets/index-Ckq7zzU8.js",
+      "evidence": {
+        "uploadedDirt": 100,
+        "preservedDirt": 107.5798525,
+        "message": "本地进度已上传到云端"
+      }
+    },
+    {
+      "name": "new remote smart sync conflicts with fresh local gains",
+      "status": "PASS",
+      "seconds": 1.462,
+      "build": "/earthcore/assets/index-Ckq7zzU8.js",
+      "evidence": {
+        "remoteDirt": 900,
+        "retainedLocalDirt": 107.5790875,
+        "message": "同步期间本地已有新进度，已保留当前进度。可选择“下载云端”确认覆盖。"
+      }
+    },
+    {
+      "name": "confirmed import invalidates an older pending cloud response",
+      "status": "PASS",
+      "seconds": 1.224,
+      "build": "/earthcore/assets/index-Ckq7zzU8.js",
+      "evidence": {
+        "importedDirt": 777,
+        "rejectedRemoteDirt": 900,
+        "messageAfterImport": "存档已导入，当前进度已经切换"
+      }
+    },
+    {
+      "name": "confirmed reset invalidates an older pending cloud response",
+      "status": "PASS",
+      "seconds": 1.832,
+      "build": "/earthcore/assets/index-Ckq7zzU8.js",
+      "evidence": {
+        "resetDirt": 0,
+        "rejectedRemoteDirt": 900
+      }
+    },
+    {
+      "name": "leaving a page prevents a pending response from replacing its final save",
+      "status": "PASS",
+      "seconds": 1.726,
+      "build": "/earthcore/assets/index-Ckq7zzU8.js",
+      "evidence": {
+        "savedBeforeExit": 107.5790875,
+        "restoredAfterReturn": 107.5790875
+      }
+    }
+  ],
+  "pageErrors": [],
+  "requests": [
+    {
+      "test": "delayed local response preserves keyboard gains",
+      "method": "GET",
+      "url": "http://127.0.0.1:4187/app-api/game-save",
+      "fakeSession": true
+    },
+    {
+      "test": "delayed local response preserves keyboard gains",
+      "method": "PUT",
+      "url": "http://127.0.0.1:4187/app-api/game-save",
+      "fakeSession": true
+    },
+    {
+      "test": "delayed equal response preserves keyboard gains",
+      "method": "GET",
+      "url": "http://127.0.0.1:4187/app-api/game-save",
+      "fakeSession": true
+    },
+    {
+      "test": "delayed upload response preserves keyboard gains",
+      "method": "GET",
+      "url": "http://127.0.0.1:4187/app-api/game-save",
+      "fakeSession": true
+    },
+    {
+      "test": "delayed upload response preserves keyboard gains",
+      "method": "PUT",
+      "url": "http://127.0.0.1:4187/app-api/game-save",
+      "fakeSession": true
+    },
+    {
+      "test": "new remote smart sync conflicts with fresh local gains",
+      "method": "GET",
+      "url": "http://127.0.0.1:4187/app-api/game-save",
+      "fakeSession": true
+    },
+    {
+      "test": "confirmed import invalidates an older pending cloud response",
+      "method": "GET",
+      "url": "http://127.0.0.1:4187/app-api/game-save",
+      "fakeSession": true
+    },
+    {
+      "test": "confirmed reset invalidates an older pending cloud response",
+      "method": "GET",
+      "url": "http://127.0.0.1:4187/app-api/game-save",
+      "fakeSession": true
+    },
+    {
+      "test": "leaving a page prevents a pending response from replacing its final save",
+      "method": "GET",
+      "url": "http://127.0.0.1:4187/app-api/game-save",
+      "fakeSession": true
+    }
+  ]
+}
