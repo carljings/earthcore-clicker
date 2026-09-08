@@ -9,13 +9,14 @@ import { GameClock, normalizeGameSpeed, type GameSpeed } from "./game/speed";
 import { getStats } from "./game/math";
 import { loadPresentationPreferences, savePresentationPreference } from "./game/preferences";
 import { createQaState } from "./game/qa-state";
-import { calibrateCache, decodeEvent, descend, manualDrill, advanceTime, openCache, resolveEvent, sellAll, sellTreasure } from "./game/simulation";
+import { calibrateCache, decodeEvent, descend, manualDrill, advanceTime, estimateOffline, openCache, resolveEvent, sellAll, sellTreasure } from "./game/simulation";
 import { exportPortableSave, importPortableSave, loadGame, readLocalEnvelope, resetLocalSave, saveGame, writeLocalEnvelope } from "./game/save";
+import type { SaveEnvelope } from "./game/save-envelope";
 import { acquireTabControl, type TabControl } from "./game/tab-control";
 import { DrillScene } from "./render/scene";
 import { createGameView } from "./ui/game-view";
 import { describeSkillUpgrade } from "./ui/skill-effects";
-import type { DrillPoint, SkillId } from "./game/types";
+import type { DrillPoint, GameState, SkillId } from "./game/types";
 
 const HOLD_INTERVAL_SECONDS = .24, MEMBER_SESSION_STORAGE = "earthcore-clicker-member-session-v1", GAME_SPEED_STORAGE = "earthcore-clicker-game-speed-v1", MUSIC_STORAGE = "earthcore-clicker-music-v1";
 
@@ -43,7 +44,8 @@ function waitForTabControl(root: HTMLElement): void {
 }
 
 function startGame(root: HTMLElement, control: TabControl): void {
-  const loaded = loadGame(), preferences = loadPresentationPreferences(localStorage), gameClock = new GameClock();
+  const loaded = loadGame(), preferences = loadPresentationPreferences(localStorage);
+  let gameClock = new GameClock(), hiddenAt: number | null = document.hidden ? Date.now() : null, frameRequest: number | null = null;
   let state = import.meta.env.DEV ? createQaState(new URLSearchParams(location.search).get("qaStage")) ?? loaded.state : loaded.state, reducedMotion = preferences.reducedMotion, gameSpeed: GameSpeed = normalizeGameSpeed(localStorage.getItem(GAME_SPEED_STORAGE)), musicEnabled = localStorage.getItem(MUSIC_STORAGE) !== "false", holdElapsed: number | null = null, lastTarget: DrillPoint | undefined, lastFrame = performance.now(), lastUi = 0, exiting = false;
   const knownRelics = new Set(state.relicFragments);
   let autoFlightDirt = 0, lastAutoFlight = 0;
@@ -52,6 +54,7 @@ function startGame(root: HTMLElement, control: TabControl): void {
   audio.setPageVisible(!document.hidden);
   const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.DEV ? "http://127.0.0.1:48080/app-api" : `${location.origin}/app-api`);
   const cloud = new CloudSaveClient(apiBaseUrl), memberAuth = new MemberAuthClient(apiBaseUrl); let memberSession = restoreMemberSession();
+  let activeCloudRequest: AbortController | null = null;
 
   const view = createGameView(root, {
     onDrillStart: (point) => { if (scene.isCacheTarget(point)) { stopDrilling(); view.openDiscovery("cache"); } else drill(point); }, onDrillTool: drillToolOnce, onDrillEnd: stopDrilling,
@@ -80,7 +83,7 @@ function startGame(root: HTMLElement, control: TabControl): void {
     onCommand: (id) => { if (activateFieldCommand(state, id)) { audio.cache(); view.toast("现场指令已执行 · 作业队进入强化状态"); refresh(); } },
     onEquip: (id) => { if (toggleEquippedTreasure(state, id)) { audio.purchase(); view.toast("地质陈列架已更新 · 装配藏品效果翻倍"); refresh(); } },
     onDescend: () => { if (descend(state)) { audio.descend(); refresh(); view.openDiscovery("event"); } },
-    onPrestige: () => { const result = performPrestige(state); if (result) { audio.descend(); state = result.state; view.toast(`地核数据上传完成 · +${result.earned} 数据`); refresh(); } },
+    onPrestige: () => { const result = performPrestige(state); if (result) { audio.descend(); replaceState(result.state); view.toast(`地核数据上传完成 · +${result.earned} 数据`); refresh(); } },
     onReducedMotion: (enabled) => { savePresentationPreference(localStorage, "reducedMotion", enabled); reducedMotion = enabled; scene.setReducedMotion(enabled); },
     onSound: (enabled) => { savePresentationPreference(localStorage, "soundEnabled", enabled); audio.setEnabled(enabled); if (enabled) audio.unlock(); },
     onMusic: (enabled) => { musicEnabled = enabled; localStorage.setItem(MUSIC_STORAGE, String(enabled)); audio.setMusicEnabled(enabled); },
@@ -89,23 +92,49 @@ function startGame(root: HTMLElement, control: TabControl): void {
     initialReducedMotion: preferences.reducedMotion,
     initialGameSpeed: gameSpeed,
     onGameSpeedChange: (speed) => { gameSpeed = speed; localStorage.setItem(GAME_SPEED_STORAGE, String(speed)); },
-    onClearSave: () => { state = resetLocalSave(); exiting = true; stopDrilling(); control.release(); location.reload(); },
+    onClearSave: () => {
+      if (exiting) return;
+      const reset = resetLocalSave();
+      if (!reset) { view.setSaveStatus(false); view.toast("重开失败，原有进度已保留。请先导出迁移码备份。"); return; }
+      replaceState(reset); exiting = true; control.release(); location.reload();
+    },
     cloudConfigured: cloud.configured && memberAuth.configured,
     devLoginEnabled: memberAuth.localDevLogin,
     initialCloudUser: memberSession ? memberSession.nickname || `会员 ${memberSession.userId}` : null,
     onMemberLogin: async (mobile, password) => { const session = await memberAuth.login(mobile, password); try { const profile = await memberAuth.profile(session.accessToken); session.nickname = profile?.nickname || session.nickname; } catch { /* 登录有效即可，资料缺失时显示会员编号。 */ } persistMemberSession(session); return session.nickname || `会员 ${session.userId}`; },
     onDevLogin: async (nickname) => { const session = await memberAuth.devLogin(nickname); persistMemberSession(session); return session.nickname || `会员 ${session.userId}`; },
-    onMemberLogout: async () => { const token = memberSession?.accessToken; memberSession = null; sessionStorage.removeItem(MEMBER_SESSION_STORAGE); if (token) await memberAuth.logout(token); },
-    onExportSave: () => { saveGame(state); return exportPortableSave(); },
-    onImportSave: (code) => { const imported = importPortableSave(code); if (!imported) return { ok: false, message: "迁移码无效或已损坏" }; state = imported; refresh(); return { ok: true, message: "存档已导入，当前进度已经切换" }; },
+    onMemberLogout: async () => { const token = memberSession?.accessToken; cancelCloudRequest(); memberSession = null; sessionStorage.removeItem(MEMBER_SESSION_STORAGE); if (token) { try { await memberAuth.logout(token); } catch (error) { throw new Error(`本地已退出，远程退出未确认：${error instanceof Error ? error.message : "网络或服务异常"}`); } } },
+    onExportSave: () => { saveProgress(); return exportPortableSave(state, localStorage, hiddenAt ?? Date.now()); },
+    onImportSave: (code) => { if (exiting) return { ok: false, message: "当前页面已停止，请在运行中的游戏页面导入" }; const imported = importPortableSave(code); if (!imported) return { ok: false, message: "迁移码无效、已损坏或本地存储不可用" }; replaceState(imported, imported.lastSavedAt); refresh(); return { ok: true, message: "存档已导入，当前进度已经切换" }; },
     onCloudSync: async () => {
-      const accessToken = requireMemberToken();
-      saveGame(state); const local = readLocalEnvelope(); if (!local) throw new Error("本地存档尚未准备好");
-      const result = await synchronizeSave(cloud, accessToken, local); writeLocalEnvelope(result.record.envelope); state = result.record.envelope.state; refresh();
-      return result.source === "remote" ? "已采用更新的云端进度" : result.source === "local" ? "本地进度已同步到云端" : "本地与云端已经一致";
+      const request = beginCloudRequest();
+      try {
+        if (!saveProgress()) throw new Error("本地保存失败，请先导出迁移码备份后重试");
+        const local = readLocalEnvelope(); if (!local) throw new Error("本地存档尚未准备好");
+        const result = await synchronizeSave(cloud, request.accessToken, local, request.controller.signal);
+        assertCurrentCloudRequest(request, result.source === "remote");
+        if (result.source === "remote") adoptCloudSave(result.record.envelope);
+        return result.source === "remote" ? "已采用更新的云端进度" : result.source === "local" ? "本地进度已同步到云端" : "本地与云端已经一致";
+      } finally { finishCloudRequest(request.controller); }
     },
-    onCloudDownload: async () => { const accessToken = requireMemberToken(), remote = await cloud.pull(accessToken); if (!remote) return "云端还没有存档"; writeLocalEnvelope(remote.envelope); state = remote.envelope.state; refresh(); return "已下载云端进度并覆盖本地"; },
-    onCloudUpload: async () => { const accessToken = requireMemberToken(); saveGame(state); const local = readLocalEnvelope(); if (!local) throw new Error("本地存档尚未准备好"); const remote = await cloud.pull(accessToken), saved = await cloud.push(accessToken, local, remote?.serverRevision ?? 0); writeLocalEnvelope(saved.envelope); return "本地进度已上传到云端"; }
+    onCloudDownload: async () => {
+      const request = beginCloudRequest();
+      try {
+        const remote = await cloud.pull(request.accessToken, request.controller.signal); assertCurrentCloudRequest(request);
+        if (!remote) return "云端还没有存档";
+        adoptCloudSave(remote.envelope); return "已下载云端进度并覆盖本地";
+      } finally { finishCloudRequest(request.controller); }
+    },
+    onCloudUpload: async () => {
+      const request = beginCloudRequest();
+      try {
+        if (!saveProgress()) throw new Error("本地保存失败，请先导出迁移码备份后重试");
+        const local = readLocalEnvelope(); if (!local) throw new Error("本地存档尚未准备好");
+        const remote = await cloud.pull(request.accessToken, request.controller.signal); assertCurrentCloudRequest(request);
+        await cloud.push(request.accessToken, local, remote?.serverRevision ?? 0, request.controller.signal); assertCurrentCloudRequest(request);
+        return "本地进度已上传到云端";
+      } finally { finishCloudRequest(request.controller); }
+    }
   });
   const scene = new DrillScene(view.canvas, state); scene.setReducedMotion(reducedMotion);
   const unlockAudio = (event: Event) => { if (event.isTrusted) audio.unlock(); };
@@ -125,7 +154,16 @@ function startGame(root: HTMLElement, control: TabControl): void {
   function drillToolOnce(toolId: string): void { const target = scene.resolveToolTarget(toolId); if (!target) return; lastTarget = target; hitRock(); lastTarget = undefined; scene.clearDigTarget(); refresh(); }
   function drill(point?: DrillPoint): void { const target = scene.resolveDigTarget(point); if (!target) return; lastTarget = target; hitRock(); if (holdElapsed === null) holdElapsed = 0; refresh(); }
   function stopDrilling(): void { holdElapsed = null; lastTarget = undefined; scene.clearDigTarget(); }
-  function refresh(): void { autoFlightDirt = 0; settleProgress(); scene.setState(state); view.render(state); saveGame(state); }
+  function saveProgress(): boolean { if (exiting) return false; const saved = saveGame(state, localStorage, hiddenAt ?? Date.now()); view.setSaveStatus(saved); return saved; }
+  function replaceState(next: GameState, receivedAt = Date.now()): void {
+    cancelCloudRequest(); stopDrilling(); state = next; state.lastSavedAt = receivedAt;
+    hiddenAt = document.hidden ? receivedAt : null; gameClock = new GameClock(); lastFrame = performance.now();
+  }
+  function adoptCloudSave(envelope: SaveEnvelope): void {
+    const receivedAt = Date.now(); envelope.state.lastSavedAt = receivedAt;
+    writeLocalEnvelope(envelope); replaceState(envelope.state, receivedAt); refresh();
+  }
+  function refresh(): void { autoFlightDirt = 0; settleProgress(); scene.setState(state); view.render(state); saveProgress(); }
   function settleProgress(): boolean {
     const newRelicIds = state.relicFragments.filter((id) => !knownRelics.has(id)); for (const id of newRelicIds) knownRelics.add(id); const newBadges = unlockBadges(state);
     if (!newRelicIds.length && !newBadges.length) return false;
@@ -133,13 +171,34 @@ function startGame(root: HTMLElement, control: TabControl): void {
     else { const title = newBadges.length === 1 ? newBadges[0].name : `${newBadges.length} 枚历史徽章补发`; view.celebrate("badge", title, newBadges.map((badge) => `${badge.name}：${badge.rewardText}`).join(" · ")); }
     audio.treasure(); return true;
   }
-  function persistMemberSession(session: MemberSession): void { memberSession = session; sessionStorage.setItem(MEMBER_SESSION_STORAGE, JSON.stringify(session)); }
+  function persistMemberSession(session: MemberSession): void { cancelCloudRequest(); memberSession = session; sessionStorage.setItem(MEMBER_SESSION_STORAGE, JSON.stringify(session)); }
   function requireMemberToken(): string { if (!memberSession?.accessToken) throw new Error("请先登录会员账号"); return memberSession.accessToken; }
   function restoreMemberSession(): MemberSession | null { try { const raw = sessionStorage.getItem(MEMBER_SESSION_STORAGE), candidate = raw ? JSON.parse(raw) as Partial<MemberSession> : null; return candidate && Number.isSafeInteger(candidate.userId) && typeof candidate.accessToken === "string" && candidate.accessToken ? candidate as MemberSession : null; } catch { return null; } }
+  function progressSnapshot(): string { return JSON.stringify({ ...state, lastSavedAt: 0 }); }
+  function beginCloudRequest() {
+    if (exiting) throw new Error("当前页面已停止，本次云端操作已取消");
+    const accessToken = requireMemberToken(); cancelCloudRequest();
+    const controller = new AbortController(); activeCloudRequest = controller;
+    return { controller, accessToken, state, progress: progressSnapshot() };
+  }
+  function assertCurrentCloudRequest(request: ReturnType<typeof beginCloudRequest>, compareProgress = false): void {
+    if (exiting || activeCloudRequest !== request.controller || request.controller.signal.aborted || state !== request.state || memberSession?.accessToken !== request.accessToken) throw new Error("存档或会员已切换，本次云端操作已取消");
+    if (compareProgress && progressSnapshot() !== request.progress) throw new Error("同步期间本地已有新进度，已保留当前进度。可选择“下载云端”确认覆盖。");
+  }
+  function cancelCloudRequest(): void { activeCloudRequest?.abort(); activeCloudRequest = null; }
+  function finishCloudRequest(controller: AbortController): void { if (activeCloudRequest === controller) activeCloudRequest = null; }
 
-  if (loaded.offlineSeconds > 0 && (loaded.offlineDirt > 0 || loaded.offlineTreasures > 0)) view.toast(`离线挖土 ${Math.floor(loaded.offlineSeconds / 60)} 分钟 · +${loaded.offlineDirt} 泥土 · ${loaded.offlineTreasures} 件物品`);
+  function showOfflineReceipt(receipt: ReturnType<typeof estimateOffline>): void {
+    if (receipt.seconds < 1 || receipt.dirt <= 0 && receipt.treasures <= 0) return;
+    const hours = Math.floor(receipt.seconds / 3600), minutes = Math.floor(receipt.seconds % 3600 / 60), seconds = Math.floor(receipt.seconds % 60);
+    const duration = [hours ? `${hours} 小时` : "", minutes ? `${minutes} 分钟` : "", seconds ? `${seconds} 秒` : ""].filter(Boolean).join(" ");
+    view.toast(`离线作业 ${duration} · 按 ×1 结算${receipt.seconds >= 8 * 60 * 60 ? "（8 小时上限）" : ""} · +${receipt.dirt.toLocaleString("zh-CN", { maximumFractionDigits: 2 })} 泥土 · ${receipt.treasures.toLocaleString("zh-CN")} 件物品`);
+  }
+  showOfflineReceipt({ seconds: loaded.offlineSeconds, dirt: loaded.offlineDirt, treasures: loaded.offlineTreasures });
   refresh();
+  function requestFrame(): void { if (!exiting && hiddenAt === null && frameRequest === null) frameRequest = requestAnimationFrame(frame); }
   function frame(now: number): void {
+    frameRequest = null; if (exiting || hiddenAt !== null) return;
     const realDelta = Math.max(0, (now - lastFrame) / 1000); lastFrame = now; scene.setState(state);
     let origin: DrillPoint | undefined;
     gameClock.advance(realDelta, gameSpeed, (gameStep, realStep) => {
@@ -160,15 +219,31 @@ function startGame(root: HTMLElement, control: TabControl): void {
     });
     scene.draw();
     if (origin && autoFlightDirt >= 1 && now - lastAutoFlight >= 200) { const value = Math.floor(autoFlightDirt); autoFlightDirt -= value; lastAutoFlight = now; view.animateDirtGain(origin, value); }
-    if (now - lastUi > 100) { if (settleProgress()) saveGame(state); view.render(state); lastUi = now; } requestAnimationFrame(frame);
+    if (now - lastUi > 100) { if (settleProgress()) saveProgress(); view.render(state); lastUi = now; } requestFrame();
   }
-  requestAnimationFrame(frame); window.setInterval(() => saveGame(state), 10_000);
+  requestFrame(); window.setInterval(() => { if (!exiting && hiddenAt === null) saveProgress(); }, 10_000);
 
-  const shutdown = () => { if (exiting) return; exiting = true; stopDrilling(); saveGame(state); control.release(); };
-  void control.lost.then(() => { if (!exiting) { stopDrilling(); location.reload(); } });
+  function stopGame(save: boolean): void {
+    if (exiting) return; if (save) saveProgress(); exiting = true; cancelCloudRequest(); stopDrilling();
+    if (frameRequest !== null) { cancelAnimationFrame(frameRequest); frameRequest = null; }
+    if (save) control.release();
+  }
+  const shutdown = () => stopGame(true);
+  void control.lost.then(() => { if (!exiting) { stopGame(false); location.reload(); } });
   window.addEventListener("pagehide", shutdown, { once: true });
   window.addEventListener("beforeunload", shutdown, { once: true });
   window.addEventListener("pageshow", (event) => { if (event.persisted) location.reload(); });
   window.addEventListener("blur", stopDrilling);
-  document.addEventListener("visibilitychange", () => { audio.setPageVisible(!document.hidden); if (document.hidden) { stopDrilling(); saveGame(state); } });
+  document.addEventListener("visibilitychange", () => {
+    audio.setPageVisible(!document.hidden); if (exiting) return;
+    if (document.hidden) {
+      if (hiddenAt !== null) return;
+      hiddenAt = Date.now(); stopDrilling(); saveProgress();
+      if (frameRequest !== null) { cancelAnimationFrame(frameRequest); frameRequest = null; }
+    } else if (hiddenAt !== null) {
+      const elapsed = Math.max(0, (Date.now() - hiddenAt) / 1000); hiddenAt = null;
+      const receipt = estimateOffline(state, elapsed); gameClock = new GameClock(); lastFrame = performance.now(); showOfflineReceipt(receipt);
+      refresh(); requestFrame();
+    }
+  });
 }

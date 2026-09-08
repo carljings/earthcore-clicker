@@ -8,6 +8,7 @@ const deepBudget = LAYERS.reduce((sum, layer) => sum + Array.from({ length: laye
 // Whole-number surplus prevents floating point residue stranding the last chapter after every cell is empty.
 export const TERRAIN_STAGE_HEALTH = [480, 64_000, 1_200_000, Math.ceil(deepBudget / TERRAIN_TILE_COUNT) + 1 - 480 - 64_000 - 1_200_000, 0] as const;
 export const getTerrainStageHealth = (runRules: RunRules = 2): readonly number[] => runRules === 1 ? CLASSIC_STAGE_HEALTH : TERRAIN_STAGE_HEALTH;
+const maximumEventDurability = (runRules: RunRules) => LAYERS.slice(1).reduce((sum, layer) => sum + Math.ceil(Math.ceil(blockHealth(layer, layer.blocks - 1, runRules) * 1.25) * .2), 0);
 
 export interface TerrainDamageResult { consumed: number; stagesCleared: number; emptied: boolean; }
 
@@ -17,12 +18,12 @@ export function createTerrain(runRules: RunRules = 2): TerrainTile[] {
 
 export function normalizeTerrain(value: unknown, runRules: RunRules = 2): TerrainTile[] | null {
   if (!Array.isArray(value) || value.length !== TERRAIN_TILE_COUNT) return null;
-  const terrain: TerrainTile[] = [];
+  const terrain: TerrainTile[] = [], eventBudget = maximumEventDurability(runRules);
   for (const candidate of value) {
     if (!candidate || typeof candidate !== "object") return null;
     const stage = Number((candidate as Partial<TerrainTile>).stage), health = Number((candidate as Partial<TerrainTile>).health);
     if (!Number.isInteger(stage) || stage < 0 || stage > 4 || !Number.isFinite(health)) return null;
-    terrain.push(stage === 4 ? { stage: 4, health: 0 } : { stage: stage as TerrainStage, health: Math.max(.01, Math.min(getTerrainStageHealth(runRules)[stage], health)) });
+    terrain.push(stage === 4 ? { stage: 4, health: 0 } : { stage: stage as TerrainStage, health: Math.max(.01, Math.min(getTerrainStageHealth(runRules)[stage] + eventBudget, health)) });
   }
   return terrain;
 }
@@ -70,6 +71,32 @@ export function damageTerrainAutomatically(state: GameState, amount: number, pre
 export function emptyTerrain(state: GameState): void {
   for (const tile of state.terrain) { tile.stage = 4; tile.health = 0; }
   state.terrainCursor = 0;
+}
+
+export function reinforceTerrain(state: GameState, amount: number): void {
+  const index = nextDiggableTile(state.terrain, state.terrainCursor);
+  if (index >= 0) state.terrain[index].health += amount;
+}
+
+export function restoreExhaustedTerrain(state: GameState): void {
+  if (state.layerIndex >= LAYERS.length || state.terrain.some((tile) => tile.stage < 4)) return;
+  // Failed events add chapter durability beyond the original field budget. Repair
+  // only the resulting dead end, including saves made before this repair existed.
+  let remaining = state.awaitingDescent ? 0 : state.blockHealth;
+  for (let layerIndex = state.layerIndex; layerIndex < LAYERS.length; layerIndex += 1) {
+    const layer = LAYERS[layerIndex], firstBlock = layerIndex === state.layerIndex ? state.awaitingDescent ? layer.blocks : state.blockIndex + 1 : 0;
+    for (let blockIndex = firstBlock; blockIndex < layer.blocks; blockIndex += 1) remaining += blockHealth(layer, blockIndex, state.runRules);
+  }
+  remaining = Math.ceil(remaining);
+  const stageHealth = getTerrainStageHealth(state.runRules);
+  for (let offset = 0; offset < TERRAIN_TILE_COUNT && remaining > 0; offset += 1) {
+    const tile = state.terrain[(state.terrainCursor + offset) % TERRAIN_TILE_COUNT];
+    while (remaining > 0) {
+      const restored = Math.min(remaining, stageHealth[tile.stage] - tile.health); tile.health += restored; remaining -= restored;
+      if (remaining <= 0 || tile.stage === 0) break;
+      tile.stage = (tile.stage - 1) as TerrainStage; tile.health = 0;
+    }
+  }
 }
 
 function nextDiggableTile(terrain: TerrainTile[], start: number): number {

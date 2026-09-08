@@ -62,17 +62,17 @@ async function check(name,fn){if(process.env.QA_FILTER&&!new RegExp(process.env.
   await page.locator(`[data-treasure-id="${other.id}"]`).hover();
   await page.locator('[data-sell-one]').hover();
   assert.equal(await page.evaluate(()=>document.activeElement?.dataset.treasureId),'amber');
-  assert.equal(await page.locator('[data-treasure-name]').textContent(),other.name);
+  assert.equal(await page.locator('[data-treasure-name]').textContent(),fixtures.catalog.treasures.find(item=>item.id==='amber').name);
   // Focus without selling: a sale rebuilds the grid and can discard the old focus.
-  // The pointer has moved to the sale button; hovering a rebuilt slot cannot mask the bug.
+  // Incidental hover must not replace the explicitly selected sale target.
   // Invoke the actual reward without moving focus, as an automatic pickup would.
   await page.locator('[data-cache="survey"]').evaluate(button=>button.click());
   assert.equal(await page.evaluate(()=>document.activeElement?.dataset.treasureId),'amber');
-  assert.equal(await page.locator('[data-treasure-name]').textContent(),other.name);
+  assert.equal(await page.locator('[data-treasure-name]').textContent(),fixtures.catalog.treasures.find(item=>item.id==='amber').name);
   const before=await save(page);await page.locator('[data-sell-one]').click();const after=await save(page);
   assert.equal(before.sealedCaches,fixtures.inventory.sealedCaches-1);
-  assert.equal(after.inventory[other.id],before.inventory[other.id]-1);assert.equal(after.inventory.amber,before.inventory.amber);
-  await context.close();return {focusedTreasure:'amber',inspectedTreasure:other.id,selectionSurvivesReward:true,correctItemSold:true};
+  assert.equal(after.inventory.amber,before.inventory.amber-1);assert.equal(after.inventory[other.id],before.inventory[other.id]);
+  await context.close();return {focusedTreasure:'amber',inspectedTreasure:'amber',hoveredTreasure:other.id,selectionSurvivesReward:true,correctItemSold:true};
  });
  await check('keyboard inspection and truthful ownership',async()=>{
   const fixture=structuredClone(fixtures.inventory);fixture.tools.striker=20;

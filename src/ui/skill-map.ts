@@ -44,6 +44,8 @@ export function createSkillMapController(root: HTMLElement): SkillMapController 
   const fit = () => { const size = sizes(); if (size.viewport.width <= 0 || size.viewport.height <= 0) return; view = fitSkillMap(size.viewport, size.world); initialized = true; userMoved = true; apply(); };
   const zoomBy = (factor: number, anchor: SkillMapPoint = { x: viewport.clientWidth / 2, y: viewport.clientHeight / 2 }) => { userMoved = true; apply(zoomSkillMapAt(view, view.scale * factor, anchor)); };
   const focusFrontier = (markUserMoved: boolean) => {
+    // Recheck when queued positioning runs: input may have arrived after scheduling.
+    if (!markUserMoved && userMoved) { initialized = true; apply(); return; }
     const visible = [...canvas.querySelectorAll<HTMLElement>(".skill-node:not([hidden])")], actionable = visible.filter((node) => ["ready", "available", "near"].includes(node.dataset.skillState ?? "")), targets = actionable.length ? actionable : visible; if (!targets.length) { fit(); return; }
     const ready = targets.find((node) => node.dataset.skillState === "ready") ?? targets[0], point = (node: HTMLElement) => ({ x: Number.parseFloat(node.style.left) || node.offsetLeft, y: Number.parseFloat(node.style.top) || node.offsetTop });
     let scale: number, center: SkillMapPoint;

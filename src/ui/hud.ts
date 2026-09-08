@@ -106,12 +106,12 @@ export function createHud(onOpenBackpack: () => void, onOpenCache: (choice: Cach
   const syncInteractions = (state: GameState) => {
     const replacedState = lastState !== state, nextEventKey = state.activeEvent && state.eventSeconds > 0 ? `${state.layerIndex}:${state.activeEvent}` : "";
     const calibrationLost = calibrationActive && (replacedState || state.sealedCaches === 0), decodeLost = decoding && (replacedState || nextEventKey !== eventKey);
-    const calibrationHadFocus = calibration.contains(document.activeElement), decodeHadFocus = spectrumPanel.contains(document.activeElement);
+    const calibrationHadFocus = calibration.contains(document.activeElement), decodeHadFocus = spectrumPanel.contains(document.activeElement), eventHadFocus = eventLine.contains(document.activeElement);
     if (replacedState || nextEventKey !== eventKey) decodePrepared = false;
     const previousCaches = availableCaches; availableCaches = state.sealedCaches; eventKey = nextEventKey;
     if (calibrationLost) endCalibration(); if (decodeLost) endDecode();
     cacheConsole.hidden = availableCaches === 0 && !calibrationActive; eventLine.hidden = !eventKey; updateControls();
-    if (calibrationLost && calibrationHadFocus) focusCache(); if (decodeLost && decodeHadFocus) focusEvent();
+    if (calibrationLost && calibrationHadFocus) focusCache(); if (decodeLost && decodeHadFocus || eventLine.hidden && eventHadFocus) focusEvent();
     if (replacedState || availableCaches > previousCaches) {
       cancelAnimationFrame(arrivalFrame); clearTimeout(arrivalTimer); cacheConsole.classList.remove("cache-arrival"); cacheAnnouncement.textContent = "";
       if (!replacedState) {

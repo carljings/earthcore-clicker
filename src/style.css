@@ -2,6 +2,7 @@
 @font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("./assets/fonts/nunito-sans-latin-wght-normal.woff2") format("woff2"); }
 
 :root {
+  --feedback-space: 76px;
   --cream: #f1f4ea;
   --paper: #f1f4ea;
   --paper-dark: #dfbf78;
@@ -37,7 +38,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 *::-webkit-scrollbar-track { background: var(--wood-deep); }
 *::-webkit-scrollbar-thumb { border: 2px solid var(--wood-deep); border-radius: 8px; background: #607468; }
 
-.station-shell { display: grid; grid-template-rows: 66px minmax(0, 1fr) 24px; width: 100%; height: 100vh; }
+.station-shell { display: grid; grid-template-rows: 66px minmax(0, 1fr) calc(24px + var(--feedback-space)); width: 100%; height: 100vh; }
 .tab-standby { display: grid; place-items: center; min-height: 100vh; padding: 24px; background: radial-gradient(circle at 50% 35%, var(--moss), var(--moss-dark) 68%); }
 .tab-standby section { display: grid; justify-items: center; width: min(480px, 100%); padding: 30px; border-radius: 13px; color: var(--cream); text-align: center; background: var(--wood); box-shadow: var(--shadow); }
 .tab-standby .brand-mark { display: block; margin-bottom: 10px; }
@@ -238,6 +239,13 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .backpack-panel { display: flex; flex-direction: column; height: 100%; min-height: 0; padding-bottom: 0; }
 .store-balance { display: block; color: var(--gold); font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .next-goal { margin: 0 14px 12px; color: #b8c6ba; font-size: 12px; line-height: 1.6; }
+.next-goal { display: flex; align-items: center; gap: 10px; }
+.next-goal-summary { flex: 1; min-width: 0; }
+.next-goal-action { flex: none; min-height: 44px; max-width: 116px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 5px; color: var(--gold); background: var(--wood-deep); font-size: 12px; }
+.next-goal-action:hover { border-color: var(--gold); }
+.goal-focus-target:focus { outline: 2px solid var(--gold); outline-offset: 3px; }
+.save-button.save-failed { color: #ffb26f; border-color: #ffb26f; }
+.skill-inspector { align-content: start; }
 .card-mark.shared-tool-mark { width: 48px; height: 58px; transform: rotate(-14deg); }
 .shared-tool-mark::before, .shared-tool-mark::after { display: none; }
 .shared-tool-mark svg { width: 100%; height: 100%; shape-rendering: crispEdges; }
@@ -307,7 +315,7 @@ button.treasure-slot:hover { border-color: var(--treasure); background: #28342f;
 .backpack-hint { display: block; flex: none; margin: 6px 0; color: #b8c6ba; font-size: 12px; line-height: 1.45; text-align: center; }
 .backpack-panel.full [data-backpack-capacity], .backpack-panel.full .backpack-hint { color: #ffb26f; }
 .store-section { padding: 7px 2px 0; }
-.store-panel.skill-mode { --skill-canvas: #101615; --skill-surface: #171e1d; --skill-raised: #28342f; --skill-text: #f1f4ea; --skill-muted: #a9bcae; --skill-line: #9eafb1; --skill-locked: #2e3d35; --skill-locked-border: #607468; --skill-ready: #f2a72b; --skill-ready-bright: #ffe69b; position: fixed; z-index: 45; inset: 72px 12px 24px; height: auto; border: 1px solid rgba(170, 195, 194, .36); background: var(--skill-surface); box-shadow: 0 24px 70px rgba(3, 12, 18, .68); }
+.store-panel.skill-mode { --skill-canvas: #101615; --skill-surface: #171e1d; --skill-raised: #28342f; --skill-text: #f1f4ea; --skill-muted: #a9bcae; --skill-line: #9eafb1; --skill-locked: #2e3d35; --skill-locked-border: #607468; --skill-ready: #f2a72b; --skill-ready-bright: #ffe69b; position: fixed; z-index: 45; inset: 72px 12px calc(24px + var(--feedback-space)); height: auto; border: 1px solid rgba(170, 195, 194, .36); background: var(--skill-surface); box-shadow: 0 24px 70px rgba(3, 12, 18, .68); }
 .store-panel.skill-mode .store-intro { padding-block: 10px 7px; background: #171e1d; }
 .skill-close { display: none; align-items: center; gap: 8px; min-height: 36px; padding: 6px 10px; border: 1px solid rgba(196, 215, 211, .48); border-radius: 7px; color: #f1f4ea; background: #28342f; font-size: .8rem; font-weight: 800; }
 .skill-close span { color: var(--skill-ready-bright); font-size: 1rem; line-height: .8; }
@@ -333,7 +341,7 @@ button.treasure-slot:hover { border-color: var(--treasure); background: #28342f;
 .skill-map-toolbar button { min-width: 38px; min-height: 36px; padding: 6px 5px; flex-shrink: 0; white-space: nowrap; border: 0; border-radius: 7px; color: #edf2e9; background: #28342f; font-size: .8rem; font-weight: 800; }
 .skill-map-toolbar button:hover { color: #101615; background: var(--skill-ready); }
 .skill-map-toolbar output { min-width: 36px; color: var(--skill-ready-bright); text-align: center; font-size: .8rem; font-variant-numeric: tabular-nums; }
-.skill-inspector { position: relative; z-index: 9; grid-column: 2; grid-row: 1; align-self: start; display: grid; min-width: 0; max-height: calc(100% - 24px); overflow-y: auto; gap: 8px; margin: 12px; padding: 14px; border: 1px solid #4f6759; border-radius: 6px; color: var(--skill-text); background: #1f2c25; }
+.skill-inspector { position: relative; z-index: 9; grid-column: 2; grid-row: 1; align-self: stretch; display: grid; min-width: 0; min-height: 0; overflow-y: auto; gap: 8px; margin: 12px; padding: 14px; border: 1px solid #4f6759; border-radius: 6px; color: var(--skill-text); background: #1f2c25; }
 .skill-effect-preview { min-width: 0; }
 .skill-inspector .skill-effect-preview > b { display: block; margin-bottom: 6px; font: 800 12px/1.4 "Nunito Sans", sans-serif; color: var(--cream); }
 .skill-effect-preview p { margin: 4px 0; color: #d5e9b5; font-size: 12px; line-height: 1.5; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
@@ -567,9 +575,10 @@ button.treasure-slot:hover { border-color: var(--treasure); background: #28342f;
 .command-surveyPulse .command-mark::before { top: 7px; left: 7px; width: 11px; height: 11px; border: 3px solid #f1f4ea; border-radius: 50%; background: transparent; }
 .command-surveyPulse .command-mark::after { right: 4px; bottom: 5px; width: 9px; height: 3px; transform: rotate(45deg); }
 
-.save-drawer { position: fixed; z-index: 40; top: 72px; right: 354px; width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 94px); padding: 14px; overflow: auto; border-radius: 12px; color: #f4dfad; background: var(--wood); box-shadow: 0 22px 55px rgba(12,21,17,.45); }
+.save-drawer { position: fixed; z-index: 55; top: 72px; right: 354px; width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 94px - var(--feedback-space)); padding: 14px; overflow: auto; border-radius: 12px; color: #f4dfad; background: var(--wood); box-shadow: 0 22px 55px rgba(12,21,17,.45); }
 .save-drawer[hidden] { display: none; }
 .save-heading, .account-head { display: flex; align-items: center; justify-content: space-between; min-width: 0; gap: 10px; }
+.save-close { flex: none; min-width: 44px; min-height: 44px; padding: 6px; border: 1px solid rgba(255, 237, 188, .25); border-radius: 7px; color: var(--cream); background: var(--wood-deep); font-size: .8rem; }
 .save-drawer p, .cloud-note { color: #b8c6ba; font-size: .8rem; line-height: 1.5; }
 .save-status { min-width: 0; overflow-wrap: anywhere; color: #f1cb72; text-align: right; font-size: .8rem; }
 .cloud-account { padding: 10px; border-radius: 9px; background: rgba(12,21,17,.34); }
@@ -598,11 +607,15 @@ button.treasure-slot:hover { border-color: var(--treasure); background: #28342f;
 .confirm-dialog button { min-width: 96px; min-height: 44px; padding: 8px 13px; border: 1px solid rgba(255, 238, 188, .22); border-radius: 9px; color: var(--cream); background: var(--wood-deep); font-weight: 800; }
 .confirm-dialog [data-confirm-accept] { color: var(--ink); border-color: var(--gold); background: var(--gold); }
 .confirm-dialog [data-confirm-accept].danger { color: #fff5da; border-color: #d88a6b; background: #28342f; }
-.station-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 12px; color: #b8c6ba; background: var(--wood-deep); font-size: .8rem; }
-.feedback-toast { position: fixed; z-index: 60; right: 18px; bottom: 32px; display: flex; align-items: center; gap: 12px; width: min(500px, calc(100% - 36px)); padding: 12px 12px 12px 16px; border-radius: 8px; color: var(--cream); background: #283a2e; box-shadow: 0 12px 32px rgba(12,21,17,.45); }
+.station-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 12px 4px; color: #b8c6ba; background: var(--wood-deep); font-size: .8rem; }
+.station-footer:has(.feedback-toast:not([hidden])) { align-items: flex-end; }
+.feedback-toast { position: fixed; z-index: 60; right: 12px; bottom: 30px; display: flex; align-items: center; gap: 12px; width: calc(100% - 24px); height: 64px; overflow: hidden; padding: 8px 12px; border: 1px solid #526858; border-radius: 8px; color: var(--cream); background: #283a2e; }
 .feedback-toast[hidden] { display: none; }
-.feedback-toast .toast { flex: 1; min-width: 0; color: var(--cream); font-size: 14px; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
-.feedback-toast button { flex: none; min-width: 44px; min-height: 44px; padding: 6px; border: 0; border-radius: 5px; color: var(--gold); background: var(--wood); font-size: 13px; }
+.feedback-toast .toast { flex: 1; min-width: 0; max-width: 75ch; max-height: 100%; overflow-y: auto; color: var(--cream); font-size: 14px; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+.feedback-toast .toast:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.feedback-more { flex: none; width: 44px; color: #b8c6ba; font-size: 11px; text-align: center; }
+.treasure-lore > summary { display: list-item; min-height: 44px; padding-block: 12px; }
+.feedback-toast button { flex: none; min-width: 44px; min-height: 44px; margin-left: auto; padding: 6px; border: 0; border-radius: 5px; color: var(--gold); background: var(--wood); font-size: 13px; }
 .feedback-toast button:hover { background: var(--wood-deep); }
 
 @keyframes purchased { 0% { background: rgba(255, 241, 196, .48); transform: scale(.97); } 100% { background: transparent; transform: none; } }
@@ -624,13 +637,14 @@ button.treasure-slot:hover { border-color: var(--treasure); background: #28342f;
 }
 
 @media (max-width: 920px) {
+  html { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom) + var(--feedback-space)); }
   .mobile-dock { position: fixed; z-index: 50; bottom: max(8px, env(safe-area-inset-bottom)); left: 8px; right: 8px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; padding: 5px; border: 1px solid #526858; border-radius: 8px; background: #171e1d; }
   .mobile-dock button { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; min-width: 44px; min-height: 44px; padding: 5px; border: 0; border-radius: 5px; color: #c6d4c6; background: transparent; font-size: 14px; font-weight: 800; }
   .mobile-dock button[hidden] { display: none; }
   .mobile-dock .discovery-nav-status { font-size: 12px; line-height: 1.05; color: var(--gold); font-variant-numeric: tabular-nums; }
   .mobile-dock button[aria-pressed="true"] .discovery-nav-status { color: var(--ink); }
   .mobile-dock button[aria-pressed="true"] { color: #18221d; background: var(--gold); }
-  .station-shell { padding-bottom: 74px; }
+  .station-shell { padding-bottom: calc(74px + env(safe-area-inset-bottom) + var(--feedback-space)); }
   body { overflow: auto; }
   .station-shell { grid-template-rows: auto auto 24px; height: auto; min-height: 100vh; }
   .masthead { min-height: 64px; }
@@ -641,10 +655,10 @@ button.treasure-slot:hover { border-color: var(--treasure); background: #28342f;
   .feedback-toast { right: 12px; bottom: calc(78px + env(safe-area-inset-bottom)); width: calc(100% - 24px); }
   .right-column { padding: 9px; }
   .store-panel { height: auto; max-height: 720px; }
-  .store-panel.backpack-mode { height: calc(100svh - 90px); max-height: 760px; }
+  .store-panel.backpack-mode { height: calc(100svh - 90px - var(--feedback-space)); max-height: 760px; }
   .store-scroll { max-height: 620px; }
-  .save-drawer { right: 16px; }
-  .store-panel.skill-mode { inset: 8px 8px 74px; max-height: none; }
+  .save-drawer { right: 16px; max-height: calc(100dvh - 150px - env(safe-area-inset-bottom) - var(--feedback-space)); }
+  .store-panel.skill-mode { inset: 8px 8px calc(74px + var(--feedback-space)); max-height: none; }
   .store-panel.skill-mode .store-scroll { max-height: none; }
 }
 
@@ -697,7 +711,7 @@ button.treasure-slot:hover { border-color: var(--treasure); background: #28342f;
   .store-panel:not(.skill-mode) { max-height: calc(100svh - 24px); }
   .store-scroll { max-height: min(620px, calc(100svh - 170px)); }
   .store-tabs { position: sticky; z-index: 5; top: 0; }
-  .save-drawer { top: 116px; right: 8px; width: calc(100vw - 16px); }
+  .save-drawer { top: 116px; right: 8px; width: calc(100vw - 16px); max-height: calc(100dvh - 194px - env(safe-area-inset-bottom) - var(--feedback-space)); }
   .member-login-form { grid-template-columns: 1fr; }
   .member-login-form input, .dev-login-row input { min-height: 44px; font-size: 16px; }
   .member-login-form button, .dev-login-row button, .cloud-actions button, [data-member-logout] { min-height: 44px; }
@@ -707,7 +721,7 @@ button.treasure-slot:hover { border-color: var(--treasure); background: #28342f;
   .confirm-dialog form { padding: 20px; }
   .confirm-dialog menu { display: grid; grid-template-columns: 1fr 1fr; }
   .milestone-ribbon { top: auto; bottom: 106px; }
-  .store-panel.skill-mode { inset: 5px 5px 74px; }
+  .store-panel.skill-mode { inset: 5px 5px calc(74px + var(--feedback-space)); }
   .skill-close { min-height: 44px; }
   .skill-focus { align-items: flex-start; flex-direction: column; gap: 4px; }
   .skill-focus small { width: 100%; text-align: left; }
@@ -728,6 +742,35 @@ button.treasure-slot:hover { border-color: var(--treasure); background: #28342f;
   .skill-inspector button { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; padding: 7px; font-size: 12px; }
   .skill-node { min-height: 92px; }
   .station-footer > span:first-child, .station-footer > span:last-child { display: none; }
+}
+
+@media (max-width: 920px) and (max-height: 600px) {
+  .store-panel.backpack-mode { height: auto; max-height: none; }
+  .backpack-mode .store-scroll { max-height: none; overflow: visible; }
+  .backpack-panel { height: auto; }
+  .backpack-grid { flex: none; height: clamp(112px, calc(36svh - 64px), 216px); }
+  .backpack-panel:has(.treasure-lore[open]) .backpack-grid { height: 112px; }
+  .treasure-details { position: static; }
+}
+
+@media (min-width: 601px) and (max-width: 920px) and (max-height: 600px) {
+  .backpack-panel { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0 14px; }
+  .backpack-panel > .store-heading, .backpack-summary, .backpack-grid, .backpack-hint { grid-column: 1; }
+  .treasure-details { grid-column: 2; grid-row: 1 / span 4; align-self: start; padding-top: 0; border-top: 0; }
+  .research-zone [data-research] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+}
+
+@media (max-width: 920px) and (max-height: 600px) {
+  .skill-focus { display: none; }
+  .skill-tree-section { grid-template-rows: auto minmax(0, 1fr); }
+  .skill-tree-section > .store-heading { padding-block: 6px; }
+  .skill-inspector { margin: 4px; padding: 8px; }
+  .skill-map-toolbar { margin: 2px; }
+}
+
+@media (max-width: 600px) and (max-height: 700px) {
+  .skill-map-shell { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .skill-inspector { max-height: none; margin: 0; }
 }
 
 /* The saved motion choice (or system default on first visit) drives this shared class. */

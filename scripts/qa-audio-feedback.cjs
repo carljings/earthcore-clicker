@@ -66,7 +66,7 @@ async function runCase(browser, width, scenario) {
     seed.terrain = seed.terrain.map(() => ({ stage: 3, health: 100000000 }));
   }
   if (scenario === 'no-diggers') for (const kind of ['crawler', 'badger', 'sporeling', 'golem']) seed.workers[kind] = 0;
-  if (scenario === 'empty') seed.terrain = seed.terrain.map(() => ({ stage: 4, health: 0 }));
+  if (scenario === 'empty') { seed.terrain = seed.terrain.map(() => ({ stage: 4, health: 0 })); Object.assign(seed, { layerIndex: 7, blockHealth: 0, awaitingDescent: false }); }
   const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 900 }, deviceScaleFactor: 1, isMobile: width === 390, hasTouch: width === 390 });
   const result = { width, scenario, pass: false, pageErrors: [], steps: [] };
   report.cases.push(result);

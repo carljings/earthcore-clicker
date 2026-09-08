@@ -104,7 +104,7 @@ The base size is 16px. Store item names use 17px, descriptions 13px and prices 1
 
 ## Layout
 
-Desktop uses a 66px header, a flexible field beside a 334px shop column, and a 24px footer. The field counter is compact and transparent; a separate shop balance and next goal keep purchase decisions close to prices. Extra field statistics expand on demand.
+Desktop uses a 66px header, a flexible field beside a 334px shop column, and a 100px footer area that reserves room for status receipts. The field counter is compact and transparent; a separate shop balance and next goal keep purchase decisions close to prices. Extra field statistics expand on demand.
 
 At 920px and below the layout stacks. A fixed dock exposes digging, tools, workers, skills and backpack; a sixth discovery entry appears only while a cache or timed event is pending; it reserves bottom space and respects the device safe area. Collection remains available through the shop tabs. At 600px and below the header and controls compact further. Touch controls are at least 44px tall; narrow layouts are supported down to 320px.
 
@@ -125,6 +125,8 @@ Controls use small rounded rectangles, typically 4–8px; drawers use 12px. Pixe
 ### Shop and navigation
 
 Rows group a shared tool sprite, name, effect, owned count and price. Affordable rows gain a muted green surface and a gold price tag. Unaffordable text remains readable. The five shop tabs are tools, workers, skills, backpack and collection; mobile adds the field dock described above, including the conditional discovery entry.
+
+The next goal has one 44px navigation action beside its explanation. Core research, descent and a full backpack take priority over first purchases. First-tool and first-digging-worker goals display their real cost and shortage. Activating a goal locates an existing control with visible focus and never purchases or consumes an item.
 
 Tool and worker rows preview the real gain from one more purchase. The crew contribution ledger opens on request, keeping the first hire visible on desktop and mobile. Its four digging roles share the actual automatic production total; five support roles explain their own gains. A visible note identifies the ×1 reference and the effect of walking and available terrain.
 
@@ -164,6 +166,10 @@ The inspector presents current-to-next values, conditional or capped effects and
 
 A five-column independently scrolling grid gives original pixel treasure icons, rarity and stack count the main area. The bag begins at 10 slots and can reach 43. Explicit content-sized rows keep square cells from overlapping on tablets. A compact bottom detail area keeps the wallet, selected icon, actual unit/stack value and three sale actions visible. Collection descriptions expand on request.
 
+On short screens up to 600px high and 920px wide, the backpack can grow with the page so its details do not cover the grid. Short landscape screens above 600px wide show the grid and details in separate columns; narrow portrait screens retain a vertical flow.
+
+Large stacks use the shared compact number format inside grid cells, with exact grouped counts in the inspector and exact counts in accessible names. Hover retains the native tooltip; changing the selected sale item requires focus, touch or a click.
+
 Mouse click sells one item and holding sells a stack. Touch and keyboard select for inspection, then use the sale buttons. A sale updates the actual balance immediately; a bounded particle receipt travels to the visible balance. Reduced motion retains a stationary receipt and removes spatial flight.
 
 ### Canvas and crews
@@ -191,6 +197,14 @@ Below 600px, dense fields use an area-and-object-count presentation scale betwee
 ### Settings and save drawer
 
 Settings, inputs and confirmations use the same graphite controls and visible focus treatment. Login status and save actions stay explicit. First visits use full animation as requested by the player; an explicitly saved reduced-motion choice takes precedence on later visits. Sound, music and motion choices survive a game reset.
+
+Offline receipts use readable hours, minutes and seconds, identify the ×1 rate and name the eight-hour cap when reached. Brief switches under one second still accrue work without a receipt interrupting play.
+
+Switching store categories dismisses the previous receipt so it cannot cover the new category's actions.
+
+The 64px status receipt has a fixed 76px allocation including spacing, even while empty, so showing or dismissing messages never moves working controls. Long messages scroll inside the bar with an overflow hint and keyboard access; hover or focus pauses dismissal. Backpack positioning happens on navigation or explicit disclosure changes, never when a receipt appears. Disclosure summaries retain their native marker and at least 44px touch height.
+
+The completion action goes directly to permanent research. That area shows the core-data balance and the adjacent next-expedition action states which progress resets. Short landscape layouts show the three research options in columns.
 
 ## Do's and Don'ts
 

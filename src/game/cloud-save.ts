@@ -57,18 +57,20 @@ export class CloudSaveClient {
   private assertReady(accessToken: string): void { if (!this.configured) throw new CloudSaveError("尚未配置芋道 App API"); if (!accessToken.trim()) throw new CloudSaveError("请先登录会员账号"); }
 }
 
-export async function synchronizeSave(client: CloudSaveClient, accessToken: string, local: SaveEnvelope): Promise<{ record: CloudSaveRecord; source: "local" | "remote" | "equal" }> {
-  const remote = await client.pull(accessToken);
-  if (!remote) return { record: await client.push(accessToken, local, 0), source: "local" };
+export async function synchronizeSave(client: CloudSaveClient, accessToken: string, local: SaveEnvelope, signal?: AbortSignal): Promise<{ record: CloudSaveRecord; source: "local" | "remote" | "equal" }> {
+  const remote = await client.pull(accessToken, signal);
+  assertActiveRequest(signal);
+  if (!remote) return { record: await client.push(accessToken, local, 0, signal), source: "local" };
   const source = chooseNewerSave(local, remote.envelope);
   if (source === "remote") { assertCompatibleRemote(local, remote); return { record: remote, source }; }
   if (source === "equal") return { record: { ...remote, envelope: local }, source };
-  try { return { record: await client.push(accessToken, local, remote.serverRevision), source }; }
+  try { return { record: await client.push(accessToken, local, remote.serverRevision, signal), source }; }
   catch (error) {
+    assertActiveRequest(signal);
     if (!(error instanceof SaveConflictError) || !error.remote) throw error;
     const conflictSource = chooseNewerSave(local, error.remote.envelope);
     if (conflictSource === "local") {
-      try { return { record: await client.push(accessToken, local, error.remote.serverRevision), source: "local" }; }
+      try { return { record: await client.push(accessToken, local, error.remote.serverRevision, signal), source: "local" }; }
       catch (retryError) {
         if (retryError instanceof SaveConflictError && retryError.remote) assertCompatibleRemote(local, retryError.remote);
         throw retryError;
@@ -78,6 +80,10 @@ export async function synchronizeSave(client: CloudSaveClient, accessToken: stri
     assertCompatibleRemote(local, error.remote);
     return { record: error.remote, source: "remote" };
   }
+}
+
+function assertActiveRequest(signal?: AbortSignal): void {
+  if (signal?.aborted) throw new CloudSaveError("存档或会员已切换，本次云端操作已取消");
 }
 
 function assertCompatibleRemote(local: SaveEnvelope, remote: CloudSaveRecord): void {

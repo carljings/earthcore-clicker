@@ -1,8 +1,10 @@
-import { EVENTS, LAYERS, RELIC_FRAGMENTS, TREASURES, TREASURE_TIER_CHANCES } from "./content";
+import { EVENTS, LAYERS, RELIC_FRAGMENTS, TREASURES } from "./content";
 import { blockHealth, boostEffectValue, getCollectionBonuses, getInventoryCapacity, getLayerDirt, getStats } from "./math";
 import { getAutomaticMiningBaseIncome, getBlockDirtReward, getCacheWealthReward, getManualMiningBaseIncome, getProgressMiningIncome, MINING_PROGRESS_SHARE } from "./mining-income";
 import { createInitialState } from "./state";
-import { damageTerrainAutomatically, damageTerrainTile, emptyTerrain, isTerrainTileDepleted, terrainTileRemainingHealth } from "./terrain";
+import { damageWaitingBlocks } from "./waiting-rewards";
+import { treasureTierChances } from "./treasure-chances";
+import { damageTerrainAutomatically, damageTerrainTile, emptyTerrain, isTerrainTileDepleted, reinforceTerrain, restoreExhaustedTerrain, terrainTileRemainingHealth } from "./terrain";
 import type { AutoStrikeTarget, CacheChoice, EventChoice, GameState, RelicFragmentDefinition, RunModifier, TreasureDefinition, TreasureId } from "./types";
 
 type RandomSource = () => number;
@@ -12,6 +14,9 @@ export function dealDamage(state: GameState, amount: number, isManual = false, r
   const eventMultiplier = state.activeEvent === "磁暴前兆" && isManual ? 2 : 1;
   let remaining = amount * eventMultiplier, dealt = 0;
   while (remaining > 0 && state.layerIndex < LAYERS.length) {
+    if (state.awaitingDescent && remaining > getStats(state).blockMaxHealth * 256) {
+      const hit = damageWaitingBlocks(state, remaining, random); remaining -= hit; dealt += hit; continue;
+    }
     const wasAwaiting = state.awaitingDescent, hit = Math.min(state.blockHealth, remaining); state.dirt += getProgressMiningIncome(state, hit); state.blockHealth -= hit; remaining -= hit; dealt += hit;
     if (state.blockHealth <= 0) { completeBlock(state, random); if (!wasAwaiting && state.awaitingDescent) remaining = 0; }
   }
@@ -26,7 +31,7 @@ export function manualDrill(state: GameState, random: RandomSource = Math.random
   const requestedDamage = stats.clickDamage * Math.max(1, aimMultiplier) * (critical ? stats.criticalMultiplier : 1), damage = mirrorTerrain ? Math.min(requestedDamage, terrainTileRemainingHealth(state.terrain[tileIndex], state.runRules)) : requestedDamage, dealt = dealDamage(state, damage, true, random);
   if (dealt <= 0) return 0;
   state.dirt += baseIncome; if (mirrorTerrain) damageTerrainTile(state, tileIndex, dealt); state.terrainCursor = tileIndex;
-  if (state.layerIndex >= LAYERS.length) emptyTerrain(state);
+  if (state.layerIndex >= LAYERS.length) emptyTerrain(state); else if (mirrorTerrain) restoreExhaustedTerrain(state);
   return dealt;
 }
 
@@ -37,8 +42,9 @@ export function advanceTime(state: GameState, seconds: number, random: RandomSou
   if (state.eventSeconds === 0) state.activeEvent = null;
   const automaticStats = getStats(state), automaticDamage = automaticStats.autoDamage * seconds;
   const workingIncome = getAutomaticMiningBaseIncome(state, automaticStats) * seconds;
+  let didDamageTerrain = false;
   if (strikeTargets === undefined) {
-    const mirrorTerrain = !state.awaitingDescent, dealt = dealDamage(state, automaticDamage, false, random); if (automaticDamage > 0) state.dirt += workingIncome * Math.min(1, dealt / automaticDamage); if (mirrorTerrain) damageTerrainAutomatically(state, dealt);
+    const mirrorTerrain = !state.awaitingDescent, dealt = dealDamage(state, automaticDamage, false, random); if (automaticDamage > 0) state.dirt += workingIncome * Math.min(1, dealt / automaticDamage); if (mirrorTerrain) didDamageTerrain = damageTerrainAutomatically(state, dealt) > 0;
   } else {
     const startedAwaiting = state.awaitingDescent;
     for (const target of strikeTargets) {
@@ -46,11 +52,11 @@ export function advanceTime(state: GameState, seconds: number, random: RandomSou
       const mirrorTerrain = !state.awaitingDescent;
       if (mirrorTerrain && isTerrainTileDepleted(state, target.tileIndex)) continue;
       const requested = automaticDamage * target.weight, damage = mirrorTerrain ? Math.min(requested, terrainTileRemainingHealth(state.terrain[target.tileIndex], state.runRules)) : requested;
-      const dealt = dealDamage(state, damage, false, random); if (requested > 0) state.dirt += workingIncome * target.weight * Math.min(1, dealt / requested); if (mirrorTerrain && dealt > 0) { damageTerrainTile(state, target.tileIndex, dealt); state.terrainCursor = target.tileIndex; }
+      const dealt = dealDamage(state, damage, false, random); if (requested > 0) state.dirt += workingIncome * target.weight * Math.min(1, dealt / requested); if (mirrorTerrain && dealt > 0) { damageTerrainTile(state, target.tileIndex, dealt); state.terrainCursor = target.tileIndex; didDamageTerrain = true; }
       if (!startedAwaiting && state.awaitingDescent) break;
     }
   }
-  if (state.layerIndex >= LAYERS.length) emptyTerrain(state);
+  if (state.layerIndex >= LAYERS.length) emptyTerrain(state); else if (didDamageTerrain) restoreExhaustedTerrain(state);
 }
 
 function completeBlock(state: GameState, random: RandomSource): void {
@@ -83,8 +89,7 @@ function maybeFindTreasure(state: GameState, random: RandomSource): void {
 
 function chooseTreasure(state: GameState, random: RandomSource, rareBias = 0): TreasureDefinition {
   const pool = TREASURES.filter((entry) => entry.minLayer === Math.min(state.layerIndex, LAYERS.length - 1));
-  const bias = Math.min(.34, rareBias + state.skills.archaeology * .018 + state.skills.rareMap * .025 + state.workers.archivist * .012);
-  const weights = [TREASURE_TIER_CHANCES[0] - bias, TREASURE_TIER_CHANCES[1], TREASURE_TIER_CHANCES[2] + bias * .65, TREASURE_TIER_CHANCES[3] + bias * .35];
+  const weights = treasureTierChances(state, rareBias);
   const roll = random(); let cumulative = 0, index = 0;
   for (let candidate = 0; candidate < weights.length; candidate += 1) { cumulative += weights[candidate]; if (roll < cumulative) { index = candidate; break; } }
   const tierPool = pool.filter((entry) => entry.tier === index + 1);
@@ -127,14 +132,14 @@ export function resolveEvent(state: GameState, choice: EventChoice, random: Rand
   const eventName = state.activeEvent; state.activeEvent = null; state.eventSeconds = 0;
   if (choice === "secure") { const item = TREASURES.find((entry) => entry.minLayer === Math.min(state.layerIndex, LAYERS.length - 1) && entry.rarity === "普通")!; return storeTreasure(state, item) ? `已封存 ${eventName}：获得 L${item.tier} ${item.name}` : `已封存 ${eventName}，但背包已满，未能收入宝物`; }
   if (random() < .68) { const item = chooseTreasure(state, random, .3), stored = storeTreasure(state, item); state.sealedCaches += 1; state.boosts.damage = Math.max(state.boosts.damage, 30); return stored ? `超限成功：获得 L${item.tier} ${item.name}、异常容器和 30 秒超载` : "超限成功：获得异常容器和 30 秒超载；背包已满，未能收入宝物"; }
-  state.blockHealth = Math.ceil(state.blockHealth * 1.2); return `超限失败：${eventName} 扰动岩层，当前岩块耐久提高 20%`;
+  const healthBefore = state.blockHealth; state.blockHealth = Math.ceil(healthBefore * 1.2); if (!state.awaitingDescent) reinforceTerrain(state, state.blockHealth - healthBefore); return `超限失败：${eventName} 扰动岩层，当前岩块耐久提高 20%`;
 }
 
 export function decodeEvent(state: GameState, success: boolean, random: RandomSource = Math.random): string | null {
   if (!state.activeEvent || state.eventSeconds <= 0) return null;
   const eventName = state.activeEvent; state.activeEvent = null; state.eventSeconds = 0;
   if (success) { const treasure = chooseTreasure(state, random, .36), stored = storeTreasure(state, treasure); state.sealedCaches += 2; state.boosts.yield = Math.max(state.boosts.yield, 75); return stored ? `频谱解码成功：获得 L${treasure.tier} ${treasure.name}、2 个异常容器和 75 秒产量强化` : "频谱解码成功：获得 2 个异常容器和 75 秒产量强化；背包已满，未能收入宝物"; }
-  state.blockHealth = Math.ceil(state.blockHealth * 1.1); return `频谱错位：${eventName} 消散，当前岩块耐久提高 10%`;
+  const healthBefore = state.blockHealth; state.blockHealth = Math.ceil(healthBefore * 1.1); if (!state.awaitingDescent) reinforceTerrain(state, state.blockHealth - healthBefore); return `频谱错位：${eventName} 消散，当前岩块耐久提高 10%`;
 }
 
 export function descend(state: GameState): boolean {
@@ -155,11 +160,33 @@ export function sellTreasure(state: GameState, id: TreasureId, amount = 1): numb
   const value = Math.max(1, Math.floor(entry.value * getStats(state).saleMultiplier)) * sold; state.inventory[id] -= sold; state.dirt += value; state.runStats.itemsSold += sold; return value;
 }
 
-export function estimateOffline(state: GameState, seconds: number): { seconds: number; dirt: number; treasures: number } {
-  const capped = Math.max(0, Math.min(8 * 60 * 60, Math.floor(seconds))), stats = getStats(state);
-  if (capped === 0 || stats.autoDamage <= 0 || stats.atCore) return { seconds: capped, dirt: 0, treasures: 0 };
-  const beforeDirt = state.dirt, beforeItems = stats.inventoryCount; let remaining = capped, guard = 10_000;
-  while (remaining > 0 && state.layerIndex < LAYERS.length && guard-- > 0) { const damage = Math.max(.01, getStats(state).autoDamage), slice = Math.min(remaining, Math.max(.001, state.blockHealth / damage)); advanceTime(state, slice); remaining -= slice; }
+export function estimateOffline(state: GameState, seconds: number, random: RandomSource = Math.random): { seconds: number; dirt: number; treasures: number } {
+  const capped = Math.max(0, Math.min(8 * 60 * 60, seconds)), stats = getStats(state);
+  if (capped === 0 || stats.atCore) return { seconds: capped, dirt: 0, treasures: 0 };
+  const beforeDirt = state.dirt, beforeItems = stats.inventoryCount; let remaining = capped;
+  while (remaining > 0 && state.layerIndex < LAYERS.length) {
+    const current = getStats(state), timers = [state.eventSeconds, ...Object.values(state.boosts)].filter((time) => time > 0);
+    const horizon = Math.min(remaining, ...timers); let elapsed = horizon;
+    if (current.autoDamage > 0) {
+      if (state.awaitingDescent) {
+        const requested = current.autoDamage * horizon, dealt = damageWaitingBlocks(state, requested, random);
+        elapsed = dealt === requested ? horizon : dealt / current.autoDamage;
+        state.dirt += getAutomaticMiningBaseIncome(state, current) * elapsed;
+      }
+      else {
+        elapsed = Math.min(horizon, state.blockHealth / current.autoDamage);
+        const damage = elapsed === state.blockHealth / current.autoDamage ? state.blockHealth : current.autoDamage * elapsed;
+        const income = getAutomaticMiningBaseIncome(state, current) * elapsed;
+        const dealt = dealDamage(state, damage, false, random); state.dirt += income;
+        damageTerrainAutomatically(state, dealt);
+        if (state.layerIndex >= LAYERS.length) emptyTerrain(state); else restoreExhaustedTerrain(state);
+      }
+    }
+    state.combo = Math.max(0, state.combo - elapsed * .85 * Math.max(.35, 1 - state.skills.comboGuard * .12));
+    state.eventSeconds = Math.max(0, state.eventSeconds - elapsed); if (state.eventSeconds === 0) state.activeEvent = null;
+    for (const kind of ["damage", "yield", "find"] as const) state.boosts[kind] = Math.max(0, state.boosts[kind] - elapsed);
+    remaining = Math.max(0, remaining - elapsed);
+  }
   return { seconds: capped, dirt: state.dirt - beforeDirt, treasures: getStats(state).inventoryCount - beforeItems };
 }
 

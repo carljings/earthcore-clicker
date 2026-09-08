@@ -131,3 +131,21 @@ QA_SPEED=4 RUN_LABEL=deep-x4 node scripts/qa-playthrough.cjs
 宝箱与事件采用默认收起的原生详情入口，奖励、代价与游戏秒在展开后可见；可随时取消校准/解码，原始奖励数值和存档规则不变。新增 `qa-encounters.cjs` 覆盖发现、布局、奖励、生命周期和键盘/焦点；结果写入 `QA_OUTPUT/encounter-results.json`，可用 `QA_FILTER` 做限定复验。
 
 发现入口与返回路径回归：`node scripts/qa-discovery-navigation.cjs`，结果为 `QA_OUTPUT/discovery-results.json`。包含画布宝箱、手机条件导航、技能返回/Escape、首降事件与显式×1阅读、260px场地底线和旧档保留。
+
+## 2026-09-08 交互与存档修复
+
+修复事件失败后地面挖空却无法通关的问题，并支持已卡住旧档继续挖掘；失败增加的岩块耐久会同步到地形，刷新后保留。另修复连续翻土按钮的空格长按、事件消失后的键盘焦点、存档面板关闭与手机底栏遮挡，以及退出请求失败时的登录状态残留。
+
+沿用上述独立夹具、`QA_URL` 和 `QA_OUTPUT`，执行 `node scripts/qa-usability.cjs`；结果写入 `usability-results.json`，支持 `QA_FILTER`。本轮验证和已知待办见[修复记录](./docs/qa/2026-09-08-usability-report.md)。
+
+## 向 9.0 推进：完整离线与持续操作
+
+离线及后台返回现在按 ×1 完整结算最多八小时，保留分数秒和到期前的强化收益；高产能使用按状态变化分段的批量随机奖励，避免循环截断和加载卡顿。百万以上的库存与宝箱可保存、刷新和迁移，短屏背包也已修复详情遮挡。改动与证据见 [9.0 候选记录](./docs/qa/2026-09-08-nine-candidate-report.md)，后续方向见[分阶段计划](./docs/plans/2026-09-08-quality-milestones.md)。
+
+新增浏览器检查沿用 `QA_URL`、`QA_OUTPUT` 和独立夹具：`node scripts/qa-offline.cjs`、`node scripts/qa-backpack-height.cjs`。前者还覆盖真实后台切换与关闭后重开。
+
+## 9.5 发布：成长清晰度与保存完整性
+
+下一目标可直接定位，首购显示真实成本与差额；完成页直达研究与下一轮，清楚列出保留和重置的内容。固定状态区使连续售卖不受提示显隐影响。延迟云响应、保存失败、重开失败及失去标签页控制时都会保护当前进度。Chrome、WebKit、Firefox 与无中断 ×4 通关已验证，详见[发布验收](./docs/qa/2026-09-09-release-95-report.md)。
+
+新增检查：`node scripts/qa-guidance.cjs`、`node scripts/qa-save-integrity.cjs`、`node scripts/qa-cross-browser.cjs`。继续使用隔离夹具，不以真实用户存档测试导入、重开或同步故障。

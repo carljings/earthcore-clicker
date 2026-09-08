@@ -9,13 +9,15 @@ const LEGACY_SAVE_KEY = "earthcore-clicker-save-v1";
 const LEGACY_ENVELOPE_KEY = "earthcore-clicker-envelope-v1";
 
 export function saveGame(state: GameState, storage: Storage = localStorage, now = Date.now()): boolean {
-  try { state.lastSavedAt = now; const envelope = createEnvelope(state, readLocalEnvelope(storage, now), now); storage.setItem(SAVE_KEY, JSON.stringify(state)); storage.setItem(ENVELOPE_KEY, JSON.stringify(envelope)); return true; }
+  try {
+    const envelope = createEnvelope({ ...state, lastSavedAt: now }, readLocalEnvelope(storage, now), now);
+    writeLocalEnvelope(envelope, storage); state.lastSavedAt = now; return true;
+  }
   catch { return false; }
 }
 
-export function resetLocalSave(storage: Storage = localStorage, now = Date.now()): GameState {
-  storage.removeItem(SAVE_KEY); storage.removeItem(ENVELOPE_KEY);
-  const state = createInitialState(now); saveGame(state, storage, now); return state;
+export function resetLocalSave(storage: Storage = localStorage, now = Date.now()): GameState | null {
+  const state = createInitialState(now); return saveGame(state, storage, now) ? state : null;
 }
 
 export function loadGame(storage: Storage = localStorage, now = Date.now()): { state: GameState; envelope: SaveEnvelope; offlineSeconds: number; offlineDirt: number; offlineTreasures: number } {
@@ -48,18 +50,20 @@ function readEnvelope(storage: Storage, key: string, now: number): SaveEnvelope 
   catch { return null; }
 }
 
-export function exportPortableSave(storage: Storage = localStorage, now = Date.now()): string | null {
-  const envelope = readLocalEnvelope(storage, now);
-  return envelope ? encodeSave(envelope) : null;
+export function exportPortableSave(state: GameState, storage: Storage = localStorage, now = Date.now()): string {
+  return encodeSave(createEnvelope({ ...state, lastSavedAt: now }, readLocalEnvelope(storage, now), now));
 }
 
 export function importPortableSave(code: string, storage: Storage = localStorage, now = Date.now()): GameState | null {
   const envelope = decodeSave(code, now);
   if (!envelope) return null;
+  envelope.state.lastSavedAt = now;
   try { writeLocalEnvelope(envelope, storage); return envelope.state; }
   catch { return null; }
 }
 
 export function writeLocalEnvelope(envelope: SaveEnvelope, storage: Storage = localStorage): void {
-  storage.setItem(ENVELOPE_KEY, JSON.stringify(envelope)); storage.setItem(SAVE_KEY, JSON.stringify(envelope.state));
+  storage.setItem(ENVELOPE_KEY, JSON.stringify(envelope));
+  try { storage.setItem(SAVE_KEY, JSON.stringify(envelope.state)); }
+  catch { /* The committed envelope is authoritative; the raw save is a compatibility mirror. */ }
 }
