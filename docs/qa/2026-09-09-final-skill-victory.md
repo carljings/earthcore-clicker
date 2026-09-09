@@ -44,4 +44,6 @@ QA_SEEDS=10 node scripts/qa-finale-progression.cjs
 
 ## 发布
 
-发布前源码与 8 个构建文件已冻结；沿用现有 `/earthcore/` 静态站发布路径，不改变会员后台或其他站点。线上结果在完成发布核验后记录于此。
+发布前源码与 8 个构建文件已冻结；沿用现有 `/earthcore/` 静态站发布路径，不改变会员后台或其他站点。已原子发布为 `20260909_144002`，代码提交 `27d62c7cd2588da498016bfb2411ed00c073b6da`。公网 8 个文件及无参数首页 SHA-256 全部匹配，HTML 为 no-cache、带散列资源为 immutable；上一版 `20260909_062505` 保留。见[发布记录](./2026-09-09-final-skill/release.json)和[公网核验](./2026-09-09-final-skill/http-verification.json)。
+
+线上 Chromium / WebKit / Firefox 又各复验 11 项，共 33/33 通过，无页面或控制台错误，JS/CSS 均匹配发布构建；使用隔离边界存档，未碰真实账号。见[线上汇总](./2026-09-09-final-skill/live-summary.json)。当前与回滚版本的 8 个文件也分别核对散列通过。

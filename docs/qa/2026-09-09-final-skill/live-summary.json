@@ -1,0 +1,218 @@
+{
+  "status": "passed",
+  "url": "https://carljings.top/earthcore/",
+  "release": "20260909_144002",
+  "sourceCommit": "27d62c7cd2588da498016bfb2411ed00c073b6da",
+  "recordedAt": "2026-09-09T14:43:19.249Z",
+  "scope": "Live production browser boundary QA using synthetic fixtures in isolated contexts. Not a from-zero playthrough or a pacing measurement. Requests to app-api, non-read methods and off-origin hosts are blocked by the unchanged QA script.",
+  "totalCases": 33,
+  "reports": [
+    {
+      "engine": "chromium",
+      "version": "147.0.7727.15",
+      "status": "passed",
+      "cases": 11,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "builds": [
+        "/earthcore/assets/index-CO9XHJ0r.js"
+      ],
+      "styles": [
+        "/earthcore/assets/index-Ct4xNEOQ.css"
+      ],
+      "reportPath": "/tmp/earthcore-finale-live-chromium/finale-browser.json",
+      "firstScreen": [
+        {
+          "name": "legacy-save-extraction-and-goal-navigation",
+          "width": 390,
+          "buttonBottom": 672,
+          "dockTop": 779.40625,
+          "hit": true,
+          "scrollY": 0
+        },
+        {
+          "name": "one-dirt-short-refuses-final-purchase",
+          "width": 390,
+          "buttonBottom": 672,
+          "dockTop": 780,
+          "hit": true,
+          "scrollY": 0
+        },
+        {
+          "name": "exact-ten-billion-completes-and-persists",
+          "width": 390,
+          "buttonBottom": 672,
+          "dockTop": 780,
+          "hit": true,
+          "scrollY": 0
+        },
+        {
+          "name": "legacy-save-extraction-and-goal-navigation",
+          "width": 320,
+          "buttonBottom": 719,
+          "dockTop": 779.40625,
+          "hit": true,
+          "scrollY": 0
+        },
+        {
+          "name": "one-dirt-short-refuses-final-purchase",
+          "width": 320,
+          "buttonBottom": 719,
+          "dockTop": 780,
+          "hit": true,
+          "scrollY": 0
+        },
+        {
+          "name": "exact-ten-billion-completes-and-persists",
+          "width": 320,
+          "buttonBottom": 719,
+          "dockTop": 780,
+          "hit": true,
+          "scrollY": 0
+        }
+      ],
+      "screenshots": {
+        "legacy320": "/tmp/earthcore-finale-live-chromium/legacy-finale-320.png",
+        "completion390": "/tmp/earthcore-finale-live-chromium/paid-completion-390.png"
+      }
+    },
+    {
+      "engine": "webkit",
+      "version": "26.4",
+      "status": "passed",
+      "cases": 11,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "builds": [
+        "/earthcore/assets/index-CO9XHJ0r.js"
+      ],
+      "styles": [
+        "/earthcore/assets/index-Ct4xNEOQ.css"
+      ],
+      "reportPath": "/tmp/earthcore-finale-live-webkit/finale-browser.json",
+      "firstScreen": [
+        {
+          "name": "legacy-save-extraction-and-goal-navigation",
+          "width": 390,
+          "buttonBottom": 671.984375,
+          "dockTop": 779.40625,
+          "hit": true,
+          "scrollY": 0
+        },
+        {
+          "name": "one-dirt-short-refuses-final-purchase",
+          "width": 390,
+          "buttonBottom": 671.984375,
+          "dockTop": 780,
+          "hit": true,
+          "scrollY": 0
+        },
+        {
+          "name": "exact-ten-billion-completes-and-persists",
+          "width": 390,
+          "buttonBottom": 671.984375,
+          "dockTop": 780,
+          "hit": true,
+          "scrollY": 0
+        },
+        {
+          "name": "legacy-save-extraction-and-goal-navigation",
+          "width": 320,
+          "buttonBottom": 718.984375,
+          "dockTop": 779.40625,
+          "hit": true,
+          "scrollY": 0
+        },
+        {
+          "name": "one-dirt-short-refuses-final-purchase",
+          "width": 320,
+          "buttonBottom": 718.984375,
+          "dockTop": 780,
+          "hit": true,
+          "scrollY": 0
+        },
+        {
+          "name": "exact-ten-billion-completes-and-persists",
+          "width": 320,
+          "buttonBottom": 718.984375,
+          "dockTop": 780,
+          "hit": true,
+          "scrollY": 0
+        }
+      ],
+      "screenshots": {
+        "legacy320": "/tmp/earthcore-finale-live-webkit/legacy-finale-320.png",
+        "completion390": "/tmp/earthcore-finale-live-webkit/paid-completion-390.png"
+      }
+    },
+    {
+      "engine": "firefox",
+      "version": "148.0.2",
+      "status": "passed",
+      "cases": 11,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "builds": [
+        "/earthcore/assets/index-CO9XHJ0r.js"
+      ],
+      "styles": [
+        "/earthcore/assets/index-Ct4xNEOQ.css"
+      ],
+      "reportPath": "/tmp/earthcore-finale-live-firefox/finale-browser.json",
+      "firstScreen": [
+        {
+          "name": "legacy-save-extraction-and-goal-navigation",
+          "width": 390,
+          "buttonBottom": 674,
+          "dockTop": 779.4000244140625,
+          "hit": true,
+          "scrollY": 0
+        },
+        {
+          "name": "one-dirt-short-refuses-final-purchase",
+          "width": 390,
+          "buttonBottom": 674,
+          "dockTop": 780,
+          "hit": true,
+          "scrollY": 0
+        },
+        {
+          "name": "exact-ten-billion-completes-and-persists",
+          "width": 390,
+          "buttonBottom": 674,
+          "dockTop": 780,
+          "hit": true,
+          "scrollY": 0
+        },
+        {
+          "name": "legacy-save-extraction-and-goal-navigation",
+          "width": 320,
+          "buttonBottom": 722,
+          "dockTop": 779.4000244140625,
+          "hit": true,
+          "scrollY": 0
+        },
+        {
+          "name": "one-dirt-short-refuses-final-purchase",
+          "width": 320,
+          "buttonBottom": 722,
+          "dockTop": 780,
+          "hit": true,
+          "scrollY": 0
+        },
+        {
+          "name": "exact-ten-billion-completes-and-persists",
+          "width": 320,
+          "buttonBottom": 722,
+          "dockTop": 780,
+          "hit": true,
+          "scrollY": 0
+        }
+      ],
+      "screenshots": {
+        "legacy320": "/tmp/earthcore-finale-live-firefox/legacy-finale-320.png",
+        "completion390": "/tmp/earthcore-finale-live-firefox/paid-completion-390.png"
+      }
+    }
+  ]
+}
