@@ -148,6 +148,12 @@ async function check(name, state, width, run, speed = 1, random = .56) {
         evidence.metricReadability[selector] = visibility; assert(visibility.insideViewport && visibility.uncovered && visibility.textLines === 1, `HUD ${selector} is covered or split: ${JSON.stringify(visibility)}`);
       }
       assert.equal(await page.locator('[data-quick-auto]').innerText(), '已停止');
+      const expectedNote = '本轮挖掘已停止，挖掘能力仅供参考；工具、工人和技能会在下一轮重置。', note = page.locator('.next-goal-summary');
+      assert((await note.innerText()).includes(expectedNote)); assert.equal(await page.locator('.next-goal').getAttribute('title'), expectedNote);
+      await note.scrollIntoViewIfNeeded();
+      evidence.coreNextGoal = await note.evaluate(node => { const box = node.getBoundingClientRect(), hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2); return { text: node.textContent, fullText: node.scrollHeight <= node.clientHeight + 1 && node.scrollWidth <= node.clientWidth + 1, insideViewport: box.top >= 0 && box.bottom <= innerHeight, uncovered: Boolean(hit && node.contains(hit)) }; });
+      assert(evidence.coreNextGoal.fullText && evidence.coreNextGoal.insideViewport && evidence.coreNextGoal.uncovered, 'Core reference-only guidance is clipped or covered');
+      evidence.coreNextGoal.screenshot = `core-next-goal-note-${width}.png`; await page.screenshot({ path: path.join(output, evidence.coreNextGoal.screenshot) });
     });
   }
   for (const [mode, success, width] of [['push', true, 1280], ['push', false, 390], ['decode', true, 390], ['decode', false, 1280]]) await check(`core-${mode}-${success ? 'success' : 'failure'}-${width}`, coreSeed(), width, async (page, evidence) => {

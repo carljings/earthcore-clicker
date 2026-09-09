@@ -1,0 +1,199 @@
+{
+  "scope": "Post-release live UI validation only; additional gameplay/reward/reading checks are coordinated separately.",
+  "url": "https://carljings.top/earthcore/",
+  "passed": 50,
+  "total": 50,
+  "fullRunExitCode": 0,
+  "startedAt": "2026-09-09T07:01:16.018Z",
+  "finishedAt": "2026-09-09T07:03:19.686Z",
+  "sourceCommit": "f8a1717ddbce74c6049f6e90b0af72873bc6c396",
+  "currentHead": "f8a1717ddbce74c6049f6e90b0af72873bc6c396",
+  "assets": {
+    "js": {
+      "filename": "index-B3cqm3Gk.js",
+      "sha256": "16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe",
+      "bodyBytes": 238735
+    },
+    "css": {
+      "filename": "index-BPWQKGx6.css",
+      "sha256": "0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb",
+      "bodyBytes": 79324
+    }
+  },
+  "browserVersions": [
+    {
+      "engine": "chromium",
+      "version": "147.0.7727.15"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.4"
+    },
+    {
+      "engine": "firefox",
+      "version": "148.0.2"
+    }
+  ],
+  "caseCountNote": "3 onboarding + 4 skills + 3 collection + 1 completion = 11. The 568x320 skill case already includes Escape exit, reopen, scroll-to-return control, return click and no-extra-spend assertions. It does not separately assert returned field focus.",
+  "pageErrors": [],
+  "consoleErrorsCollectedBy": [
+    "cross",
+    "input-layout"
+  ],
+  "consoleErrors": [],
+  "isolation": {
+    "contexts": 54,
+    "requests": 346,
+    "blockedRequests": [],
+    "mockedApiResponses": 0,
+    "realAccountStorageLoaded": false,
+    "apiRequestsSentToNetwork": 0
+  },
+  "screenshotsReview": {
+    "file": "ui-visual-review.json",
+    "reviewedImages": 8,
+    "blockingIssueFound": false
+  },
+  "suites": [
+    {
+      "suite": "cross",
+      "script": "qa-cross-browser.cjs",
+      "scriptSha256": "1bf7cbcd20d5b20248d04ab6634dc545105b208ab7e135b5e38043dc217f5c50",
+      "guardSha256": "0adc14ee049f2f2029ee4ee048178a83ef421a5624348180188a6d70523c5f6e",
+      "startedAt": "2026-09-09T07:01:16.018Z",
+      "finishedAt": "2026-09-09T07:02:32.315Z",
+      "exitCode": 0,
+      "signal": null,
+      "expectedCases": 33,
+      "actualCases": 33,
+      "passed": 33,
+      "failed": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "browserVersions": [
+        {
+          "engine": "chromium",
+          "version": "147.0.7727.15"
+        },
+        {
+          "engine": "webkit",
+          "version": "26.4"
+        },
+        {
+          "engine": "firefox",
+          "version": "148.0.2"
+        }
+      ],
+      "actualJS": [
+        "index-B3cqm3Gk.js 16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe"
+      ],
+      "actualCSS": [
+        "index-BPWQKGx6.css 0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb"
+      ],
+      "isolation": {
+        "contexts": 36,
+        "requests": 238,
+        "blocked": [],
+        "mockedApi": [],
+        "errors": []
+      },
+      "actualAssetBytes": {
+        "js": [
+          238735
+        ],
+        "css": [
+          79324
+        ]
+      },
+      "ok": true
+    },
+    {
+      "suite": "input-layout",
+      "script": "qa-input-layout.cjs",
+      "scriptSha256": "86b55664a4b9f7c719cbed59cfa0d76d9c5ded01b3c78d9ec159c183235893e0",
+      "guardSha256": "0adc14ee049f2f2029ee4ee048178a83ef421a5624348180188a6d70523c5f6e",
+      "startedAt": "2026-09-09T07:02:32.318Z",
+      "finishedAt": "2026-09-09T07:02:57.851Z",
+      "exitCode": 0,
+      "signal": null,
+      "expectedCases": 6,
+      "actualCases": 6,
+      "passed": 6,
+      "failed": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "browserVersions": [
+        {
+          "engine": "chromium",
+          "version": "147.0.7727.15"
+        }
+      ],
+      "actualJS": [
+        "index-B3cqm3Gk.js 16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe"
+      ],
+      "actualCSS": [
+        "index-BPWQKGx6.css 0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb"
+      ],
+      "isolation": {
+        "contexts": 7,
+        "requests": 42,
+        "blocked": [],
+        "mockedApi": [],
+        "errors": []
+      },
+      "actualAssetBytes": {
+        "js": [
+          238735
+        ],
+        "css": [
+          79324
+        ]
+      },
+      "ok": true
+    },
+    {
+      "suite": "visual",
+      "script": "qa-visual-depth.cjs",
+      "scriptSha256": "5c5356aee760e18e50d716c108d5b0560ff48135fb5f00a666b467dadac20dd5",
+      "guardSha256": "0adc14ee049f2f2029ee4ee048178a83ef421a5624348180188a6d70523c5f6e",
+      "startedAt": "2026-09-09T07:02:57.852Z",
+      "finishedAt": "2026-09-09T07:03:19.686Z",
+      "exitCode": 0,
+      "signal": null,
+      "expectedCases": 11,
+      "actualCases": 11,
+      "passed": 11,
+      "failed": [],
+      "pageErrors": [],
+      "consoleErrors": null,
+      "browserVersions": [
+        {
+          "engine": "chromium",
+          "version": "147.0.7727.15"
+        }
+      ],
+      "actualJS": [
+        "index-B3cqm3Gk.js 16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe"
+      ],
+      "actualCSS": [
+        "index-BPWQKGx6.css 0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb"
+      ],
+      "isolation": {
+        "contexts": 11,
+        "requests": 66,
+        "blocked": [],
+        "mockedApi": [],
+        "errors": []
+      },
+      "actualAssetBytes": {
+        "js": [
+          238735
+        ],
+        "css": [
+          79324
+        ]
+      },
+      "ok": true
+    }
+  ]
+}

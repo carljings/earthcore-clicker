@@ -1,0 +1,24 @@
+{
+  "method": "Independent read-only review of existing results and 8 generated screenshots; no additional production browser run.",
+  "caseCount": 11,
+  "passed": 11,
+  "pageErrors": [],
+  "reviewedImages": [
+    "skill-320x568-reading.png",
+    "skill-reading-and-deliberate-purchase-320x568.png",
+    "skill-568x320-reading.png",
+    "skill-reading-and-deliberate-purchase-568x320.png",
+    "collection-390-empty.png",
+    "collection-390-progress.png",
+    "collection-progress-and-zero-to-three-slots-390.png",
+    "completed-restart-contrast-and-deliberate-new-run-320.png"
+  ],
+  "blockingIssueFound": false,
+  "findings": [
+    "At 320px the skill name, price, upgrade control and first benefit are readable; feedback does not cover the skill panel. The next benefit is partially below the scroll viewport.",
+    "At 568x320 the reading screenshot is a scroll position with some toolbar content outside the panel viewport. The case verifies scrolling to the 103.61x44px return control, and its final screenshot shows the field with the field tab selected.",
+    "At 390px collection empty slots and collapsed progress are clear. The selected equipped treasure is fully readable and not covered by feedback; a previous card is partially above the current scroll viewport.",
+    "The completion case measures a 264x61px restart button and 4.5303:1 contrast before restart. Its final screenshot is after restart and is not a screenshot of the completed-state page."
+  ],
+  "scopeLimit": "The evidence supports scrollable reading and reachable key controls. It does not claim every text line is simultaneously visible or independently certify field focus restoration."
+}

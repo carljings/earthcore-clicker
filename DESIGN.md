@@ -176,7 +176,7 @@ Mouse click sells one item and holding sells a stack. Touch and keyboard select 
 
 The same 140 saved cells rearrange as 14×10 or 10×14 without changing identity. Each passes through grass, dirt, brick, mantle and empty. Clicking an owned tool hits its current cell; hovering and empty ground do not dig.
 
-A continuous hold belongs to one primary pointer or the keyboard. Secondary mouse buttons do not dig, and another finger or input release cannot steal or stop that hold. Leaving, cancelling, losing focus or hiding the page clears the owner.
+A continuous hold belongs to one primary pointer or the keyboard. Secondary mouse buttons do not dig, and another finger or input release cannot steal or stop that hold. Dragging out, cancelling, losing focus or hiding the page clears the owner. A held instruction button retains its original press area when new discovery panels move the layout, so a stationary pointer does not lose the gesture; releasing and a new press use the new position.
 
 At normal speed the spoon's authored sequence lasts 780ms: brief compression, impact timing at 70ms, a single full turn with a 104px peak lift, landing compression and a small settling rebound. The nominal relocation is 0.29–0.39 in normalized field distance; a whole-arc headroom limit keeps top-edge jumps visible. Heavier tools keep their lower, faster arcs. Dirt feedback starts at the contact point; relocation alone neither damages nor pays out. A quick click keeps its independent 156ms hand press/release after pointer-up.
 
@@ -192,7 +192,7 @@ The field shows a compact trailing five-real-second digging income counter below
 
 The archive groups its three equipped treasures, visible additional effects and candidates together before longer-term records. Each candidate names the oldest treasure it would replace, or the available slot; an equipped candidate explicitly offers removal. Discovery bonuses remain permanent after sale, and equipment adds one more copy while equipped. Opening the archive on a narrow screen brings this decision area into view.
 
-Candidates and receipts show actual before/after values, including replacement losses, probability caps, inactive crews and effects that only apply to the next event. Live updates retain the same button and focus. All sale entry points sum the displayed integer unit prices. A ready contract appears in the next goal; navigation focuses its reward without claiming it, and an explicit claim transfers focus to the next ready reward or the contract heading.
+Candidates and receipts show actual before/after values, including replacement losses, probability caps, inactive crews and effects that only apply to the next event. Live updates retain the same button and focus. All sale entry points sum the displayed integer unit prices. A ready contract appears in the next goal; navigation focuses its reward without claiming it, and an explicit claim transfers focus to the next ready reward or the contract heading. Empty loadout slots form one compact row. Layer collection counts stay collapsed until requested and use the actual current-layer drop pools; route actions only navigate. Explicit equipment changes keep the activated candidate visible above feedback.
 
 ### Mobile field density
 
@@ -212,7 +212,7 @@ A replacement message also respects an ongoing hover or focus pause. Leaving the
 
 The completion action goes directly to permanent research. That area shows the core-data balance and the adjacent next-expedition action states which progress resets. Short landscape layouts show the three research options in columns.
 
-At completion, ineffective field commands are hidden and power caches are disabled without consuming resources. Wealth, survey and calibration still grant their immediate rewards, with descriptions that no longer promise inactive temporary boosts.
+At completion, ineffective field commands and active boost chips are hidden, current work is zero, and the data panel states that work has stopped. Its opened panel sits above the completion shortcut; completion metrics use two columns to keep status words readable. Store guidance distinguishes retained digging capability from current work and names the run upgrades that reset. Wealth, survey, calibration and residual events still grant useful immediate rewards. A cache is retained if it would add neither an item nor an effective boost window; existing long power boosts are not charged again.
 
 ## Do's and Don'ts
 
@@ -225,3 +225,11 @@ At completion, ineffective field commands are hidden and power caches are disabl
 - Don't let skill inspectors or connection lines cover node labels.
 - Don't turn same-material terrain cells into separate raised tiles.
 - Don't make animation completion responsible for currency or persistence.
+
+### Choices and compact screens
+
+Event summaries name the actual affected quantity: rock rewards, mining income or discovery probability. Processing an event ends its passive effect; returning to the field can retain it. Guaranteed samples that cannot fit leave the event running, while successful risk/decoding choices still award their containers if an item cannot fit. Their probabilities and losses appear before activation.
+
+Survey commands distinguish a permanent probability cap from a temporary tide. A later useful window remains actionable; a tide covering the entire new duration does not justify payment. Labels, tooltips and accessibility names share the reason. The combo readout uses the same formula as damage calculation.
+
+Compact skill screens remove repeated introduction space while keeping a complete selected-node price, a real before/after effect and 44px actions visible. Very short screens use an outer reading scroll instead of shrinking both map and detail into unreadable fragments. The short field hint appears as one line and retires after effective play; hovering and empty-ground clicks do not complete it.

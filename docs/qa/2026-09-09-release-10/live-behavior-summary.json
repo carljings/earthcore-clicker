@@ -1,0 +1,630 @@
+{
+  "release": "20260909_062505",
+  "source": "f8a1717ddbce74c6049f6e90b0af72873bc6c396",
+  "base": "https://carljings.top/earthcore/",
+  "suites": [
+    {
+      "name": "effective",
+      "script": "qa-effective-feedback.cjs",
+      "startedAt": "2026-09-09T07:03:12.302Z",
+      "finishedAt": "2026-09-09T07:03:54.904Z",
+      "expectedCases": 18,
+      "actualCases": 18,
+      "passed": 18,
+      "exitCode": 0,
+      "signal": null,
+      "scriptSha256": "b79ab36207f6a51352ecc49d5850aa67f1c7fd4f1b4903aacc4047861d98ec03",
+      "browser": [
+        "147.0.7727.15"
+      ],
+      "expectedAssets": {
+        "index-B3cqm3Gk.js": "16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe",
+        "index-BPWQKGx6.css": "0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb"
+      },
+      "actualAssets": [
+        "index-BPWQKGx6.css 0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb",
+        "index-B3cqm3Gk.js 16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe"
+      ],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "isolationErrors": [],
+      "contexts": 18,
+      "nativeInputs": [
+        {
+          "context": 1,
+          "count": 6,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 2,
+          "count": 6,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 3,
+          "count": 7,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 4,
+          "count": 5,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 5,
+          "count": 6,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 6,
+          "count": 6,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 7,
+          "count": 6,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 8,
+          "count": 7,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 9,
+          "count": 5,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 10,
+          "count": 6,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 11,
+          "count": 2,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 12,
+          "count": 2,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 13,
+          "count": 5,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 14,
+          "count": 5,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 15,
+          "count": 10,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 16,
+          "count": 10,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 17,
+          "count": 3,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 18,
+          "count": 3,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        }
+      ],
+      "mockedApi": [],
+      "results": "/private/tmp/earthcore-qa-10/live/effective/results.json",
+      "ok": true
+    },
+    {
+      "name": "encounters",
+      "script": "qa-encounter-choices.cjs",
+      "startedAt": "2026-09-09T07:03:54.905Z",
+      "finishedAt": "2026-09-09T07:04:10.517Z",
+      "expectedCases": 12,
+      "actualCases": 12,
+      "passed": 12,
+      "exitCode": 0,
+      "signal": null,
+      "scriptSha256": "2db4c89582976af1e88238c2d8f552e97dc05ee450cf3e4d7d31473f419ac37d",
+      "browser": [
+        "147.0.7727.15"
+      ],
+      "expectedAssets": {
+        "index-B3cqm3Gk.js": "16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe",
+        "index-BPWQKGx6.css": "0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb"
+      },
+      "actualAssets": [
+        "index-BPWQKGx6.css 0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb",
+        "index-B3cqm3Gk.js 16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe"
+      ],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "isolationErrors": [],
+      "contexts": 12,
+      "nativeInputs": [
+        {
+          "context": 1,
+          "count": 2,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 2,
+          "count": 2,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 3,
+          "count": 4,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 4,
+          "count": 3,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 5,
+          "count": 2,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 6,
+          "count": 2,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 7,
+          "count": 4,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 8,
+          "count": 3,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 9,
+          "count": 4,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 10,
+          "count": 4,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 11,
+          "count": 4,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 12,
+          "count": 3,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        }
+      ],
+      "mockedApi": [],
+      "results": "/private/tmp/earthcore-qa-10/live/encounters/results.json",
+      "ok": true
+    },
+    {
+      "name": "routes",
+      "script": "qa-collection-routes.cjs",
+      "startedAt": "2026-09-09T07:04:10.517Z",
+      "finishedAt": "2026-09-09T07:04:34.863Z",
+      "expectedCases": 16,
+      "actualCases": 16,
+      "passed": 16,
+      "exitCode": 0,
+      "signal": null,
+      "scriptSha256": "10a7fab79b239bc9e16f333811b43216a9b5cc8fbb2d083474411a69b267b632",
+      "browser": [
+        "147.0.7727.15"
+      ],
+      "expectedAssets": {
+        "index-B3cqm3Gk.js": "16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe",
+        "index-BPWQKGx6.css": "0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb"
+      },
+      "actualAssets": [
+        "index-BPWQKGx6.css 0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb",
+        "index-B3cqm3Gk.js 16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe"
+      ],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "isolationErrors": [],
+      "contexts": 16,
+      "nativeInputs": [
+        {
+          "context": 1,
+          "count": 4,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 2,
+          "count": 7,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 3,
+          "count": 7,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 4,
+          "count": 7,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 5,
+          "count": 7,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 6,
+          "count": 7,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 7,
+          "count": 2,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 8,
+          "count": 4,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 9,
+          "count": 7,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 10,
+          "count": 7,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 11,
+          "count": 7,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 12,
+          "count": 7,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 13,
+          "count": 7,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 14,
+          "count": 2,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 15,
+          "count": 13,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 16,
+          "count": 5,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        }
+      ],
+      "mockedApi": [],
+      "results": "/private/tmp/earthcore-qa-10/live/routes/results.json",
+      "ok": true
+    },
+    {
+      "name": "reading",
+      "script": "qa-reading-recovery.cjs",
+      "startedAt": "2026-09-09T07:04:34.864Z",
+      "finishedAt": "2026-09-09T07:05:25.054Z",
+      "expectedCases": 12,
+      "actualCases": 12,
+      "passed": 12,
+      "exitCode": 0,
+      "signal": null,
+      "scriptSha256": "9e261e1dcb31fff16a11d92655f1da68a47dc074cb0515acb9bd12d6c236d6d1",
+      "browser": [
+        "147.0.7727.15"
+      ],
+      "expectedAssets": {
+        "index-B3cqm3Gk.js": "16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe",
+        "index-BPWQKGx6.css": "0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb"
+      },
+      "actualAssets": [
+        "index-BPWQKGx6.css 0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb",
+        "index-B3cqm3Gk.js 16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe"
+      ],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "isolationErrors": [],
+      "contexts": 12,
+      "nativeInputs": [
+        {
+          "context": 1,
+          "count": 39,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 2,
+          "count": 39,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 3,
+          "count": 39,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 4,
+          "count": 39,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 5,
+          "count": 9,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 6,
+          "count": 9,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 7,
+          "count": 13,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 8,
+          "count": 13,
+          "allTrusted": true,
+          "pointerTypes": [
+            "touch"
+          ]
+        },
+        {
+          "context": 9,
+          "count": 5,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 10,
+          "count": 5,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 11,
+          "count": 5,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        },
+        {
+          "context": 12,
+          "count": 5,
+          "allTrusted": true,
+          "pointerTypes": [
+            "mouse"
+          ]
+        }
+      ],
+      "mockedApi": [
+        {
+          "method": "POST",
+          "url": "https://carljings.top/app-api/member/auth/login",
+          "syntheticCredentials": true,
+          "fulfilledLocally": true
+        },
+        {
+          "method": "POST",
+          "url": "https://carljings.top/app-api/member/auth/login",
+          "syntheticCredentials": true,
+          "fulfilledLocally": true
+        },
+        {
+          "method": "POST",
+          "url": "https://carljings.top/app-api/member/auth/login",
+          "syntheticCredentials": true,
+          "fulfilledLocally": true
+        },
+        {
+          "method": "POST",
+          "url": "https://carljings.top/app-api/member/auth/login",
+          "syntheticCredentials": true,
+          "fulfilledLocally": true
+        }
+      ],
+      "results": "/private/tmp/earthcore-qa-10/live/reading/reading-results.json",
+      "ok": true
+    }
+  ],
+  "totalExpected": 58,
+  "totalPassed": 58,
+  "totalFailed": 0,
+  "allApiRequestsIntercepted": true,
+  "syntheticLoginRequestsFulfilledLocally": 4,
+  "nativeInputCount": 457
+}

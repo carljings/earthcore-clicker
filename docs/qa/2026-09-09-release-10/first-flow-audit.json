@@ -1,0 +1,328 @@
+{
+  "status": "APPLICATION_FLOW_PASS_WITH_REPRODUCED_QA_INITIALIZATION_ERROR",
+  "createdAt": "2026-09-09T06:39:29.319421+00:00",
+  "sourceCommit": "f8a1717ddbce74c6049f6e90b0af72873bc6c396",
+  "js": "index-B3cqm3Gk.js",
+  "sha256": "16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe",
+  "sourceIntegrity": {
+    "candidateSourceFiles": 120,
+    "candidateMismatches": [],
+    "frozenSourceChanges": [],
+    "frozenDistChanges": [],
+    "currentWorkspaceSourceChanges": [
+      "scripts/qa-collection-routes.cjs",
+      "scripts/qa-effective-feedback.cjs",
+      "scripts/qa-encounter-choices.cjs"
+    ]
+  },
+  "browser": "147.0.7727.15",
+  "playthrough": {
+    "completed": true,
+    "minutes": 15.67265,
+    "seconds": 940.359,
+    "gameSpeed": 4,
+    "resumedFrom": null,
+    "clicks": 5158,
+    "purchases": 361,
+    "discoveries": 38,
+    "coreData": 1,
+    "errors": [],
+    "process": {
+      "label": "final-x4",
+      "exitCode": 1,
+      "timedOut": false,
+      "hardLimitSeconds": 1500,
+      "startedAt": "2026-09-09T06:21:04.728604+00:00",
+      "seconds": 943.5516622066498
+    },
+    "rawNetworkAuditErrors": [
+      "Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+    ]
+  },
+  "initializationDiagnostic": {
+    "cause": "The unmodified qa-playthrough addInitScript accesses localStorage on the initial about:blank document before its own pageerror listener attaches. An isolated reproduction captured the same SecurityError before navigation; loading the final product adds no errors.",
+    "evidence": "initial-document-diagnosis.json",
+    "events": [
+      {
+        "type": "pageerror",
+        "url": "about:blank",
+        "message": "Failed to read the 'localStorage' property from 'Window': Access is denied for this document.",
+        "stack": "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.\n    at <anonymous>:2:248\n    at <anonymous>:3:7"
+      },
+      {
+        "type": "newPageResolved",
+        "url": "about:blank",
+        "errorsSoFar": 1
+      },
+      {
+        "type": "navigation",
+        "url": "http://127.0.0.1:4191/earthcore/"
+      },
+      {
+        "type": "productLoaded",
+        "url": "http://127.0.0.1:4191/earthcore/",
+        "module": "/earthcore/assets/index-B3cqm3Gk.js",
+        "errorsSoFar": 1
+      }
+    ],
+    "rawFailurePreserved": true,
+    "noRetryOrResume": true
+  },
+  "actualStateRecovery": {
+    "status": "PASS",
+    "process": {
+      "exitCode": 0,
+      "timedOut": false,
+      "startedAt": "2026-09-09T06:38:24.379072+00:00",
+      "seconds": 4.105132102966309
+    },
+    "checks": [
+      {
+        "name": "restore actual completed run",
+        "status": "PASS"
+      },
+      {
+        "name": "completed run reload",
+        "status": "PASS"
+      },
+      {
+        "name": "equip earned discovery and buy affordable research by pointer",
+        "status": "PASS"
+      },
+      {
+        "name": "completed collection and research reload",
+        "status": "PASS"
+      },
+      {
+        "name": "start next expedition by pointer with nonempty permanent state",
+        "status": "PASS"
+      },
+      {
+        "name": "next expedition reload",
+        "status": "PASS"
+      }
+    ],
+    "purchase": {
+      "name": "equip earned discovery and buy affordable research by pointer",
+      "status": "PASS",
+      "equippedId": "seedLocket",
+      "researchId": "drive",
+      "cost": 1,
+      "coreDataBefore": 1,
+      "coreDataAfter": 0,
+      "equipped": [
+        "seedLocket"
+      ],
+      "research": {
+        "drive": 1,
+        "automation": 0,
+        "geology": 0
+      }
+    },
+    "finalState": {
+      "layerIndex": 0,
+      "blockIndex": 0,
+      "dirt": 0,
+      "coreData": 9,
+      "coresReached": 1,
+      "discoveries": [
+        "seedLocket",
+        "rootIdol",
+        "copperButton",
+        "clayWhistle",
+        "tideBottle",
+        "trilobiteComb",
+        "shellPlate",
+        "fossil",
+        "pyriteRose",
+        "pyroxeneFeather",
+        "thermalCoil",
+        "emberDie",
+        "quartz",
+        "olivineEgg",
+        "basaltLens",
+        "crystalStud",
+        "pressurePearl",
+        "redNeedle",
+        "spinel",
+        "garnetGear",
+        "magmaThread",
+        "deepCoral",
+        "igneousKite",
+        "mantleGlass",
+        "mantleSpindle",
+        "seismicBone",
+        "ironPearl",
+        "ironRaindrop",
+        "magneticInk",
+        "magneticKey",
+        "voidCompass",
+        "nickelCrown",
+        "gravityEye",
+        "sunMetal",
+        "earthHeart",
+        "coreSeed",
+        "morningFlake",
+        "coreBell"
+      ],
+      "equipped": [
+        "seedLocket"
+      ],
+      "research": {
+        "drive": 1,
+        "automation": 0,
+        "geology": 0
+      },
+      "badges": [
+        "firstDig",
+        "toolRack",
+        "crewFormed",
+        "cacheExpert",
+        "collector",
+        "deepDiver",
+        "coreWitness"
+      ],
+      "relicFragments": [
+        "surfaceRelic",
+        "sedimentRelic",
+        "mantleRelic",
+        "transitionRelic",
+        "lowerMantleRelic",
+        "outerCoreRelic",
+        "innerCoreRelic"
+      ],
+      "tools": {
+        "striker": 0,
+        "resonator": 0,
+        "scanner": 0,
+        "breaker": 0,
+        "capacitor": 0,
+        "extractor": 0
+      },
+      "workers": {
+        "crawler": 0,
+        "sporeling": 0,
+        "golem": 0,
+        "rootkeeper": 0,
+        "badger": 0,
+        "hauler": 0,
+        "surveyor": 0,
+        "engineer": 0,
+        "archivist": 0
+      },
+      "skills": {
+        "force": 0,
+        "tempo": 0,
+        "combo": 0,
+        "critical": 0,
+        "faultBurst": 0,
+        "overdrive": 0,
+        "spoonBalance": 0,
+        "shovelArc": 0,
+        "steadyHands": 0,
+        "comboGuard": 0,
+        "earthbreaker": 0,
+        "manualMastery": 0,
+        "crew": 0,
+        "toolNetwork": 0,
+        "logistics": 0,
+        "coordination": 0,
+        "badgerBond": 0,
+        "maintenance": 0,
+        "sporeTraining": 0,
+        "golemAssembly": 0,
+        "rootChorus": 0,
+        "routePlanning": 0,
+        "nightShift": 0,
+        "autonomousSite": 0,
+        "fortune": 0,
+        "cacheHunting": 0,
+        "appraisal": 0,
+        "archaeology": 0,
+        "relicLore": 0,
+        "market": 0,
+        "rareMap": 0,
+        "cacheYield": 0,
+        "eventCompass": 0,
+        "bulkSale": 0,
+        "deepVault": 0,
+        "deepCatalogue": 0,
+        "commandReserve": 0,
+        "quake": 0,
+        "prospectorSpell": 0,
+        "timeDilation": 0,
+        "commandAmplifier": 0,
+        "magneticHarvest": 0,
+        "echoCast": 0,
+        "faultStorm": 0,
+        "planetPulse": 0,
+        "deepRitual": 0,
+        "earthSong": 0,
+        "coreMastery": 0
+      },
+      "inventory": {
+        "amber": 0,
+        "seedLocket": 0,
+        "rootIdol": 0,
+        "clayWhistle": 0,
+        "copperButton": 0,
+        "surveyToken": 0,
+        "fossil": 0,
+        "trilobiteComb": 0,
+        "pyriteRose": 0,
+        "tideBottle": 0,
+        "shellPlate": 0,
+        "chalkMap": 0,
+        "quartz": 0,
+        "emberDie": 0,
+        "olivineEgg": 0,
+        "pyroxeneFeather": 0,
+        "basaltLens": 0,
+        "thermalCoil": 0,
+        "spinel": 0,
+        "crystalStud": 0,
+        "pressurePearl": 0,
+        "redNeedle": 0,
+        "garnetGear": 0,
+        "phaseSlate": 0,
+        "mantleGlass": 0,
+        "mantleSpindle": 0,
+        "magmaThread": 0,
+        "igneousKite": 0,
+        "deepCoral": 0,
+        "seismicBone": 0,
+        "ironPearl": 0,
+        "ironRaindrop": 0,
+        "magneticInk": 0,
+        "magneticKey": 0,
+        "nickelCrown": 0,
+        "voidCompass": 0,
+        "coreSeed": 0,
+        "morningFlake": 0,
+        "sunMetal": 0,
+        "coreBell": 0,
+        "gravityEye": 0,
+        "earthHeart": 0
+      }
+    },
+    "readout": "Canonical durable envelope is read without forcing an export/save; original actual completion state is seeded exactly once per isolated context.",
+    "scriptRevision": "checkpoint-harness-revision-v3.json"
+  },
+  "network": {
+    "isolatedContexts": 2,
+    "requests": 30,
+    "allowedNetworkReads": 30,
+    "blockedRequests": [],
+    "uniqueLoadedModules": [
+      {
+        "filename": "index-B3cqm3Gk.js",
+        "sha256": "16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe"
+      }
+    ],
+    "loadedModuleResponses": 5,
+    "checkpointErrors": [],
+    "consoleErrors": []
+  },
+  "measurementNote": "Real-browser scripted keyboard run at x4; policy timers scaled with speed; not a human playthrough or an unaccelerated time measurement",
+  "unchangedPolicyScriptSha256": "02ed97cac012683bc6ea6d83cbf84f7a081369ca36d8d084fc79a094c66351e2"
+}

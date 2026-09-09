@@ -1,0 +1,371 @@
+{
+  "scope": "Final automated regression on commit f8a1717. Independent full-playthrough and release checks are coordinated separately.",
+  "regressionPassed": true,
+  "fullRunExitCode": 0,
+  "sequentialSuites": true,
+  "startedAt": "2026-09-09T06:22:28.901Z",
+  "finishedAt": "2026-09-09T06:28:16.405Z",
+  "verifiedAt": "2026-09-09T06:30:37.210Z",
+  "candidate": {
+    "js": "index-B3cqm3Gk.js",
+    "jsSha256": "16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe",
+    "css": "index-BPWQKGx6.css",
+    "cssSha256": "0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb",
+    "sourceCommit": "f8a1717ddbce74c6049f6e90b0af72873bc6c396",
+    "currentHead": "f8a1717ddbce74c6049f6e90b0af72873bc6c396"
+  },
+  "sourceFilesVerified": 112,
+  "sourceFilesChangedDuringRun": [],
+  "passed": 151,
+  "total": 151,
+  "failed": [],
+  "pageErrors": [],
+  "consoleErrorsCollectedBy": [
+    "layout",
+    "experience",
+    "cross"
+  ],
+  "consoleErrors": [],
+  "browserVersions": [
+    {
+      "engine": "chromium",
+      "version": "147.0.7727.15"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.4"
+    },
+    {
+      "engine": "firefox",
+      "version": "148.0.2"
+    }
+  ],
+  "isolation": {
+    "contexts": 167,
+    "requests": 1196,
+    "blocked": 0,
+    "locallyMockedApi": 9,
+    "allApiUsesKnownFakeSession": true,
+    "realAccountStorageLoaded": false,
+    "apiRequestsSentToNetwork": 0
+  },
+  "priorEvidence": {
+    "collectionFailure": "../final-regression/growth/process.json",
+    "inputFailure": "../final-regression-release/input-initial/process.json",
+    "deterministicInputBaseline": "../final-regression-release/input-diagnostic/cache-layout/results.json",
+    "browserTeardownDiagnosis": "../final-regression-fixed/growth/teardown-diagnostic.json",
+    "collectionClosure": "growth/process.json",
+    "inputMechanismClosure": "layout/results.json",
+    "recordsOverwritten": false
+  },
+  "suites": [
+    {
+      "suite": "layout",
+      "script": "qa-input-layout.cjs",
+      "scriptSha256": "86b55664a4b9f7c719cbed59cfa0d76d9c5ded01b3c78d9ec159c183235893e0",
+      "startedAt": "2026-09-09T06:22:28.901Z",
+      "finishedAt": "2026-09-09T06:22:53.048Z",
+      "exitCode": 0,
+      "signal": null,
+      "expectedCases": 6,
+      "actualCases": 6,
+      "passed": 6,
+      "failed": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "issues": [],
+      "actualModules": [
+        "index-B3cqm3Gk.js 16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe"
+      ],
+      "isolation": {
+        "contexts": 7,
+        "requests": 42,
+        "blocked": 0,
+        "mockedApi": 0,
+        "errors": []
+      },
+      "actualStyles": [
+        "index-BPWQKGx6.css 0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb"
+      ],
+      "browserVersions": [
+        {
+          "engine": "chromium",
+          "version": "147.0.7727.15"
+        }
+      ],
+      "guardSha256": "10c1a070cc52f8c813e8533887444f872094d07366300bc33be8158e83552e8d",
+      "ok": true
+    },
+    {
+      "suite": "input",
+      "script": "qa-input-ownership.cjs",
+      "scriptSha256": "8b87211f59cb5bb1879b6c51930ede01642d0dedc770270e2021353358bf9de7",
+      "startedAt": "2026-09-09T06:22:53.050Z",
+      "finishedAt": "2026-09-09T06:23:27.569Z",
+      "exitCode": 0,
+      "signal": null,
+      "expectedCases": 14,
+      "actualCases": 14,
+      "passed": 14,
+      "failed": [],
+      "pageErrors": [],
+      "consoleErrors": null,
+      "issues": [],
+      "actualModules": [
+        "index-B3cqm3Gk.js 16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe"
+      ],
+      "isolation": {
+        "contexts": 14,
+        "requests": 84,
+        "blocked": 0,
+        "mockedApi": 0,
+        "errors": []
+      },
+      "actualStyles": [
+        "index-BPWQKGx6.css 0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb"
+      ],
+      "browserVersions": [
+        {
+          "engine": "chromium",
+          "version": "147.0.7727.15"
+        }
+      ],
+      "guardSha256": "10c1a070cc52f8c813e8533887444f872094d07366300bc33be8158e83552e8d",
+      "ok": true
+    },
+    {
+      "suite": "growth",
+      "script": "qa-growth-choices.cjs",
+      "scriptSha256": "f1689e78b87e7dd222ae22253bbf0e25c1d18f90990fbe72666e56008320eab6",
+      "startedAt": "2026-09-09T06:23:27.570Z",
+      "finishedAt": "2026-09-09T06:24:03.719Z",
+      "exitCode": 0,
+      "signal": null,
+      "expectedCases": 12,
+      "actualCases": 12,
+      "passed": 12,
+      "failed": [],
+      "pageErrors": [],
+      "consoleErrors": null,
+      "issues": [],
+      "actualModules": [
+        "index-B3cqm3Gk.js 16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe"
+      ],
+      "isolation": {
+        "contexts": 18,
+        "requests": 108,
+        "blocked": 0,
+        "mockedApi": 0,
+        "errors": []
+      },
+      "actualStyles": [
+        "index-BPWQKGx6.css 0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb"
+      ],
+      "browserVersions": [
+        {
+          "engine": "chromium",
+          "version": "147.0.7727.15"
+        }
+      ],
+      "guardSha256": "10c1a070cc52f8c813e8533887444f872094d07366300bc33be8158e83552e8d",
+      "ok": true
+    },
+    {
+      "suite": "save",
+      "script": "qa-save-integrity.cjs",
+      "scriptSha256": "c88bcf9a9ca300f1a418b03a320a7124594ca72c74d95776d2a7bed28b733387",
+      "startedAt": "2026-09-09T06:24:03.722Z",
+      "finishedAt": "2026-09-09T06:24:18.430Z",
+      "exitCode": 0,
+      "signal": null,
+      "expectedCases": 9,
+      "actualCases": 9,
+      "passed": 9,
+      "failed": [],
+      "pageErrors": [],
+      "consoleErrors": null,
+      "issues": [],
+      "actualModules": [
+        "index-B3cqm3Gk.js 16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe"
+      ],
+      "isolation": {
+        "contexts": 9,
+        "requests": 75,
+        "blocked": 0,
+        "mockedApi": 9,
+        "errors": []
+      },
+      "actualStyles": [
+        "index-BPWQKGx6.css 0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb"
+      ],
+      "browserVersions": [
+        {
+          "engine": "chromium",
+          "version": "147.0.7727.15"
+        }
+      ],
+      "guardSha256": "10c1a070cc52f8c813e8533887444f872094d07366300bc33be8158e83552e8d",
+      "ok": true
+    },
+    {
+      "suite": "offline",
+      "script": "qa-offline.cjs",
+      "scriptSha256": "86beda68ccec9e8afc5be5ba303b9ff560598b7e1cd335e171ff59af34a904c8",
+      "startedAt": "2026-09-09T06:24:18.432Z",
+      "finishedAt": "2026-09-09T06:24:44.277Z",
+      "exitCode": 0,
+      "signal": null,
+      "expectedCases": 8,
+      "actualCases": 8,
+      "passed": 8,
+      "failed": [],
+      "pageErrors": [],
+      "consoleErrors": null,
+      "issues": [],
+      "actualModules": [
+        "index-B3cqm3Gk.js 16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe"
+      ],
+      "isolation": {
+        "contexts": 8,
+        "requests": 61,
+        "blocked": 0,
+        "mockedApi": 0,
+        "errors": []
+      },
+      "actualStyles": [
+        "index-BPWQKGx6.css 0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb"
+      ],
+      "browserVersions": [
+        {
+          "engine": "chromium",
+          "version": "147.0.7727.15"
+        },
+        {
+          "engine": "chromium",
+          "version": "147.0.7727.15"
+        }
+      ],
+      "guardSha256": "10c1a070cc52f8c813e8533887444f872094d07366300bc33be8158e83552e8d",
+      "ok": true
+    },
+    {
+      "suite": "guidance",
+      "script": "qa-guidance.cjs",
+      "scriptSha256": "c7168c81a8bcd9165fb8cefb479ec444818f7e50cec6d513dc2dae128ee27be3",
+      "startedAt": "2026-09-09T06:24:44.279Z",
+      "finishedAt": "2026-09-09T06:25:14.323Z",
+      "exitCode": 0,
+      "signal": null,
+      "expectedCases": 24,
+      "actualCases": 24,
+      "passed": 24,
+      "failed": [],
+      "pageErrors": [],
+      "consoleErrors": null,
+      "issues": [],
+      "actualModules": [
+        "index-B3cqm3Gk.js 16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe"
+      ],
+      "isolation": {
+        "contexts": 24,
+        "requests": 144,
+        "blocked": 0,
+        "mockedApi": 0,
+        "errors": []
+      },
+      "actualStyles": [
+        "index-BPWQKGx6.css 0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb"
+      ],
+      "browserVersions": [
+        {
+          "engine": "chromium",
+          "version": "147.0.7727.15"
+        }
+      ],
+      "guardSha256": "10c1a070cc52f8c813e8533887444f872094d07366300bc33be8158e83552e8d",
+      "ok": true
+    },
+    {
+      "suite": "experience",
+      "script": "qa-experience.cjs",
+      "scriptSha256": "e78778e38f538667e0f03ad62b228fd73177775580cdc32e742d64448e7db359",
+      "startedAt": "2026-09-09T06:25:14.325Z",
+      "finishedAt": "2026-09-09T06:27:03.887Z",
+      "exitCode": 0,
+      "signal": null,
+      "expectedCases": 45,
+      "actualCases": 45,
+      "passed": 45,
+      "failed": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "issues": [],
+      "actualModules": [
+        "index-B3cqm3Gk.js 16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe"
+      ],
+      "isolation": {
+        "contexts": 51,
+        "requests": 444,
+        "blocked": 0,
+        "mockedApi": 0,
+        "errors": []
+      },
+      "actualStyles": [
+        "index-BPWQKGx6.css 0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb"
+      ],
+      "browserVersions": [
+        {
+          "engine": "chromium",
+          "version": "147.0.7727.15"
+        }
+      ],
+      "guardSha256": "10c1a070cc52f8c813e8533887444f872094d07366300bc33be8158e83552e8d",
+      "ok": true
+    },
+    {
+      "suite": "cross",
+      "script": "qa-cross-browser.cjs",
+      "scriptSha256": "1bf7cbcd20d5b20248d04ab6634dc545105b208ab7e135b5e38043dc217f5c50",
+      "startedAt": "2026-09-09T06:27:03.890Z",
+      "finishedAt": "2026-09-09T06:28:16.405Z",
+      "exitCode": 0,
+      "signal": null,
+      "expectedCases": 33,
+      "actualCases": 33,
+      "passed": 33,
+      "failed": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "issues": [],
+      "actualModules": [
+        "index-B3cqm3Gk.js 16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe"
+      ],
+      "isolation": {
+        "contexts": 36,
+        "requests": 238,
+        "blocked": 0,
+        "mockedApi": 0,
+        "errors": []
+      },
+      "actualStyles": [
+        "index-BPWQKGx6.css 0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb"
+      ],
+      "browserVersions": [
+        {
+          "engine": "chromium",
+          "version": "147.0.7727.15"
+        },
+        {
+          "engine": "webkit",
+          "version": "26.4"
+        },
+        {
+          "engine": "firefox",
+          "version": "148.0.2"
+        }
+      ],
+      "guardSha256": "10c1a070cc52f8c813e8533887444f872094d07366300bc33be8158e83552e8d",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "productCommit": "f8a1717ddbce74c6049f6e90b0af72873bc6c396",
+  "execution": "Sequential one run per suite; all three subprocesses exited naturally with code 0, observed via unified exec completion.",
+  "passed": 46,
+  "failed": 0,
+  "js": "index-B3cqm3Gk.js",
+  "css": "index-BPWQKGx6.css",
+  "servedJsSha256": "16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe",
+  "groups": [
+    {
+      "name": "effective",
+      "passed": 18,
+      "failed": 0,
+      "processExitCode": 0,
+      "results": "/tmp/earthcore-qa-10/final-rounds/effective/results.json",
+      "browserVersion": "147.0.7727.15",
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "assets": [
+        "/earthcore/assets/index-B3cqm3Gk.js",
+        "/earthcore/assets/index-BPWQKGx6.css"
+      ]
+    },
+    {
+      "name": "encounters",
+      "passed": 12,
+      "failed": 0,
+      "processExitCode": 0,
+      "results": "/tmp/earthcore-qa-10/final-rounds/encounters/results.json",
+      "browserVersion": "147.0.7727.15",
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "assets": [
+        "http://127.0.0.1:4187/earthcore/assets/index-B3cqm3Gk.js",
+        "http://127.0.0.1:4187/earthcore/assets/index-BPWQKGx6.css"
+      ]
+    },
+    {
+      "name": "routes",
+      "passed": 16,
+      "failed": 0,
+      "processExitCode": 0,
+      "results": "/tmp/earthcore-qa-10/final-rounds/routes/results.json",
+      "browserVersion": "147.0.7727.15",
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "assets": [
+        "/earthcore/assets/index-B3cqm3Gk.js",
+        "/earthcore/assets/index-BPWQKGx6.css"
+      ]
+    }
+  ],
+  "coreNoteScreenshots": [
+    "/tmp/earthcore-qa-10/final-rounds/effective/core-next-goal-note-1280.png",
+    "/tmp/earthcore-qa-10/final-rounds/effective/core-next-goal-note-390.png"
+  ]
+}

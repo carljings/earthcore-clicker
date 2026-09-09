@@ -1,0 +1,130 @@
+
+> earthcore-clicker@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /Users/guchuan/.codex/worktrees/f91e/earthcore-clicker
+
+ ✓ src/game/save.test.ts (26 tests) 83ms
+ ✓ src/game/event-terrain.test.ts (14 tests) 198ms
+ ✓ src/ui/skill-effects.test.ts (84 tests) 296ms
+ ✓ src/dig-sound.test.ts (2 tests) 92ms
+ ✓ src/game/speed.test.ts (18 tests) 75ms
+ ✓ src/game/cache-utility.test.ts (22 tests) 38ms
+ ✓ src/game/mining-income.test.ts (16 tests) 106ms
+ ✓ src/ui/collection-effects.test.ts (14 tests) 116ms
+ ✓ src/audio.test.ts (13 tests) 35ms
+ ✓ src/main-clock.test.ts (32 tests) 1277ms
+ ✓ src/game/encounter-safety.test.ts (22 tests) 32ms
+ ✓ src/ui/purchase-preview.test.ts (9 tests) 48ms
+ ✓ src/game/math.test.ts (11 tests) 24ms
+ ✓ src/game/cloud-save.test.ts (9 tests) 28ms
+ ✓ src/game/completed-choices.test.ts (8 tests) 44ms
+ ✓ src/game/cache-feedback.test.ts (8 tests) 40ms
+ ✓ src/ui/worker-ledger.test.ts (8 tests) 26ms
+ ✓ src/game/simulation.test.ts (23 tests) 35ms
+ ✓ src/game/event-completion-feedback.test.ts (12 tests) 17ms
+ ✓ src/game/commands.test.ts (17 tests) 28ms
+ ✓ src/render/tool-yard.test.ts (10 tests) 36ms
+ ✓ src/game/offline.test.ts (15 tests) 21ms
+ ✓ src/render/terrain-grid.test.ts (6 tests) 19ms
+ ✓ src/game/sale-value.test.ts (7 tests) 60ms
+ ✓ src/game/combo-multiplier.test.ts (16 tests) 35ms
+ ✓ src/ui/event-effects.test.ts (7 tests) 26ms
+ ✓ src/game/random.test.ts (14 tests) 2790ms
+   ✓ batch binomial sampling > preserves binomial mean and variance for n = 1000, p = 0.018  394ms
+   ✓ batch binomial sampling > preserves binomial mean and variance for n = 1000, p = 0.92  359ms
+   ✓ batch binomial sampling > preserves binomial mean and variance for n = 9007199254740991, p = 1e-16  533ms
+   ✓ batch binomial sampling > preserves binomial mean and variance for n = 9007199254740991, p = 0.5  670ms
+ ✓ src/ui/guidance.test.ts (15 tests) 54ms
+ ✓ src/game/simulation-clock.test.ts (6 tests) 6ms
+ ✓ src/ui/collection-progress.test.ts (12 tests) 41ms
+ ✓ src/ui/command-effects.test.ts (8 tests) 18ms
+ ✓ src/game/run-rules.test.ts (10 tests) 20ms
+ ✓ src/render/tool-motion.test.ts (5 tests) 17ms
+ ✓ src/ui/skill-map.test.ts (8 tests) 9ms
+ ✓ src/game/waiting-rewards.test.ts (3 tests) 10ms
+ ✓ src/ui/dig-income.test.ts (2 tests) 3ms
+ ✓ src/game/member-auth.test.ts (4 tests) 13ms
+ ✓ src/game/save-envelope.test.ts (3 tests) 11ms
+ ✓ src/render/scene-presentation.test.ts (3 tests) 30ms
+ ✓ src/game/purchase-limits.test.ts (16 tests) 13ms
+ ✓ src/ui/collection-choice.test.ts (3 tests) 5ms
+ ✓ src/game/terrain.test.ts (6 tests) 9ms
+ ✓ src/game/qa-state.test.ts (3 tests) 4ms
+ ✓ src/game/treasure-icons.test.ts (1 test) 4ms
+ ✓ src/render/cache-target.test.ts (13 tests) 11ms
+ ✓ src/render/worker-visibility.test.ts (1 test) 1ms
+ ✓ src/render/ground-grid.test.ts (2 tests) 2ms
+ ✓ src/render/crew-motion.test.ts (8 tests) 7ms
+ ✓ src/render/auto-strikes.test.ts (3 tests) 6ms
+ ✓ src/game/skill-tree.test.ts (6 tests) 11ms
+ ✓ src/game/progression.test.ts (5 tests) 9ms
+ ✓ src/render/pixel-sprites.test.ts (1 test) 3ms
+ ✓ src/game/worker-archetypes.test.ts (3 tests) 3ms
+ ✓ src/ui/skill-sigils.test.ts (3 tests) 5ms
+ ✓ src/ui/skill-tree-layout.test.ts (3 tests) 3ms
+ ✓ src/game/tab-control.test.ts (4 tests) 7ms
+ ✓ src/ui/skill-focus.test.ts (4 tests) 4ms
+ ✓ src/game/preferences.test.ts (4 tests) 5ms
+stdout | src/render/scene-continuity.test.ts > actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'crawler' at 1000 px
+120s scene DPS crawler 1000x700: 0.9977
+
+ ✓ src/game/offline-distribution.test.ts (3 tests) 6320ms
+   ✓ offline batch rewards match individual gameplay rolls > '60 seconds with an empty backpack and…'  2384ms
+   ✓ offline batch rewards match individual gameplay rolls > '120 seconds with only one free invent…'  3393ms
+   ✓ offline batch rewards match individual gameplay rolls > '20 seconds from half a block with sta…'  543ms
+stdout | src/render/scene-continuity.test.ts > actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'badger' at 1000 px
+120s scene DPS badger 1000x700: 0.9924
+
+stdout | src/render/scene-continuity.test.ts > actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'sporeling' at 1000 px
+120s scene DPS sporeling 1000x700: 1.0010
+
+stdout | src/render/scene-continuity.test.ts > actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'golem' at 1000 px
+120s scene DPS golem 1000x700: 0.9864
+
+stdout | src/render/scene-continuity.test.ts > actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'crowded' at 1000 px
+120s scene DPS crowded 1000x700: 1.0023
+
+stdout | src/render/scene-continuity.test.ts > actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'crawler' at 390 px
+120s scene DPS crawler 390x600: 0.9938
+
+stdout | src/render/scene-continuity.test.ts > actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'badger' at 390 px
+120s scene DPS badger 390x600: 0.9956
+
+stdout | src/render/scene-continuity.test.ts > actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'sporeling' at 390 px
+120s scene DPS sporeling 390x600: 0.9979
+
+stdout | src/render/scene-continuity.test.ts > actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'golem' at 390 px
+120s scene DPS golem 390x600: 1.0028
+
+stdout | src/render/scene-continuity.test.ts > actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'crowded' at 390 px
+120s scene DPS crowded 390x600: 1.0003
+
+stdout | src/render/scene-continuity.test.ts > actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'crowded' at 320 px
+120s scene DPS crowded 320x480: 1.0023
+
+ ✓ src/render/scene-continuity.test.ts (39 tests) 26771ms
+   ✓ actual scene continuity and contact > keeps automatic work identical at equal game time across speeds and frame rates  1356ms
+   ✓ actual scene continuity and contact > sounds at effective contact even when the first working frame clears the tile (reduced motion: false)  581ms
+   ✓ actual scene continuity and contact > sounds at effective contact even when the first working frame clears the tile (reduced motion: true)  503ms
+   ✓ actual scene continuity and contact > keeps crawler on a continuous route across successive tool strikes  330ms
+   ✓ actual scene continuity and contact > keeps badger on a continuous route across successive tool strikes  321ms
+   ✓ actual scene continuity and contact > keeps sporeling on a continuous route across successive tool strikes  338ms
+   ✓ actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'crawler' at 1000 px  927ms
+   ✓ actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'badger' at 1000 px  903ms
+   ✓ actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'sporeling' at 1000 px  887ms
+   ✓ actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'golem' at 1000 px  849ms
+   ✓ actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'crowded' at 1000 px  4565ms
+   ✓ actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'crawler' at 390 px  893ms
+   ✓ actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'badger' at 390 px  884ms
+   ✓ actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'sporeling' at 390 px  882ms
+   ✓ actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'golem' at 390 px  846ms
+   ✓ actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'crowded' at 390 px  4960ms
+   ✓ actual scene continuity and contact > keeps displayed DPS honest across 120 seconds: 'crowded' at 320 px  5117ms
+
+ Test Files  60 passed (60)
+      Tests  653 passed (653)
+   Start at  15:11:29
+   Duration  27.46s (transform 1.36s, setup 0ms, collect 3.62s, tests 39.06s, environment 7ms, prepare 3.51s)
+

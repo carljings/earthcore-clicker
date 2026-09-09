@@ -51,6 +51,7 @@ async function open(state, width) {
   const assets = await page.evaluate(() => [...document.querySelectorAll('script[src],link[rel="stylesheet"]')].map(node => node.src || node.href));
   for (const asset of assets) loadedAssets.add(asset);
   if (process.env.QA_EXPECT_JS) assert(assets.some(asset => asset.endsWith(process.env.QA_EXPECT_JS)), `Page did not load expected ${process.env.QA_EXPECT_JS}: ${assets.join(', ')}`);
+  if (process.env.QA_EXPECT_CSS) assert(assets.some(asset => asset.endsWith(process.env.QA_EXPECT_CSS)), `Page did not load expected ${process.env.QA_EXPECT_CSS}: ${assets.join(', ')}`);
   return page;
 }
 const saved = page => page.evaluate(() => JSON.parse(localStorage.getItem('earthcore-clicker-save-v2')));

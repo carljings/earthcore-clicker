@@ -1,0 +1,330 @@
+{
+  "status": "PASS",
+  "createdAt": "2026-09-09T06:58:48.897571+00:00",
+  "sourceCommit": "f8a1717ddbce74c6049f6e90b0af72873bc6c396",
+  "js": "index-B3cqm3Gk.js",
+  "sha256": "16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe",
+  "css": "index-BPWQKGx6.css",
+  "sourceIntegrity": {
+    "candidateProductSourceFiles": 120,
+    "candidateMismatches": [],
+    "frozenSourceFiles": 148,
+    "frozenSourceChanges": [],
+    "frozenDistFiles": 8,
+    "frozenDistChanges": [],
+    "servedOriginalSnapshotChanges": [],
+    "currentWorkspaceProductChanges": []
+  },
+  "qaRevisionFromProductCommit": {
+    "file": "scripts/qa-playthrough.cjs",
+    "committedSha256": "02ed97cac012683bc6ea6d83cbf84f7a081369ca36d8d084fc79a094c66351e2",
+    "executedSha256": "3739bcb928c8f064cfcb6338f960e24d7fe6462dc6d3c59870db37bb3d89be7e",
+    "soleChange": "if(location.origin==='null')return;",
+    "reason": "Skip opaque initial document before storage access; policy inputs, timers, purchase logic, and assertions are unchanged",
+    "verifiedOnlyOpaqueOriginGuard": true
+  },
+  "initialDocumentProbe": {
+    "status": "PASS",
+    "exactFrozenInitializer": true,
+    "auditExitCode": 0,
+    "errors": []
+  },
+  "browser": "147.0.7727.15",
+  "playthrough": {
+    "completed": true,
+    "minutes": 13.433216666666668,
+    "seconds": 805.993,
+    "gameSpeed": 4,
+    "resumedFrom": null,
+    "clicks": 4709,
+    "purchases": 367,
+    "discoveries": 34,
+    "coreData": 1,
+    "errors": [],
+    "process": {
+      "label": "final-x4",
+      "exitCode": 0,
+      "timedOut": false,
+      "hardLimitSeconds": 1500,
+      "startedAt": "2026-09-09T06:43:58.052816+00:00",
+      "seconds": 807.7094449996948
+    },
+    "networkAuditErrors": []
+  },
+  "actualStateRecovery": {
+    "status": "PASS",
+    "process": {
+      "exitCode": 0,
+      "timedOut": false,
+      "startedAt": "2026-09-09T06:57:47.319844+00:00",
+      "seconds": 5.220017910003662
+    },
+    "checks": [
+      {
+        "name": "restore actual completed run",
+        "status": "PASS"
+      },
+      {
+        "name": "completed run reload",
+        "status": "PASS"
+      },
+      {
+        "name": "equip earned discovery and buy affordable research by pointer",
+        "status": "PASS"
+      },
+      {
+        "name": "completed collection and research reload",
+        "status": "PASS"
+      },
+      {
+        "name": "start next expedition by pointer with nonempty permanent state",
+        "status": "PASS"
+      },
+      {
+        "name": "next expedition reload",
+        "status": "PASS"
+      }
+    ],
+    "purchase": {
+      "name": "equip earned discovery and buy affordable research by pointer",
+      "status": "PASS",
+      "equippedId": "amber",
+      "researchId": "drive",
+      "cost": 1,
+      "coreDataBefore": 1,
+      "coreDataAfter": 0,
+      "equipped": [
+        "amber"
+      ],
+      "research": {
+        "drive": 1,
+        "automation": 0,
+        "geology": 0
+      }
+    },
+    "finalState": {
+      "layerIndex": 0,
+      "blockIndex": 0,
+      "dirt": 0,
+      "coreData": 8,
+      "coresReached": 1,
+      "discoveries": [
+        "amber",
+        "seedLocket",
+        "rootIdol",
+        "copperButton",
+        "tideBottle",
+        "trilobiteComb",
+        "pyriteRose",
+        "shellPlate",
+        "emberDie",
+        "quartz",
+        "pyroxeneFeather",
+        "olivineEgg",
+        "basaltLens",
+        "crystalStud",
+        "garnetGear",
+        "pressurePearl",
+        "redNeedle",
+        "spinel",
+        "mantleSpindle",
+        "deepCoral",
+        "mantleGlass",
+        "magmaThread",
+        "ironRaindrop",
+        "ironPearl",
+        "magneticKey",
+        "nickelCrown",
+        "magneticInk",
+        "voidCompass",
+        "gravityEye",
+        "morningFlake",
+        "earthHeart",
+        "coreSeed",
+        "sunMetal",
+        "coreBell"
+      ],
+      "equipped": [
+        "amber"
+      ],
+      "research": {
+        "drive": 1,
+        "automation": 0,
+        "geology": 0
+      },
+      "badges": [
+        "firstDig",
+        "toolRack",
+        "crewFormed",
+        "cacheExpert",
+        "collector",
+        "deepDiver",
+        "coreWitness"
+      ],
+      "relicFragments": [
+        "surfaceRelic",
+        "sedimentRelic",
+        "mantleRelic",
+        "transitionRelic",
+        "lowerMantleRelic",
+        "outerCoreRelic",
+        "innerCoreRelic"
+      ],
+      "tools": {
+        "striker": 0,
+        "resonator": 0,
+        "scanner": 0,
+        "breaker": 0,
+        "capacitor": 0,
+        "extractor": 0
+      },
+      "workers": {
+        "crawler": 0,
+        "sporeling": 0,
+        "golem": 0,
+        "rootkeeper": 0,
+        "badger": 0,
+        "hauler": 0,
+        "surveyor": 0,
+        "engineer": 0,
+        "archivist": 0
+      },
+      "skills": {
+        "force": 0,
+        "tempo": 0,
+        "combo": 0,
+        "critical": 0,
+        "faultBurst": 0,
+        "overdrive": 0,
+        "spoonBalance": 0,
+        "shovelArc": 0,
+        "steadyHands": 0,
+        "comboGuard": 0,
+        "earthbreaker": 0,
+        "manualMastery": 0,
+        "crew": 0,
+        "toolNetwork": 0,
+        "logistics": 0,
+        "coordination": 0,
+        "badgerBond": 0,
+        "maintenance": 0,
+        "sporeTraining": 0,
+        "golemAssembly": 0,
+        "rootChorus": 0,
+        "routePlanning": 0,
+        "nightShift": 0,
+        "autonomousSite": 0,
+        "fortune": 0,
+        "cacheHunting": 0,
+        "appraisal": 0,
+        "archaeology": 0,
+        "relicLore": 0,
+        "market": 0,
+        "rareMap": 0,
+        "cacheYield": 0,
+        "eventCompass": 0,
+        "bulkSale": 0,
+        "deepVault": 0,
+        "deepCatalogue": 0,
+        "commandReserve": 0,
+        "quake": 0,
+        "prospectorSpell": 0,
+        "timeDilation": 0,
+        "commandAmplifier": 0,
+        "magneticHarvest": 0,
+        "echoCast": 0,
+        "faultStorm": 0,
+        "planetPulse": 0,
+        "deepRitual": 0,
+        "earthSong": 0,
+        "coreMastery": 0
+      },
+      "inventory": {
+        "amber": 0,
+        "seedLocket": 0,
+        "rootIdol": 0,
+        "clayWhistle": 0,
+        "copperButton": 0,
+        "surveyToken": 0,
+        "fossil": 0,
+        "trilobiteComb": 0,
+        "pyriteRose": 0,
+        "tideBottle": 0,
+        "shellPlate": 0,
+        "chalkMap": 0,
+        "quartz": 0,
+        "emberDie": 0,
+        "olivineEgg": 0,
+        "pyroxeneFeather": 0,
+        "basaltLens": 0,
+        "thermalCoil": 0,
+        "spinel": 0,
+        "crystalStud": 0,
+        "pressurePearl": 0,
+        "redNeedle": 0,
+        "garnetGear": 0,
+        "phaseSlate": 0,
+        "mantleGlass": 0,
+        "mantleSpindle": 0,
+        "magmaThread": 0,
+        "igneousKite": 0,
+        "deepCoral": 0,
+        "seismicBone": 0,
+        "ironPearl": 0,
+        "ironRaindrop": 0,
+        "magneticInk": 0,
+        "magneticKey": 0,
+        "nickelCrown": 0,
+        "voidCompass": 0,
+        "coreSeed": 0,
+        "morningFlake": 0,
+        "sunMetal": 0,
+        "coreBell": 0,
+        "gravityEye": 0,
+        "earthHeart": 0
+      }
+    },
+    "readout": "Canonical durable envelope read without export/save side effects; actual completion state seeded exactly once; all subsequent changes use real pointer UI input.",
+    "script": "checkpoint-recovery-v3.cjs",
+    "scriptSha256": "0b2c68919f761255c124921c643bf623e77338aad1703a64d95292237e97b482"
+  },
+  "network": {
+    "isolatedContexts": 3,
+    "requests": 36,
+    "allowedNetworkReads": 36,
+    "blockedRequests": [],
+    "uniqueLoadedModules": [
+      {
+        "filename": "index-B3cqm3Gk.js",
+        "sha256": "16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe"
+      }
+    ],
+    "loadedModuleResponses": 6,
+    "errors": [],
+    "consoleErrors": []
+  },
+  "previousEvidence": {
+    "directory": "/tmp/earthcore-qa-10/final-run",
+    "rawPlaythroughProcess": {
+      "label": "final-x4",
+      "exitCode": 1,
+      "timedOut": false,
+      "hardLimitSeconds": 1500,
+      "startedAt": "2026-09-09T06:21:04.728604+00:00",
+      "seconds": 943.5516622066498
+    },
+    "rawAuditErrors": [
+      "Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+    ],
+    "preservedSha256": {
+      "frozen-build.json": "5045895c961c358e817a7e2a8a4918f6052dcc55b5b271bc9d9bd15bf04dae4d",
+      "runtime-playthrough-final-x4.json": "9c75ee1fded09da320d4c8a71b39db87ba75b9c02fcb3692f8394fbb3e49f38f",
+      "playthrough-final-x4.process.json": "0c57ef67e320562dda8f842823a865e9795c497340139087b5b898cdd352403a",
+      "network-audit-final-x4.json": "23bf834d61e559426e0aca1ac3ada72edd04a0641ac8d6004e29dc5f3718dab0",
+      "checkpoint-results.json": "e72ec8a2bb533497ebbe301a41e67bbecf819e29ca59cb07b012f834f2c38277",
+      "initial-document-diagnosis.json": "9632d49ead1d493fd9f83f50012ecf0ba3755d8b409e510bf1d19af2667ccb45",
+      "verification-summary.json": "15d26fb90f043bb39fdcd508df82a6009193eb71daedf71f836daf1bc32430ce"
+    }
+  },
+  "measurementNote": "Real-browser scripted keyboard run at x4; policy timers scaled with speed; not a human playthrough or an unaccelerated time measurement"
+}

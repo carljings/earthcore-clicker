@@ -1,0 +1,28 @@
+{
+  "browser": "Chrome for Testing 147",
+  "copiedOriginalInitScript": true,
+  "resume": null,
+  "events": [
+    {
+      "type": "pageerror",
+      "url": "about:blank",
+      "message": "Failed to read the 'localStorage' property from 'Window': Access is denied for this document.",
+      "stack": "SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.\n    at <anonymous>:2:248\n    at <anonymous>:3:7"
+    },
+    {
+      "type": "newPageResolved",
+      "url": "about:blank",
+      "errorsSoFar": 1
+    },
+    {
+      "type": "navigation",
+      "url": "http://127.0.0.1:4191/earthcore/"
+    },
+    {
+      "type": "productLoaded",
+      "url": "http://127.0.0.1:4191/earthcore/",
+      "module": "/earthcore/assets/index-B3cqm3Gk.js",
+      "errorsSoFar": 1
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-09-09T06:30:37.134Z",
+  "assets": [
+    {
+      "kind": "js",
+      "filename": "index-B3cqm3Gk.js",
+      "status": 200,
+      "sha256": "16de01eb833c4eca152f29dd5c7d91d67058457d0d4981df9f9d983d27881cfe"
+    },
+    {
+      "kind": "css",
+      "filename": "index-BPWQKGx6.css",
+      "status": 200,
+      "sha256": "0c5c9f67baac7c43365e203f597cfdd48862e2d25e55cabafefc927d670419fb"
+    }
+  ]
+}

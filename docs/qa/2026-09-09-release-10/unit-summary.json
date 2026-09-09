@@ -1,0 +1,9 @@
+{
+  "command": "npm test",
+  "sourceCommit": "f8a1717ddbce74c6049f6e90b0af72873bc6c396",
+  "exitCode": 0,
+  "testFiles": 60,
+  "tests": 653,
+  "durationSeconds": 27.46,
+  "logSha256": "29e0b8b0bcb0a17fe2a7b4e7cbd957b190d3dc6eec903f0d386371946f567d11"
+}

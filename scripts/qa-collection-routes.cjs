@@ -8,7 +8,7 @@ fs.mkdirSync(output, { recursive: true });
 const entry = path.join(output, 'fixture-entry.ts'), bundle = path.join(output, 'fixture-engine.cjs');
 fs.writeFileSync(entry, ['state', 'content', 'math', 'simulation'].map(name => `export * from ${JSON.stringify(path.join(root, 'src/game', name))};`).join('\n'));
 execFileSync(path.join(root, 'node_modules/.bin/esbuild'), [entry, '--bundle', '--platform=node', '--format=cjs', `--outfile=${bundle}`], { stdio: 'pipe' });
-const engine = require(bundle), results = [], pageErrors = [], consoleErrors = [], blockedRequests = [], builds = new Set();
+const engine = require(bundle), results = [], pageErrors = [], consoleErrors = [], blockedRequests = [], builds = new Set(), styles = new Set();
 function collectionSeed(options = {}) {
   const state = engine.createInitialState(); state.layerIndex = options.core ? engine.LAYERS.length : 2;
   state.blockHealth = options.core ? 0 : engine.blockHealth(engine.LAYERS[state.layerIndex], 0);
@@ -42,6 +42,8 @@ async function open(state, width) {
   await page.goto(base, { waitUntil: 'domcontentloaded' }); await page.locator('.drill-canvas').waitFor();
   const build = await page.locator('script[type="module"][src]').getAttribute('src'); builds.add(build);
   if (process.env.QA_EXPECT_JS) assert(build.endsWith(process.env.QA_EXPECT_JS), `Expected ${process.env.QA_EXPECT_JS}, got ${build}`);
+  const css = await page.locator('link[rel="stylesheet"]').evaluateAll(nodes => nodes.map(node => node.getAttribute('href'))); for (const asset of css) styles.add(asset);
+  if (process.env.QA_EXPECT_CSS) assert(css.some(asset => asset.endsWith(process.env.QA_EXPECT_CSS)), `Expected ${process.env.QA_EXPECT_CSS}, got ${css.join(', ')}`);
   return page;
 }
 async function archive(page, width) { await activate(page, '[data-store-tab="archive"]', width); }
@@ -78,7 +80,7 @@ async function check(name, state, width, run) {
     const screenshot = `failed-${name}.png`; await page?.screenshot({ path: path.join(output, screenshot), fullPage: true }).catch(() => {});
     results.push({ name, status: 'FAIL', error: error.stack || String(error), screenshot });
   } finally { await page?.context().close(); }
-  fs.writeFileSync(path.join(output, 'results.json'), JSON.stringify({ base, browserVersion: browser.version(), builds: [...builds], boundary: 'Isolated initial saves, fixed Math.random .56, native input and game clocks. No real accounts or server writes.', results, pageErrors, consoleErrors, blockedRequests }, null, 2));
+  fs.writeFileSync(path.join(output, 'results.json'), JSON.stringify({ base, browserVersion: browser.version(), builds: [...builds], styles: [...styles], boundary: 'Isolated initial saves, fixed Math.random .56, native input and game clocks. No real accounts or server writes.', results, pageErrors, consoleErrors, blockedRequests }, null, 2));
   console.log(`${results.at(-1).status} ${name}`);
 }
 (async () => {
