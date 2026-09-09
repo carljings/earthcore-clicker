@@ -79,7 +79,7 @@ describe("mining income follows effective work", () => {
     expect(getManualMiningBaseIncome(state)).toBeCloseTo(1.1); expect(getAutomaticMiningBaseIncome(state)).toBeCloseTo(3.3);
   });
 
-  it.each([[0, 0, 144], [1, 0, 1739], [4, 2, 136080], [6, 4, 2216160]])("quotes the exact existing wealth-cache payment at layer %s with cacheYield %s", (layer, level, reward) => {
+  it.each([[0, 0, 144], [1, 0, 1739], [4, 2, 136080], [6, 4, 88646400]])("quotes the exact wealth-cache payment at layer %s with cacheYield %s", (layer, level, reward) => {
     const state = field(2, layer); state.skills.cacheYield = level; state.sealedCaches = 1;
     const before = JSON.stringify(state); expect(getCacheWealthReward(state)).toBe(reward); expect(JSON.stringify(state)).toBe(before);
     openCache(state, "wealth", () => 1);

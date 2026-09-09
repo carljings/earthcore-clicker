@@ -23,10 +23,12 @@ describe("skill-tree progressive focus", () => {
     expect(skillVisualState(state, skill("tempo"))).toBe("ready");
   });
 
-  it("marks completed and core-gated goals distinctly", () => {
+  it("marks completed and prerequisite-gated goals distinctly", () => {
     const state = createInitialState(); state.skills.force = 8;
     expect(skillVisualState(state, skill("force"))).toBe("maxed");
     expect(skillVisualState(state, skill("coreMastery"))).toBe("locked");
+    state.skills.earthSong = 1; expect(skillVisualState(state, skill("coreMastery"))).toBe("available");
+    state.dirt = 10_000_000_000; expect(skillVisualState(state, skill("coreMastery"))).toBe("ready");
   });
 
   it("reveals new branches only after their dependency level is reached", () => {

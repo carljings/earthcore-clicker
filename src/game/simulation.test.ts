@@ -60,7 +60,7 @@ describe("expanded gameplay loop", () => {
 
   it("supports repeatable prestige research", () => {
     const state = createInitialState();
-    state.layerIndex = LAYERS.length;
+    state.layerIndex = LAYERS.length; state.skills.coreMastery = 1;
     state.discoveries = ["amber", "fossil", "quartz"];
     const result = prestige(state);
     expect(result?.earned).toBe(3);
@@ -210,7 +210,7 @@ describe("expanded gameplay loop", () => {
   });
 
   it("starts later expeditions with rotating geological conditions", () => {
-    const state = createInitialState(); state.layerIndex = LAYERS.length;
+    const state = createInitialState(); state.layerIndex = LAYERS.length; state.skills.coreMastery = 1;
     const next = prestige(state)!.state;
     expect(next.runModifier).toBe("abundant");
     expect(getStats(next).findChance).toBeGreaterThan(getStats(createInitialState()).findChance);

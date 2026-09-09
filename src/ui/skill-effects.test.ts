@@ -275,10 +275,22 @@ describe("skill upgrade explanations", () => {
     expect(describeSkillUpgrade(state, "manualMastery").nextUnlocks).toEqual(["秘术蓄能"]);
   });
 
-  it("includes the core requirement when predicting the final unlock", () => {
+  it("reveals final mastery from earth song on the first expedition", () => {
     const state = createInitialState(); state.skills.deepRitual = 1;
-    expect(describeSkillUpgrade(state, "earthSong").nextUnlocks).toEqual([]);
-    state.coresReached = 1;
     expect(describeSkillUpgrade(state, "earthSong").nextUnlocks).toEqual(["地心主宰"]);
+  });
+
+  it("describes mastery as the paid victory action at final extraction", () => {
+    const state = activeState(); state.layerIndex = 6; state.awaitingDescent = true; state.skills.earthSong = 1;
+    const before = structuredClone(state), effect = describeSkillUpgrade(state, "coreMastery");
+    expect(effect.lines.join(" ")).toContain("10B（10000M）"); expect(effect.lines.join(" ")).toContain("完成后停止作业");
+    expect(effect.lines.join(" ")).not.toContain("→"); expect(effect.immediate).toBe(true); expect(state).toEqual(before);
+  });
+
+  it("explains the remaining excavation after buying mastery early", () => {
+    const state = activeState(); expect(describeSkillUpgrade(state, "coreMastery").note).toContain("仍需挖通内核");
+    state.skills.coreMastery = 1; const owned = describeSkillUpgrade(state, "coreMastery");
+    expect(owned.maxed).toBe(true); expect(owned.lines.join(" ")).toContain("×5"); expect(owned.note).toContain("仍需挖通内核");
+    state.layerIndex = 7; expect(describeSkillUpgrade(state, "coreMastery").note).toContain("作业已停止");
   });
 });

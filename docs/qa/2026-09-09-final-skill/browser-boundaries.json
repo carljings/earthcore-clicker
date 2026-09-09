@@ -1,0 +1,273 @@
+{
+  "engines": [
+    {
+      "engine": "chromium",
+      "builds": [
+        "/earthcore/assets/index-CO9XHJ0r.js"
+      ],
+      "checks": [
+        {
+          "name": "legacy-save-extraction-and-goal-navigation",
+          "width": 1280,
+          "status": "passed"
+        },
+        {
+          "name": "one-dirt-short-refuses-final-purchase",
+          "width": 1280,
+          "status": "passed"
+        },
+        {
+          "name": "exact-ten-billion-completes-and-persists",
+          "width": 1280,
+          "status": "passed"
+        },
+        {
+          "name": "legacy-save-extraction-and-goal-navigation",
+          "width": 390,
+          "status": "passed"
+        },
+        {
+          "name": "one-dirt-short-refuses-final-purchase",
+          "width": 390,
+          "status": "passed"
+        },
+        {
+          "name": "exact-ten-billion-completes-and-persists",
+          "width": 390,
+          "status": "passed"
+        },
+        {
+          "name": "legacy-save-extraction-and-goal-navigation",
+          "width": 320,
+          "status": "passed"
+        },
+        {
+          "name": "one-dirt-short-refuses-final-purchase",
+          "width": 320,
+          "status": "passed"
+        },
+        {
+          "name": "exact-ten-billion-completes-and-persists",
+          "width": 320,
+          "status": "passed"
+        },
+        {
+          "name": "legacy-auto-extraction-continues",
+          "width": 1280,
+          "status": "passed"
+        },
+        {
+          "name": "early-mastery-still-requires-inner-core-clear",
+          "width": 1280,
+          "status": "passed"
+        }
+      ],
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "engine": "webkit",
+      "builds": [
+        "/earthcore/assets/index-CO9XHJ0r.js"
+      ],
+      "checks": [
+        {
+          "name": "legacy-save-extraction-and-goal-navigation",
+          "width": 1280,
+          "status": "passed"
+        },
+        {
+          "name": "one-dirt-short-refuses-final-purchase",
+          "width": 1280,
+          "status": "passed"
+        },
+        {
+          "name": "exact-ten-billion-completes-and-persists",
+          "width": 1280,
+          "status": "passed"
+        },
+        {
+          "name": "legacy-save-extraction-and-goal-navigation",
+          "width": 390,
+          "status": "passed"
+        },
+        {
+          "name": "one-dirt-short-refuses-final-purchase",
+          "width": 390,
+          "status": "passed"
+        },
+        {
+          "name": "exact-ten-billion-completes-and-persists",
+          "width": 390,
+          "status": "passed"
+        },
+        {
+          "name": "legacy-save-extraction-and-goal-navigation",
+          "width": 320,
+          "status": "passed"
+        },
+        {
+          "name": "one-dirt-short-refuses-final-purchase",
+          "width": 320,
+          "status": "passed"
+        },
+        {
+          "name": "exact-ten-billion-completes-and-persists",
+          "width": 320,
+          "status": "passed"
+        },
+        {
+          "name": "legacy-auto-extraction-continues",
+          "width": 1280,
+          "status": "passed"
+        },
+        {
+          "name": "early-mastery-still-requires-inner-core-clear",
+          "width": 1280,
+          "status": "passed"
+        }
+      ],
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "engine": "firefox",
+      "builds": [
+        "/earthcore/assets/index-CO9XHJ0r.js"
+      ],
+      "checks": [
+        {
+          "name": "legacy-save-extraction-and-goal-navigation",
+          "width": 1280,
+          "status": "passed"
+        },
+        {
+          "name": "one-dirt-short-refuses-final-purchase",
+          "width": 1280,
+          "status": "passed"
+        },
+        {
+          "name": "exact-ten-billion-completes-and-persists",
+          "width": 1280,
+          "status": "passed"
+        },
+        {
+          "name": "legacy-save-extraction-and-goal-navigation",
+          "width": 390,
+          "status": "passed"
+        },
+        {
+          "name": "one-dirt-short-refuses-final-purchase",
+          "width": 390,
+          "status": "passed"
+        },
+        {
+          "name": "exact-ten-billion-completes-and-persists",
+          "width": 390,
+          "status": "passed"
+        },
+        {
+          "name": "legacy-save-extraction-and-goal-navigation",
+          "width": 320,
+          "status": "passed"
+        },
+        {
+          "name": "one-dirt-short-refuses-final-purchase",
+          "width": 320,
+          "status": "passed"
+        },
+        {
+          "name": "exact-ten-billion-completes-and-persists",
+          "width": 320,
+          "status": "passed"
+        },
+        {
+          "name": "legacy-auto-extraction-continues",
+          "width": 1280,
+          "status": "passed"
+        },
+        {
+          "name": "early-mastery-still-requires-inner-core-clear",
+          "width": 1280,
+          "status": "passed"
+        }
+      ],
+      "pageErrors": [],
+      "consoleErrors": []
+    }
+  ],
+  "regressions": [
+    {
+      "name": "save",
+      "checks": [
+        {
+          "name": "quota failure exports live progress and recovers visibly",
+          "status": "PASS"
+        },
+        {
+          "name": "failed confirmed reset preserves current and legacy saves",
+          "status": "PASS"
+        },
+        {
+          "name": "delayed local response preserves keyboard gains",
+          "status": "PASS"
+        },
+        {
+          "name": "delayed equal response preserves keyboard gains",
+          "status": "PASS"
+        },
+        {
+          "name": "delayed upload response preserves keyboard gains",
+          "status": "PASS"
+        },
+        {
+          "name": "new remote smart sync conflicts with fresh local gains",
+          "status": "PASS"
+        },
+        {
+          "name": "confirmed import invalidates an older pending cloud response",
+          "status": "PASS"
+        },
+        {
+          "name": "confirmed reset invalidates an older pending cloud response",
+          "status": "PASS"
+        },
+        {
+          "name": "leaving a page prevents a pending response from replacing its final save",
+          "status": "PASS"
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "input",
+      "checks": [
+        {
+          "name": "cache-keeps-pointer-hold",
+          "status": "PASS"
+        },
+        {
+          "name": "cache-with-space-keeps-pointer-hold",
+          "status": "PASS"
+        },
+        {
+          "name": "no-cache-control-keeps-pointer-hold",
+          "status": "PASS"
+        },
+        {
+          "name": "drag-outside-original-bounds-stops",
+          "status": "PASS"
+        },
+        {
+          "name": "release-stops-and-new-position-restarts",
+          "status": "PASS"
+        },
+        {
+          "name": "injected-blur-and-hidden-clear-held-bounds",
+          "status": "PASS"
+        }
+      ],
+      "pageErrors": []
+    }
+  ]
+}

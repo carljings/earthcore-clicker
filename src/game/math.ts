@@ -1,4 +1,4 @@
-import { DEEP_EXPEDITION, EARTH_DEPTH_KM, LAYERS, RESEARCH, TREASURES } from "./content";
+import { CORE_REWARD_MULTIPLIER, DEEP_EXPEDITION, EARTH_DEPTH_KM, LAYERS, RESEARCH, TREASURES } from "./content";
 import type { GameState, GameStats, Layer, ResearchId, RunRules, WorkerId } from "./types";
 
 export type AutoWorkerKind = "crawler" | "sporeling" | "golem" | "badger";
@@ -22,7 +22,7 @@ export function getWorkerBasePower(state: Pick<GameState, "runRules">, id: Worke
 
 export function getLayerDirt(state: Pick<GameState, "runRules" | "layerIndex">): number {
   const layer = LAYERS[Math.min(state.layerIndex, LAYERS.length - 1)];
-  return layer.dirt * (state.runRules === 2 && state.layerIndex > 0 ? DEEP_EXPEDITION.layerYield : 1);
+  return layer.dirt * (state.runRules === 2 && state.layerIndex > 0 ? DEEP_EXPEDITION.layerYield : 1) * (state.layerIndex >= LAYERS.length - 1 ? CORE_REWARD_MULTIPLIER : 1);
 }
 
 export function getAutoWorkerContributions(state: GameState): Record<AutoWorkerKind, number> {

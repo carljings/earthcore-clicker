@@ -1,9 +1,10 @@
 import { BADGES, CONTRACTS, EVENTS, LAYERS, RELIC_FRAGMENTS, SKILLS, TREASURES } from "./content";
+import { hasWon } from "./finale";
 import { blockHealth } from "./math";
 import { createTerrain, createTerrainFromProgress, normalizeTerrain, restoreExhaustedTerrain } from "./terrain";
 import type { BadgeId, ContractId, GameState, RelicFragmentId, ResearchId, RunModifier, SkillId, ToolId, TreasureId, WorkerId } from "./types";
 
-export const SAVE_VERSION = 7;
+export const SAVE_VERSION = 8;
 const MAX_LEVEL = 10_000;
 const zeroRecord = <T extends string>(keys: readonly T[]): Record<T, number> => Object.fromEntries(keys.map((key) => [key, 0])) as Record<T, number>;
 const numberLevel = (value: unknown, max = MAX_LEVEL) => typeof value === "number" && Number.isFinite(value) ? Math.max(0, Math.min(max, Math.floor(value))) : 0;
@@ -61,6 +62,11 @@ export function normalizeState(candidate: Partial<GameState> & UnknownRecord, no
   migrated.equipped = migrated.equipped.filter((id) => migrated.discoveries.includes(id));
   if (![migrated.dirt, migrated.coreData, migrated.layerIndex, migrated.blockIndex, migrated.blockHealth, migrated.combo, migrated.eventSeconds, migrated.lastSavedAt].every(Number.isFinite)) return initial;
   migrated.dirt = Math.max(0, migrated.dirt); migrated.coreData = numberLevel(migrated.coreData, 1_000_000); migrated.combo = Math.max(0, Math.min(40, migrated.combo)); migrated.eventSeconds = Math.max(0, Math.min(120, migrated.eventSeconds)); migrated.lastSavedAt = Math.max(0, Math.floor(migrated.lastSavedAt));
+  // Previous runs stopped at core contact before the final skill could be bought.
+  if (migrated.layerIndex === LAYERS.length && !hasWon(migrated)) {
+    migrated.layerIndex = LAYERS.length - 1; migrated.blockIndex = LAYERS[migrated.layerIndex].blocks - 1; migrated.awaitingDescent = true;
+    migrated.blockHealth = Math.ceil(blockHealth(LAYERS[migrated.layerIndex], migrated.blockIndex, runRules) * 1.25);
+  }
   // Each chapter has at most one event, whose failure can add 20% durability.
   if (migrated.layerIndex < LAYERS.length) { const layer = LAYERS[migrated.layerIndex]; migrated.blockIndex = Math.min(layer.blocks - 1, migrated.blockIndex); const maxHp = Math.ceil(blockHealth(layer, migrated.blockIndex, runRules) * (migrated.awaitingDescent ? 1.25 : 1)); migrated.blockHealth = Math.max(.01, Math.min(Math.ceil(maxHp * 1.2), migrated.blockHealth)); }
   else { migrated.blockHealth = 0; migrated.awaitingDescent = false; }

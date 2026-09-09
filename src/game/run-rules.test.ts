@@ -16,7 +16,7 @@ describe("versioned expedition rules", () => {
     previous.inventory.amber = 11; previous.discoveries = ["amber"]; previous.equipped = ["amber"];
     const { runRules: _oldFlag, ...saved } = previous;
     const loaded = normalizeState(saved, 2_000);
-    expect(loaded.runRules).toBe(1); expect(loaded.version).toBe(7);
+    expect(loaded.runRules).toBe(1); expect(loaded.version).toBe(8);
     expect(loaded.terrain).toEqual(previous.terrain); expect(loaded.blockHealth).toBe(previous.blockHealth);
     expect(loaded.dirt).toBe(previous.dirt); expect(loaded.inventory).toEqual(previous.inventory);
     expect(loaded.tools).toEqual(previous.tools); expect(loaded.workers).toEqual(previous.workers); expect(loaded.skills).toEqual(previous.skills);
@@ -29,7 +29,7 @@ describe("versioned expedition rules", () => {
 
   it("starts new and renewed expeditions in deep rules, retaining permanent discoveries", () => {
     expect(normalizeState({}).runRules).toBe(2);
-    const completed = createInitialState(); completed.runRules = 1; completed.layerIndex = LAYERS.length;
+    const completed = createInitialState(); completed.runRules = 1; completed.layerIndex = LAYERS.length; completed.skills.coreMastery = 1;
     completed.discoveries = ["amber"]; completed.research.drive = 2;
     const next = prestige(completed, 1_000)!.state;
     expect(next.runRules).toBe(2); expect(next.terrain.every(tile => tile.stage === 0 && tile.health === 480)).toBe(true);
@@ -111,11 +111,10 @@ describe("versioned expedition rules", () => {
     advanceTime(offline, 10, () => 1); expect(offline.dirt).toBe(balance);
   });
 
-  it("keeps the final skill exactly ten billion and gated behind a completed expedition", () => {
+  it("keeps the final skill exactly ten billion and purchasable before the first completion", () => {
     const state = createInitialState(); state.dirt = 10_000_000_000;
     for (const skill of SKILLS) state.skills[skill.id as SkillId] = skill.id === "coreMastery" ? 0 : skill.maxLevel ?? 0;
-    expect(canPurchase(state, "coreMastery")).toBe(false);
-    state.coresReached = 1; state.dirt -= 1; expect(canPurchase(state, "coreMastery")).toBe(false);
+    state.dirt -= 1; expect(canPurchase(state, "coreMastery")).toBe(false);
     state.dirt += 1; const before = getStats(state).clickDamage;
     expect(purchase(state, "coreMastery")).toBe(true); expect(state.dirt).toBe(0); expect(state.skills.coreMastery).toBe(1);
     expect(getStats(state).clickDamage).toBeCloseTo(before * 5);

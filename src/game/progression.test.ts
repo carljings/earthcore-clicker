@@ -43,7 +43,7 @@ describe("badges and relic mural progression", () => {
 
   it("keeps mural fragments and badges after prestige", () => {
     const state = createInitialState();
-    state.layerIndex = 7; state.relicFragments = ["surfaceRelic", "sedimentRelic"]; state.badges = ["firstDig"];
+    state.layerIndex = 7; state.skills.coreMastery = 1; state.relicFragments = ["surfaceRelic", "sedimentRelic"]; state.badges = ["firstDig"];
     const result = prestige(state, 2_000)!;
     expect(result.state.relicFragments).toEqual(state.relicFragments);
     expect(result.state.badges).toEqual(state.badges);

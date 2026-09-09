@@ -210,7 +210,9 @@ The 64px status receipt has a fixed 76px allocation including spacing, even whil
 
 A replacement message also respects an ongoing hover or focus pause. Leaving the receipt grants four full seconds before dismissal. On screens at most 920px wide and 600px high, the save drawer uses the safe-area height and keeps its heading and close control fixed while its contents scroll; import confirmation keeps priority over drawer dismissal.
 
-The completion action goes directly to permanent research. That area shows the core-data balance and the adjacent next-expedition action states which progress resets. Short landscape layouts show the three research options in columns.
+Reaching the inner core opens continued extraction. A compact panel below the field shows the spendable balance against the 10B (10,000M) final skill, the remaining amount and the next legal prerequisite. Its action only opens that skill for inspection. On narrow screens the field leaves room for this new objective. Rock and wealth-cache rewards in the inner core are ×40; base work and treasure prices are unchanged. No descent or next-expedition action is available until the final skill is paid for and the inner core is cleared.
+
+Only actual completion opens the final card. Its action goes directly to permanent research. That area shows the core-data balance and the adjacent next-expedition action states which progress resets. Short landscape layouts show the three research options in columns.
 
 At completion, ineffective field commands and active boost chips are hidden, current work is zero, and the data panel states that work has stopped. Its opened panel sits above the completion shortcut; completion metrics use two columns to keep status words readable. Store guidance distinguishes retained digging capability from current work and names the run upgrades that reset. Wealth, survey, calibration and residual events still grant useful immediate rewards. A cache is retained if it would add neither an item nor an effective boost window; existing long power boosts are not charged again.
 

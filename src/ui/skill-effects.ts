@@ -1,5 +1,6 @@
 import { fieldCommandCost } from "../game/actions";
 import { FIELD_COMMANDS, RELIC_FRAGMENTS, SKILLS, TREASURE_TIER_CHANCES, WORKERS } from "../game/content";
+import { hasWon, isFinaleExtraction } from "../game/finale";
 import { getLayerDirt, getStats } from "../game/math";
 import type { GameState, GameStats, PurchaseDefinition, SkillId, WorkerId } from "../game/types";
 
@@ -53,6 +54,8 @@ function rareBias(state: GameState): number {
 
 export function describeSkillUpgrade(state: GameState, id: SkillId): SkillUpgradeDescription {
   const definition = SKILLS.find((entry) => entry.id === id)!, level = state.skills[id], maximum = definition.maxLevel!;
+  if (id === "coreMastery" && level >= maximum) return { lines: [hasWon(state) ? "地心主宰已掌握 · 远征完成" : "地心主宰已掌握 · 全部产能 ×5"], note: hasWon(state) ? "远征已完成，作业已停止" : "仍需挖通内核才能完成远征", immediate: false, nextUnlocks: [], maxed: true };
+  if (id === "coreMastery" && isFinaleExtraction(state)) return { lines: ["花费 10B（10000M）泥土完成远征", "完成后停止作业"], note: "需先掌握大地回响。购买后完成远征，可整理宝物或开启下一轮。", immediate: true, nextUnlocks: [], maxed: false };
   if (level >= maximum) return { lines: [`技能等级 L${level}/${maximum}`], note: "已满级，当前效果保留", immediate: false, nextUnlocks: [], maxed: true };
   const next: GameState = { ...state, skills: { ...state.skills, [id]: Math.min(maximum, level + 1) } };
   const before = getStats(state), after = getStats(next), keys = EFFECT_STATS[id], lines = keys.map((key) => statLine(key, before, after)), notes: string[] = [];
@@ -159,6 +162,7 @@ export function describeSkillUpgrade(state: GameState, id: SkillId): SkillUpgrad
     notes.push(Object.values(state.boosts).some((seconds) => seconds > 0) ? "已开启的对应强化立即更新，未开启的在下次生效；剩余时长不变" : "当前未开启强化；下次对应强化生效，包含容器与事件给予的强化");
   }
   if (["planetPulse", "deepRitual", "earthSong", "coreMastery"].includes(id)) notes.push(change("出售系数也同步增强", before.saleMultiplier, after.saleMultiplier, factor));
+  if (id === "coreMastery") notes.push("购买后仍需挖通内核，才能完成远征");
   if (before.atCore) { immediate = differs(before.saleMultiplier, after.saleMultiplier) || differs(before.inventoryCapacity, after.inventoryCapacity); notes.push("本轮已到地心，没有可挖地块；仍可出售与开箱，重生会重置本轮技能"); }
   const nextUnlocks = SKILLS.filter((entry) => state.skills[entry.id as SkillId] < (entry.maxLevel ?? Infinity) && !requirementsMet(state, entry) && requirementsMet(next, entry)).map((entry) => entry.name);
   return { lines: lines.slice(0, 3), note: notes.join("；"), immediate, nextUnlocks, maxed: false };

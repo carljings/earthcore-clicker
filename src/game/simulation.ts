@@ -1,4 +1,5 @@
 import { EVENTS, EVENT_PUSH_SUCCESS_CHANCE, LAYERS, RELIC_FRAGMENTS, TREASURES } from "./content";
+import { completeExpedition, hasWon } from "./finale";
 import { blockHealth, boostEffectValue, canExtendFindBoost, getCollectionBonuses, getInventoryCapacity, getLayerDirt, getStats } from "./math";
 import { getAutomaticMiningBaseIncome, getBlockDirtReward, getCacheWealthReward, getManualMiningBaseIncome, getProgressMiningIncome, MINING_PROGRESS_SHARE } from "./mining-income";
 import { createInitialState } from "./state";
@@ -68,8 +69,8 @@ function completeBlock(state: GameState, random: RandomSource): void {
   if (state.awaitingDescent) { state.blockHealth = Math.ceil(blockHealth(layer, layer.blocks - 1, state.runRules) * 1.25); return; }
   state.blockIndex += 1; state.combo = Math.max(0, state.combo - 2);
   if (state.blockIndex < layer.blocks) { state.blockHealth = blockHealth(layer, state.blockIndex, state.runRules); return; }
-  if (state.layerIndex === LAYERS.length - 1) { guaranteeLayerTreasure(state); guaranteeLayerRelic(state); state.sealedCaches += 2; state.layerIndex = LAYERS.length; state.blockIndex = 0; state.blockHealth = 0; state.awaitingDescent = false; state.runStats.layersCleared += 1; return; }
-  state.blockIndex = layer.blocks - 1; state.awaitingDescent = true; state.blockHealth = Math.ceil(blockHealth(layer, state.blockIndex, state.runRules) * 1.25); state.runStats.layersCleared += 1; state.sealedCaches += 1; guaranteeLayerTreasure(state); guaranteeLayerRelic(state);
+  state.blockIndex = layer.blocks - 1; state.awaitingDescent = true; state.blockHealth = Math.ceil(blockHealth(layer, state.blockIndex, state.runRules) * 1.25); state.runStats.layersCleared += 1; state.sealedCaches += state.layerIndex === LAYERS.length - 1 ? 2 : 1; guaranteeLayerTreasure(state); guaranteeLayerRelic(state);
+  completeExpedition(state);
 }
 
 export function maybeDiscoverRelic(state: GameState, random: RandomSource = Math.random): RelicFragmentDefinition | null {
@@ -220,7 +221,7 @@ export function estimateOffline(state: GameState, seconds: number, random: Rando
 }
 
 export function prestige(state: GameState, now = Date.now()): { state: GameState; earned: number } | null {
-  if (state.layerIndex < LAYERS.length) return null;
+  if (!hasWon(state)) return null;
   const earned = Math.max(3, 3 + Math.floor(state.discoveries.length / 6) + Math.floor(state.coresReached / 2));
   const next = createInitialState(now), modifiers: RunModifier[] = ["abundant", "fractured", "volatile"]; next.coreData = state.coreData + earned; next.research = { ...state.research }; next.discoveries = [...state.discoveries] as TreasureId[]; next.equipped = [...state.equipped]; next.badges = [...state.badges]; next.relicFragments = [...state.relicFragments]; next.coresReached = state.coresReached + 1; next.runModifier = modifiers[state.coresReached % modifiers.length];
   return { state: next, earned };

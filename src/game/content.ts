@@ -1,6 +1,7 @@
 import type { BadgeDefinition, ContractDefinition, FieldCommandDefinition, Layer, PurchaseDefinition, RelicFragmentDefinition, ResearchDefinition, TreasureDefinition } from "./types";
 
 export const EARTH_DEPTH_KM = 6371;
+export const CORE_REWARD_MULTIPLIER = 40;
 
 export const DEEP_EXPEDITION = {
   layerHealth: [1, 200, 160, 240, 500, 500, 500],
@@ -116,7 +117,7 @@ export const SKILLS: PurchaseDefinition[] = [
   { id: "planetPulse", name: "行星脉冲", tag: "秘术树", description: "全部产能 +60%", baseCost: 120000000, scale: 2.5, maxLevel: 2, requires: [{ id: "magneticHarvest", level: 3 }, { id: "echoCast", level: 3 }, { id: "faultStorm", level: 3 }] },
   { id: "deepRitual", name: "深层仪式", tag: "秘术树", description: "全部产能 ×2", baseCost: 350000000, scale: 1, maxLevel: 1, requires: { id: "planetPulse", level: 2 } },
   { id: "earthSong", name: "大地回响", tag: "秘术树", description: "全部产能 ×2", baseCost: 1000000000, scale: 1, maxLevel: 1, requires: { id: "deepRitual", level: 1 } },
-  { id: "coreMastery", name: "地心主宰", tag: "秘术树", description: "终极目标：全部产能再 ×5", baseCost: 10000000000, scale: 1, maxLevel: 1, requires: { id: "earthSong", level: 1 }, minCores: 1 }
+  { id: "coreMastery", name: "地心主宰", tag: "秘术树", description: "终极突破：全部产能再 ×5，内核挖通后完成远征", baseCost: 10000000000, scale: 1, maxLevel: 1, requires: { id: "earthSong", level: 1 } }
 ];
 
 export const RESEARCH: ResearchDefinition[] = [

@@ -37,6 +37,16 @@ describe("collection routes follow the actual layer pools", () => {
     expect(progress.target).toBe("field"); expect(state.awaitingDescent).toBe(true);
   });
 
+  it.each(["missing", "inner-core", "all"] as const)("keeps final extraction optional with %s collections", (collection) => {
+    const state = createInitialState(); state.layerIndex = LAYERS.length - 1; state.awaitingDescent = true; state.sealedCaches = 4;
+    if (collection !== "missing") state.discoveries = TREASURES.filter((item) => collection === "all" || item.minLayer === state.layerIndex).map((item) => item.id);
+    const before = structuredClone(state), progress = collectionProgress(state);
+    expect(progress.target).toBe("field"); expect(progress.guidance).toContain("10B"); expect(progress.guidance).toContain("购买地心主宰");
+    expect(progress.guidance).not.toContain("下潜"); expect(progress.guidance).not.toContain("下一层"); expect(state).toEqual(before);
+    if (collection === "missing") expect(progress.action).toContain("寻宝");
+    if (collection === "all") expect(progress.guidance).toContain("所有藏品已集齐");
+  });
+
   it.each([0, 6])("sends a complete layer %s back to valid progression", layerIndex => {
     const state = createInitialState(); state.layerIndex = layerIndex; state.discoveries = TREASURES.filter(item => item.minLayer === layerIndex).map(item => item.id);
     const progress = collectionProgress(state);

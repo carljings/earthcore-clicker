@@ -1,5 +1,6 @@
 import { canActivateFieldCommand, canPurchase, contractProgress, fieldCommandCost, fieldCommandDuration, getPurchaseLevel, isContractReady } from "../game/actions";
 import { BADGES, CONTRACTS, FIELD_COMMANDS, LAYERS, RELIC_FRAGMENTS, RESEARCH, SKILLS, TOOLS, TREASURES, WORKERS } from "../game/content";
+import { hasWon, isFinaleExtraction } from "../game/finale";
 import { costAtLevel, formatNumber, getStats, getWorkerBasePower, researchCost } from "../game/math";
 import type { ContractId, FieldCommandId, GameState, PurchaseDefinition, PurchaseId, ResearchId, SkillId, TreasureId, WorkerId } from "../game/types";
 import { createSkillMapController } from "./skill-map";
@@ -53,6 +54,7 @@ export interface StoreRefs {
   openBackpack: () => void;
   openArchive: () => void;
   openResearch: () => void;
+  openSkill: (id: SkillId) => void;
   openTab: (name: "tools" | "workers" | "skills" | "backpack" | "archive") => void;
   closeSkillMap: () => void;
 }
@@ -93,17 +95,19 @@ export function createStore(onPurchase: (id: PurchaseId) => void, onResearch: (i
   const selectTab = (name: string, resetScroll = true) => { if (name !== "skills") lastNonSkillTab = name; for (const [key, panel] of Object.entries(panels)) panel.hidden = key !== name; for (const button of tabButtons) { const selected = button.dataset.storeTab === name; button.classList.toggle("active", selected); button.setAttribute("aria-selected", String(selected)); } element.classList.toggle("skill-mode", name === "skills"); element.classList.toggle("backpack-mode", name === "backpack"); if (resetScroll) { storeScroll.scrollTop = 0; storeScroll.scrollLeft = 0; } if (name === "skills") skillMap.activate(); if (name === "archive" && refs.currentState) renderCollection(refs, refs.currentState); element.dispatchEvent(new CustomEvent("store-tab-change", { detail: name })); };
   const closeSkillMap = () => { if (!element.classList.contains("skill-mode")) return; selectTab(lastNonSkillTab, false); };
   const openResearch = () => { selectTab("archive"); researchZone.scrollIntoView({ block: "start" }); researchHeading.focus({ preventScroll: true }); };
+  const openSkill = (id: SkillId) => { selectTab("skills"); const card = purchaseCards.get(id)!; if (!card.hidden) card.focus({ preventScroll: true }); skillMap.focusCurrent(); };
   const returnToField = () => { if (!element.classList.contains("skill-mode")) return; closeSkillMap(); element.dispatchEvent(new CustomEvent("return-to-field")); };
   for (const button of tabButtons) button.addEventListener("click", () => { const name = button.dataset.storeTab ?? "tools"; selectTab(name); if (name === "archive" && window.matchMedia("(max-width: 920px)").matches) element.scrollIntoView({ block: "start" }); }); skillClose.addEventListener("click", returnToField); element.addEventListener("keydown", (event) => { if (event.key !== "Escape" || !element.classList.contains("skill-mode")) return; event.preventDefault(); returnToField(); }); selectTab("tools");
   const treasureDetails = document.createElement("section"); treasureDetails.className = "treasure-details"; treasureDetails.setAttribute("aria-label", "选中宝物详情");
   treasureDetails.innerHTML = `<div class="treasure-detail-heading"><span class="treasure-detail-icon" aria-hidden="true"></span><div><b data-treasure-name>背包还是空的</b><span data-treasure-info></span></div><strong data-treasure-price></strong></div><div class="treasure-actions"><button type="button" data-sell-one>出售 1 件</button><button type="button" data-sell-stack>出售整叠</button></div><details class="treasure-lore"><summary>收藏效果 · 出售后保留</summary><p data-treasure-effect>挖到宝物后，在这里查看详情和出售。</p></details>`;
   mustFind(element, ".backpack-hint").after(treasureDetails);
   mustFind(treasureDetails, ".treasure-actions").append(sellAll);
-  const refs: StoreRefs = { element, closeSkillMap, openResearch, openTab: (name) => { selectTab(name); if (name !== "skills") element.scrollIntoView({ block: "start" }); }, storeDirt, nextGoal, purchaseCards, researchCards, contractCards, commandCards, crewLedger: mustFind(crewLedger, "[data-crew-ledger]"), badgeWall: mustFind(element, ".badge-wall"), relicMosaic: mustFind(element, ".relic-mosaic"), relicBonus: mustFind(element, ".relic-bonus"), skillReady: mustFind(element, "[data-skill-ready]"), skillNext: mustFind(element, "[data-skill-next]"), skillDirt: mustFind(element, "[data-skill-dirt]"), skillInspector, prestige, backpackGrid: mustFind(element, ".backpack-grid"), backpackCapacity: mustFind(element, "[data-backpack-capacity]"), backpackItems: mustFind(element, "[data-backpack-items]"), backpackValue: mustFind(element, "[data-backpack-value]"), backpackHint: mustFind(element, ".backpack-hint"), treasureDetails, sellAll, discoveries: mustFind(element, ".discoveries"), collectionLoadout, onEquip, onSellItem, openBackpack: () => { selectTab("backpack"); element.scrollIntoView({ block: "nearest" }); }, openArchive: () => { selectTab("archive"); element.scrollIntoView({ block: "nearest" }); } };
+  const refs: StoreRefs = { element, closeSkillMap, openResearch, openSkill, openTab: (name) => { selectTab(name); if (name !== "skills") element.scrollIntoView({ block: "start" }); }, storeDirt, nextGoal, purchaseCards, researchCards, contractCards, commandCards, crewLedger: mustFind(crewLedger, "[data-crew-ledger]"), badgeWall: mustFind(element, ".badge-wall"), relicMosaic: mustFind(element, ".relic-mosaic"), relicBonus: mustFind(element, ".relic-bonus"), skillReady: mustFind(element, "[data-skill-ready]"), skillNext: mustFind(element, "[data-skill-next]"), skillDirt: mustFind(element, "[data-skill-dirt]"), skillInspector, prestige, backpackGrid: mustFind(element, ".backpack-grid"), backpackCapacity: mustFind(element, "[data-backpack-capacity]"), backpackItems: mustFind(element, "[data-backpack-items]"), backpackValue: mustFind(element, "[data-backpack-value]"), backpackHint: mustFind(element, ".backpack-hint"), treasureDetails, sellAll, discoveries: mustFind(element, ".discoveries"), collectionLoadout, onEquip, onSellItem, openBackpack: () => { selectTab("backpack"); element.scrollIntoView({ block: "nearest" }); }, openArchive: () => { selectTab("archive"); element.scrollIntoView({ block: "nearest" }); } };
   mustFind(nextGoal, ".next-goal-action").addEventListener("click", () => {
     if (!refs.currentState) return;
     const goal = progressGoal(refs.currentState);
     if (goal.target === "research") { openResearch(); return; }
+    if (goal.target === "skills") { openSkill(goal.purchaseId as SkillId); return; }
     if (goal.target === "field" || goal.target === "cache") { element.dispatchEvent(new CustomEvent(`${goal.target}-goal`, { bubbles: true })); return; }
     if (goal.target === "contracts") { selectTab("tools"); const zone = mustFind<HTMLDetailsElement>(element, ".contract-zone"); zone.open = true; const card = contractCards.get(goal.contractId!)!; card.scrollIntoView({ block: "center" }); card.focus({ preventScroll: true }); return; }
     selectTab(goal.target);
@@ -175,7 +179,7 @@ function renderSkillInspector(inspector: HTMLElement, item: PurchaseDefinition, 
   const costText = `等级 ${card.dataset.level ?? 0}/${item.maxLevel ?? "∞"} · ${card.querySelector("em")?.textContent ?? ""}${visualState === "available" ? ` · 还差 ${card.dataset.shortfall ?? "0"}` : ""}`;
   const effect = gameState ? describeSkillUpgrade(gameState, id) : undefined, lines = [...(effect?.lines ?? [])];
   let incomeNote = "";
-  if (gameState && effect && !effect.maxed) {
+  if (gameState && effect && !effect.maxed && !(id === "coreMastery" && isFinaleExtraction(gameState))) {
     const before = getMiningIncomeProjection(gameState), after = getMiningIncomeProjection({ ...gameState, skills: { ...gameState.skills, [id]: gameState.skills[id] + 1 } });
     const auto = Math.abs(after.automaticPerSecond - before.automaticPerSecond) > 1e-7, manual = Math.abs(after.manualPerHit - before.manualPerHit) > 1e-7;
     const value = (amount: number) => amount.toLocaleString("zh-CN", { maximumFractionDigits: 2 });
@@ -189,7 +193,7 @@ function renderSkillInspector(inspector: HTMLElement, item: PurchaseDefinition, 
   const changedSkill = inspector.dataset.effectSkill !== id; inspector.dataset.signature = signature; inspector.dataset.skillState = visualState; inspector.dataset.effectSkill = id;
   mustFind(inspector, "[data-skill-inspector-route]").textContent = `${routes[item.tag] ?? item.tag} · ${states[visualState] ?? visualState}`;
   mustFind(inspector, "[data-skill-inspector-name]").textContent = item.name;
-  mustFind(inspector, "[data-skill-inspector-effect]").textContent = item.description;
+  mustFind(inspector, "[data-skill-inspector-effect]").textContent = id === "coreMastery" && gameState && isFinaleExtraction(gameState) ? "花费 10B 完成远征，完成后停止作业" : item.description;
   mustFind(inspector, "[data-skill-inspector-cost]").textContent = costText;
   const preview = mustFind(inspector, ".skill-effect-preview"); preview.hidden = !effect;
   if (effect && gameState) {
@@ -279,8 +283,8 @@ export function renderStore(refs: StoreRefs, state: GameState): void {
   const count = refs.element.querySelector(".discovery-head span"); if (count) count.textContent = `${state.discoveries.length} / 42`;
   renderArchiveProgress(refs, state);
   mustFind(refs.element, ".research-zone .store-heading span").textContent = `地核数据 ${formatNumber(state.coreData)}`;
-  refs.prestige.disabled = state.layerIndex < 7; refs.prestige.classList.toggle("ready", state.layerIndex >= 7);
-  refs.prestige.firstChild!.textContent = state.layerIndex >= 7 ? "开启下一轮远征" : "抵达地心后开启下一轮";
+  refs.prestige.disabled = !hasWon(state); refs.prestige.classList.toggle("ready", hasWon(state));
+  refs.prestige.firstChild!.textContent = hasWon(state) ? "开启下一轮远征" : state.skills.coreMastery > 0 ? "挖通内核后开启下一轮" : "购买地心主宰后开启下一轮";
   mustFind(refs.prestige, "small").textContent = "保留研究与收藏；本轮工具、工人、技能、背包和泥土重置";
 }
 

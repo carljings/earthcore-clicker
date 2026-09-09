@@ -17,7 +17,7 @@ function strikeNextTile(state: GameState): boolean {
 describe.each([1, 2] as RunRules[])("event terrain budget under rules %i", (runRules) => {
   it.each([["push", false], ["push", true], ["decode", false], ["decode", true]] as const)("can finish after failing every %s event (reload: %s)", (failure, reload) => {
     let state = createInitialState(0); state.runRules = runRules; state.terrain = createTerrain(runRules);
-    state.blockHealth = blockHealth(LAYERS[0], 0, runRules); state.workers.crawler = 1;
+    state.blockHealth = blockHealth(LAYERS[0], 0, runRules); state.workers.crawler = 1; state.skills.coreMastery = 1;
     for (let strikes = 0; strikes < TERRAIN_TILE_COUNT + LAYERS.length * 2 && state.layerIndex < LAYERS.length; strikes += 1) {
       if (state.awaitingDescent) {
         expect(descend(state)).toBe(true);
@@ -41,7 +41,7 @@ describe.each([1, 2] as RunRules[])("event terrain budget under rules %i", (runR
     const saved = createInitialState(0); saved.runRules = runRules; saved.layerIndex = LAYERS.length - 1;
     saved.blockIndex = LAYERS[saved.layerIndex].blocks - 1;
     saved.blockHealth = blockHealth(LAYERS[saved.layerIndex], saved.blockIndex, runRules) / 2;
-    saved.workers.crawler = 1; emptyTerrain(saved);
+    saved.workers.crawler = 1; saved.skills.coreMastery = 1; emptyTerrain(saved);
     const loaded = normalizeState(saved, 0);
     expect(loaded.blockHealth).toBe(saved.blockHealth);
     expect(terrainRemainingHealth(loaded.terrain, runRules)).toBeGreaterThanOrEqual(loaded.blockHealth);
@@ -51,7 +51,7 @@ describe.each([1, 2] as RunRules[])("event terrain budget under rules %i", (runR
 
   it("keeps manual drilling available when an older run exhausts its last tile", () => {
     const state = createInitialState(0); state.runRules = runRules; state.layerIndex = LAYERS.length - 1;
-    state.blockIndex = LAYERS[state.layerIndex].blocks - 1; state.blockHealth = 100; state.tools.striker = 100;
+    state.blockIndex = LAYERS[state.layerIndex].blocks - 1; state.blockHealth = 100; state.tools.striker = 100; state.skills.coreMastery = 1;
     emptyTerrain(state); state.terrain[9] = { stage: 3, health: 10 };
     expect(manualDrill(state, () => 1, 1, 9)).toBe(10);
     expect(state.blockHealth).toBe(90);

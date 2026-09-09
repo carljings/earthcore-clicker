@@ -1,4 +1,5 @@
-import { LAYERS, RUN_MODIFIERS } from "../game/content";
+import { CORE_REWARD_MULTIPLIER, LAYERS, RUN_MODIFIERS } from "../game/content";
+import { isFinaleExtraction } from "../game/finale";
 import { boostEffectValue, comboFeedbackTier, formatNumber, getComboMultiplier, getLayerDirt, getStats } from "../game/math";
 import { getCacheWealthReward } from "../game/mining-income";
 import type { GameSpeed } from "../game/speed";
@@ -132,8 +133,8 @@ export function renderHud(refs: HudRefs, state: GameState, gameSpeed: GameSpeed 
   const stats = getStats(state), layer = LAYERS[Math.min(state.layerIndex, LAYERS.length - 1)];
   refs.depth.textContent = formatNumber(stats.depthKm);
   const modifier = RUN_MODIFIERS[state.runModifier];
-  refs.layer.textContent = stats.atCore ? "内核接触 · 上传窗口已开启" : state.awaitingDescent ? `${layer.name} · 已勘通 · ${modifier.name}` : `${layer.name} · ${layer.material} · ${modifier.name}`;
-  refs.layer.title = modifier.description;
+  refs.layer.textContent = stats.atCore ? "地心主宰 · 远征完成" : isFinaleExtraction(state) ? "地心冲刺 · 持续开采" : state.awaitingDescent ? `${layer.name} · 已勘通 · ${modifier.name}` : `${layer.name} · ${layer.material} · ${modifier.name}`;
+  refs.layer.title = `${modifier.description}${state.layerIndex >= LAYERS.length - 1 ? `；内核富矿：岩块与宝箱泥土奖励 ×${CORE_REWARD_MULTIPLIER}` : ""}`;
   refs.dirt.textContent = state.dirt < 1e12 ? Math.floor(state.dirt).toLocaleString("zh-CN") : formatNumber(state.dirt); refs.coreData.textContent = String(state.coreData);
   refs.tiles.textContent = `${state.terrain.filter((tile) => tile.stage === 4).length}/140`;
   const capacityText = `${stats.inventorySlotsUsed}/${stats.inventoryCapacity}`; refs.cargoCount.textContent = `${capacityText} 格`; refs.cargoShortcutCount.textContent = capacityText; refs.cargoValue.textContent = formatNumber(stats.inventoryValue);

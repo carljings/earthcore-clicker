@@ -66,9 +66,10 @@ describe("complete offline settlement", () => {
     expect(state.boosts).toEqual({ damage: 0, yield: 0, find: 0 }); expect(state.activeEvent).toBeNull(); expect(state.eventSeconds).toBe(0);
   });
 
-  it.each([[1, 2744.627504765532], [2, 8102.667765028724]] as const)("stops work income and rewards on reaching the core under rules %i", (runRules, dirt) => {
+  it.each([1, 2] as const)("stops work income and rewards when purchased mastery completes the core under rules %i", (runRules) => {
     const state = farm(runRules); state.layerIndex = LAYERS.length - 1; state.blockIndex = LAYERS[state.layerIndex].blocks - 1;
-    state.awaitingDescent = false; state.blockHealth = 100;
+    state.awaitingDescent = false; state.blockHealth = 100; state.skills.coreMastery = 1;
+    const dirt = getAutomaticMiningBaseIncome(state) * 100 / getStats(state).autoDamage + getBlockDirtReward(state) * (.25 + .75 * 100 / blockHealth(LAYERS[state.layerIndex], state.blockIndex, runRules));
     const result = estimateOffline(state, 28800, () => 1);
     expect(result.seconds).toBe(28800); expect(result.dirt).toBeCloseTo(dirt, 6);
     expect(state.layerIndex).toBe(LAYERS.length); expect(state.blockHealth).toBe(0); expect(state.runStats.blocksBroken).toBe(1);

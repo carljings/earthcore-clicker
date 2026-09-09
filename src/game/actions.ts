@@ -1,4 +1,5 @@
 import { BADGES, CONTRACTS, FIELD_COMMANDS, LAYERS, RESEARCH, SKILLS, TOOLS, WORKERS } from "./content";
+import { completeExpedition, hasWon, isFinaleExtraction } from "./finale";
 import { costAtLevel, getStats, researchCost } from "./math";
 import { prestige } from "./simulation";
 import type { BadgeDefinition, BadgeId, ContractId, FieldCommandId, GameState, PurchaseId, ResearchId, SkillId, ToolId, TreasureId, WorkerId } from "./types";
@@ -22,6 +23,7 @@ export function purchase(state: GameState, id: PurchaseId): boolean {
   const definition = [...TOOLS, ...WORKERS, ...SKILLS].find((entry) => entry.id === id); if (!definition || !canPurchase(state, id)) return false;
   const level = getPurchaseLevel(state, id); state.dirt -= costAtLevel(definition.baseCost, definition.scale, level);
   if (id in state.tools) state.tools[id as ToolId] += 1; else if (id in state.workers) state.workers[id as WorkerId] += 1; else state.skills[id as SkillId] += 1;
+  if (id === "coreMastery") completeExpedition(state);
   state.runStats.purchases += 1; return true;
 }
 
@@ -80,7 +82,7 @@ function isBadgeReady(state: GameState, id: BadgeId): boolean {
   if (id === "cacheExpert") return state.runStats.cachesOpened >= 3;
   if (id === "commander") return state.runStats.commandsUsed >= 1;
   if (id === "deepDiver") return state.runStats.layersCleared >= 3;
-  return state.layerIndex >= LAYERS.length || state.coresReached > 0;
+  return isFinaleExtraction(state) || hasWon(state) || state.coresReached > 0;
 }
 
 export function isContractReady(state: GameState, id: ContractId): boolean {

@@ -1,4 +1,5 @@
 import { LAYERS, TREASURES } from "../game/content";
+import { isFinaleExtraction } from "../game/finale";
 import type { GameState } from "../game/types";
 
 export function collectionProgress(state: Pick<GameState, "discoveries" | "layerIndex" | "awaitingDescent" | "sealedCaches">) {
@@ -11,7 +12,10 @@ export function collectionProgress(state: Pick<GameState, "discoveries" | "layer
   });
   const current = layers[currentIndex], missing = current.total - current.found, totalFound = layers.reduce((sum, layer) => sum + layer.found, 0);
   let guidance: string, target: "field" | "cache" | "research" = "field", action = "返回现场";
-  if (totalFound === TREASURES.length) {
+  if (isFinaleExtraction(state)) {
+    guidance = `${totalFound === TREASURES.length ? "所有藏品已集齐。" : missing ? `内核还有 ${missing} 种藏品待发现，可留下继续寻找。` : "内核藏品已集齐。"}继续开采，攒够 10B 泥土并购买地心主宰，才能完成远征。`;
+    action = missing ? "继续开采与寻宝" : "继续冲刺终极技能";
+  } else if (totalFound === TREASURES.length) {
     guidance = "所有藏品已集齐，选择适合当前玩法的装配，继续推进远征。";
     if (atCore) { target = "research"; action = "查看下一轮"; }
   } else if (atCore) {

@@ -18,12 +18,10 @@ describe("expanded dirt clicker style skill tree", () => {
     expect(costAtLevel(finalSkill.baseCost, finalSkill.scale, 0)).toBe(10_000_000_000);
   });
 
-  it("keeps the ten-billion goal after the first core and behind its prerequisite", () => {
+  it("allows the ten-billion goal on the first run after its prerequisite", () => {
     const state = createInitialState(); state.dirt = 10_000_000_000;
     expect(canPurchase(state, "coreMastery")).toBe(false);
     state.skills.earthSong = 1;
-    expect(canPurchase(state, "coreMastery")).toBe(false);
-    state.coresReached = 1;
     expect(canPurchase(state, "coreMastery")).toBe(true);
   });
 

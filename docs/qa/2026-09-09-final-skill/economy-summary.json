@@ -1,0 +1,889 @@
+{
+  "assumptions": "Deterministic x1 model using real game APIs, seeded random drops, fixed clicks, 65/85/100 percent automatic utilization, eight purchases per decision, and scheduled selling/caches. Not a browser or human time measurement. Baseline uses unmodified git HEAD game sources; current uses the working directory sources. Every purchase debits actual spendable dirt; no income or skills are injected.",
+  "baselineCommit": "70ef6b0a67a44967f4b0df95c085e5b5751c7177",
+  "currentSourceHash": "f97ce830b7fd7a8d5fc9eb7455eecd24c0f44f355a463095061d83a4dc475360",
+  "models": [
+    {
+      "profile": "relaxed",
+      "seed": 1,
+      "minutes": 91.66666666666667,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 5500,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 11947183894.927744,
+        "balanceAfter": 1947183894.927744,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "relaxed",
+      "seed": 2,
+      "minutes": 102.66666666666667,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 6160,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 11596293879.47723,
+        "balanceAfter": 1596293879.47723,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "relaxed",
+      "seed": 3,
+      "minutes": 91.66666666666667,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 5500,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 11635639913.389383,
+        "balanceAfter": 1635639913.3893833,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "relaxed",
+      "seed": 4,
+      "minutes": 121.33333333333333,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 7280,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 11992242153.356747,
+        "balanceAfter": 1992242153.3567467,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "relaxed",
+      "seed": 5,
+      "minutes": 110.66666666666667,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 6640,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 12174481915.45683,
+        "balanceAfter": 2174481915.456829,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "relaxed",
+      "seed": 6,
+      "minutes": 82.66666666666667,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 4960,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 11479257988.097239,
+        "balanceAfter": 1479257988.0972385,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "relaxed",
+      "seed": 7,
+      "minutes": 105.66666666666667,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 6340,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 11719367686.74909,
+        "balanceAfter": 1719367686.7490902,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "relaxed",
+      "seed": 8,
+      "minutes": 85,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 5100,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10076877143.469284,
+        "balanceAfter": 76877143.46928406,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "relaxed",
+      "seed": 9,
+      "minutes": 82.66666666666667,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 4960,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10445041645.229815,
+        "balanceAfter": 445041645.2298145,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "relaxed",
+      "seed": 10,
+      "minutes": 106.66666666666667,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 6400,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 11959130316.511965,
+        "balanceAfter": 1959130316.5119648,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "active",
+      "seed": 1,
+      "minutes": 62.666666666666664,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 3760,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10312254731.477034,
+        "balanceAfter": 312254731.4770336,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "active",
+      "seed": 2,
+      "minutes": 64.66666666666667,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 3880,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10369596666.46202,
+        "balanceAfter": 369596666.4620209,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "active",
+      "seed": 3,
+      "minutes": 64.83333333333333,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 3890,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 11051400724.821823,
+        "balanceAfter": 1051400724.8218231,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "active",
+      "seed": 4,
+      "minutes": 59,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 3540,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10416007452.044024,
+        "balanceAfter": 416007452.0440235,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "active",
+      "seed": 5,
+      "minutes": 56.666666666666664,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 3400,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10024163422.766266,
+        "balanceAfter": 24163422.76626587,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "active",
+      "seed": 6,
+      "minutes": 58.166666666666664,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 3490,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 11565688947.985493,
+        "balanceAfter": 1565688947.9854927,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "active",
+      "seed": 7,
+      "minutes": 61,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 3660,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10994778054.12966,
+        "balanceAfter": 994778054.1296597,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "active",
+      "seed": 8,
+      "minutes": 63.666666666666664,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 3820,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 11181214993.792248,
+        "balanceAfter": 1181214993.7922478,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "active",
+      "seed": 9,
+      "minutes": 55.833333333333336,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 3350,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 11107652385.646523,
+        "balanceAfter": 1107652385.6465225,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "active",
+      "seed": 10,
+      "minutes": 56.166666666666664,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 3370,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 11787829900.105564,
+        "balanceAfter": 1787829900.105564,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "continuous",
+      "seed": 1,
+      "minutes": 37.9,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 2274,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10108589607.46831,
+        "balanceAfter": 108589607.4683094,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "continuous",
+      "seed": 2,
+      "minutes": 42.2,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 2532,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10349178335.484186,
+        "balanceAfter": 349178335.4841862,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "continuous",
+      "seed": 3,
+      "minutes": 45.65,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 2739,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10100895365.562243,
+        "balanceAfter": 100895365.56224251,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "continuous",
+      "seed": 4,
+      "minutes": 42.45,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 2547,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10455294053.617725,
+        "balanceAfter": 455294053.6177254,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "continuous",
+      "seed": 5,
+      "minutes": 39.45,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 2367,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10611930959.679256,
+        "balanceAfter": 611930959.6792564,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "continuous",
+      "seed": 6,
+      "minutes": 50.45,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 3027,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10668032787.811182,
+        "balanceAfter": 668032787.811182,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "continuous",
+      "seed": 7,
+      "minutes": 43.7,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 2622,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10279186702.505255,
+        "balanceAfter": 279186702.50525475,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "continuous",
+      "seed": 8,
+      "minutes": 42,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 2520,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10235056756.906855,
+        "balanceAfter": 235056756.90685463,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "continuous",
+      "seed": 9,
+      "minutes": 37.85,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 2271,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10274444676.606272,
+        "balanceAfter": 274444676.60627174,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "continuous",
+      "seed": 10,
+      "minutes": 45.15,
+      "completed": true,
+      "initialBalance": 0,
+      "finalPurchase": {
+        "second": 2709,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10657233412.095442,
+        "balanceAfter": 657233412.0954418,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    }
+  ],
+  "resumed": [
+    {
+      "profile": "active",
+      "seed": 1,
+      "minutes": 26.666666666666668,
+      "completed": true,
+      "initialBalance": 475739.68017685006,
+      "finalPurchase": {
+        "second": 1600,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10087012783.104984,
+        "balanceAfter": 87012783.10498428,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "active",
+      "seed": 2,
+      "minutes": 29.833333333333332,
+      "completed": true,
+      "initialBalance": 196283.26088064545,
+      "finalPurchase": {
+        "second": 1790,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 11053615275.879135,
+        "balanceAfter": 1053615275.8791351,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "active",
+      "seed": 3,
+      "minutes": 22.833333333333332,
+      "completed": true,
+      "initialBalance": 110748.11299146277,
+      "finalPurchase": {
+        "second": 1370,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10113673749.044712,
+        "balanceAfter": 113673749.04471207,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "active",
+      "seed": 4,
+      "minutes": 21.166666666666668,
+      "completed": true,
+      "initialBalance": 745120.0022406512,
+      "finalPurchase": {
+        "second": 1270,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 11922322492.03523,
+        "balanceAfter": 1922322492.0352306,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "active",
+      "seed": 5,
+      "minutes": 20.666666666666668,
+      "completed": true,
+      "initialBalance": 435307.32024217234,
+      "finalPurchase": {
+        "second": 1240,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10500709054.053005,
+        "balanceAfter": 500709054.0530052,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "active",
+      "seed": 6,
+      "minutes": 12.166666666666666,
+      "completed": true,
+      "initialBalance": 1046303.7735491273,
+      "finalPurchase": {
+        "second": 730,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10406601377.886595,
+        "balanceAfter": 406601377.8865948,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "active",
+      "seed": 7,
+      "minutes": 28.333333333333332,
+      "completed": true,
+      "initialBalance": 561079.3566973237,
+      "finalPurchase": {
+        "second": 1700,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10066101315.69671,
+        "balanceAfter": 66101315.69671059,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "active",
+      "seed": 8,
+      "minutes": 20.333333333333332,
+      "completed": true,
+      "initialBalance": 87630.88895907578,
+      "finalPurchase": {
+        "second": 1220,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 11735832348.445623,
+        "balanceAfter": 1735832348.4456234,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "active",
+      "seed": 9,
+      "minutes": 15,
+      "completed": true,
+      "initialBalance": 328034.64553362544,
+      "finalPurchase": {
+        "second": 900,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10132486825.865906,
+        "balanceAfter": 132486825.86590576,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    },
+    {
+      "profile": "active",
+      "seed": 10,
+      "minutes": 18.666666666666668,
+      "completed": true,
+      "initialBalance": 831419.2661584028,
+      "finalPurchase": {
+        "second": 1120,
+        "id": "coreMastery",
+        "levelBefore": 0,
+        "cost": 10000000000,
+        "balanceBefore": 10562950364.893501,
+        "balanceAfter": 562950364.8935013,
+        "prerequisites": [
+          {
+            "id": "earthSong",
+            "required": 1,
+            "owned": 1
+          }
+        ]
+      }
+    }
+  ]
+}

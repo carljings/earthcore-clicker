@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "transactions": 443,
+  "allPurchaseLevelsAndPrerequisitesReconstructedFromZero": true,
+  "totalSpent": 13188570689,
+  "allTransactionsTrusted": true,
+  "allPaymentsExactIncludingDocumentedBadgeRewards": true,
+  "sampledWalletPeak": 11182736746.161064,
+  "peakIncludingTransactionSnapshots": 11216783143.94963,
+  "finalPurchaseDebit": 10000000000,
+  "finalState": {
+    "layerIndex": 7,
+    "coreMastery": 1,
+    "hasWon": true
+  },
+  "trustedDrills": 4175,
+  "untrustedDrills": 0,
+  "pageErrors": [],
+  "blockedRequests": []
+}
