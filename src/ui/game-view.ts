@@ -110,17 +110,27 @@ export function createGameView(root: HTMLElement, actions: GameViewActions): Gam
     commandTip.hidden = state.layerIndex < 4 || state.layerIndex >= 7 || state.awaitingDescent || !canActivateFieldCommand(state, "rally") || [...storeRefs.purchaseCards.values()].some((card) => !card.hidden && (card.classList.contains("skill-node") ? card.getAttribute("aria-disabled") === "false" : !card.disabled));
   };
   const canvas = mustFind<HTMLCanvasElement>(shell, ".drill-canvas"), instruction = mustFind<HTMLButtonElement>(shell, ".drill-instruction"), descend = mustFind<HTMLButtonElement>(shell, ".descend-button"), toolAccess = mustFind<HTMLElement>(shell, ".tool-access-list");
-  const start = (event?: Event) => { event?.preventDefault(); if (event instanceof PointerEvent && event.currentTarget === canvas) { if (event.pointerType === "touch") navigator.vibrate?.(8); const rect = canvas.getBoundingClientRect(); actions.onDrillStart({ x: Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)), y: Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height)) }); } else actions.onDrillStart(); };
-  canvas.addEventListener("pointermove", (event) => { const rect = canvas.getBoundingClientRect(); actions.onAim({ x: Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)), y: Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height)) }); });
-  canvas.addEventListener("pointerleave", () => actions.onAim());
-  canvas.addEventListener("pointerdown", start); instruction.addEventListener("pointerdown", start);
-  for (const target of [canvas, instruction]) { target.addEventListener("pointerup", actions.onDrillEnd); target.addEventListener("pointercancel", actions.onDrillEnd); target.addEventListener("pointerleave", actions.onDrillEnd); }
-  instruction.addEventListener("click", (event) => { if (event.detail === 0) { actions.onDrillStart(); actions.onDrillEnd(); } });
-  instruction.addEventListener("keydown", (event) => { if (event.code !== "Space") return; event.preventDefault(); if (!event.repeat) actions.onDrillStart(); });
+  let drillOwner: number | "keyboard" | undefined;
+  const stop = () => { drillOwner = undefined; actions.onDrillEnd(); };
+  const startPointer = (event: PointerEvent) => {
+    if (event.button !== 0 || !event.isPrimary || drillOwner !== undefined) return;
+    event.preventDefault(); drillOwner = event.pointerId;
+    if (event.currentTarget === canvas) { if (event.pointerType === "touch") navigator.vibrate?.(8); const rect = canvas.getBoundingClientRect(); actions.onDrillStart({ x: Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)), y: Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height)) }); } else actions.onDrillStart();
+  };
+  const endPointer = (event: PointerEvent) => { if (drillOwner === event.pointerId) stop(); };
+  const startKeyboard = (event: KeyboardEvent) => { event.preventDefault(); if (event.repeat || drillOwner !== undefined) return; drillOwner = "keyboard"; actions.onDrillStart(); };
+  canvas.addEventListener("pointermove", (event) => { if (!event.isPrimary || (typeof drillOwner === "number" && drillOwner !== event.pointerId)) return; const rect = canvas.getBoundingClientRect(); actions.onAim({ x: Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)), y: Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height)) }); });
+  canvas.addEventListener("pointerleave", (event) => { if (event.isPrimary && (typeof drillOwner !== "number" || drillOwner === event.pointerId)) actions.onAim(); });
+  canvas.addEventListener("pointerdown", startPointer); instruction.addEventListener("pointerdown", startPointer);
+  for (const target of [canvas, instruction] as HTMLElement[]) { target.addEventListener("pointerup", endPointer); target.addEventListener("pointercancel", endPointer); target.addEventListener("pointerleave", endPointer); }
+  instruction.addEventListener("click", (event) => { if (event.detail === 0 && drillOwner === undefined) { actions.onDrillStart(); actions.onDrillEnd(); } });
+  instruction.addEventListener("keydown", (event) => { if (event.code === "Space") startKeyboard(event); });
   instruction.addEventListener("keyup", (event) => { if (event.code === "Space") event.preventDefault(); });
-  window.addEventListener("pointerup", actions.onDrillEnd);
-  window.addEventListener("keydown", (event) => { if (event.key === "Escape" && !event.defaultPrevented && storeRefs.element.classList.contains("skill-mode") && !shell.querySelector("dialog[open]")) { event.preventDefault(); showField(); return; } const active = document.activeElement; if (event.code !== "Space" || event.repeat || active === instruction || active?.closest("button, input, textarea, select, a, summary, .feedback-toast, [contenteditable]:not([contenteditable=false])")) return; start(event); });
-  window.addEventListener("keyup", (event) => { if (event.code === "Space") actions.onDrillEnd(); });
+  window.addEventListener("pointerup", endPointer);
+  window.addEventListener("keydown", (event) => { if (event.key === "Escape" && !event.defaultPrevented && storeRefs.element.classList.contains("skill-mode") && !shell.querySelector("dialog[open]")) { event.preventDefault(); showField(); return; } const active = document.activeElement; if (event.code !== "Space" || event.repeat || active === instruction || active?.closest("button, input, textarea, select, a, summary, .feedback-toast, [contenteditable]:not([contenteditable=false])")) return; startKeyboard(event); });
+  window.addEventListener("keyup", (event) => { if (event.code === "Space" && drillOwner === "keyboard") stop(); });
+  window.addEventListener("blur", stop);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
   descend.addEventListener("click", actions.onDescend);
   const reducedMotion = mustFind<HTMLInputElement>(shell, "#reduced-motion"); reducedMotion.checked = actions.initialReducedMotion; shell.classList.toggle("reduced-motion", reducedMotion.checked);
   reducedMotion.addEventListener("change", (event) => { const enabled = (event.target as HTMLInputElement).checked; shell.classList.toggle("reduced-motion", enabled); actions.onReducedMotion(enabled); });
