@@ -1,0 +1,136 @@
+{
+  "status": "PASS",
+  "sourceCommit": "ea76743926669eb08d1c282906c4df78fc43a901",
+  "assets": {
+    "script": "/earthcore/assets/index-Cg8BLsw3.js",
+    "css": "index-DW5LXA5T.css"
+  },
+  "frozenDistVerified": true,
+  "matrix": {
+    "base": "http://127.0.0.1:4191/earthcore/",
+    "total": 33,
+    "passed": 33,
+    "pageErrors": 0,
+    "consoleErrors": 0,
+    "versions": {
+      "chrome": "152.0.7977.83",
+      "webkit": "26.4",
+      "firefox": "148.0.2"
+    }
+  },
+  "originalMatrix": {
+    "base": "http://127.0.0.1:4190/earthcore/",
+    "passed": 11,
+    "failed": 22,
+    "preserved": true,
+    "reason": "WebKit explicitly rejects restricted network port 4190; Firefox navigation also fails on this port. Same frozen scripts/dist passed all cases on port 4191."
+  },
+  "playthrough": {
+    "completed": true,
+    "gameSpeed": 4,
+    "seconds": 1080.139,
+    "minutes": 18.002316666666665,
+    "resumedFrom": null,
+    "clicks": 2640,
+    "purchases": 360,
+    "purchaseAssertions": 360,
+    "allPurchasesIncrementOne": true,
+    "layer": 7,
+    "errors": [],
+    "process": {
+      "label": "final-x4",
+      "exitCode": 0,
+      "timedOut": false,
+      "hardLimitSeconds": 1500,
+      "startedAt": "2026-09-09T02:49:29.624145+00:00",
+      "seconds": 1083.8403701782227
+    },
+    "layers": [
+      {
+        "type": "layer",
+        "seconds": 4.664,
+        "layer": 1,
+        "dirt": 168.33283587821498,
+        "clicks": 26,
+        "purchases": 1
+      },
+      {
+        "type": "layer",
+        "seconds": 48.13,
+        "layer": 2,
+        "dirt": 676.358650686664,
+        "clicks": 262,
+        "purchases": 45
+      },
+      {
+        "type": "layer",
+        "seconds": 168.702,
+        "layer": 3,
+        "dirt": 2293.1954222071113,
+        "clicks": 925,
+        "purchases": 81
+      },
+      {
+        "type": "layer",
+        "seconds": 271.113,
+        "layer": 4,
+        "dirt": 5488.461067436323,
+        "clicks": 1277,
+        "purchases": 136
+      },
+      {
+        "type": "layer",
+        "seconds": 495.373,
+        "layer": 5,
+        "dirt": 16456.81591953228,
+        "clicks": 1693,
+        "purchases": 213
+      },
+      {
+        "type": "layer",
+        "seconds": 850.444,
+        "layer": 6,
+        "dirt": 219876.02649144226,
+        "clicks": 2177,
+        "purchases": 303
+      },
+      {
+        "type": "layer",
+        "seconds": 1079.912,
+        "layer": 7,
+        "dirt": 186132.2431679871,
+        "clicks": 2640,
+        "purchases": 360
+      }
+    ]
+  },
+  "checkpoint": {
+    "status": "PASS",
+    "checks": 4,
+    "actualStateUsed": true,
+    "nonemptyStatus": "PASS",
+    "nonemptyChecks": 5,
+    "retainedNonempty": [
+      "rootIdol"
+    ],
+    "retainedResearch": {
+      "drive": 1,
+      "automation": 0,
+      "geology": 0
+    }
+  },
+  "artifacts": [
+    "frozen-build.json",
+    "source-commit-mapping.json",
+    "cross/results.json",
+    "cross-safe-port/results.json",
+    "runtime-playthrough-final-x4.json",
+    "playthrough-final-x4.process.json",
+    "playthrough-events-final-x4.jsonl",
+    "checkpoint-results.json",
+    "checkpoint-nonempty-results.json",
+    "checkpoint-completed-reloaded.png",
+    "checkpoint-nonempty-next-expedition-reloaded.png"
+  ],
+  "limitations": "Scripted real-browser playthrough at x4 with scaled policy timers; this is not human playtesting or unaccelerated timing."
+}

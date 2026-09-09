@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "verifiedAt": "2026-09-09T03:15:28.853Z",
+  "sourceCommit": "ea76743926669eb08d1c282906c4df78fc43a901",
+  "base": "https://carljings.top/earthcore/",
+  "total": 33,
+  "passed": 33,
+  "engines": {
+    "chrome": {
+      "passed": 11,
+      "version": "152.0.7977.83"
+    },
+    "webkit": {
+      "passed": 11,
+      "version": "26.4"
+    },
+    "firefox": {
+      "passed": 11,
+      "version": "148.0.2"
+    }
+  },
+  "builds": [
+    "/earthcore/assets/index-Cg8BLsw3.js"
+  ],
+  "pageErrors": 0,
+  "consoleErrors": 0,
+  "blockedApiRequests": 0,
+  "blockedByEngine": {
+    "chromium": 0,
+    "webkit": 0,
+    "firefox": 0
+  },
+  "guardSha256": "b8b2a474101733903aa2a251d91a749c46d44c64f7d16fb46b2a94efdfe7a216",
+  "qaSha256": "1bf7cbcd20d5b20248d04ab6634dc545105b208ab7e135b5e38043dc217f5c50",
+  "notes": "Fresh isolated contexts; no real account/token used. Guard blocks app-api paths and every method except GET/HEAD. Original result, stdout and blocked statistics preserved."
+}

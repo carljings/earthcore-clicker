@@ -1,0 +1,6 @@
+{
+  "current": "/var/www/earthcore/releases/20260909_025549",
+  "previousRetained": "/var/www/earthcore/releases/20260909_012813",
+  "rollbackAvailable": true,
+  "method": "Read-only SSH check of current symlink and previous index.html"
+}

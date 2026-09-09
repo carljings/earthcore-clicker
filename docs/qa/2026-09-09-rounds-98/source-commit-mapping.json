@@ -1,0 +1,13 @@
+{
+  "mappedAt": "2026-09-09T02:55:37.539Z",
+  "sourceCommit": "ea76743926669eb08d1c282906c4df78fc43a901",
+  "frozenBaseHead": "e98960c3cf402316caa6da17493f12302bada726",
+  "productSourceMatch": true,
+  "distMatch": true,
+  "sourceDifferences": [
+    "scripts/qa-reading-recovery.cjs",
+    "scripts/qa-experience.cjs"
+  ],
+  "distDifferences": [],
+  "notes": "Frozen QA scripts remain exactly the versions used for the matrix and uninterrupted playthrough. Later QA-only changes are listed and do not change product source or dist."
+}

@@ -1,0 +1,116 @@
+{
+  "base": "https://carljings.top/earthcore/",
+  "builds": [
+    "/earthcore/assets/index-Cg8BLsw3.js"
+  ],
+  "method": "Isolated source-built fixtures, native mouse/touch/keyboard actions, existing export action for state snapshots; no accounts or API requests",
+  "results": [
+    {
+      "name": "capped three-slot replacement 1280",
+      "status": "PASS",
+      "evidence": {
+        "preview": "先遣队铭牌\n装配后：手动破岩 3.27 → 3.27 力 · 自动破岩 194.4 → 190.8 力/秒 · 宝物发现率 92% → 92%\n宝物发现率已封顶 92%，本次不变；替换【根脉雕像】会失去其装配加成，下降项见上方；自动破岩为 ×1 理论值，实际作业还取决于工人接触和可挖地块\n装配 · 替换最早装配【根脉雕像】",
+        "receipt": "已装配 先遣队铭牌 · 手动破岩 3.27 → 3.27 力 · 自动破岩 194.4 → 190.8 力/秒 · 宝物发现率 92% → 92%",
+        "before": {
+          "auto": 194.4,
+          "find": 0.92
+        },
+        "after": {
+          "auto": 190.8,
+          "find": 0.92
+        }
+      },
+      "screenshot": "capped-three-slot-replacement-1280.png"
+    },
+    {
+      "name": "amber valuation matches single stack and all sales 1280",
+      "status": "PASS",
+      "evidence": [
+        {
+          "method": "single-then-stack",
+          "estimate": 20000,
+          "received": 20000,
+          "sold": 1000
+        },
+        {
+          "method": "stack",
+          "estimate": 20000,
+          "received": 20000,
+          "sold": 1000
+        },
+        {
+          "method": "all",
+          "estimate": 20000,
+          "received": 20000,
+          "sold": 1000
+        }
+      ],
+      "screenshot": "amber-valuation-matches-single-stack-and-all-sales-1280.png"
+    },
+    {
+      "name": "ready contract navigation and keyboard claim 1280",
+      "status": "PASS",
+      "evidence": {
+        "goal": "深层远征 · 第一批货已完成 · 可领取 350 泥土\n查看可领奖励",
+        "navigationDirt": 10,
+        "claimedDirt": 360,
+        "summary": "挖土目标\n完成后领取奖励"
+      },
+      "screenshot": "ready-contract-navigation-and-keyboard-claim-1280.png"
+    },
+    {
+      "name": "capped three-slot replacement 390",
+      "status": "PASS",
+      "evidence": {
+        "preview": "先遣队铭牌\n装配后：手动破岩 3.27 → 3.27 力 · 自动破岩 194.4 → 190.8 力/秒 · 宝物发现率 92% → 92%\n宝物发现率已封顶 92%，本次不变；替换【根脉雕像】会失去其装配加成，下降项见上方；自动破岩为 ×1 理论值，实际作业还取决于工人接触和可挖地块\n装配 · 替换最早装配【根脉雕像】",
+        "receipt": "已装配 先遣队铭牌 · 手动破岩 3.27 → 3.27 力 · 自动破岩 194.4 → 190.8 力/秒 · 宝物发现率 92% → 92%",
+        "before": {
+          "auto": 194.4,
+          "find": 0.92
+        },
+        "after": {
+          "auto": 190.8,
+          "find": 0.92
+        }
+      },
+      "screenshot": "capped-three-slot-replacement-390.png"
+    },
+    {
+      "name": "amber valuation matches single stack and all sales 390",
+      "status": "PASS",
+      "evidence": [
+        {
+          "method": "single-then-stack",
+          "estimate": 20000,
+          "received": 20000,
+          "sold": 1000
+        },
+        {
+          "method": "stack",
+          "estimate": 20000,
+          "received": 20000,
+          "sold": 1000
+        },
+        {
+          "method": "all",
+          "estimate": 20000,
+          "received": 20000,
+          "sold": 1000
+        }
+      ],
+      "screenshot": "amber-valuation-matches-single-stack-and-all-sales-390.png"
+    },
+    {
+      "name": "ready contract navigation and keyboard claim 390",
+      "status": "PASS",
+      "evidence": {
+        "goal": "深层远征 · 第一批货已完成 · 可领取 350 泥土\n查看可领奖励",
+        "navigationDirt": 10,
+        "claimedDirt": 360,
+        "summary": "挖土目标\n完成后领取奖励"
+      },
+      "screenshot": "ready-contract-navigation-and-keyboard-claim-390.png"
+    }
+  ],
+  "pageErrors": []
+}

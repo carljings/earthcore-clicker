@@ -1,0 +1,59 @@
+{
+  "base": "https://carljings.top/earthcore/",
+  "approvedBuild": "index-Cg8BLsw3.js",
+  "total": 22,
+  "passed": 22,
+  "groups": [
+    {
+      "name": "reading",
+      "count": 12,
+      "passed": 12,
+      "failed": 0,
+      "runtimeErrors": 0,
+      "exitCode": 0,
+      "builds": [
+        "/earthcore/assets/index-Cg8BLsw3.js"
+      ],
+      "results": "/tmp/earthcore-qa-98/live-reading/reading-results.json"
+    },
+    {
+      "name": "completed",
+      "count": 4,
+      "passed": 4,
+      "failed": 0,
+      "runtimeErrors": 0,
+      "exitCode": 0,
+      "builds": [
+        "/earthcore/assets/index-Cg8BLsw3.js"
+      ],
+      "results": "/tmp/earthcore-qa-98/live-completed/results.json"
+    },
+    {
+      "name": "growth",
+      "count": 6,
+      "passed": 6,
+      "failed": 0,
+      "runtimeErrors": 0,
+      "exitCode": 0,
+      "builds": [
+        "/earthcore/assets/index-Cg8BLsw3.js"
+      ],
+      "results": "/tmp/earthcore-qa-98/live-growth/growth-choices-results.json"
+    }
+  ],
+  "visuals": [
+    {
+      "viewport": "568x320",
+      "verdict": "PASS",
+      "observed": "The sticky heading, status and close control remain fully visible at the top while migration contents scroll; export and import controls are usable.",
+      "screenshot": "/tmp/earthcore-qa-98/live-reading/save-scrolled-568x320.png"
+    },
+    {
+      "viewport": "667x375",
+      "verdict": "PASS",
+      "observed": "The sticky heading, status and close control remain fully visible at the top while migration contents scroll; export and import controls are usable.",
+      "screenshot": "/tmp/earthcore-qa-98/live-reading/save-scrolled-667x375.png"
+    }
+  ],
+  "boundary": "Fresh anonymous browser contexts, fixture progress only, no real account or persisted browser profile. Four synthetic login requests were fulfilled locally. API and other write requests are blocked. Growth uses an additional local preload network guard. No product files were changed during live validation."
+}

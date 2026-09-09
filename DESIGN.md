@@ -176,6 +176,8 @@ Mouse click sells one item and holding sells a stack. Touch and keyboard select 
 
 The same 140 saved cells rearrange as 14×10 or 10×14 without changing identity. Each passes through grass, dirt, brick, mantle and empty. Clicking an owned tool hits its current cell; hovering and empty ground do not dig.
 
+A continuous hold belongs to one primary pointer or the keyboard. Secondary mouse buttons do not dig, and another finger or input release cannot steal or stop that hold. Leaving, cancelling, losing focus or hiding the page clears the owner.
+
 At normal speed the spoon's authored sequence lasts 780ms: brief compression, impact timing at 70ms, a single full turn with a 104px peak lift, landing compression and a small settling rebound. The nominal relocation is 0.29–0.39 in normalized field distance; a whole-arc headroom limit keeps top-edge jumps visible. Heavier tools keep their lower, faster arcs. Dirt feedback starts at the contact point; relocation alone neither damages nor pays out. A quick click keeps its independent 156ms hand press/release after pointer-up.
 
 The four digging crew types follow continuous routes from their current positions to tools. Shared reservations favor free tools with distance-weighted variety among nearby candidates. Arms grasp the real handle at contact and retract after release. Automatic work is released at contact using measured route timing; walking does not damage another cell. Other helper roles remain visually distinct. Scene counts may be capped without reducing owned production; tools on exhausted cells relocate to remaining terrain, including the edges.
@@ -189,6 +191,8 @@ The field shows a compact trailing five-real-second digging income counter below
 ### Collection choices
 
 The archive groups its three equipped treasures, visible additional effects and candidates together before longer-term records. Each candidate names the oldest treasure it would replace, or the available slot; an equipped candidate explicitly offers removal. Discovery bonuses remain permanent after sale, and equipment adds one more copy while equipped. Opening the archive on a narrow screen brings this decision area into view.
+
+Candidates and receipts show actual before/after values, including replacement losses, probability caps, inactive crews and effects that only apply to the next event. Live updates retain the same button and focus. All sale entry points sum the displayed integer unit prices. A ready contract appears in the next goal; navigation focuses its reward without claiming it, and an explicit claim transfers focus to the next ready reward or the contract heading.
 
 ### Mobile field density
 
@@ -204,7 +208,11 @@ Switching store categories dismisses the previous receipt so it cannot cover the
 
 The 64px status receipt has a fixed 76px allocation including spacing, even while empty, so showing or dismissing messages never moves working controls. Long messages scroll inside the bar with an overflow hint and keyboard access; hover or focus pauses dismissal. Backpack positioning happens on navigation or explicit disclosure changes, never when a receipt appears. Disclosure summaries retain their native marker and at least 44px touch height.
 
+A replacement message also respects an ongoing hover or focus pause. Leaving the receipt grants four full seconds before dismissal. On screens at most 920px wide and 600px high, the save drawer uses the safe-area height and keeps its heading and close control fixed while its contents scroll; import confirmation keeps priority over drawer dismissal.
+
 The completion action goes directly to permanent research. That area shows the core-data balance and the adjacent next-expedition action states which progress resets. Short landscape layouts show the three research options in columns.
+
+At completion, ineffective field commands are hidden and power caches are disabled without consuming resources. Wealth, survey and calibration still grant their immediate rewards, with descriptions that no longer promise inactive temporary boosts.
 
 ## Do's and Don'ts
 

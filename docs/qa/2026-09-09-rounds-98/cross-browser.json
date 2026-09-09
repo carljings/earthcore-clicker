@@ -1,0 +1,589 @@
+{
+  "base": "http://127.0.0.1:4191/earthcore/",
+  "results": [
+    {
+      "engine": "chrome",
+      "browserVersion": "152.0.7977.83",
+      "name": "fresh keyboard digging and tool purchase",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 2.538,
+      "evidence": {
+        "firstDigDirt": 62.13328357142857,
+        "boughtStriker": true
+      }
+    },
+    {
+      "engine": "chrome",
+      "browserVersion": "152.0.7977.83",
+      "name": "keyboard selects backpack target before explicit sale",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 1.859,
+      "evidence": {
+        "id": "copperButton",
+        "selectedBeforeSale": true,
+        "sold": 1,
+        "preservedOther": "seedLocket"
+      }
+    },
+    {
+      "engine": "chrome",
+      "browserVersion": "152.0.7977.83",
+      "name": "ready contract goal navigates before an explicit one-time claim",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 1.335,
+      "evidence": {
+        "navigatedWithoutClaiming": true,
+        "reward": 350,
+        "claimedOnce": true
+      }
+    },
+    {
+      "engine": "chrome",
+      "browserVersion": "152.0.7977.83",
+      "name": "desktop skill drag zoom upgrade and Escape return",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 1.56,
+      "evidence": {
+        "zoomed": 0.740625,
+        "dragged": true,
+        "explicitUpgrade": true,
+        "returnedToField": true
+      }
+    },
+    {
+      "engine": "chrome",
+      "browserVersion": "152.0.7977.83",
+      "name": "queued node reveal preserves a later explicit zoom",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 1.333,
+      "evidence": {
+        "before": "translate3d(-228.594px, -1154.16px, 0px) scale(0.617188)",
+        "chosen": "translate3d(-369.312px, -1428.19px, 0px) scale(0.740625)",
+        "afterFrames": "translate3d(-369.312px, -1428.19px, 0px) scale(0.740625)"
+      }
+    },
+    {
+      "engine": "chrome",
+      "browserVersion": "152.0.7977.83",
+      "name": "portable save export and confirmed import in a fresh context",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 3.174,
+      "evidence": {
+        "codeLength": 8591,
+        "newContextImport": true,
+        "survivedReload": true
+      }
+    },
+    {
+      "engine": "chrome",
+      "browserVersion": "152.0.7977.83",
+      "name": "classic namespace migration keeps exact independent tile progress",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 1.524,
+      "evidence": {
+        "runRules": 1,
+        "partialTile": {
+          "stage": 2,
+          "health": 1234
+        },
+        "ignoredLaterLegacyWrite": true
+      }
+    },
+    {
+      "engine": "chrome",
+      "browserVersion": "152.0.7977.83",
+      "name": "exhausted classic save can finish the last rock",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 1.286,
+      "evidence": {
+        "reachedCore": true,
+        "emptyTiles": 140
+      }
+    },
+    {
+      "engine": "chrome",
+      "browserVersion": "152.0.7977.83",
+      "name": "touch layout and explicit controls 320x568",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 1.907,
+      "evidence": {
+        "width": 320,
+        "height": 568,
+        "sale": {
+          "id": "copperButton",
+          "selectedBeforeSale": true,
+          "sold": 1,
+          "preservedOther": "seedLocket"
+        },
+        "layout": {
+          "overflow": 0,
+          "separated": true,
+          "coarsePointer": true
+        },
+        "skill": {
+          "zoomed": 0.984,
+          "dragged": false,
+          "explicitUpgrade": true,
+          "returnedToField": true
+        }
+      }
+    },
+    {
+      "engine": "chrome",
+      "browserVersion": "152.0.7977.83",
+      "name": "touch layout and explicit controls 390x700",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 1.962,
+      "evidence": {
+        "width": 390,
+        "height": 700,
+        "sale": {
+          "id": "copperButton",
+          "selectedBeforeSale": true,
+          "sold": 1,
+          "preservedOther": "seedLocket"
+        },
+        "layout": {
+          "overflow": 0,
+          "separated": true,
+          "coarsePointer": true
+        },
+        "skill": {
+          "zoomed": 0.984,
+          "dragged": false,
+          "explicitUpgrade": true,
+          "returnedToField": true
+        }
+      }
+    },
+    {
+      "engine": "chrome",
+      "browserVersion": "152.0.7977.83",
+      "name": "touch layout and explicit controls 844x390",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 1.858,
+      "evidence": {
+        "width": 844,
+        "height": 390,
+        "sale": {
+          "id": "copperButton",
+          "selectedBeforeSale": true,
+          "sold": 1,
+          "preservedOther": "seedLocket"
+        },
+        "layout": {
+          "overflow": 0,
+          "separated": true,
+          "coarsePointer": true
+        },
+        "skill": {
+          "zoomed": 0.984,
+          "dragged": false,
+          "explicitUpgrade": true,
+          "returnedToField": true
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "browserVersion": "26.4",
+      "name": "fresh keyboard digging and tool purchase",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 2.734,
+      "evidence": {
+        "firstDigDirt": 62.130988571428574,
+        "boughtStriker": true
+      }
+    },
+    {
+      "engine": "webkit",
+      "browserVersion": "26.4",
+      "name": "keyboard selects backpack target before explicit sale",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 1.548,
+      "evidence": {
+        "id": "copperButton",
+        "selectedBeforeSale": true,
+        "sold": 1,
+        "preservedOther": "seedLocket"
+      }
+    },
+    {
+      "engine": "webkit",
+      "browserVersion": "26.4",
+      "name": "ready contract goal navigates before an explicit one-time claim",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 1.152,
+      "evidence": {
+        "navigatedWithoutClaiming": true,
+        "reward": 350,
+        "claimedOnce": true
+      }
+    },
+    {
+      "engine": "webkit",
+      "browserVersion": "26.4",
+      "name": "desktop skill drag zoom upgrade and Escape return",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 1.73,
+      "evidence": {
+        "zoomed": 0.740625,
+        "dragged": true,
+        "explicitUpgrade": true,
+        "returnedToField": true
+      }
+    },
+    {
+      "engine": "webkit",
+      "browserVersion": "26.4",
+      "name": "queued node reveal preserves a later explicit zoom",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 1.34,
+      "evidence": {
+        "before": "translate3d(-228.59375px, -1154.15625px, 0px) scale(0.617188)",
+        "chosen": "translate3d(-369.3125px, -1428.1875px, 0px) scale(0.740625)",
+        "afterFrames": "translate3d(-369.3125px, -1428.1875px, 0px) scale(0.740625)"
+      }
+    },
+    {
+      "engine": "webkit",
+      "browserVersion": "26.4",
+      "name": "portable save export and confirmed import in a fresh context",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 4.564,
+      "evidence": {
+        "codeLength": 8591,
+        "newContextImport": true,
+        "survivedReload": true
+      }
+    },
+    {
+      "engine": "webkit",
+      "browserVersion": "26.4",
+      "name": "classic namespace migration keeps exact independent tile progress",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 2.146,
+      "evidence": {
+        "runRules": 1,
+        "partialTile": {
+          "stage": 2,
+          "health": 1234
+        },
+        "ignoredLaterLegacyWrite": true
+      }
+    },
+    {
+      "engine": "webkit",
+      "browserVersion": "26.4",
+      "name": "exhausted classic save can finish the last rock",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 2.445,
+      "evidence": {
+        "reachedCore": true,
+        "emptyTiles": 140
+      }
+    },
+    {
+      "engine": "webkit",
+      "browserVersion": "26.4",
+      "name": "touch layout and explicit controls 320x568",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 2.736,
+      "evidence": {
+        "width": 320,
+        "height": 568,
+        "sale": {
+          "id": "copperButton",
+          "selectedBeforeSale": true,
+          "sold": 1,
+          "preservedOther": "seedLocket"
+        },
+        "layout": {
+          "overflow": 0,
+          "separated": true,
+          "coarsePointer": true
+        },
+        "skill": {
+          "zoomed": 0.984,
+          "dragged": false,
+          "explicitUpgrade": true,
+          "returnedToField": true
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "browserVersion": "26.4",
+      "name": "touch layout and explicit controls 390x700",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 3.294,
+      "evidence": {
+        "width": 390,
+        "height": 700,
+        "sale": {
+          "id": "copperButton",
+          "selectedBeforeSale": true,
+          "sold": 1,
+          "preservedOther": "seedLocket"
+        },
+        "layout": {
+          "overflow": 0,
+          "separated": true,
+          "coarsePointer": true
+        },
+        "skill": {
+          "zoomed": 0.984,
+          "dragged": false,
+          "explicitUpgrade": true,
+          "returnedToField": true
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "browserVersion": "26.4",
+      "name": "touch layout and explicit controls 844x390",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 2.979,
+      "evidence": {
+        "width": 844,
+        "height": 390,
+        "sale": {
+          "id": "copperButton",
+          "selectedBeforeSale": true,
+          "sold": 1,
+          "preservedOther": "seedLocket"
+        },
+        "layout": {
+          "overflow": 0,
+          "separated": true,
+          "coarsePointer": true
+        },
+        "skill": {
+          "zoomed": 0.984,
+          "dragged": false,
+          "explicitUpgrade": true,
+          "returnedToField": true
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "browserVersion": "148.0.2",
+      "name": "fresh keyboard digging and tool purchase",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 4.876,
+      "evidence": {
+        "firstDigDirt": 62.12508714285714,
+        "boughtStriker": true
+      }
+    },
+    {
+      "engine": "firefox",
+      "browserVersion": "148.0.2",
+      "name": "keyboard selects backpack target before explicit sale",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 2.344,
+      "evidence": {
+        "id": "copperButton",
+        "selectedBeforeSale": true,
+        "sold": 1,
+        "preservedOther": "seedLocket"
+      }
+    },
+    {
+      "engine": "firefox",
+      "browserVersion": "148.0.2",
+      "name": "ready contract goal navigates before an explicit one-time claim",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 4.694,
+      "evidence": {
+        "navigatedWithoutClaiming": true,
+        "reward": 350,
+        "claimedOnce": true
+      }
+    },
+    {
+      "engine": "firefox",
+      "browserVersion": "148.0.2",
+      "name": "desktop skill drag zoom upgrade and Escape return",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 4.515,
+      "evidence": {
+        "zoomed": 0.7406250238418579,
+        "dragged": true,
+        "explicitUpgrade": true,
+        "returnedToField": true
+      }
+    },
+    {
+      "engine": "firefox",
+      "browserVersion": "148.0.2",
+      "name": "queued node reveal preserves a later explicit zoom",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 2.743,
+      "evidence": {
+        "before": "translate3d(-228.594px, -1154.16px, 0px) scale(0.617188)",
+        "chosen": "translate3d(-369.313px, -1428.19px, 0px) scale(0.740625)",
+        "afterFrames": "translate3d(-369.313px, -1428.19px, 0px) scale(0.740625)"
+      }
+    },
+    {
+      "engine": "firefox",
+      "browserVersion": "148.0.2",
+      "name": "portable save export and confirmed import in a fresh context",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 7.643,
+      "evidence": {
+        "codeLength": 8591,
+        "newContextImport": true,
+        "survivedReload": true
+      }
+    },
+    {
+      "engine": "firefox",
+      "browserVersion": "148.0.2",
+      "name": "classic namespace migration keeps exact independent tile progress",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 3.767,
+      "evidence": {
+        "runRules": 1,
+        "partialTile": {
+          "stage": 2,
+          "health": 1234
+        },
+        "ignoredLaterLegacyWrite": true
+      }
+    },
+    {
+      "engine": "firefox",
+      "browserVersion": "148.0.2",
+      "name": "exhausted classic save can finish the last rock",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 3.267,
+      "evidence": {
+        "reachedCore": true,
+        "emptyTiles": 140
+      }
+    },
+    {
+      "engine": "firefox",
+      "browserVersion": "148.0.2",
+      "name": "touch layout and explicit controls 320x568",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 3.925,
+      "evidence": {
+        "width": 320,
+        "height": 568,
+        "sale": {
+          "id": "copperButton",
+          "selectedBeforeSale": true,
+          "sold": 1,
+          "preservedOther": "seedLocket"
+        },
+        "layout": {
+          "overflow": 0,
+          "separated": true,
+          "coarsePointer": true
+        },
+        "skill": {
+          "zoomed": 0.984000027179718,
+          "dragged": false,
+          "explicitUpgrade": true,
+          "returnedToField": true
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "browserVersion": "148.0.2",
+      "name": "touch layout and explicit controls 390x700",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 6.468,
+      "evidence": {
+        "width": 390,
+        "height": 700,
+        "sale": {
+          "id": "copperButton",
+          "selectedBeforeSale": true,
+          "sold": 1,
+          "preservedOther": "seedLocket"
+        },
+        "layout": {
+          "overflow": 0,
+          "separated": true,
+          "coarsePointer": true
+        },
+        "skill": {
+          "zoomed": 0.984000027179718,
+          "dragged": false,
+          "explicitUpgrade": true,
+          "returnedToField": true
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "browserVersion": "148.0.2",
+      "name": "touch layout and explicit controls 844x390",
+      "build": "/earthcore/assets/index-Cg8BLsw3.js",
+      "status": "PASS",
+      "seconds": 3.095,
+      "evidence": {
+        "width": 844,
+        "height": 390,
+        "sale": {
+          "id": "copperButton",
+          "selectedBeforeSale": true,
+          "sold": 1,
+          "preservedOther": "seedLocket"
+        },
+        "layout": {
+          "overflow": 0,
+          "separated": true,
+          "coarsePointer": true
+        },
+        "skill": {
+          "zoomed": 0.984000027179718,
+          "dragged": false,
+          "explicitUpgrade": true,
+          "returnedToField": true
+        }
+      }
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": []
+}

@@ -1,0 +1,37 @@
+{
+  "base": "https://carljings.top/earthcore/",
+  "builds": [
+    "/earthcore/assets/index-Cg8BLsw3.js"
+  ],
+  "results": [
+    {
+      "name": "completed reward choices 1280",
+      "status": "PASS",
+      "wealthMessage": "物资协议：获得 1,195,560 泥土",
+      "surveyMessage": "勘探协议：获得 L2 核光铃",
+      "calibrationMessage": "校准偏移：回收 259,200 泥土",
+      "caches": 0
+    },
+    {
+      "name": "active power control 1280",
+      "status": "PASS",
+      "damage": 60,
+      "caches": 2
+    },
+    {
+      "name": "completed reward choices 390",
+      "status": "PASS",
+      "wealthMessage": "物资协议：获得 1,195,560 泥土",
+      "surveyMessage": "勘探协议：获得 L3 引力之眼",
+      "calibrationMessage": "校准偏移：回收 259,200 泥土",
+      "caches": 0
+    },
+    {
+      "name": "active power control 390",
+      "status": "PASS",
+      "damage": 60,
+      "caches": 2
+    }
+  ],
+  "errors": []
+}

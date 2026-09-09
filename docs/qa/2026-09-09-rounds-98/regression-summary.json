@@ -1,0 +1,147 @@
+{
+  "finishedAt": "2026-09-09T02:57:18.352376+00:00",
+  "url": "http://127.0.0.1:4187/earthcore/",
+  "browser": "152.0.7977.83",
+  "js": "index-Cg8BLsw3.js",
+  "css": "index-DW5LXA5T.css",
+  "candidateUnchanged": true,
+  "groups": [
+    {
+      "group": "input",
+      "total": 14,
+      "passed": 14,
+      "failed": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "issues": [],
+      "evidence": "/tmp/earthcore-qa-98/final-regression/input/results.json",
+      "normalExit": true
+    },
+    {
+      "group": "growth",
+      "total": 12,
+      "passed": 12,
+      "failed": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "issues": [],
+      "evidence": "/tmp/earthcore-qa-98/final-regression/growth/growth-choices-results.json",
+      "normalExit": true
+    },
+    {
+      "group": "save",
+      "total": 9,
+      "passed": 9,
+      "failed": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "issues": [],
+      "evidence": "/tmp/earthcore-qa-98/final-regression/save/results.json",
+      "normalExit": true
+    },
+    {
+      "group": "offline",
+      "total": 8,
+      "passed": 8,
+      "failed": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "issues": [],
+      "evidence": "/tmp/earthcore-qa-98/final-regression/offline/offline-browser-results.json",
+      "normalExit": true
+    },
+    {
+      "group": "guidance",
+      "total": 24,
+      "passed": 24,
+      "failed": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "issues": [],
+      "evidence": "/tmp/earthcore-qa-98/final-regression/guidance/guidance-results.json",
+      "normalExit": true
+    },
+    {
+      "group": "experience",
+      "total": 45,
+      "passed": 45,
+      "failed": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "issues": [],
+      "evidence": "/tmp/earthcore-qa-98/final-regression/experience/full-results.json",
+      "normalExit": true
+    }
+  ],
+  "total": 112,
+  "passed": 112,
+  "blockedApiRequests": {
+    "input": [],
+    "growth": [],
+    "offline": [],
+    "guidance": [],
+    "experience": []
+  },
+  "mockSaveRequests": [
+    {
+      "test": "delayed local response preserves keyboard gains",
+      "method": "GET",
+      "url": "http://127.0.0.1:4187/app-api/game-save",
+      "fakeSession": true
+    },
+    {
+      "test": "delayed local response preserves keyboard gains",
+      "method": "PUT",
+      "url": "http://127.0.0.1:4187/app-api/game-save",
+      "fakeSession": true
+    },
+    {
+      "test": "delayed equal response preserves keyboard gains",
+      "method": "GET",
+      "url": "http://127.0.0.1:4187/app-api/game-save",
+      "fakeSession": true
+    },
+    {
+      "test": "delayed upload response preserves keyboard gains",
+      "method": "GET",
+      "url": "http://127.0.0.1:4187/app-api/game-save",
+      "fakeSession": true
+    },
+    {
+      "test": "delayed upload response preserves keyboard gains",
+      "method": "PUT",
+      "url": "http://127.0.0.1:4187/app-api/game-save",
+      "fakeSession": true
+    },
+    {
+      "test": "new remote smart sync conflicts with fresh local gains",
+      "method": "GET",
+      "url": "http://127.0.0.1:4187/app-api/game-save",
+      "fakeSession": true
+    },
+    {
+      "test": "confirmed import invalidates an older pending cloud response",
+      "method": "GET",
+      "url": "http://127.0.0.1:4187/app-api/game-save",
+      "fakeSession": true
+    },
+    {
+      "test": "confirmed reset invalidates an older pending cloud response",
+      "method": "GET",
+      "url": "http://127.0.0.1:4187/app-api/game-save",
+      "fakeSession": true
+    },
+    {
+      "test": "leaving a page prevents a pending response from replacing its final save",
+      "method": "GET",
+      "url": "http://127.0.0.1:4187/app-api/game-save",
+      "fakeSession": true
+    }
+  ],
+  "boundary": "Isolated test profiles; no real account storage; save API responses mocked with a fake token. Input blur/hidden cases inject lifecycle events; offline cases use actual tab visibility changes. This does not certify physical mobile hardware.",
+  "notes": [
+    "Initial experience process was intentionally interrupted after two passing cases because the old completed-cache assertion assumed spending on an ineffective boost. Its log is retained and excluded from totals.",
+    "Formal experience rerun uses the root-updated completed-cache expectations and current candidate build; actual count is 45.",
+    "All six formal runner processes exited with code 0; transient input/save Node shutdown delay resolved without termination."
+  ]
+}
