@@ -3,6 +3,7 @@ import { BADGES, CONTRACTS, FIELD_COMMANDS, LAYERS, RELIC_FRAGMENTS, RESEARCH, S
 import { costAtLevel, formatNumber, getStats, getWorkerBasePower, researchCost } from "../game/math";
 import type { ContractId, FieldCommandId, GameState, PurchaseDefinition, PurchaseId, ResearchId, SkillId, TreasureId, WorkerId } from "../game/types";
 import { createSkillMapController } from "./skill-map";
+import { collectionProgress } from "./collection-progress";
 import { skillSigilSvg } from "./skill-sigils";
 import { buildSkillTreeLayout, SKILL_TREE_WORLD } from "./skill-tree-layout";
 import { createTreasureIcon } from "./treasure-icons";
@@ -66,6 +67,14 @@ export function createStore(onPurchase: (id: PurchaseId) => void, onResearch: (i
   mustFind(element, ".loadout-hint").textContent = "装配追加下列加成；点击已装配藏品可卸下。";
   mustFind(element, ".discoveries").classList.add("collection-candidates");
   collectionLoadout.after(mustFind(element, ".discovery-head"), mustFind(element, ".loadout-hint"), mustFind(element, ".discoveries"));
+  const collectionRoute = document.createElement("details"); collectionRoute.className = "collection-progress";
+  collectionRoute.innerHTML = `<summary><b data-collection-current></b><span>各层进度</span></summary><p data-collection-guidance></p><button type="button" data-collection-route></button><ol class="collection-layer-list">${LAYERS.map((_, index) => `<li data-collection-layer="${index}"><b></b><span></span><small></small></li>`).join("")}</ol>`;
+  mustFind(element, ".discovery-head").after(collectionRoute);
+  mustFind(collectionRoute, "[data-collection-route]").addEventListener("click", () => {
+    if (!refs.currentState) return;
+    const route = collectionProgress(refs.currentState);
+    if (route.target === "research") openResearch(); else element.dispatchEvent(new CustomEvent(route.target === "field" ? "return-to-field" : "cache-goal", { bubbles: true }));
+  });
   const storeDirt = document.createElement("strong"); storeDirt.className = "store-balance"; storeDirt.setAttribute("data-store-dirt", ""); mustFind(element, ".shop-live").replaceWith(storeDirt);
   const nextGoal = document.createElement("div"); nextGoal.className = "next-goal"; nextGoal.setAttribute("data-next-goal", ""); nextGoal.innerHTML = `<span class="next-goal-summary"></span><button type="button" class="next-goal-action"></button>`; mustFind(element, ".store-intro").after(nextGoal);
   addSection(element, "[data-tools]", "6 种实体工具", "逐层解锁 · 拥有数量全额生效", TOOLS, purchaseCards, onPurchase);
@@ -282,6 +291,7 @@ export function collectionEquipAction(state: Pick<GameState, "equipped">, id: Tr
 }
 
 function renderCollection(refs: StoreRefs, state: GameState): void {
+  renderCollectionProgress(refs, state);
   const signature = `${state.discoveries.join("|")}::${state.equipped.join("|")}`;
   const effects = `${productionSignature(state)}::${Object.values(state.inventory).some((count) => count > 0)}`;
   if (refs.discoveries.dataset.signature === signature && refs.discoveries.dataset.effects === effects) return;
@@ -292,10 +302,10 @@ function renderCollection(refs: StoreRefs, state: GameState): void {
   const slots = mustFind(refs.collectionLoadout, ".collection-slots");
   mustFind(refs.collectionLoadout, "[data-collection-count]").textContent = `${state.equipped.length} / 3`;
   const first = TREASURES.find((item) => item.id === state.equipped[0]);
-  mustFind(refs.collectionLoadout, "[data-collection-next]").textContent = state.equipped.length >= 3 && first ? `下次装配将替换最早装配【${first.name}】` : `还可装配 ${3 - state.equipped.length} 件藏品`;
+  mustFind(refs.collectionLoadout, "[data-collection-next]").textContent = state.equipped.length >= 3 && first ? `下次装配将替换最早装配【${first.name}】` : `从下方藏品中选择，还可装配 ${3 - state.equipped.length} 件。`;
   if (changed) { slots.replaceChildren(); for (let index = 0; index < 3; index += 1) {
-    const item = TREASURES.find((entry) => entry.id === state.equipped[index]), slot = document.createElement("div"); slot.className = "collection-slot";
-    slot.innerHTML = item ? `<b>${item.name}</b><small>L${item.tier} · ${item.rarity} · 已装配</small>` : `<b>空位 ${index + 1}</b><small>从下方已发现藏品中选择</small>`;
+    const item = TREASURES.find((entry) => entry.id === state.equipped[index]), slot = document.createElement("div"); slot.className = `collection-slot${item ? "" : " empty"}`;
+    slot.innerHTML = item ? `<b>${item.name}</b><small>L${item.tier} · ${item.rarity} · 已装配</small>` : `<b>空位 ${index + 1}</b>`;
     if (item) slot.prepend(createTreasureIcon(item.id, item.color)); slots.append(slot);
   } }
   for (const child of [...refs.discoveries.children]) if (!(child instanceof HTMLElement) || !state.discoveries.includes(child.dataset.collectionTreasure as TreasureId)) child.remove();
@@ -317,6 +327,21 @@ function renderCollection(refs: StoreRefs, state: GameState): void {
     badge.title = `${item.rarity} · 收藏基础：${item.effectText}；${action}；${effect.lines.join("；")}；${effect.note}`;
   }
   if (!state.discoveries.length) { const empty = document.createElement("small"); empty.textContent = "挖到第一件宝物后，即可在这里装配。"; refs.discoveries.append(empty); }
+}
+
+function renderCollectionProgress(refs: StoreRefs, state: GameState): void {
+  const root = mustFind<HTMLDetailsElement>(refs.element, ".collection-progress"), signature = JSON.stringify([state.discoveries, state.layerIndex, state.awaitingDescent, state.sealedCaches > 0]);
+  if (root.dataset.signature === signature) return;
+  root.dataset.signature = signature;
+  const progress = collectionProgress(state);
+  mustFind(root, "[data-collection-current]").textContent = `${progress.current.name} · ${progress.current.found}/${progress.current.total}`;
+  mustFind(root, "[data-collection-guidance]").textContent = progress.guidance;
+  mustFind(root, "[data-collection-route]").textContent = progress.action;
+  for (const layer of progress.layers) {
+    const row = mustFind(root, `[data-collection-layer="${layer.index}"]`);
+    row.classList.toggle("current", layer.current); row.classList.toggle("complete", layer.complete);
+    mustFind(row, "b").textContent = layer.name; mustFind(row, "span").textContent = `${layer.found}/${layer.total}`; mustFind(row, "small").textContent = layer.status;
+  }
 }
 
 function renderBackpack(refs: StoreRefs, state: GameState): void {

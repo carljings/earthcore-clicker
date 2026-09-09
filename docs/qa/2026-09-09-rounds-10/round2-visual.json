@@ -1,0 +1,584 @@
+{
+  "base": "http://127.0.0.1:4187/earthcore/",
+  "browserVersion": "152.0.7977.83",
+  "builds": [
+    "/earthcore/assets/index-CnpGVU0c.js"
+  ],
+  "results": [
+    {
+      "name": "onboarding 1280 one line and effective hit",
+      "status": "PASS",
+      "evidence": {
+        "text": {
+          "lines": 1,
+          "ranges": [
+            {
+              "top": 92,
+              "bottom": 110,
+              "right": 512
+            }
+          ],
+          "box": {
+            "x": 424,
+            "y": 84,
+            "width": 98,
+            "height": 33,
+            "top": 84,
+            "right": 522,
+            "bottom": 117,
+            "left": 424
+          }
+        },
+        "beforeDirt": 0,
+        "afterDirt": 2.5
+      },
+      "screenshot": "onboarding-1280-one-line-and-effective-hit.png"
+    },
+    {
+      "name": "onboarding 390 one line and effective hit",
+      "status": "PASS",
+      "evidence": {
+        "text": {
+          "lines": 1,
+          "ranges": [
+            {
+              "top": 185,
+              "bottom": 203,
+              "right": 368
+            }
+          ],
+          "box": {
+            "x": 280,
+            "y": 177,
+            "width": 98,
+            "height": 33,
+            "top": 177,
+            "right": 378,
+            "bottom": 210,
+            "left": 280
+          }
+        },
+        "beforeDirt": 0,
+        "afterDirt": 2.5
+      },
+      "screenshot": "onboarding-390-one-line-and-effective-hit.png"
+    },
+    {
+      "name": "onboarding 320 one line and effective hit",
+      "status": "PASS",
+      "evidence": {
+        "text": {
+          "lines": 1,
+          "ranges": [
+            {
+              "top": 185,
+              "bottom": 203,
+              "right": 298
+            }
+          ],
+          "box": {
+            "x": 210,
+            "y": 177,
+            "width": 98,
+            "height": 33,
+            "top": 177,
+            "right": 308,
+            "bottom": 210,
+            "left": 210
+          }
+        },
+        "beforeDirt": 0,
+        "afterDirt": 2.5
+      },
+      "screenshot": "onboarding-320-one-line-and-effective-hit.png"
+    },
+    {
+      "name": "skill reading and deliberate purchase 1280x844",
+      "status": "PASS",
+      "evidence": {
+        "mapRect": {
+          "x": 30,
+          "y": 296.203125,
+          "width": 950,
+          "height": 431.796875,
+          "top": 296.203125,
+          "right": 980,
+          "bottom": 728,
+          "left": 30
+        },
+        "priceRect": {
+          "x": 418.3105773925781,
+          "y": 576.763427734375,
+          "width": 53.560638427734375,
+          "height": 18.45947265625,
+          "top": 576.763427734375,
+          "right": 471.8712158203125,
+          "bottom": 595.222900390625,
+          "left": 418.3105773925781
+        },
+        "lineRect": {
+          "x": 1007,
+          "y": 451.84375,
+          "width": 216,
+          "height": 18,
+          "top": 451.84375,
+          "right": 1223,
+          "bottom": 469.84375,
+          "left": 1007
+        },
+        "inspectorRect": {
+          "x": 992,
+          "y": 308.203125,
+          "width": 246,
+          "height": 349.796875,
+          "top": 308.203125,
+          "right": 1238,
+          "bottom": 658,
+          "left": 992
+        },
+        "upgradeRect": {
+          "x": 1007,
+          "y": 613.46875,
+          "width": 216,
+          "height": 44,
+          "top": 613.46875,
+          "right": 1223,
+          "bottom": 657.46875,
+          "left": 1007
+        },
+        "beforeLevel": 0,
+        "afterLevel": 1
+      },
+      "screenshot": "skill-reading-and-deliberate-purchase-1280x844.png"
+    },
+    {
+      "name": "skill reading and deliberate purchase 390x700",
+      "status": "PASS",
+      "evidence": {
+        "mapRect": {
+          "x": 19,
+          "y": 136,
+          "width": 352,
+          "height": 180,
+          "top": 136,
+          "right": 371,
+          "bottom": 316,
+          "left": 19
+        },
+        "priceRect": {
+          "x": 165.48001098632812,
+          "y": 263.6175537109375,
+          "width": 59.03997802734375,
+          "height": 18.8856201171875,
+          "top": 263.6175537109375,
+          "right": 224.51998901367188,
+          "bottom": 282.503173828125,
+          "left": 165.48001098632812
+        },
+        "lineRect": {
+          "x": 30,
+          "y": 397.796875,
+          "width": 330,
+          "height": 18,
+          "top": 397.796875,
+          "right": 360,
+          "bottom": 415.796875,
+          "left": 30
+        },
+        "inspectorRect": {
+          "x": 19,
+          "y": 316,
+          "width": 352,
+          "height": 180,
+          "top": 316,
+          "right": 371,
+          "bottom": 496,
+          "left": 19
+        },
+        "upgradeRect": {
+          "x": 252,
+          "y": 317,
+          "width": 108,
+          "height": 44,
+          "top": 317,
+          "right": 360,
+          "bottom": 361,
+          "left": 252
+        },
+        "beforeLevel": 0,
+        "afterLevel": 1
+      },
+      "screenshot": "skill-reading-and-deliberate-purchase-390x700.png"
+    },
+    {
+      "name": "skill reading and deliberate purchase 320x568",
+      "status": "PASS",
+      "evidence": {
+        "mapRect": {
+          "x": 19,
+          "y": 129,
+          "width": 282,
+          "height": 120,
+          "top": 129,
+          "right": 301,
+          "bottom": 249,
+          "left": 19
+        },
+        "priceRect": {
+          "x": 130.48001098632812,
+          "y": 226.6175537109375,
+          "width": 59.03997802734375,
+          "height": 18.8856201171875,
+          "top": 226.6175537109375,
+          "right": 189.51998901367188,
+          "bottom": 245.503173828125,
+          "left": 130.48001098632812
+        },
+        "lineRect": {
+          "x": 28,
+          "y": 328.796875,
+          "width": 264,
+          "height": 18,
+          "top": 328.796875,
+          "right": 292,
+          "bottom": 346.796875,
+          "left": 28
+        },
+        "inspectorRect": {
+          "x": 19,
+          "y": 249,
+          "width": 282,
+          "height": 115,
+          "top": 249,
+          "right": 301,
+          "bottom": 364,
+          "left": 19
+        },
+        "upgradeRect": {
+          "x": 184,
+          "y": 258,
+          "width": 108,
+          "height": 44,
+          "top": 258,
+          "right": 292,
+          "bottom": 302,
+          "left": 184
+        },
+        "beforeLevel": 0,
+        "afterLevel": 1
+      },
+      "screenshot": "skill-reading-and-deliberate-purchase-320x568.png"
+    },
+    {
+      "name": "skill reading and deliberate purchase 568x320",
+      "status": "PASS",
+      "evidence": {
+        "mapRect": {
+          "x": 19,
+          "y": -27,
+          "width": 530,
+          "height": 135,
+          "top": -27,
+          "right": 549,
+          "bottom": 108,
+          "left": 19
+        },
+        "priceRect": {
+          "x": 254.48001098632812,
+          "y": 78.1175537109375,
+          "width": 59.03997802734375,
+          "height": 18.8856201171875,
+          "top": 78.1175537109375,
+          "right": 313.5199890136719,
+          "bottom": 97.003173828125,
+          "left": 254.48001098632812
+        },
+        "lineRect": {
+          "x": 28,
+          "y": 78.796875,
+          "width": 512,
+          "height": 18,
+          "top": 78.796875,
+          "right": 540,
+          "bottom": 96.796875,
+          "left": 28
+        },
+        "inspectorRect": {
+          "x": 19,
+          "y": -1,
+          "width": 530,
+          "height": 135,
+          "top": -1,
+          "right": 549,
+          "bottom": 134,
+          "left": 19
+        },
+        "upgradeRect": {
+          "x": 432,
+          "y": 6,
+          "width": 108,
+          "height": 44,
+          "top": 6,
+          "right": 540,
+          "bottom": 50,
+          "left": 432
+        },
+        "beforeLevel": 0,
+        "afterLevel": 1
+      },
+      "screenshot": "skill-reading-and-deliberate-purchase-568x320.png"
+    },
+    {
+      "name": "collection progress and zero to three slots 1280",
+      "status": "PASS",
+      "evidence": {
+        "emptyBoxes": [
+          {
+            "x": 956,
+            "y": 338.203125,
+            "width": 97.328125,
+            "height": 44,
+            "top": 338.203125,
+            "right": 1053.328125,
+            "bottom": 382.203125,
+            "left": 956
+          },
+          {
+            "x": 1059.328125,
+            "y": 338.203125,
+            "width": 97.328125,
+            "height": 44,
+            "top": 338.203125,
+            "right": 1156.65625,
+            "bottom": 382.203125,
+            "left": 1059.328125
+          },
+          {
+            "x": 1162.65625,
+            "y": 338.203125,
+            "width": 97.34375,
+            "height": 44,
+            "top": 338.203125,
+            "right": 1260,
+            "bottom": 382.203125,
+            "left": 1162.65625
+          }
+        ],
+        "summaryRect": {
+          "x": 956,
+          "y": 450.203125,
+          "width": 304,
+          "height": 44,
+          "top": 450.203125,
+          "right": 1260,
+          "bottom": 494.203125,
+          "left": 956
+        },
+        "progressText": "表土层 · 4/6\n各层进度\n\n本层还有 2 种藏品待发现。继续挖掘或开启宝箱有机会找到。\n\n留在本层寻找\n表土层\n4/6\n当前地层可发现\n沉积层\n0/6\n到达本层后可发现\n上地幔\n0/6\n到达本层后可发现\n过渡带\n0/6\n到达本层后可发现\n下地幔\n0/6\n到达本层后可发现\n外核\n0/6\n到达本层后可发现\n内核\n0/6\n到达本层后可发现",
+        "observations": [
+          {
+            "equipped": [
+              "amber"
+            ],
+            "empty": 2
+          },
+          {
+            "equipped": [
+              "amber",
+              "seedLocket"
+            ],
+            "empty": 1
+          },
+          {
+            "equipped": [
+              "amber",
+              "seedLocket",
+              "rootIdol"
+            ],
+            "empty": 0
+          }
+        ]
+      },
+      "screenshot": "collection-progress-and-zero-to-three-slots-1280.png"
+    },
+    {
+      "name": "collection progress and zero to three slots 390",
+      "status": "PASS",
+      "evidence": {
+        "emptyBoxes": [
+          {
+            "x": 19,
+            "y": 262.203125,
+            "width": 113.328125,
+            "height": 44,
+            "top": 262.203125,
+            "right": 132.328125,
+            "bottom": 306.203125,
+            "left": 19
+          },
+          {
+            "x": 138.328125,
+            "y": 262.203125,
+            "width": 113.328125,
+            "height": 44,
+            "top": 262.203125,
+            "right": 251.65625,
+            "bottom": 306.203125,
+            "left": 138.328125
+          },
+          {
+            "x": 257.65625,
+            "y": 262.203125,
+            "width": 113.34375,
+            "height": 44,
+            "top": 262.203125,
+            "right": 371,
+            "bottom": 306.203125,
+            "left": 257.65625
+          }
+        ],
+        "summaryRect": {
+          "x": 19,
+          "y": 374.203125,
+          "width": 352,
+          "height": 44,
+          "top": 374.203125,
+          "right": 371,
+          "bottom": 418.203125,
+          "left": 19
+        },
+        "progressText": "表土层 · 4/6\n各层进度\n\n本层还有 2 种藏品待发现。继续挖掘或开启宝箱有机会找到。\n\n留在本层寻找\n表土层\n4/6\n当前地层可发现\n沉积层\n0/6\n到达本层后可发现\n上地幔\n0/6\n到达本层后可发现\n过渡带\n0/6\n到达本层后可发现\n下地幔\n0/6\n到达本层后可发现\n外核\n0/6\n到达本层后可发现\n内核\n0/6\n到达本层后可发现",
+        "observations": [
+          {
+            "equipped": [
+              "amber"
+            ],
+            "empty": 2
+          },
+          {
+            "equipped": [
+              "amber",
+              "seedLocket"
+            ],
+            "empty": 1
+          },
+          {
+            "equipped": [
+              "amber",
+              "seedLocket",
+              "rootIdol"
+            ],
+            "empty": 0
+          }
+        ]
+      },
+      "screenshot": "collection-progress-and-zero-to-three-slots-390.png"
+    },
+    {
+      "name": "collection progress and zero to three slots 320",
+      "status": "PASS",
+      "evidence": {
+        "emptyBoxes": [
+          {
+            "x": 19,
+            "y": 262.203125,
+            "width": 90,
+            "height": 44,
+            "top": 262.203125,
+            "right": 109,
+            "bottom": 306.203125,
+            "left": 19
+          },
+          {
+            "x": 115,
+            "y": 262.203125,
+            "width": 90,
+            "height": 44,
+            "top": 262.203125,
+            "right": 205,
+            "bottom": 306.203125,
+            "left": 115
+          },
+          {
+            "x": 211,
+            "y": 262.203125,
+            "width": 90,
+            "height": 44,
+            "top": 262.203125,
+            "right": 301,
+            "bottom": 306.203125,
+            "left": 211
+          }
+        ],
+        "summaryRect": {
+          "x": 19,
+          "y": 364.203125,
+          "width": 282,
+          "height": 44,
+          "top": 364.203125,
+          "right": 301,
+          "bottom": 408.203125,
+          "left": 19
+        },
+        "progressText": "表土层 · 4/6\n各层进度\n\n本层还有 2 种藏品待发现。继续挖掘或开启宝箱有机会找到。\n\n留在本层寻找\n表土层\n4/6\n当前地层可发现\n沉积层\n0/6\n到达本层后可发现\n上地幔\n0/6\n到达本层后可发现\n过渡带\n0/6\n到达本层后可发现\n下地幔\n0/6\n到达本层后可发现\n外核\n0/6\n到达本层后可发现\n内核\n0/6\n到达本层后可发现",
+        "observations": [
+          {
+            "equipped": [
+              "amber"
+            ],
+            "empty": 2
+          },
+          {
+            "equipped": [
+              "amber",
+              "seedLocket"
+            ],
+            "empty": 1
+          },
+          {
+            "equipped": [
+              "amber",
+              "seedLocket",
+              "rootIdol"
+            ],
+            "empty": 0
+          }
+        ]
+      },
+      "screenshot": "collection-progress-and-zero-to-three-slots-320.png"
+    },
+    {
+      "name": "completed restart contrast and deliberate new run 320",
+      "status": "PASS",
+      "evidence": {
+        "buttonRect": {
+          "x": 28,
+          "y": 347.09375,
+          "width": 264,
+          "height": 61,
+          "top": 347.09375,
+          "right": 292,
+          "bottom": 408.09375,
+          "left": 28
+        },
+        "colors": {
+          "foreground": "rgb(24, 34, 29)",
+          "background": "rgb(200, 111, 72)"
+        },
+        "contrast": 4.530314240651485,
+        "nextRun": 1,
+        "preservedResearch": {
+          "drive": 2,
+          "automation": 0,
+          "geology": 0
+        },
+        "preservedDiscoveries": [
+          "amber"
+        ]
+      },
+      "screenshot": "completed-restart-contrast-and-deliberate-new-run-320.png"
+    }
+  ],
+  "pageErrors": [],
+  "boundary": "Isolated test saves; cloud, external origins, and non-GET/HEAD requests blocked. Native Playwright pointer, touch and keyboard input; save export only flushes state for observation. Mobile viewports are emulated, not physical devices."
+}

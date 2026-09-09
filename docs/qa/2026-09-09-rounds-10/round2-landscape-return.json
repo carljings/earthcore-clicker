@@ -1,0 +1,80 @@
+{
+  "base": "http://127.0.0.1:4187/earthcore/",
+  "browserVersion": "152.0.7977.83",
+  "builds": [
+    "/earthcore/assets/index-CnpGVU0c.js"
+  ],
+  "results": [
+    {
+      "name": "skill reading and deliberate purchase 568x320",
+      "status": "PASS",
+      "evidence": {
+        "mapRect": {
+          "x": 19,
+          "y": -27,
+          "width": 530,
+          "height": 135,
+          "top": -27,
+          "right": 549,
+          "bottom": 108,
+          "left": 19
+        },
+        "priceRect": {
+          "x": 254.48001098632812,
+          "y": 78.1175537109375,
+          "width": 59.03997802734375,
+          "height": 18.8856201171875,
+          "top": 78.1175537109375,
+          "right": 313.5199890136719,
+          "bottom": 97.003173828125,
+          "left": 254.48001098632812
+        },
+        "lineRect": {
+          "x": 28,
+          "y": 78.796875,
+          "width": 512,
+          "height": 18,
+          "top": 78.796875,
+          "right": 540,
+          "bottom": 96.796875,
+          "left": 28
+        },
+        "inspectorRect": {
+          "x": 19,
+          "y": -1,
+          "width": 530,
+          "height": 135,
+          "top": -1,
+          "right": 549,
+          "bottom": 134,
+          "left": 19
+        },
+        "upgradeRect": {
+          "x": 432,
+          "y": 6,
+          "width": 108,
+          "height": 44,
+          "top": 6,
+          "right": 540,
+          "bottom": 50,
+          "left": 432
+        },
+        "returnRect": {
+          "x": 448.390625,
+          "y": 6,
+          "width": 103.609375,
+          "height": 44,
+          "top": 6,
+          "right": 552,
+          "bottom": 50,
+          "left": 448.390625
+        },
+        "beforeLevel": 0,
+        "afterLevel": 1
+      },
+      "screenshot": "skill-reading-and-deliberate-purchase-568x320.png"
+    }
+  ],
+  "pageErrors": [],
+  "boundary": "Isolated test saves; cloud, external origins, and non-GET/HEAD requests blocked. Native Playwright pointer, touch and keyboard input; save export only flushes state for observation. Mobile viewports are emulated, not physical devices."
+}

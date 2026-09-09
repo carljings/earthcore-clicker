@@ -1,0 +1,1421 @@
+{
+  "builds": [
+    "/earthcore/assets/index-CnpGVU0c.js"
+  ],
+  "browserVersion": "152.0.7977.83",
+  "verifiedCases": 16,
+  "failedCases": 0,
+  "verificationMethod": "15 unchanged cases passed in the first run; only the CSS normal line-height QA measurement was corrected, then its complete native input flow passed in a targeted run. Product build stayed identical. Original failure retained.",
+  "evidenceRuns": [
+    "/tmp/earthcore-qa-10/round2/routes-first-run/results.json",
+    "/tmp/earthcore-qa-10/round2/routes-hint-check/results.json"
+  ],
+  "results": [
+    {
+      "name": "layer-counts-folding-and-focus-1280",
+      "status": "PASS",
+      "evidence": {
+        "rows": [
+          {
+            "index": 0,
+            "count": "2/6",
+            "complete": false,
+            "status": "下一轮可继续寻找"
+          },
+          {
+            "index": 1,
+            "count": "2/6",
+            "complete": false,
+            "status": "下一轮可继续寻找"
+          },
+          {
+            "index": 2,
+            "count": "2/6",
+            "complete": false,
+            "status": "当前地层可发现"
+          },
+          {
+            "index": 3,
+            "count": "0/6",
+            "complete": false,
+            "status": "到达本层后可发现"
+          },
+          {
+            "index": 4,
+            "count": "0/6",
+            "complete": false,
+            "status": "到达本层后可发现"
+          },
+          {
+            "index": 5,
+            "count": "0/6",
+            "complete": false,
+            "status": "到达本层后可发现"
+          },
+          {
+            "index": 6,
+            "count": "0/6",
+            "complete": false,
+            "status": "到达本层后可发现"
+          }
+        ],
+        "initialClosed": true,
+        "stableNode": true,
+        "focusPreserved": true
+      },
+      "screenshot": "layer-counts-folding-and-focus-1280.png",
+      "evidenceFile": "/tmp/earthcore-qa-10/round2/routes-first-run/results.json"
+    },
+    {
+      "name": "loadout-zero-one-two-three-and-replace-1280",
+      "status": "PASS",
+      "evidence": {
+        "ids": [
+          "amber",
+          "clayWhistle",
+          "fossil",
+          "pyriteRose"
+        ],
+        "snapshots": [
+          [
+            {
+              "empty": true,
+              "label": "空位 1"
+            },
+            {
+              "empty": true,
+              "label": "空位 2"
+            },
+            {
+              "empty": true,
+              "label": "空位 3"
+            }
+          ],
+          [
+            {
+              "empty": false,
+              "label": "树脂琥珀"
+            },
+            {
+              "empty": true,
+              "label": "空位 2"
+            },
+            {
+              "empty": true,
+              "label": "空位 3"
+            }
+          ],
+          [
+            {
+              "empty": false,
+              "label": "树脂琥珀"
+            },
+            {
+              "empty": false,
+              "label": "陶土哨"
+            },
+            {
+              "empty": true,
+              "label": "空位 3"
+            }
+          ],
+          [
+            {
+              "empty": false,
+              "label": "树脂琥珀"
+            },
+            {
+              "empty": false,
+              "label": "陶土哨"
+            },
+            {
+              "empty": false,
+              "label": "螺旋化石"
+            }
+          ],
+          [
+            {
+              "empty": false,
+              "label": "陶土哨"
+            },
+            {
+              "empty": false,
+              "label": "螺旋化石"
+            },
+            {
+              "empty": false,
+              "label": "黄铁矿花"
+            }
+          ],
+          [
+            {
+              "empty": false,
+              "label": "陶土哨"
+            },
+            {
+              "empty": false,
+              "label": "黄铁矿花"
+            },
+            {
+              "empty": true,
+              "label": "空位 3"
+            }
+          ]
+        ],
+        "expandedAfterEquipmentChanges": true
+      },
+      "screenshot": "loadout-zero-one-two-three-and-replace-1280.png",
+      "evidenceFile": "/tmp/earthcore-qa-10/round2/routes-first-run/results.json"
+    },
+    {
+      "name": "new-discovery-and-sale-keep-collection-1280",
+      "status": "PASS",
+      "evidence": {
+        "added": [
+          "pyroxeneFeather"
+        ],
+        "rows": [
+          {
+            "index": 0,
+            "count": "1/6",
+            "complete": false,
+            "status": "下一轮可继续寻找"
+          },
+          {
+            "index": 1,
+            "count": "1/6",
+            "complete": false,
+            "status": "下一轮可继续寻找"
+          },
+          {
+            "index": 2,
+            "count": "1/6",
+            "complete": false,
+            "status": "当前地层可发现"
+          },
+          {
+            "index": 3,
+            "count": "0/6",
+            "complete": false,
+            "status": "到达本层后可发现"
+          },
+          {
+            "index": 4,
+            "count": "0/6",
+            "complete": false,
+            "status": "到达本层后可发现"
+          },
+          {
+            "index": 5,
+            "count": "0/6",
+            "complete": false,
+            "status": "到达本层后可发现"
+          },
+          {
+            "index": 6,
+            "count": "0/6",
+            "complete": false,
+            "status": "到达本层后可发现"
+          }
+        ],
+        "inventoryAfterSale": 0,
+        "discoveriesAfterSale": [
+          "amber",
+          "fossil",
+          "pyroxeneFeather"
+        ]
+      },
+      "screenshot": "new-discovery-and-sale-keep-collection-1280.png",
+      "evidenceFile": "/tmp/earthcore-qa-10/round2/routes-first-run/results.json"
+    },
+    {
+      "name": "route-waiting-never-consumes-1280",
+      "status": "PASS",
+      "evidence": {
+        "label": "留在本层寻找",
+        "target": "waiting",
+        "before": {
+          "dirt": 0,
+          "coreData": 0,
+          "cores": 0,
+          "layer": 1,
+          "waiting": true,
+          "caches": 0,
+          "opened": 0,
+          "purchases": 0,
+          "inventory": {
+            "amber": 1,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 1,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 1,
+            "trilobiteComb": 0,
+            "pyriteRose": 1,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 1,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 1,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "discoveries": [
+            "amber",
+            "clayWhistle",
+            "fossil",
+            "pyriteRose",
+            "quartz",
+            "pyroxeneFeather"
+          ],
+          "equipped": []
+        },
+        "after": {
+          "dirt": 0,
+          "coreData": 0,
+          "cores": 0,
+          "layer": 1,
+          "waiting": true,
+          "caches": 0,
+          "opened": 0,
+          "purchases": 0,
+          "inventory": {
+            "amber": 1,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 1,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 1,
+            "trilobiteComb": 0,
+            "pyriteRose": 1,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 1,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 1,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "discoveries": [
+            "amber",
+            "clayWhistle",
+            "fossil",
+            "pyriteRose",
+            "quartz",
+            "pyroxeneFeather"
+          ],
+          "equipped": []
+        },
+        "focusedBeforeExport": true
+      },
+      "screenshot": "route-waiting-never-consumes-1280.png",
+      "evidenceFile": "/tmp/earthcore-qa-10/round2/routes-first-run/results.json"
+    },
+    {
+      "name": "route-core-cache-never-consumes-1280",
+      "status": "PASS",
+      "evidence": {
+        "label": "查看宝箱",
+        "target": "core-cache",
+        "before": {
+          "dirt": 0,
+          "coreData": 0,
+          "cores": 0,
+          "layer": 7,
+          "waiting": false,
+          "caches": 1,
+          "opened": 0,
+          "purchases": 0,
+          "inventory": {
+            "amber": 1,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 1,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 1,
+            "trilobiteComb": 0,
+            "pyriteRose": 1,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 1,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 1,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "discoveries": [
+            "amber",
+            "clayWhistle",
+            "fossil",
+            "pyriteRose",
+            "quartz",
+            "pyroxeneFeather"
+          ],
+          "equipped": []
+        },
+        "after": {
+          "dirt": 0,
+          "coreData": 0,
+          "cores": 0,
+          "layer": 7,
+          "waiting": false,
+          "caches": 1,
+          "opened": 0,
+          "purchases": 0,
+          "inventory": {
+            "amber": 1,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 1,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 1,
+            "trilobiteComb": 0,
+            "pyriteRose": 1,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 1,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 1,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "discoveries": [
+            "amber",
+            "clayWhistle",
+            "fossil",
+            "pyriteRose",
+            "quartz",
+            "pyroxeneFeather"
+          ],
+          "equipped": []
+        },
+        "focusedBeforeExport": true
+      },
+      "screenshot": "route-core-cache-never-consumes-1280.png",
+      "evidenceFile": "/tmp/earthcore-qa-10/round2/routes-first-run/results.json"
+    },
+    {
+      "name": "route-core-research-never-consumes-1280",
+      "status": "PASS",
+      "evidence": {
+        "label": "查看下一轮",
+        "target": "core-research",
+        "before": {
+          "dirt": 0,
+          "coreData": 0,
+          "cores": 0,
+          "layer": 7,
+          "waiting": false,
+          "caches": 0,
+          "opened": 0,
+          "purchases": 0,
+          "inventory": {
+            "amber": 1,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 1,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 1,
+            "trilobiteComb": 0,
+            "pyriteRose": 1,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 1,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 1,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "discoveries": [
+            "amber",
+            "clayWhistle",
+            "fossil",
+            "pyriteRose",
+            "quartz",
+            "pyroxeneFeather"
+          ],
+          "equipped": []
+        },
+        "after": {
+          "dirt": 0,
+          "coreData": 0,
+          "cores": 0,
+          "layer": 7,
+          "waiting": false,
+          "caches": 0,
+          "opened": 0,
+          "purchases": 0,
+          "inventory": {
+            "amber": 1,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 1,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 1,
+            "trilobiteComb": 0,
+            "pyriteRose": 1,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 1,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 1,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "discoveries": [
+            "amber",
+            "clayWhistle",
+            "fossil",
+            "pyriteRose",
+            "quartz",
+            "pyroxeneFeather"
+          ],
+          "equipped": []
+        },
+        "focusedBeforeExport": true
+      },
+      "screenshot": "route-core-research-never-consumes-1280.png",
+      "evidenceFile": "/tmp/earthcore-qa-10/round2/routes-first-run/results.json"
+    },
+    {
+      "name": "all-forty-two-stay-complete-1280",
+      "status": "PASS",
+      "evidence": {
+        "guidance": "所有藏品已集齐，选择适合当前玩法的装配，继续推进远征。",
+        "rows": [
+          {
+            "index": 0,
+            "count": "6/6",
+            "complete": true,
+            "status": "已集齐"
+          },
+          {
+            "index": 1,
+            "count": "6/6",
+            "complete": true,
+            "status": "已集齐"
+          },
+          {
+            "index": 2,
+            "count": "6/6",
+            "complete": true,
+            "status": "已集齐"
+          },
+          {
+            "index": 3,
+            "count": "6/6",
+            "complete": true,
+            "status": "已集齐"
+          },
+          {
+            "index": 4,
+            "count": "6/6",
+            "complete": true,
+            "status": "已集齐"
+          },
+          {
+            "index": 5,
+            "count": "6/6",
+            "complete": true,
+            "status": "已集齐"
+          },
+          {
+            "index": 6,
+            "count": "6/6",
+            "complete": true,
+            "status": "已集齐"
+          }
+        ],
+        "candidates": 42
+      },
+      "screenshot": "all-forty-two-stay-complete-1280.png",
+      "evidenceFile": "/tmp/earthcore-qa-10/round2/routes-first-run/results.json"
+    },
+    {
+      "name": "layer-counts-folding-and-focus-390",
+      "status": "PASS",
+      "evidence": {
+        "rows": [
+          {
+            "index": 0,
+            "count": "2/6",
+            "complete": false,
+            "status": "下一轮可继续寻找"
+          },
+          {
+            "index": 1,
+            "count": "2/6",
+            "complete": false,
+            "status": "下一轮可继续寻找"
+          },
+          {
+            "index": 2,
+            "count": "2/6",
+            "complete": false,
+            "status": "当前地层可发现"
+          },
+          {
+            "index": 3,
+            "count": "0/6",
+            "complete": false,
+            "status": "到达本层后可发现"
+          },
+          {
+            "index": 4,
+            "count": "0/6",
+            "complete": false,
+            "status": "到达本层后可发现"
+          },
+          {
+            "index": 5,
+            "count": "0/6",
+            "complete": false,
+            "status": "到达本层后可发现"
+          },
+          {
+            "index": 6,
+            "count": "0/6",
+            "complete": false,
+            "status": "到达本层后可发现"
+          }
+        ],
+        "initialClosed": true,
+        "stableNode": true,
+        "focusPreserved": true
+      },
+      "screenshot": "layer-counts-folding-and-focus-390.png",
+      "evidenceFile": "/tmp/earthcore-qa-10/round2/routes-first-run/results.json"
+    },
+    {
+      "name": "loadout-zero-one-two-three-and-replace-390",
+      "status": "PASS",
+      "evidence": {
+        "ids": [
+          "amber",
+          "clayWhistle",
+          "fossil",
+          "pyriteRose"
+        ],
+        "snapshots": [
+          [
+            {
+              "empty": true,
+              "label": "空位 1"
+            },
+            {
+              "empty": true,
+              "label": "空位 2"
+            },
+            {
+              "empty": true,
+              "label": "空位 3"
+            }
+          ],
+          [
+            {
+              "empty": false,
+              "label": "树脂琥珀"
+            },
+            {
+              "empty": true,
+              "label": "空位 2"
+            },
+            {
+              "empty": true,
+              "label": "空位 3"
+            }
+          ],
+          [
+            {
+              "empty": false,
+              "label": "树脂琥珀"
+            },
+            {
+              "empty": false,
+              "label": "陶土哨"
+            },
+            {
+              "empty": true,
+              "label": "空位 3"
+            }
+          ],
+          [
+            {
+              "empty": false,
+              "label": "树脂琥珀"
+            },
+            {
+              "empty": false,
+              "label": "陶土哨"
+            },
+            {
+              "empty": false,
+              "label": "螺旋化石"
+            }
+          ],
+          [
+            {
+              "empty": false,
+              "label": "陶土哨"
+            },
+            {
+              "empty": false,
+              "label": "螺旋化石"
+            },
+            {
+              "empty": false,
+              "label": "黄铁矿花"
+            }
+          ],
+          [
+            {
+              "empty": false,
+              "label": "陶土哨"
+            },
+            {
+              "empty": false,
+              "label": "黄铁矿花"
+            },
+            {
+              "empty": true,
+              "label": "空位 3"
+            }
+          ]
+        ],
+        "expandedAfterEquipmentChanges": true
+      },
+      "screenshot": "loadout-zero-one-two-three-and-replace-390.png",
+      "evidenceFile": "/tmp/earthcore-qa-10/round2/routes-first-run/results.json"
+    },
+    {
+      "name": "new-discovery-and-sale-keep-collection-390",
+      "status": "PASS",
+      "evidence": {
+        "added": [
+          "pyroxeneFeather"
+        ],
+        "rows": [
+          {
+            "index": 0,
+            "count": "1/6",
+            "complete": false,
+            "status": "下一轮可继续寻找"
+          },
+          {
+            "index": 1,
+            "count": "1/6",
+            "complete": false,
+            "status": "下一轮可继续寻找"
+          },
+          {
+            "index": 2,
+            "count": "1/6",
+            "complete": false,
+            "status": "当前地层可发现"
+          },
+          {
+            "index": 3,
+            "count": "0/6",
+            "complete": false,
+            "status": "到达本层后可发现"
+          },
+          {
+            "index": 4,
+            "count": "0/6",
+            "complete": false,
+            "status": "到达本层后可发现"
+          },
+          {
+            "index": 5,
+            "count": "0/6",
+            "complete": false,
+            "status": "到达本层后可发现"
+          },
+          {
+            "index": 6,
+            "count": "0/6",
+            "complete": false,
+            "status": "到达本层后可发现"
+          }
+        ],
+        "inventoryAfterSale": 0,
+        "discoveriesAfterSale": [
+          "amber",
+          "fossil",
+          "pyroxeneFeather"
+        ]
+      },
+      "screenshot": "new-discovery-and-sale-keep-collection-390.png",
+      "evidenceFile": "/tmp/earthcore-qa-10/round2/routes-first-run/results.json"
+    },
+    {
+      "name": "route-waiting-never-consumes-390",
+      "status": "PASS",
+      "evidence": {
+        "label": "留在本层寻找",
+        "target": "waiting",
+        "before": {
+          "dirt": 0,
+          "coreData": 0,
+          "cores": 0,
+          "layer": 1,
+          "waiting": true,
+          "caches": 0,
+          "opened": 0,
+          "purchases": 0,
+          "inventory": {
+            "amber": 1,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 1,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 1,
+            "trilobiteComb": 0,
+            "pyriteRose": 1,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 1,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 1,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "discoveries": [
+            "amber",
+            "clayWhistle",
+            "fossil",
+            "pyriteRose",
+            "quartz",
+            "pyroxeneFeather"
+          ],
+          "equipped": []
+        },
+        "after": {
+          "dirt": 0,
+          "coreData": 0,
+          "cores": 0,
+          "layer": 1,
+          "waiting": true,
+          "caches": 0,
+          "opened": 0,
+          "purchases": 0,
+          "inventory": {
+            "amber": 1,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 1,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 1,
+            "trilobiteComb": 0,
+            "pyriteRose": 1,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 1,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 1,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "discoveries": [
+            "amber",
+            "clayWhistle",
+            "fossil",
+            "pyriteRose",
+            "quartz",
+            "pyroxeneFeather"
+          ],
+          "equipped": []
+        },
+        "focusedBeforeExport": true
+      },
+      "screenshot": "route-waiting-never-consumes-390.png",
+      "evidenceFile": "/tmp/earthcore-qa-10/round2/routes-first-run/results.json"
+    },
+    {
+      "name": "route-core-cache-never-consumes-390",
+      "status": "PASS",
+      "evidence": {
+        "label": "查看宝箱",
+        "target": "core-cache",
+        "before": {
+          "dirt": 0,
+          "coreData": 0,
+          "cores": 0,
+          "layer": 7,
+          "waiting": false,
+          "caches": 1,
+          "opened": 0,
+          "purchases": 0,
+          "inventory": {
+            "amber": 1,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 1,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 1,
+            "trilobiteComb": 0,
+            "pyriteRose": 1,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 1,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 1,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "discoveries": [
+            "amber",
+            "clayWhistle",
+            "fossil",
+            "pyriteRose",
+            "quartz",
+            "pyroxeneFeather"
+          ],
+          "equipped": []
+        },
+        "after": {
+          "dirt": 0,
+          "coreData": 0,
+          "cores": 0,
+          "layer": 7,
+          "waiting": false,
+          "caches": 1,
+          "opened": 0,
+          "purchases": 0,
+          "inventory": {
+            "amber": 1,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 1,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 1,
+            "trilobiteComb": 0,
+            "pyriteRose": 1,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 1,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 1,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "discoveries": [
+            "amber",
+            "clayWhistle",
+            "fossil",
+            "pyriteRose",
+            "quartz",
+            "pyroxeneFeather"
+          ],
+          "equipped": []
+        },
+        "focusedBeforeExport": true
+      },
+      "screenshot": "route-core-cache-never-consumes-390.png",
+      "evidenceFile": "/tmp/earthcore-qa-10/round2/routes-first-run/results.json"
+    },
+    {
+      "name": "route-core-research-never-consumes-390",
+      "status": "PASS",
+      "evidence": {
+        "label": "查看下一轮",
+        "target": "core-research",
+        "before": {
+          "dirt": 0,
+          "coreData": 0,
+          "cores": 0,
+          "layer": 7,
+          "waiting": false,
+          "caches": 0,
+          "opened": 0,
+          "purchases": 0,
+          "inventory": {
+            "amber": 1,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 1,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 1,
+            "trilobiteComb": 0,
+            "pyriteRose": 1,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 1,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 1,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "discoveries": [
+            "amber",
+            "clayWhistle",
+            "fossil",
+            "pyriteRose",
+            "quartz",
+            "pyroxeneFeather"
+          ],
+          "equipped": []
+        },
+        "after": {
+          "dirt": 0,
+          "coreData": 0,
+          "cores": 0,
+          "layer": 7,
+          "waiting": false,
+          "caches": 0,
+          "opened": 0,
+          "purchases": 0,
+          "inventory": {
+            "amber": 1,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 1,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 1,
+            "trilobiteComb": 0,
+            "pyriteRose": 1,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 1,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 1,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "discoveries": [
+            "amber",
+            "clayWhistle",
+            "fossil",
+            "pyriteRose",
+            "quartz",
+            "pyroxeneFeather"
+          ],
+          "equipped": []
+        },
+        "focusedBeforeExport": true
+      },
+      "screenshot": "route-core-research-never-consumes-390.png",
+      "evidenceFile": "/tmp/earthcore-qa-10/round2/routes-first-run/results.json"
+    },
+    {
+      "name": "all-forty-two-stay-complete-390",
+      "status": "PASS",
+      "evidence": {
+        "guidance": "所有藏品已集齐，选择适合当前玩法的装配，继续推进远征。",
+        "rows": [
+          {
+            "index": 0,
+            "count": "6/6",
+            "complete": true,
+            "status": "已集齐"
+          },
+          {
+            "index": 1,
+            "count": "6/6",
+            "complete": true,
+            "status": "已集齐"
+          },
+          {
+            "index": 2,
+            "count": "6/6",
+            "complete": true,
+            "status": "已集齐"
+          },
+          {
+            "index": 3,
+            "count": "6/6",
+            "complete": true,
+            "status": "已集齐"
+          },
+          {
+            "index": 4,
+            "count": "6/6",
+            "complete": true,
+            "status": "已集齐"
+          },
+          {
+            "index": 5,
+            "count": "6/6",
+            "complete": true,
+            "status": "已集齐"
+          },
+          {
+            "index": 6,
+            "count": "6/6",
+            "complete": true,
+            "status": "已集齐"
+          }
+        ],
+        "candidates": 42
+      },
+      "screenshot": "all-forty-two-stay-complete-390.png",
+      "evidenceFile": "/tmp/earthcore-qa-10/round2/routes-first-run/results.json"
+    },
+    {
+      "name": "new-player-hint-needs-a-real-hit-320",
+      "status": "PASS",
+      "evidence": {
+        "layout": {
+          "textWidth": 98,
+          "width": 98,
+          "height": 33,
+          "textLines": 1,
+          "textInside": true
+        },
+        "emptyPoint": {
+          "x": 272,
+          "y": 243
+        },
+        "emptyDidNotChangeState": true,
+        "keyboardToolHit": true,
+        "dirt": [
+          0,
+          0,
+          2.5,
+          62.12410357142857
+        ]
+      },
+      "screenshot": "new-player-hint-needs-a-real-hit-320.png",
+      "evidenceFile": "/tmp/earthcore-qa-10/round2/routes-hint-check/results.json"
+    },
+    {
+      "name": "mature-player-has-no-hint-and-can-hold-390",
+      "status": "PASS",
+      "evidence": {
+        "dirt": [
+          1050,
+          1057.564935
+        ],
+        "heldSpace": true
+      },
+      "screenshot": "mature-player-has-no-hint-and-can-hold-390.png",
+      "evidenceFile": "/tmp/earthcore-qa-10/round2/routes-first-run/results.json"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": []
+}
