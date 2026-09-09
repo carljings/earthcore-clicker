@@ -108,6 +108,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .milestone-ribbon b { margin-top: 2px; font: 400 1.1rem/1.1 "Bree Serif", serif; }
 .milestone-ribbon small { margin-top: 4px; font-size: .8rem; line-height: 1.35; }
 .left-column { position: absolute; z-index: 7; top: 14px; left: 16px; width: min(286px, calc(100% - 32px)); pointer-events: none; }
+.left-column:has(.hud-details[open]) { z-index: 15; }
 .hud-panel { position: relative; display: flex; align-items: flex-start; gap: 7px; }
 .dig-income { display: inline-block; margin: 4px 0 0; padding: 2px 5px; border-radius: 4px; color: var(--cream); background: rgba(12,21,17,.72); font-size: 12px; line-height: 1.5; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cargo-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 3px 7px; border: 1px solid rgba(255, 237, 187, .24); border-radius: 6px; color: #f7e5b5; background: rgba(12,21,17,.72); font-size: .8rem; font-weight: 800; pointer-events: auto; }
@@ -142,6 +143,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .metrics span.combo-tier-up { animation: combo-tier-up .28s cubic-bezier(.16, 1, .3, 1); }
 .resource-strip { display: flex; flex-wrap: wrap; gap: 5px 11px; padding: 7px 0 0; border-top: 1px solid rgba(255, 239, 195, .12); border-radius: 0; color: #b8c6ba; background: transparent; font-size: .8rem; }
 .resource-strip b { color: #fff2ca; font-variant-numeric: tabular-nums; }
+.hud-work-status { margin: 8px 0; color: var(--cream); font-size: 13px; line-height: 1.5; }
+.hud-work-status[hidden] { display: none; }
+.core-complete .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .scene-label { position: absolute; z-index: 5; top: 18px; left: 50%; display: flex; align-items: center; gap: 7px; padding: 7px 10px; border-radius: 8px; color: #f1f4ea; background: rgba(12,21,17,.76); box-shadow: 0 7px 18px rgba(12,21,17,.2); transform: translateX(-50%); font-size: .8rem; font-weight: 800; white-space: nowrap; pointer-events: none; }
 .scene-label[hidden] { display: none; }
 .has-caches .scene-label { display: none; }

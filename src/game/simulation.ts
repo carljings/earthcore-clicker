@@ -1,5 +1,5 @@
 import { EVENTS, EVENT_PUSH_SUCCESS_CHANCE, LAYERS, RELIC_FRAGMENTS, TREASURES } from "./content";
-import { blockHealth, boostEffectValue, getCollectionBonuses, getInventoryCapacity, getLayerDirt, getStats } from "./math";
+import { blockHealth, boostEffectValue, canExtendFindBoost, getCollectionBonuses, getInventoryCapacity, getLayerDirt, getStats } from "./math";
 import { getAutomaticMiningBaseIncome, getBlockDirtReward, getCacheWealthReward, getManualMiningBaseIncome, getProgressMiningIncome, MINING_PROGRESS_SHARE } from "./mining-income";
 import { createInitialState } from "./state";
 import { damageWaitingBlocks } from "./waiting-rewards";
@@ -110,6 +110,7 @@ function guaranteeLayerTreasure(state: GameState): void {
 export function openCache(state: GameState, choice: CacheChoice, random: RandomSource = Math.random): string | null {
   if (state.sealedCaches <= 0) return null;
   if (choice === "power" && state.layerIndex >= LAYERS.length) return "本轮已完成，超载不再生效；宝箱已保留，可选择物资或勘探奖励";
+  if (choice === "power" && state.boosts.damage >= 60) return `已有超载伤害 ×${boostEffectValue(state, "damage").toLocaleString("zh-CN", { maximumFractionDigits: 2 })}，剩余 ${Math.ceil(state.boosts.damage)} 游戏秒；本次不会延长，宝箱已保留`;
   if (choice === "survey") { const treasure = chooseTreasure(state, random, .22); if (!storeTreasure(state, treasure)) return `背包新格不足，L${treasure.tier} ${treasure.name} 未收入，宝箱没有消耗`; state.sealedCaches -= 1; state.runStats.cachesOpened += 1; if (state.layerIndex >= LAYERS.length) return `勘探协议：获得 L${treasure.tier} ${treasure.name}`; state.boosts.find = Math.max(state.boosts.find, 75); return `勘探协议：获得 L${treasure.tier} ${treasure.name}；宝物发现率 ${(getStats(state).findChance * 100).toLocaleString("zh-CN", { maximumFractionDigits: 2 })}%，强化剩余 ${Math.ceil(state.boosts.find)} 游戏秒`; }
   state.sealedCaches -= 1; state.runStats.cachesOpened += 1;
   if (choice === "power") { state.boosts.damage = Math.max(state.boosts.damage, 60); return `超载协议：伤害 ×${boostEffectValue(state, "damage").toLocaleString("zh-CN", { maximumFractionDigits: 2 })}，强化剩余 ${Math.ceil(state.boosts.damage)} 游戏秒`; }
@@ -123,6 +124,7 @@ export function calibrateCache(state: GameState, score: number, random: RandomSo
   if (accuracy >= .85) {
     const treasures = [chooseTreasure(state, random, .38), chooseTreasure(state, random, .3)], stored = treasures.filter((treasure) => storeTreasure(state, treasure)), missed = treasures.length - stored.length;
     if (state.layerIndex >= LAYERS.length && stored.length === 0) return "完美校准：背包已满，宝物未收入；宝箱已保留，请先腾出新格";
+    if (stored.length === 0 && state.boosts.damage >= 90 && !canExtendFindBoost(state, 90)) return `完美校准：背包已满，${missed} 件宝物未收入；本次强化没有新增效果，宝箱已保留`;
     state.sealedCaches -= 1; state.runStats.cachesOpened += 1;
     if (state.layerIndex >= LAYERS.length) return `完美校准：${[stored.length ? `获得 ${stored.map((treasure) => `L${treasure.tier} ${treasure.name}`).join("、")}` : "", missed ? `背包已满，${missed} 件宝物未收入` : ""].filter(Boolean).join("；")}`;
     state.boosts.damage = Math.max(state.boosts.damage, 90); state.boosts.find = Math.max(state.boosts.find, 90);
@@ -131,6 +133,7 @@ export function calibrateCache(state: GameState, score: number, random: RandomSo
   if (accuracy >= .55) {
     const treasure = chooseTreasure(state, random, .2), stored = storeTreasure(state, treasure);
     if (state.layerIndex >= LAYERS.length && !stored) return "校准成功：背包已满，宝物未收入；宝箱已保留，请先腾出新格";
+    if (!stored && !canExtendFindBoost(state, 60)) return "校准成功：背包已满，宝物未收入；本次强化没有新增效果，宝箱已保留";
     state.sealedCaches -= 1; state.runStats.cachesOpened += 1;
     const reward = stored ? `获得 L${treasure.tier} ${treasure.name}` : "背包已满，宝物未收入"; if (state.layerIndex >= LAYERS.length) return `校准成功：${reward}`; state.boosts.find = Math.max(state.boosts.find, 60); return `校准成功：${reward}；宝物发现率 ${(getStats(state).findChance * 100).toLocaleString("zh-CN", { maximumFractionDigits: 2 })}%，强化剩余 ${Math.ceil(state.boosts.find)} 游戏秒`;
   }
@@ -147,14 +150,24 @@ export function resolveEvent(state: GameState, choice: EventChoice, random: Rand
     state.activeEvent = null; state.eventSeconds = 0; return `已封存 ${eventName}：获得 L${item.tier} ${item.name}`;
   }
   state.activeEvent = null; state.eventSeconds = 0;
-  if (random() < EVENT_PUSH_SUCCESS_CHANCE) { const item = chooseTreasure(state, random, .3), stored = storeTreasure(state, item); state.sealedCaches += 1; state.boosts.damage = Math.max(state.boosts.damage, 30); return stored ? `超限成功：获得 L${item.tier} ${item.name}、异常容器和 30 秒超载` : "超限成功：获得异常容器和 30 秒超载；背包已满，未能收入宝物"; }
+  if (random() < EVENT_PUSH_SUCCESS_CHANCE) {
+    const item = chooseTreasure(state, random, .3), stored = storeTreasure(state, item); state.sealedCaches += 1;
+    if (state.layerIndex >= LAYERS.length) return stored ? `超限成功：获得 L${item.tier} ${item.name}、1 个异常容器` : "超限成功：获得 1 个异常容器；背包已满，未能收入宝物";
+    state.boosts.damage = Math.max(state.boosts.damage, 30); return stored ? `超限成功：获得 L${item.tier} ${item.name}、异常容器和 30 秒超载` : "超限成功：获得异常容器和 30 秒超载；背包已满，未能收入宝物";
+  }
+  if (state.layerIndex >= LAYERS.length) return `超限失败：${eventName} 已结束，本轮已完成，无额外奖励`;
   const healthBefore = state.blockHealth; state.blockHealth = Math.ceil(healthBefore * 1.2); if (!state.awaitingDescent) reinforceTerrain(state, state.blockHealth - healthBefore); return `超限失败：${eventName} 扰动岩层，当前岩块耐久提高 20%`;
 }
 
 export function decodeEvent(state: GameState, success: boolean, random: RandomSource = Math.random): string | null {
   if (!state.activeEvent || state.eventSeconds <= 0) return null;
   const eventName = state.activeEvent; state.activeEvent = null; state.eventSeconds = 0;
-  if (success) { const treasure = chooseTreasure(state, random, .36), stored = storeTreasure(state, treasure); state.sealedCaches += 2; state.boosts.yield = Math.max(state.boosts.yield, 75); return stored ? `频谱解码成功：获得 L${treasure.tier} ${treasure.name}、2 个异常容器和 75 秒产量强化` : "频谱解码成功：获得 2 个异常容器和 75 秒产量强化；背包已满，未能收入宝物"; }
+  if (success) {
+    const treasure = chooseTreasure(state, random, .36), stored = storeTreasure(state, treasure); state.sealedCaches += 2;
+    if (state.layerIndex >= LAYERS.length) return stored ? `频谱解码成功：获得 L${treasure.tier} ${treasure.name}、2 个异常容器` : "频谱解码成功：获得 2 个异常容器；背包已满，未能收入宝物";
+    state.boosts.yield = Math.max(state.boosts.yield, 75); return stored ? `频谱解码成功：获得 L${treasure.tier} ${treasure.name}、2 个异常容器和 75 秒产量强化` : "频谱解码成功：获得 2 个异常容器和 75 秒产量强化；背包已满，未能收入宝物";
+  }
+  if (state.layerIndex >= LAYERS.length) return `频谱错位：${eventName} 已结束，本轮已完成，无额外奖励`;
   const healthBefore = state.blockHealth; state.blockHealth = Math.ceil(healthBefore * 1.1); if (!state.awaitingDescent) reinforceTerrain(state, state.blockHealth - healthBefore); return `频谱错位：${eventName} 消散，当前岩块耐久提高 10%`;
 }
 

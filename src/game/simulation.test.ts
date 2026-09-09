@@ -118,8 +118,8 @@ describe("expanded gameplay loop", () => {
     const perfect = calibrateCache(state, .95, () => .999)!;
     expect(perfect).toContain("宝物未收入"); expect(perfect).not.toContain("获得 L"); expect(perfect).toContain("90 游戏秒");
     expect(getStats(state).inventoryCount).toBe(10); expect(state.boosts.damage).toBe(90);
-    const normal = calibrateCache(state, .65, () => .999)!;
-    expect(normal).toContain("宝物未收入"); expect(normal).not.toContain("获得 L"); expect(normal).toContain("90 游戏秒");
+    const before = structuredClone(state), normal = calibrateCache(state, .65, () => .999)!;
+    expect(normal).toContain("宝物未收入"); expect(normal).not.toContain("获得 L"); expect(normal).toContain("宝箱已保留"); expect(state).toEqual(before);
   });
 
   it("names only stored calibration treasures when one slot remains", () => {

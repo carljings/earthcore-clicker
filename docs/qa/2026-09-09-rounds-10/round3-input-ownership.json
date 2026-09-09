@@ -1,0 +1,178 @@
+{
+  "base": "http://127.0.0.1:4187/earthcore/",
+  "browserVersion": "147.0.7727.15",
+  "boundary": "Isolated Chrome contexts with no cloud session. Mouse and keyboard use Playwright native input; touch uses CDP and asserts the actual trusted pointer sequence. Blur and hidden interruption cases explicitly inject lifecycle events. This does not certify real phone hardware.",
+  "results": [
+    {
+      "name": "right canvas does not dig",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-Tf5-HZN5.js",
+      "evidence": {
+        "beforeDirt": 0,
+        "afterDirt": 0
+      }
+    },
+    {
+      "name": "right instruction does not dig",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-Tf5-HZN5.js",
+      "evidence": {
+        "beforeDirt": 0,
+        "afterDirt": 0
+      }
+    },
+    {
+      "name": "middle canvas does not dig",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-Tf5-HZN5.js",
+      "evidence": {
+        "beforeDirt": 0,
+        "afterDirt": 0
+      }
+    },
+    {
+      "name": "middle instruction does not dig",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-Tf5-HZN5.js",
+      "evidence": {
+        "beforeDirt": 0,
+        "afterDirt": 0
+      }
+    },
+    {
+      "name": "left click remains one discrete hit",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-Tf5-HZN5.js",
+      "evidence": {
+        "beforeDirt": 0,
+        "afterDirt": 2.5
+      }
+    },
+    {
+      "name": "Enter remains one discrete hit",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-Tf5-HZN5.js",
+      "evidence": {
+        "beforeDirt": 0,
+        "afterDirt": 2.5
+      }
+    },
+    {
+      "name": "Space remains one discrete hit",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-Tf5-HZN5.js",
+      "evidence": {
+        "beforeDirt": 0,
+        "afterDirt": 2.5
+      }
+    },
+    {
+      "name": "pointerleave stops and the next hold works",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-Tf5-HZN5.js",
+      "evidence": {
+        "stopped": 7.564935,
+        "restarted": 66.72627357142858
+      }
+    },
+    {
+      "name": "Space release cannot stop an existing pointer hold",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-Tf5-HZN5.js",
+      "evidence": {
+        "holding": 62.32282,
+        "continued": 66.98635714285713,
+        "released": 66.98635714285713
+      }
+    },
+    {
+      "name": "pointer release cannot stop an existing Space hold",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-Tf5-HZN5.js",
+      "evidence": {
+        "holding": 7.564935,
+        "continued": 66.75616642857142,
+        "released": 66.75616642857142
+      }
+    },
+    {
+      "name": "blur interruption clears ownership for the next press",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-Tf5-HZN5.js",
+      "evidence": {
+        "lifecycleEventInjection": true,
+        "stopped": 62.32282,
+        "restarted": 69.31939857142856
+      }
+    },
+    {
+      "name": "hidden interruption clears ownership for the next press",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-Tf5-HZN5.js",
+      "evidence": {
+        "lifecycleEventInjection": true,
+        "stopped": 7.564935,
+        "restarted": 66.72953131428572
+      }
+    },
+    {
+      "name": "secondary touch down and up preserve the primary hold",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-Tf5-HZN5.js",
+      "evidence": {
+        "holding": 7.564935,
+        "afterSecondDown": 67.94649614285713,
+        "afterSecondUp": 78.01395819999999,
+        "traceBeforePrimaryUp": [
+          {
+            "name": "pointerdown",
+            "id": 2,
+            "primary": true,
+            "trusted": true,
+            "target": "drill-instruction"
+          },
+          {
+            "name": "pointerdown",
+            "id": 3,
+            "primary": false,
+            "trusted": true,
+            "target": "drill-canvas"
+          },
+          {
+            "name": "pointerup",
+            "id": 3,
+            "primary": false,
+            "trusted": true,
+            "target": "drill-canvas"
+          }
+        ]
+      }
+    },
+    {
+      "name": "touch cancellation stops and permits a new primary hold",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-Tf5-HZN5.js",
+      "evidence": {
+        "stopped": 7.564935,
+        "restarted": 67.90813492857141,
+        "trace": [
+          {
+            "name": "pointerdown",
+            "id": 2,
+            "primary": true,
+            "trusted": true,
+            "target": "drill-instruction"
+          },
+          {
+            "name": "pointercancel",
+            "id": 2,
+            "primary": true,
+            "trusted": true,
+            "target": "drill-instruction"
+          }
+        ]
+      }
+    }
+  ],
+  "pageErrors": []
+}

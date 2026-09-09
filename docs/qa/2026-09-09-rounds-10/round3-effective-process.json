@@ -1,0 +1,47 @@
+{
+  "phases": [
+    {
+      "phase": "browser-close-start",
+      "at": "2026-09-09T05:52:28.310Z",
+      "browserConnected": true,
+      "activeResources": [
+        "PipeWrap",
+        "PipeWrap",
+        "PipeWrap",
+        "PipeWrap",
+        "PipeWrap",
+        "PipeWrap",
+        "ProcessWrap"
+      ]
+    },
+    {
+      "phase": "browser-close-finished",
+      "at": "2026-09-09T05:52:28.430Z",
+      "browserConnected": false,
+      "activeResources": [
+        "PipeWrap",
+        "PipeWrap"
+      ]
+    },
+    {
+      "phase": "natural-before-exit",
+      "at": "2026-09-09T05:52:28.431Z",
+      "exitCode": 0,
+      "browserConnected": false,
+      "activeResources": [
+        "PipeWrap",
+        "PipeWrap"
+      ]
+    },
+    {
+      "phase": "exit",
+      "at": "2026-09-09T05:52:28.431Z",
+      "exitCode": 0,
+      "browserConnected": false,
+      "activeResources": [
+        "PipeWrap",
+        "PipeWrap"
+      ]
+    }
+  ]
+}

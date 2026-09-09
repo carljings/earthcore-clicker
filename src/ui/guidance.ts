@@ -16,7 +16,7 @@ export interface ProgressGoal {
 
 export function progressGoal(state: GameState): ProgressGoal {
   const stats = getStats(state), ownedTools = Object.values(state.tools).reduce((sum, count) => sum + count, 1), ownedWorkers = Object.values(state.workers).reduce((sum, count) => sum + count, 0);
-  if (stats.atCore) return { summary: "已抵达地心 · 查看永久研究与下一轮", action: "查看研究与下一轮", target: "research" };
+  if (stats.atCore) return { summary: "本轮挖掘已停止，挖掘能力仅供参考；工具、工人和技能会在下一轮重置。", action: "查看研究与下一轮", target: "research" };
   if (state.awaitingDescent) return { summary: "本层已勘通，可继续下潜", action: "查看下潜入口", target: "field" };
   if (stats.inventorySlotsUsed >= stats.inventoryCapacity) return { summary: "背包已满，新宝物需要空格；同种宝物仍可堆叠", action: "整理背包", target: "backpack" };
   const reward = CONTRACTS.find((contract) => isContractReady(state, contract.id));

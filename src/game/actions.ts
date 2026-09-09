@@ -1,5 +1,5 @@
 import { BADGES, CONTRACTS, FIELD_COMMANDS, LAYERS, RESEARCH, SKILLS, TOOLS, WORKERS } from "./content";
-import { costAtLevel, researchCost } from "./math";
+import { costAtLevel, getStats, researchCost } from "./math";
 import { prestige } from "./simulation";
 import type { BadgeDefinition, BadgeId, ContractId, FieldCommandId, GameState, PurchaseId, ResearchId, SkillId, ToolId, TreasureId, WorkerId } from "./types";
 
@@ -37,15 +37,29 @@ export function fieldCommandCost(state: GameState, id: FieldCommandId): number {
   return command ? Math.ceil(command.baseCost * Math.pow(command.scale, Math.max(0, state.layerIndex)) * reserve) : Number.POSITIVE_INFINITY;
 }
 
+export function fieldCommandDuration(state: GameState, id: FieldCommandId): number {
+  const command = FIELD_COMMANDS.find((entry) => entry.id === id);
+  return command ? command.duration * (1 + state.skills.timeDilation * .2 + state.skills.echoCast * .15) : 0;
+}
+
+export function surveyCommandTiming(state: GameState): "immediate" | "after-event" | "covered" | "capped" {
+  const baseline = { ...state, boosts: { ...state.boosts, find: 0 } }, boosted = { ...baseline, boosts: { ...baseline.boosts, find: 1 } };
+  if (getStats(boosted).findChance > getStats(baseline).findChance) return "immediate";
+  if (state.activeEvent !== "重力潮汐" || getStats({ ...boosted, activeEvent: null }).findChance <= getStats({ ...baseline, activeEvent: null }).findChance) return "capped";
+  return state.eventSeconds < fieldCommandDuration(state, "surveyPulse") ? "after-event" : "covered";
+}
+
 export function canActivateFieldCommand(state: GameState, id: FieldCommandId): boolean {
   if (state.layerIndex >= LAYERS.length) return false;
   const command = FIELD_COMMANDS.find((entry) => entry.id === id); if (!command) return false;
-  return state.workers[command.requires] > 0 && state.boosts[command.boost] <= 0 && state.dirt >= fieldCommandCost(state, id);
+  const ready = state.workers[command.requires] > 0 && state.boosts[command.boost] <= 0 && state.dirt >= fieldCommandCost(state, id);
+  if (!ready || id !== "surveyPulse") return ready;
+  const timing = surveyCommandTiming(state); return timing === "immediate" || timing === "after-event";
 }
 
 export function activateFieldCommand(state: GameState, id: FieldCommandId): boolean {
   const command = FIELD_COMMANDS.find((entry) => entry.id === id); if (!command || !canActivateFieldCommand(state, id)) return false;
-  const duration = command.duration * (1 + state.skills.timeDilation * .2 + state.skills.echoCast * .15);
+  const duration = fieldCommandDuration(state, id);
   state.dirt -= fieldCommandCost(state, id); state.boosts[command.boost] = Math.max(state.boosts[command.boost], duration); state.runStats.commandsUsed += 1; return true;
 }
 

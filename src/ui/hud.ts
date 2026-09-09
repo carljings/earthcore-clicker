@@ -1,5 +1,5 @@
 import { LAYERS, RUN_MODIFIERS } from "../game/content";
-import { boostEffectValue, comboFeedbackTier, formatNumber, getLayerDirt, getStats } from "../game/math";
+import { boostEffectValue, comboFeedbackTier, formatNumber, getComboMultiplier, getLayerDirt, getStats } from "../game/math";
 import { getCacheWealthReward } from "../game/mining-income";
 import type { GameSpeed } from "../game/speed";
 import type { CacheChoice, EventChoice, GameState } from "../game/types";
@@ -10,7 +10,7 @@ export interface HudRefs {
   tiles: HTMLElement;
   combo: HTMLElement; find: HTMLElement; event: HTMLElement; progress: HTMLElement; cargoCount: HTMLElement; cargoValue: HTMLElement;
   cargoShortcutCount: HTMLElement; cacheCount: HTMLElement; cacheConsole: HTMLDetailsElement; cacheButtons: HTMLButtonElement[]; calibration: HTMLElement; eventLine: HTMLDetailsElement; eventActions: HTMLElement; eventButtons: HTMLButtonElement[]; spectrumPanel: HTMLElement;
-  eventCountdown: HTMLElement; eventEffect: HTMLElement; eventSummaryEffect: HTMLElement; boostStatus: HTMLElement; calibrationHelp: HTMLElement;
+  eventCountdown: HTMLElement; eventEffect: HTMLElement; eventSummaryEffect: HTMLElement; boostStatus: HTMLElement; calibrationHelp: HTMLElement; workStatus: HTMLElement;
   syncInteractions: (state: GameState) => void;
 }
 
@@ -22,7 +22,7 @@ export function createHud(onOpenBackpack: () => void, onOpenCache: (choice: Cach
     <button type="button" class="cargo-toggle" title="在右侧打开宝物背包">背包 <b data-cargo-shortcut-count>0/10</b></button>
     <details class="hud-details"><summary>作业数据</summary><div class="hud-detail-card">
       <div class="field-status"><div class="layer-chip" id="layer"></div><div class="progress-track"><i id="progress"></i></div><div class="metrics"><span>自动 <b id="dps">0</b>/秒</span><span>每次 <b id="click">0</b></span><span>寻宝 <b id="find">0%</b></span><span>连击 <b id="combo">×1.00</b></span></div></div>
-      <div class="resource-strip"><span>深度 <b id="depth">0</b> KM</span><span>挖空 <b id="tiles">0/140</b></span><span>地核数据 <b id="coreData">0</b></span><span>背包 <b id="cargoCount">0/10 格</b></span><span>估值 <b id="cargoValue">0</b></span></div>
+      <p class="hud-work-status" data-work-status hidden>本轮已完成，作业已停止。</p><div class="resource-strip"><span>深度 <b id="depth">0</b> KM</span><span>挖空 <b id="tiles">0/140</b></span><span>地核数据 <b id="coreData">0</b></span><span>背包 <b id="cargoCount">0/10 格</b></span><span>估值 <b id="cargoValue">0</b></span></div>
     </div></details>
     <details class="cache-console" hidden>
       <summary class="cache-summary"><svg class="cache-icon" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges"><path class="cache-icon-lid" fill="currentColor" d="M6 5h20v3h3v8H3V8h3z"/><path class="cache-icon-base" fill="currentColor" opacity=".72" d="M3 18h26v9H3z"/><path class="cache-icon-bands" fill="currentColor" d="M7 8h3v17H7zm15 0h3v17h-3z"/><path class="cache-icon-lock" fill="#18221d" d="M13 13h6v9h-6z"/><path fill="#fff1bc" d="M15 15h2v4h-2z"/></svg><span class="cache-heading"><b>异常宝箱 <span id="cacheCount">0</span></b><small>可稍后开启</small></span><span class="cache-announcement" role="status" aria-live="polite" aria-atomic="true"></span></summary>
@@ -31,7 +31,7 @@ export function createHud(onOpenBackpack: () => void, onOpenCache: (choice: Cach
         <button type="button" data-cache="wealth"><b>物资</b><i>立即获得泥土</i><small>45 游戏秒产量强化</small></button>
         <button type="button" data-cache="survey"><b>勘探</b><i>1 件宝物与寻宝强化</i><small>75 游戏秒 · 需要背包空间</small></button>
         <button type="button" data-calibrate><b>校准</b><i>对准中心，锁定频率</i><small>完美最多 2 件宝物 · 偏移返土</small></button>
-      </section><div class="calibration-panel" hidden><p class="calibration-help"></p><div class="calibration-track" aria-hidden="true"><b></b><i></i></div><div class="calibration-actions"><button type="button" data-calibration-stop>锁定频率 · 消耗 1 箱</button><button type="button" data-calibration-cancel>取消 · 保留宝箱</button></div></div></div>
+      </section><div class="calibration-panel" hidden><p class="calibration-help"></p><div class="calibration-track" aria-hidden="true"><b></b><i></i></div><div class="calibration-actions"><button type="button" data-calibration-stop>锁定频率 · 结算奖励</button><button type="button" data-calibration-cancel>取消 · 保留宝箱</button></div></div></div>
     </details>
     <details class="event-line" hidden><summary class="event-summary"><span class="event-heading"><span id="event">地层事件</span><small class="event-summary-effect"></small></span><span class="event-countdown"></span></summary><div class="event-body"><p class="event-effect"></p><section class="event-actions"><button type="button" data-event-choice="secure">封存样本<small>保底宝物</small></button><button type="button" data-event-choice="push">超限开采<small>高收益或扰动</small></button><button type="button" data-event-decode>频谱解码<small>记忆序列</small></button></section><div class="spectrum-panel" hidden><b>1 → 2 → 3</b><small>记住脉冲顺序</small><section><button type="button" data-tone="0">一</button><button type="button" data-tone="1">二</button><button type="button" data-tone="2">三</button></section><button type="button" data-decode-cancel>取消解码 · 事件继续计时</button></div></div></details>
     <div class="boost-status" aria-label="当前强化" hidden><span class="boost-chip" data-boost="damage" hidden><b></b><small></small></span><span class="boost-chip" data-boost="yield" hidden><b></b><small></small></span><span class="boost-chip" data-boost="find" hidden><b></b><small></small></span></div>`;
@@ -48,9 +48,9 @@ export function createHud(onOpenBackpack: () => void, onOpenCache: (choice: Cach
   const spectrumPanel = query<HTMLElement>(".spectrum-panel"), decodeButton = query<HTMLButtonElement>("[data-event-decode]"), cancelDecode = query<HTMLButtonElement>("[data-decode-cancel]"), spectrumReadout = query<HTMLElement>(".spectrum-panel>b"), spectrumHint = query<HTMLElement>(".spectrum-panel>small"), toneButtons = [...element.querySelectorAll<HTMLButtonElement>("[data-tone]")];
   let calibrationActive = false, calibrationFrame = 0, calibrationStart = 0, calibrationPosition = 0;
   let spectrum: number[] = [], response: number[] = [], decoding = false, acceptingSpectrum = false, spectrumTimer = 0, decodePrepared = false;
-  let lastState: GameState | undefined, availableCaches = 0, atCore = false, eventKey = "", arrivalFrame = 0, arrivalTimer = 0;
+  let lastState: GameState | undefined, availableCaches = 0, powerUnavailable = false, eventKey = "", arrivalFrame = 0, arrivalTimer = 0;
   const updateControls = () => {
-    for (const button of [...cacheButtons, calibrationButton]) button.disabled = availableCaches === 0 || calibrationActive || (atCore && button.dataset.cache === "power");
+    for (const button of [...cacheButtons, calibrationButton]) button.disabled = availableCaches === 0 || calibrationActive || (powerUnavailable && button.dataset.cache === "power");
     for (const button of [...eventButtons, decodeButton]) button.disabled = !eventKey || decoding;
     stopCalibration.disabled = !calibrationActive;
     for (const button of toneButtons) button.disabled = !acceptingSpectrum;
@@ -109,7 +109,7 @@ export function createHud(onOpenBackpack: () => void, onOpenCache: (choice: Cach
     const calibrationLost = calibrationActive && (replacedState || state.sealedCaches === 0), decodeLost = decoding && (replacedState || nextEventKey !== eventKey);
     const calibrationHadFocus = calibration.contains(document.activeElement), decodeHadFocus = spectrumPanel.contains(document.activeElement), eventHadFocus = eventLine.contains(document.activeElement);
     if (replacedState || nextEventKey !== eventKey) decodePrepared = false;
-    const previousCaches = availableCaches; availableCaches = state.sealedCaches; atCore = state.layerIndex >= LAYERS.length; eventKey = nextEventKey;
+    const previousCaches = availableCaches; availableCaches = state.sealedCaches; powerUnavailable = state.layerIndex >= LAYERS.length || state.boosts.damage >= 60; eventKey = nextEventKey;
     if (calibrationLost) endCalibration(); if (decodeLost) endDecode();
     cacheConsole.hidden = availableCaches === 0 && !calibrationActive; eventLine.hidden = !eventKey; updateControls();
     if (calibrationLost && calibrationHadFocus) focusCache(); if (decodeLost && decodeHadFocus || eventLine.hidden && eventHadFocus) focusEvent();
@@ -123,7 +123,7 @@ export function createHud(onOpenBackpack: () => void, onOpenCache: (choice: Cach
     }
     lastState = state; cacheConsole.dataset.count = String(availableCaches);
   };
-  return { element, refs: { depth: query("#depth"), layer: query("#layer"), dirt: query("#dirt"), coreData: query("#coreData"), click: query("#click"), dps: query("#dps"), tiles: query("#tiles"), combo: query("#combo"), find: query("#find"), event: query("#event"), progress: query("#progress"), cargoCount: query("#cargoCount"), cargoValue: query("#cargoValue"), cargoShortcutCount: query("[data-cargo-shortcut-count]"), cacheCount: query("#cacheCount"), cacheConsole, cacheButtons: [...cacheButtons, calibrationButton], calibration, eventLine, eventActions: query(".event-actions"), eventButtons: [...eventButtons, decodeButton], spectrumPanel, eventCountdown: query(".event-countdown"), eventEffect: query(".event-effect"), eventSummaryEffect: query(".event-summary-effect"), boostStatus: query(".boost-status"), calibrationHelp: query(".calibration-help"), syncInteractions } };
+  return { element, refs: { depth: query("#depth"), layer: query("#layer"), dirt: query("#dirt"), coreData: query("#coreData"), click: query("#click"), dps: query("#dps"), tiles: query("#tiles"), combo: query("#combo"), find: query("#find"), event: query("#event"), progress: query("#progress"), cargoCount: query("#cargoCount"), cargoValue: query("#cargoValue"), cargoShortcutCount: query("[data-cargo-shortcut-count]"), cacheCount: query("#cacheCount"), cacheConsole, cacheButtons: [...cacheButtons, calibrationButton], calibration, eventLine, eventActions: query(".event-actions"), eventButtons: [...eventButtons, decodeButton], spectrumPanel, eventCountdown: query(".event-countdown"), eventEffect: query(".event-effect"), eventSummaryEffect: query(".event-summary-effect"), boostStatus: query(".boost-status"), calibrationHelp: query(".calibration-help"), workStatus: query("[data-work-status]"), syncInteractions } };
 }
 
 function remainingTime(seconds: number, gameSpeed: GameSpeed): string { return `${Math.ceil(seconds)} 游戏秒${gameSpeed > 1 ? ` · 约 ${Math.ceil(seconds / gameSpeed)} 秒` : ""}`; }
@@ -137,9 +137,10 @@ export function renderHud(refs: HudRefs, state: GameState, gameSpeed: GameSpeed 
   refs.dirt.textContent = state.dirt < 1e12 ? Math.floor(state.dirt).toLocaleString("zh-CN") : formatNumber(state.dirt); refs.coreData.textContent = String(state.coreData);
   refs.tiles.textContent = `${state.terrain.filter((tile) => tile.stage === 4).length}/140`;
   const capacityText = `${stats.inventorySlotsUsed}/${stats.inventoryCapacity}`; refs.cargoCount.textContent = `${capacityText} 格`; refs.cargoShortcutCount.textContent = capacityText; refs.cargoValue.textContent = formatNumber(stats.inventoryValue);
-  refs.click.textContent = stats.clickDamage.toFixed(1); refs.dps.textContent = (stats.autoDamage * gameSpeed).toFixed(1); refs.find.textContent = `${Math.round(stats.findChance * 100)}%`;
-  const comboRate = 1 + Math.min(25, state.combo) * (.018 + state.tools.resonator * .005 + state.skills.combo * .004), comboTier = comboFeedbackTier(state.combo), comboMetric = refs.combo.parentElement, previousTier = Number(comboMetric?.dataset.comboTier ?? 0);
-  refs.combo.textContent = `×${comboRate.toFixed(2)}`; refs.combo.title = comboTier ? `${Math.floor(state.combo)} 连击 · 反馈档位 ${comboTier}` : "连续使用工具可以提高伤害";
+  refs.workStatus.hidden = !stats.atCore;
+  refs.click.textContent = (stats.atCore ? 0 : stats.clickDamage).toFixed(1); refs.dps.textContent = (stats.atCore ? 0 : stats.autoDamage * gameSpeed).toFixed(1); refs.find.textContent = stats.atCore ? "已停止" : `${Math.round(stats.findChance * 100)}%`;
+  const comboRate = getComboMultiplier(state), comboTier = stats.atCore ? 0 : comboFeedbackTier(state.combo), comboMetric = refs.combo.parentElement, previousTier = Number(comboMetric?.dataset.comboTier ?? 0);
+  refs.combo.textContent = stats.atCore ? "已停止" : `×${comboRate.toFixed(2)}`; refs.combo.title = stats.atCore ? "本轮已完成，连击不再产生挖掘收益" : comboTier ? `${Math.floor(state.combo)} 连击 · 反馈档位 ${comboTier}` : "连续使用工具可以提高伤害";
   if (comboMetric) { comboMetric.dataset.comboTier = String(comboTier); if (comboTier > previousTier) { comboMetric.classList.remove("combo-tier-up"); void comboMetric.offsetWidth; comboMetric.classList.add("combo-tier-up"); } }
   const effect = describeEvent(state);
   refs.event.textContent = state.activeEvent || "地层事件"; refs.eventCountdown.textContent = state.activeEvent ? remainingTime(state.eventSeconds, gameSpeed) : "";
@@ -154,7 +155,7 @@ export function renderHud(refs: HudRefs, state: GameState, gameSpeed: GameSpeed 
     const chip = refs.boostStatus.querySelector<HTMLElement>(`[data-boost="${kind}"]`)!; chip.hidden = state.boosts[kind] <= 0;
     chip.querySelector("b")!.textContent = boostLabels[kind]; chip.querySelector("small")!.textContent = remainingTime(state.boosts[kind], gameSpeed);
   }
-  refs.boostStatus.hidden = !Object.values(state.boosts).some((seconds) => seconds > 0);
+  refs.boostStatus.hidden = stats.atCore || !Object.values(state.boosts).some((seconds) => seconds > 0);
   const layerProgress = state.awaitingDescent || stats.atCore ? 100 : ((stats.depthKm - layer.startKm) / Math.max(1, layer.endKm - layer.startKm)) * 100;
   refs.progress.style.width = `${Math.max(0, Math.min(100, layerProgress))}%`;
   refs.cacheCount.textContent = String(state.sealedCaches); refs.syncInteractions(state);
@@ -167,13 +168,13 @@ export function renderHud(refs: HudRefs, state: GameState, gameSpeed: GameSpeed 
     wealth.title = stats.atCore ? `领取 ${reward.toLocaleString("zh-CN")} 泥土；本轮产量强化不再生效` : `立即获得 ${reward.toLocaleString("zh-CN")} 泥土，并获得45游戏秒产量强化，产土 ×${yieldFactor}；已有更长强化时保留原剩余时间`;
   }
   const power = refs.cacheButtons.find((button) => button.dataset.cache === "power");
-  if (power) { power.querySelector("i")!.textContent = stats.atCore ? "本轮已完成" : `伤害 ×${damageFactor}`; power.querySelector("small")!.textContent = stats.atCore ? "超载不再生效，请选择其他奖励" : `60 游戏秒 · ${state.boosts.damage > 60 ? "保留已有更长强化" : "时长不叠加"}`; power.title = stats.atCore ? "本轮已完成，宝箱可保留或选择物资、勘探、校准奖励" : `破岩 ×${damageFactor}，提供60游戏秒强化；已有更长强化时保留原剩余时间`; }
+  if (power) { power.querySelector("i")!.textContent = stats.atCore ? "本轮已完成" : `伤害 ×${damageFactor}`; power.querySelector("small")!.textContent = stats.atCore ? "超载不再生效，请选择其他奖励" : state.boosts.damage >= 60 ? `现有超载 ${Math.ceil(state.boosts.damage)} 游戏秒，无需开箱` : state.boosts.damage > 0 ? "刷新至 60 游戏秒，不叠加" : "60 游戏秒超载"; power.title = stats.atCore ? "本轮已完成，宝箱可保留或选择物资、勘探、校准奖励" : state.boosts.damage >= 60 ? "现有超载已覆盖本次时长，宝箱保留，可选择其他奖励" : `破岩 ×${damageFactor}，刷新至60游戏秒，时长不叠加`; }
   const survey = refs.cacheButtons.find((button) => button.dataset.cache === "survey"), full = stats.inventorySlotsUsed >= stats.inventoryCapacity;
   if (survey) {
     survey.querySelector("i")!.textContent = stats.atCore ? "领取 1 件宝物" : `1 件宝物 · 寻宝率 ${findPercent}%`;
     survey.querySelector("small")!.textContent = `${stats.atCore ? "本轮已完成" : "75 游戏秒"} · ${full ? "背包无新格，仅可叠入已有宝物" : "宝物无法收入时不扣箱"}${!stats.atCore && state.boosts.find > 75 ? " · 保留更长强化" : ""}`;
     survey.title = stats.atCore ? "领取1件宝物；无法收入时不扣箱，本轮寻宝强化不再生效" : "获得1件宝物与75游戏秒寻宝强化；背包新格不足时仍可叠入已有宝物，无法收入时不消耗宝箱；强化时长不叠加";
   }
-  refs.calibrationHelp.textContent = `中心绿区：完美，最多2件宝物${stats.atCore ? "" : "与90游戏秒超载、勘探"}；黄色区：成功，最多1件宝物${stats.atCore ? "" : "与60游戏秒勘探"}；偏移：回收 ${Math.round(getLayerDirt(state) * 8).toLocaleString("zh-CN")} 泥土。${stats.atCore ? "领取奖励消耗1箱，宝物全部无法收入时保留宝箱。" : "锁定消耗1箱。"}取消保留宝箱。${stats.atCore ? "本轮临时强化已结束，仍可领取宝物或泥土。" : ""}${full ? "背包无新格，新宝物可能无法收入。" : ""}`;
+  refs.calibrationHelp.textContent = `中心绿区：完美，最多2件宝物${stats.atCore ? "" : "与90游戏秒超载、勘探"}；黄色区：成功，最多1件宝物${stats.atCore ? "" : "与60游戏秒勘探"}；偏移：回收 ${Math.round(getLayerDirt(state) * 8).toLocaleString("zh-CN")} 泥土。有新增奖励才消耗1箱，宝物与强化均无新增收益时保留宝箱。取消保留宝箱。${stats.atCore ? "本轮临时强化已结束，仍可领取宝物或泥土。" : ""}${full ? "背包无新格，新宝物可能无法收入。" : ""}`;
   refs.eventActions.hidden = !state.activeEvent || state.eventSeconds <= 0;
 }

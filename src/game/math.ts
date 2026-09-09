@@ -7,6 +7,14 @@ export function boostEffectValue(state: Pick<GameState, "skills">, kind: "damage
   return ({ damage: 2, yield: 1.75, find: .18 })[kind] + state.skills.commandAmplifier * ({ damage: .15, yield: .1, find: .03 })[kind];
 }
 
+export function canExtendFindBoost(state: GameState, seconds: number): boolean {
+  if (state.layerIndex >= LAYERS.length || seconds <= state.boosts.find) return false;
+  const baseline = { ...state, boosts: { ...state.boosts, find: 0 } }, boosted = { ...baseline, boosts: { ...baseline.boosts, find: 1 } };
+  if (getStats(boosted).findChance > getStats(baseline).findChance) return true;
+  // A capped tide must end before the added time expires to leave any useful window.
+  return state.activeEvent === "重力潮汐" && state.eventSeconds < seconds && getStats({ ...boosted, activeEvent: null }).findChance > getStats({ ...baseline, activeEvent: null }).findChance;
+}
+
 export function getWorkerBasePower(state: Pick<GameState, "runRules">, id: WorkerId): number {
   const base = { crawler: 3.6, sporeling: 2.4, golem: 12, badger: 5.2 }[id as AutoWorkerKind] ?? 0;
   return base * (state.runRules === 2 ? DEEP_EXPEDITION.workerPower : 1);
@@ -29,6 +37,11 @@ export function getAutoWorkerContributions(state: GameState): Record<AutoWorkerK
 export const costAtLevel = (base: number, scale: number, level: number) => Math.ceil(base * Math.pow(scale, Math.max(0, level)));
 export const blockHealth = (layer: Layer, blockIndex: number, runRules: RunRules = 2) => Math.ceil(layer.baseHp * (runRules === 2 ? DEEP_EXPEDITION.layerHealth[LAYERS.indexOf(layer)] ?? 1 : 1) * (layer.startKm === 0 ? 1 : 1.08) * Math.pow(1.115, blockIndex) * (blockIndex === layer.blocks - 1 ? 1.65 : 1));
 export const comboFeedbackTier = (combo: number): 0 | 1 | 2 | 3 => !Number.isFinite(combo) || combo < 5 ? 0 : combo < 12 ? 1 : combo < 20 ? 2 : 3;
+
+export function getComboMultiplier(state: Pick<GameState, "combo" | "tools" | "workers" | "skills">): number {
+  const toolEfficiency = 1 + state.workers.engineer * .08;
+  return 1 + Math.min(25, state.combo) * (.018 + state.tools.resonator * .005 * toolEfficiency + state.skills.combo * .004 + state.skills.shovelArc * .003);
+}
 
 export function researchCost(id: ResearchId, level: number): number {
   const entry = RESEARCH.find((item) => item.id === id);
@@ -61,7 +74,7 @@ export function getStats(state: GameState): GameStats {
   const modifierDamage = state.runModifier === "fractured" ? 1.22 : state.runModifier === "abundant" ? .92 : 1;
   const toolEfficiency = 1 + state.workers.engineer * .08;
   const overdrive = state.combo >= 18 ? 1 + state.skills.overdrive * .35 : 1;
-  const comboMultiplier = 1 + Math.min(25, state.combo) * (.018 + state.tools.resonator * .005 * toolEfficiency + state.skills.combo * .004 + state.skills.shovelArc * .003);
+  const comboMultiplier = getComboMultiplier(state);
   const boostDamage = state.boosts.damage > 0 ? boostEffectValue(state, "damage") : 1;
   const globalMystic = (1 + state.skills.planetPulse * .6) * (state.skills.deepRitual ? 2 : 1) * (state.skills.earthSong ? 2 : 1) * (state.skills.coreMastery ? 5 : 1);
   const spellPower = (1 + state.skills.quake * .2 + state.skills.faultStorm * .35) * globalMystic;

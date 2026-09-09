@@ -1,4 +1,4 @@
-import { canActivateFieldCommand, canPurchase, contractProgress, fieldCommandCost, getPurchaseLevel, isContractReady } from "../game/actions";
+import { canActivateFieldCommand, canPurchase, contractProgress, fieldCommandCost, fieldCommandDuration, getPurchaseLevel, isContractReady } from "../game/actions";
 import { BADGES, CONTRACTS, FIELD_COMMANDS, LAYERS, RELIC_FRAGMENTS, RESEARCH, SKILLS, TOOLS, TREASURES, WORKERS } from "../game/content";
 import { costAtLevel, formatNumber, getStats, getWorkerBasePower, researchCost } from "../game/math";
 import type { ContractId, FieldCommandId, GameState, PurchaseDefinition, PurchaseId, ResearchId, SkillId, TreasureId, WorkerId } from "../game/types";
@@ -14,7 +14,7 @@ import { productionSignature, purchaseBenefit } from "./purchase-preview";
 import { workerLedger } from "./worker-ledger";
 import { describeSkillUpgrade } from "./skill-effects";
 import { describeCollectionEquip } from "./collection-effects";
-import { commandEffectDescription } from "./command-effects";
+import { commandEffectDescription, commandUnavailableReason } from "./command-effects";
 import { getMiningIncomeProjection } from "../game/mining-income";
 import { progressGoal, PURCHASE_UNLOCKS } from "./guidance";
 
@@ -218,7 +218,7 @@ export function renderStore(refs: StoreRefs, state: GameState): void {
   const goal = progressGoal(state);
   mustFind(refs.nextGoal, ".next-goal-summary").textContent = `${state.runRules === 1 ? "经典远征" : "深层远征"} · ${goal.summary}`;
   mustFind(refs.nextGoal, ".next-goal-action").textContent = goal.action;
-  refs.nextGoal.title = `${rulesLabel}。${state.runRules === 2 ? "工人有效作业持续带回泥土，手动技能同步增强协作力量。" : "当前轮保留原耐久与基础力量，逐次计件收入已生效；重开或下一轮采用深层耐久。"}`;
+  refs.nextGoal.title = state.layerIndex >= LAYERS.length ? goal.summary : `${rulesLabel}。${state.runRules === 2 ? "工人有效作业持续带回泥土，手动技能同步增强协作力量。" : "当前轮保留原耐久与基础力量，逐次计件收入已生效；重开或下一轮采用深层耐久。"}`;
   const readySkills: PurchaseDefinition[] = [], availableSkills: Array<{ item: PurchaseDefinition; cost: number }> = [], nearSkills: PurchaseDefinition[] = [];
   for (const item of [...TOOLS, ...WORKERS, ...SKILLS]) {
     const card = refs.purchaseCards.get(item.id); if (!card) continue;
@@ -269,7 +269,7 @@ export function renderStore(refs: StoreRefs, state: GameState): void {
   const dirtText = formatNumber(state.dirt); if (refs.skillDirt.textContent !== dirtText) refs.skillDirt.textContent = dirtText;
   if (productionChanged) { renderCrewLedger(refs.crewLedger, state); mustFind(refs.element, "[data-crew-summary]").textContent = `${Object.values(state.workers).reduce((sum, count) => sum + count, 0)} 位 · ${Object.values(state.workers).filter((count) => count > 0).length} 种`; }
   mustFind(refs.element, ".command-zone").hidden = state.layerIndex >= LAYERS.length;
-  for (const command of FIELD_COMMANDS) { const card = refs.commandCards.get(command.id); if (!card) continue; mustFind(card, "small").textContent = `${commandEffectDescription(state, command.id)} · ${Math.round(command.duration * (1 + state.skills.timeDilation * .2 + state.skills.echoCast * .15))} 游戏秒`; const unlocked = state.workers[command.requires] > 0, activeSeconds = state.boosts[command.boost], cost = fieldCommandCost(state, command.id), ready = canActivateFieldCommand(state, command.id); card.disabled = !ready; card.classList.toggle("locked", !unlocked); card.classList.toggle("active", activeSeconds > 0); card.classList.toggle("affordable", ready); const label = card.querySelector("em"); if (label) label.textContent = activeSeconds > 0 ? `执行中 · ${Math.ceil(activeSeconds)}s` : !unlocked ? `需雇佣${WORKERS.find((worker) => worker.id === command.requires)?.name}` : `执行 · ${formatNumber(cost)}`; }
+  for (const command of FIELD_COMMANDS) { const card = refs.commandCards.get(command.id); if (!card) continue; mustFind(card, "small").textContent = `${commandEffectDescription(state, command.id)} · ${Math.round(fieldCommandDuration(state, command.id))} 游戏秒`; const unlocked = state.workers[command.requires] > 0, activeSeconds = state.boosts[command.boost], cost = fieldCommandCost(state, command.id), ready = canActivateFieldCommand(state, command.id); card.disabled = !ready; card.classList.toggle("locked", !unlocked); card.classList.toggle("active", activeSeconds > 0); card.classList.toggle("affordable", ready); const label = card.querySelector("em"); if (label) label.textContent = activeSeconds > 0 ? `执行中 · ${Math.ceil(activeSeconds)}s` : !unlocked ? `需雇佣${WORKERS.find((worker) => worker.id === command.requires)?.name}` : commandUnavailableReason(state, command.id) || `执行 · ${formatNumber(cost)}`; }
   for (const item of RESEARCH) { const card = refs.researchCards.get(item.id); if (!card) continue; const cost = researchCost(item.id, state.research[item.id]); card.disabled = state.coreData < cost; const label = card.querySelector("em"); if (label) label.textContent = `L${state.research[item.id]} · ${cost} 数据`; }
   for (const contract of CONTRACTS) { const card = refs.contractCards.get(contract.id); if (!card) continue; const claimed = state.claimedContracts.includes(contract.id), ready = isContractReady(state, contract.id), progress = contractProgress(state, contract.id); card.disabled = !ready; card.classList.toggle("claimed", claimed); card.classList.toggle("ready", ready); const detail = card.querySelector("small"); if (detail) detail.textContent = `${contract.description} · ${progress.current}/${progress.target}`; const reward = card.querySelector("em"); if (reward) reward.textContent = claimed ? "已领取" : ready ? `领取 · ${contract.reward}` : contract.reward; }
   const readyContracts = CONTRACTS.filter((contract) => isContractReady(state, contract.id)).length;
@@ -316,7 +316,7 @@ function renderCollection(refs: StoreRefs, state: GameState): void {
     if (!badge) {
       badge = document.createElement("button"); badge.type = "button"; badge.className = "discovery-badge collection-choice"; badge.dataset.collectionTreasure = id;
       badge.innerHTML = `<span class="collection-copy"><b>${item.name}</b><small class="collection-effect"></small><small class="collection-effect-note"></small><span class="collection-action"></span></span>`;
-      badge.prepend(createTreasureIcon(id, item.color)); badge.addEventListener("click", () => refs.onEquip(id));
+      badge.prepend(createTreasureIcon(id, item.color)); badge.addEventListener("click", (event) => { refs.onEquip(id); (event.currentTarget as HTMLElement).scrollIntoView({ block: "nearest" }); });
     }
     if (refs.discoveries.children[index] !== badge) refs.discoveries.insertBefore(badge, refs.discoveries.children[index] ?? null);
     badge.classList.toggle("equipped", equipped); badge.classList.toggle("caution", effect.caution);

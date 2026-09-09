@@ -27,11 +27,12 @@ describe("cache reward feedback", () => {
     expect(message).toContain("剩余 100 游戏秒"); expect(state.sealedCaches).toBe(0);
   });
 
-  it("keeps the amplified power message aligned with a longer existing boost", () => {
+  it("keeps a covered power cache and describes the existing amplified boost", () => {
     const state = createInitialState(); state.sealedCaches = 1; state.boosts.damage = 99.2; state.skills.commandAmplifier = 3;
+    const before = structuredClone(state);
     const message = openCache(state, "power")!;
     expect(state.boosts.damage).toBe(99.2); expect(message).toContain(`伤害 ×${boostEffectValue(state, "damage")}`);
-    expect(message).toContain("剩余 100 游戏秒"); expect(state.sealedCaches).toBe(0);
+    expect(message).toContain("剩余 100 游戏秒"); expect(message).toContain("宝箱已保留"); expect(state).toEqual(before);
   });
 
   it("uses the perfect threshold and reports each preserved boost duration", () => {
@@ -61,16 +62,17 @@ describe("cache reward feedback", () => {
     expect(state.sealedCaches).toBe(0);
   });
 
-  it("reports full-bag losses while retaining the actual calibration boosts", () => {
+  it("keeps full-bag calibration caches when existing boosts cover every reward", () => {
     const state = createInitialState(); state.layerIndex = 6; state.sealedCaches = 2;
     for (const item of TREASURES.slice(0, 10)) storeTreasure(state, item);
     state.boosts.damage = 120; state.boosts.find = 110;
+    const before = structuredClone(state);
     const perfect = calibrateCache(state, .85, () => .999)!;
     expect(perfect).toContain("2 件宝物未收入"); expect(perfect).not.toContain("获得 L");
-    expect(perfect).toContain("剩余 120 游戏秒"); expect(perfect).toContain("剩余 110 游戏秒");
+    expect(perfect).toContain("宝箱已保留"); expect(state).toEqual(before);
     const normal = calibrateCache(state, .55, () => .999)!;
     expect(normal).toContain("背包已满，宝物未收入"); expect(normal).not.toContain("获得 L");
-    expect(normal).toContain("剩余 110 游戏秒"); expect(getStats(state).inventoryCount).toBe(10);
-    expect(state.sealedCaches).toBe(0);
+    expect(normal).toContain("宝箱已保留"); expect(getStats(state).inventoryCount).toBe(10);
+    expect(state).toEqual(before);
   });
 });

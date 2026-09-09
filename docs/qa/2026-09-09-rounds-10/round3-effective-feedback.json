@@ -1,0 +1,8211 @@
+{
+  "base": "http://127.0.0.1:4187/earthcore/",
+  "browserVersion": "147.0.7727.15",
+  "builds": [
+    "/earthcore/assets/index-BKkkhIYr.js"
+  ],
+  "styles": [
+    "/earthcore/assets/index-BPWQKGx6.css"
+  ],
+  "results": [
+    {
+      "name": "survey-permanent-rejects-with-reason-1280",
+      "status": "PASS",
+      "evidence": {
+        "entries": {
+          "store": {
+            "text": "精密勘探\n宝物发现率 92% · 77 游戏秒\n寻宝率已达92%上限，无需执行",
+            "title": "",
+            "disabled": true
+          },
+          "field": {
+            "text": "精密勘探\n宝物发现率 92%\n寻宝率已达92%上限，无需执行",
+            "title": "宝物发现率 92%；寻宝率已达92%上限，无需执行",
+            "disabled": true
+          }
+        },
+        "before": {
+          "dirt": 1000000000,
+          "used": 0,
+          "findBoost": 0,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "caches": 0
+        },
+        "kind": "permanent",
+        "duration": 76.5,
+        "after": {
+          "dirt": 1000000000,
+          "used": 0,
+          "findBoost": 0,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "caches": 0
+        },
+        "finalFocus": {
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "save-button",
+          "disabled": false
+        }
+      },
+      "screenshot": "survey-permanent-rejects-with-reason-1280.png"
+    },
+    {
+      "name": "survey-long-rejects-with-reason-1280",
+      "status": "PASS",
+      "evidence": {
+        "entries": {
+          "store": {
+            "text": "精密勘探\n宝物发现率 92% · 77 游戏秒\n潮汐已覆盖本次时长，暂无需执行",
+            "title": "",
+            "disabled": true
+          },
+          "field": {
+            "text": "精密勘探\n宝物发现率 92%\n潮汐已覆盖本次时长，暂无需执行",
+            "title": "宝物发现率 92%；潮汐已覆盖本次时长，暂无需执行",
+            "disabled": true
+          }
+        },
+        "before": {
+          "dirt": 1000000000,
+          "used": 0,
+          "findBoost": 0,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "caches": 0
+        },
+        "kind": "long",
+        "duration": 76.5,
+        "after": {
+          "dirt": 1000000000,
+          "used": 0,
+          "findBoost": 0,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "caches": 0
+        },
+        "finalFocus": {
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "save-button",
+          "disabled": false
+        }
+      },
+      "screenshot": "survey-long-rejects-with-reason-1280.png"
+    },
+    {
+      "name": "survey-short-tide-benefits-after-expiry-1280",
+      "status": "PASS",
+      "evidence": {
+        "entries": {
+          "store": {
+            "text": "精密勘探\n当前寻宝率 92%，潮汐结束后寻宝率 92% · 77 游戏秒\n执行 · 34.8K",
+            "title": "",
+            "disabled": false
+          },
+          "field": {
+            "text": "精密勘探\n当前寻宝率 92%，潮汐结束后寻宝率 92%\n34.8K 土 · 77 游戏秒",
+            "title": "当前寻宝率 92%，潮汐结束后寻宝率 92%；34.8K 土 · 77 游戏秒",
+            "disabled": false
+          }
+        },
+        "before": {
+          "dirt": 1000000000,
+          "used": 0,
+          "findBoost": 0,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "caches": 0
+        },
+        "cost": 34757,
+        "duration": 76.5,
+        "started": {
+          "dirt": 999965243,
+          "used": 1,
+          "findBoost": 76.5,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "caches": 0
+        },
+        "initialEventSeconds": 19.102333333333384,
+        "after": {
+          "dirt": 999965243,
+          "used": 1,
+          "findBoost": 56.76666666666779,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "caches": 0
+        },
+        "activeEvent": null,
+        "actualFind": 0.92,
+        "withoutBoost": 0.8003199999999999,
+        "finalFocus": {
+          "tag": "SUMMARY",
+          "id": "",
+          "classes": "",
+          "disabled": false
+        }
+      },
+      "screenshot": "survey-short-tide-benefits-after-expiry-1280.png"
+    },
+    {
+      "name": "combo-engineer-and-shovel-arc-1280",
+      "status": "PASS",
+      "evidence": {
+        "visible": 2.54,
+        "combo": 14.41463333333335,
+        "rate": 0.10679999999999999,
+        "expected": 2.5394828400000016,
+        "actualDamageRatio": 2.5394828400000016,
+        "roundingAndUiFrameTolerance": 0.03,
+        "finalFocus": {
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "save-button",
+          "disabled": false
+        }
+      },
+      "screenshot": "combo-engineer-and-shovel-arc-1280.png"
+    },
+    {
+      "name": "core-stops-hud-and-hides-old-boosts-1280",
+      "status": "PASS",
+      "evidence": {
+        "readout": "内核接触 · 上传窗口已开启\n自动 0.0/秒\n每次 0.0\n寻宝 已停止\n连击 已停止\n\n本轮已完成，作业已停止。\n\n深度 6.4K KM\n挖空 140/140\n地核数据 0\n背包 0/10 格\n估值 0",
+        "boostsHidden": true,
+        "retainedBoosts": {
+          "damage": 11.749999999999988,
+          "yield": 9.749999999999988,
+          "find": 7.750000000000001
+        },
+        "configuredPower": 892.8,
+        "workStatusReadable": true,
+        "metricReadability": {
+          "#click": {
+            "text": "0.0",
+            "textLines": 1,
+            "insideViewport": true,
+            "hit": "click",
+            "uncovered": true
+          },
+          "#dps": {
+            "text": "0.0",
+            "textLines": 1,
+            "insideViewport": true,
+            "hit": "dps",
+            "uncovered": true
+          },
+          "#find": {
+            "text": "已停止",
+            "textLines": 1,
+            "insideViewport": true,
+            "hit": "find",
+            "uncovered": true
+          },
+          "#combo": {
+            "text": "已停止",
+            "textLines": 1,
+            "insideViewport": true,
+            "hit": "combo",
+            "uncovered": true
+          }
+        },
+        "finalFocus": {
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "save-button",
+          "disabled": false
+        }
+      },
+      "screenshot": "core-stops-hud-and-hides-old-boosts-1280.png"
+    },
+    {
+      "name": "survey-permanent-rejects-with-reason-390",
+      "status": "PASS",
+      "evidence": {
+        "entries": {
+          "store": {
+            "text": "精密勘探\n宝物发现率 92% · 77 游戏秒\n寻宝率已达92%上限，无需执行",
+            "title": "",
+            "disabled": true
+          },
+          "field": {
+            "text": "精密勘探\n宝物发现率 92%\n寻宝率已达92%上限，无需执行",
+            "title": "宝物发现率 92%；寻宝率已达92%上限，无需执行",
+            "disabled": true
+          }
+        },
+        "before": {
+          "dirt": 1000000000,
+          "used": 0,
+          "findBoost": 0,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "caches": 0
+        },
+        "kind": "permanent",
+        "duration": 76.5,
+        "after": {
+          "dirt": 1000000000,
+          "used": 0,
+          "findBoost": 0,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "caches": 0
+        },
+        "finalFocus": {
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "save-button",
+          "disabled": false
+        }
+      },
+      "screenshot": "survey-permanent-rejects-with-reason-390.png"
+    },
+    {
+      "name": "survey-long-rejects-with-reason-390",
+      "status": "PASS",
+      "evidence": {
+        "entries": {
+          "store": {
+            "text": "精密勘探\n宝物发现率 92% · 77 游戏秒\n潮汐已覆盖本次时长，暂无需执行",
+            "title": "",
+            "disabled": true
+          },
+          "field": {
+            "text": "精密勘探\n宝物发现率 92%\n潮汐已覆盖本次时长，暂无需执行",
+            "title": "宝物发现率 92%；潮汐已覆盖本次时长，暂无需执行",
+            "disabled": true
+          }
+        },
+        "before": {
+          "dirt": 1000000000,
+          "used": 0,
+          "findBoost": 0,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "caches": 0
+        },
+        "kind": "long",
+        "duration": 76.5,
+        "after": {
+          "dirt": 1000000000,
+          "used": 0,
+          "findBoost": 0,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "caches": 0
+        },
+        "finalFocus": {
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "save-button",
+          "disabled": false
+        }
+      },
+      "screenshot": "survey-long-rejects-with-reason-390.png"
+    },
+    {
+      "name": "survey-short-tide-benefits-after-expiry-390",
+      "status": "PASS",
+      "evidence": {
+        "entries": {
+          "store": {
+            "text": "精密勘探\n当前寻宝率 92%，潮汐结束后寻宝率 92% · 77 游戏秒\n执行 · 34.8K",
+            "title": "",
+            "disabled": false
+          },
+          "field": {
+            "text": "精密勘探\n当前寻宝率 92%，潮汐结束后寻宝率 92%\n34.8K 土 · 77 游戏秒",
+            "title": "当前寻宝率 92%，潮汐结束后寻宝率 92%；34.8K 土 · 77 游戏秒",
+            "disabled": false
+          }
+        },
+        "before": {
+          "dirt": 1000000000,
+          "used": 0,
+          "findBoost": 0,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "caches": 0
+        },
+        "cost": 34757,
+        "duration": 76.5,
+        "started": {
+          "dirt": 999965243,
+          "used": 1,
+          "findBoost": 76.5,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "caches": 0
+        },
+        "initialEventSeconds": 18.904333333333394,
+        "after": {
+          "dirt": 999965243,
+          "used": 1,
+          "findBoost": 55.766666666667845,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "caches": 0
+        },
+        "activeEvent": null,
+        "actualFind": 0.92,
+        "withoutBoost": 0.8003199999999999,
+        "finalFocus": {
+          "tag": "SUMMARY",
+          "id": "",
+          "classes": "",
+          "disabled": false
+        }
+      },
+      "screenshot": "survey-short-tide-benefits-after-expiry-390.png"
+    },
+    {
+      "name": "combo-engineer-and-shovel-arc-390",
+      "status": "PASS",
+      "evidence": {
+        "visible": 2.56,
+        "combo": 14.66935000000001,
+        "rate": 0.10679999999999999,
+        "expected": 2.5666865800000007,
+        "actualDamageRatio": 2.5666865800000007,
+        "roundingAndUiFrameTolerance": 0.03,
+        "finalFocus": {
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "save-button",
+          "disabled": false
+        }
+      },
+      "screenshot": "combo-engineer-and-shovel-arc-390.png"
+    },
+    {
+      "name": "core-stops-hud-and-hides-old-boosts-390",
+      "status": "PASS",
+      "evidence": {
+        "readout": "内核接触 · 上传窗口已开启\n自动 0.0/秒\n每次 0.0\n寻宝 已停止\n连击 已停止\n\n本轮已完成，作业已停止。\n\n深度 6.4K KM\n挖空 140/140\n地核数据 0\n背包 0/10 格\n估值 0",
+        "boostsHidden": true,
+        "retainedBoosts": {
+          "damage": 11.46666666666664,
+          "yield": 9.46666666666664,
+          "find": 7.466666666666669
+        },
+        "configuredPower": 892.8,
+        "workStatusReadable": true,
+        "metricReadability": {
+          "#click": {
+            "text": "0.0",
+            "textLines": 1,
+            "insideViewport": true,
+            "hit": "click",
+            "uncovered": true
+          },
+          "#dps": {
+            "text": "0.0",
+            "textLines": 1,
+            "insideViewport": true,
+            "hit": "dps",
+            "uncovered": true
+          },
+          "#find": {
+            "text": "已停止",
+            "textLines": 1,
+            "insideViewport": true,
+            "hit": "find",
+            "uncovered": true
+          },
+          "#combo": {
+            "text": "已停止",
+            "textLines": 1,
+            "insideViewport": true,
+            "hit": "combo",
+            "uncovered": true
+          }
+        },
+        "finalFocus": {
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "save-button",
+          "disabled": false
+        }
+      },
+      "screenshot": "core-stops-hud-and-hides-old-boosts-390.png"
+    },
+    {
+      "name": "core-push-success-1280",
+      "status": "PASS",
+      "evidence": {
+        "before": {
+          "caches": 0,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "boosts": {
+            "damage": 12,
+            "yield": 10,
+            "find": 8
+          },
+          "health": 0
+        },
+        "after": {
+          "caches": 1,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 1,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "boosts": {
+            "damage": 11.73333333333332,
+            "yield": 9.73333333333332,
+            "find": 7.733333333333334
+          },
+          "health": 0
+        },
+        "receipt": "超限成功：获得 L2 核光铃、1 个异常容器",
+        "finalFocus": {
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "cargo-toggle",
+          "disabled": false
+        }
+      },
+      "screenshot": "core-push-success-1280.png"
+    },
+    {
+      "name": "core-push-failure-390",
+      "status": "PASS",
+      "evidence": {
+        "before": {
+          "caches": 0,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "boosts": {
+            "damage": 12,
+            "yield": 10,
+            "find": 8
+          },
+          "health": 0
+        },
+        "after": {
+          "caches": 0,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "boosts": {
+            "damage": 11.783333333333323,
+            "yield": 9.783333333333323,
+            "find": 7.783333333333334
+          },
+          "health": 0
+        },
+        "receipt": "超限失败：磁暴前兆 已结束，本轮已完成，无额外奖励",
+        "finalFocus": {
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "cargo-toggle",
+          "disabled": false
+        }
+      },
+      "screenshot": "core-push-failure-390.png"
+    },
+    {
+      "name": "core-decode-success-390",
+      "status": "PASS",
+      "evidence": {
+        "before": {
+          "caches": 0,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "boosts": {
+            "damage": 12,
+            "yield": 10,
+            "find": 8
+          },
+          "health": 0
+        },
+        "sequence": [
+          1,
+          1,
+          1
+        ],
+        "response": [
+          1,
+          1,
+          1
+        ],
+        "after": {
+          "caches": 2,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 1,
+            "earthHeart": 0
+          },
+          "boosts": {
+            "damage": 10.366666666666585,
+            "yield": 8.366666666666585,
+            "find": 6.3666666666666725
+          },
+          "health": 0
+        },
+        "receipt": "频谱解码成功：获得 L3 引力之眼、2 个异常容器",
+        "finalFocus": {
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "cargo-toggle",
+          "disabled": false
+        }
+      },
+      "screenshot": "core-decode-success-390.png"
+    },
+    {
+      "name": "core-decode-failure-1280",
+      "status": "PASS",
+      "evidence": {
+        "before": {
+          "caches": 0,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "boosts": {
+            "damage": 12,
+            "yield": 10,
+            "find": 8
+          },
+          "health": 0
+        },
+        "sequence": [
+          1,
+          1,
+          1
+        ],
+        "response": [
+          2,
+          1,
+          1
+        ],
+        "after": {
+          "caches": 0,
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "boosts": {
+            "damage": 10.516666666666593,
+            "yield": 8.516666666666593,
+            "find": 6.516666666666672
+          },
+          "health": 0
+        },
+        "receipt": "频谱错位：磁暴前兆 已结束，本轮已完成，无额外奖励",
+        "finalFocus": {
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "cargo-toggle",
+          "disabled": false
+        }
+      },
+      "screenshot": "core-decode-failure-1280.png"
+    },
+    {
+      "name": "full-bag-perfect-then-good-preserves-second-box-1280",
+      "status": "PASS",
+      "evidence": {
+        "first": {
+          "grade": "perfect",
+          "input": {
+            "position": 44.675,
+            "trusted": true,
+            "pointerType": "keyboard"
+          },
+          "score": 0.8935,
+          "receipt": "完美校准：背包已满，2 件宝物未收入；伤害 ×2，剩余 90 游戏秒；宝物发现率 32%，剩余 90 游戏秒"
+        },
+        "second": {
+          "grade": "good",
+          "input": {
+            "position": 30.8,
+            "trusted": true,
+            "pointerType": "keyboard"
+          },
+          "score": 0.616,
+          "receipt": "校准成功：背包已满，宝物未收入；本次强化没有新增效果，宝箱已保留"
+        },
+        "before": {
+          "version": 7,
+          "runRules": 2,
+          "dirt": 1000000000,
+          "coreData": 0,
+          "layerIndex": 6,
+          "blockIndex": 0,
+          "blockHealth": 29700001,
+          "awaitingDescent": false,
+          "combo": 0,
+          "terrain": [
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            }
+          ],
+          "terrainCursor": 0,
+          "tools": {
+            "striker": 0,
+            "resonator": 0,
+            "scanner": 0,
+            "breaker": 0,
+            "capacitor": 0,
+            "extractor": 0
+          },
+          "workers": {
+            "crawler": 0,
+            "sporeling": 0,
+            "golem": 0,
+            "rootkeeper": 0,
+            "badger": 0,
+            "hauler": 0,
+            "surveyor": 0,
+            "engineer": 0,
+            "archivist": 0
+          },
+          "skills": {
+            "force": 0,
+            "tempo": 0,
+            "combo": 0,
+            "critical": 0,
+            "faultBurst": 0,
+            "overdrive": 0,
+            "spoonBalance": 0,
+            "shovelArc": 0,
+            "steadyHands": 0,
+            "comboGuard": 0,
+            "earthbreaker": 0,
+            "manualMastery": 0,
+            "crew": 0,
+            "toolNetwork": 0,
+            "logistics": 0,
+            "coordination": 0,
+            "badgerBond": 0,
+            "maintenance": 0,
+            "sporeTraining": 0,
+            "golemAssembly": 0,
+            "rootChorus": 0,
+            "routePlanning": 0,
+            "nightShift": 0,
+            "autonomousSite": 0,
+            "fortune": 0,
+            "cacheHunting": 0,
+            "appraisal": 0,
+            "archaeology": 0,
+            "relicLore": 0,
+            "market": 0,
+            "rareMap": 0,
+            "cacheYield": 0,
+            "eventCompass": 0,
+            "bulkSale": 0,
+            "deepVault": 0,
+            "deepCatalogue": 0,
+            "commandReserve": 0,
+            "quake": 0,
+            "prospectorSpell": 0,
+            "timeDilation": 0,
+            "commandAmplifier": 0,
+            "magneticHarvest": 0,
+            "echoCast": 0,
+            "faultStorm": 0,
+            "planetPulse": 0,
+            "deepRitual": 0,
+            "earthSong": 0,
+            "coreMastery": 0
+          },
+          "research": {
+            "drive": 0,
+            "automation": 0,
+            "geology": 0
+          },
+          "inventory": {
+            "amber": 1,
+            "seedLocket": 1,
+            "rootIdol": 1,
+            "clayWhistle": 1,
+            "copperButton": 1,
+            "surveyToken": 1,
+            "fossil": 1,
+            "trilobiteComb": 1,
+            "pyriteRose": 1,
+            "tideBottle": 1,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "discoveries": [
+            "amber",
+            "seedLocket",
+            "rootIdol",
+            "clayWhistle",
+            "copperButton",
+            "surveyToken",
+            "fossil",
+            "trilobiteComb",
+            "pyriteRose",
+            "tideBottle"
+          ],
+          "equipped": [],
+          "sealedCaches": 2,
+          "boosts": {
+            "damage": 87.70000000000013,
+            "yield": 0,
+            "find": 87.70000000000013
+          },
+          "runStats": {
+            "blocksBroken": 0,
+            "itemsSold": 0,
+            "purchases": 0,
+            "cachesOpened": 1,
+            "layersCleared": 0,
+            "commandsUsed": 0
+          },
+          "claimedContracts": [],
+          "badges": [
+            "firstDig",
+            "toolRack",
+            "crewFormed",
+            "collector",
+            "cacheExpert",
+            "commander",
+            "deepDiver",
+            "coreWitness"
+          ],
+          "relicFragments": [],
+          "runModifier": "standard",
+          "activeEvent": null,
+          "eventSeconds": 0,
+          "coresReached": 0,
+          "lastSavedAt": 1788933140410
+        },
+        "after": {
+          "version": 7,
+          "runRules": 2,
+          "dirt": 1000000000,
+          "coreData": 0,
+          "layerIndex": 6,
+          "blockIndex": 0,
+          "blockHealth": 29700001,
+          "awaitingDescent": false,
+          "combo": 0,
+          "terrain": [
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            }
+          ],
+          "terrainCursor": 0,
+          "tools": {
+            "striker": 0,
+            "resonator": 0,
+            "scanner": 0,
+            "breaker": 0,
+            "capacitor": 0,
+            "extractor": 0
+          },
+          "workers": {
+            "crawler": 0,
+            "sporeling": 0,
+            "golem": 0,
+            "rootkeeper": 0,
+            "badger": 0,
+            "hauler": 0,
+            "surveyor": 0,
+            "engineer": 0,
+            "archivist": 0
+          },
+          "skills": {
+            "force": 0,
+            "tempo": 0,
+            "combo": 0,
+            "critical": 0,
+            "faultBurst": 0,
+            "overdrive": 0,
+            "spoonBalance": 0,
+            "shovelArc": 0,
+            "steadyHands": 0,
+            "comboGuard": 0,
+            "earthbreaker": 0,
+            "manualMastery": 0,
+            "crew": 0,
+            "toolNetwork": 0,
+            "logistics": 0,
+            "coordination": 0,
+            "badgerBond": 0,
+            "maintenance": 0,
+            "sporeTraining": 0,
+            "golemAssembly": 0,
+            "rootChorus": 0,
+            "routePlanning": 0,
+            "nightShift": 0,
+            "autonomousSite": 0,
+            "fortune": 0,
+            "cacheHunting": 0,
+            "appraisal": 0,
+            "archaeology": 0,
+            "relicLore": 0,
+            "market": 0,
+            "rareMap": 0,
+            "cacheYield": 0,
+            "eventCompass": 0,
+            "bulkSale": 0,
+            "deepVault": 0,
+            "deepCatalogue": 0,
+            "commandReserve": 0,
+            "quake": 0,
+            "prospectorSpell": 0,
+            "timeDilation": 0,
+            "commandAmplifier": 0,
+            "magneticHarvest": 0,
+            "echoCast": 0,
+            "faultStorm": 0,
+            "planetPulse": 0,
+            "deepRitual": 0,
+            "earthSong": 0,
+            "coreMastery": 0
+          },
+          "research": {
+            "drive": 0,
+            "automation": 0,
+            "geology": 0
+          },
+          "inventory": {
+            "amber": 1,
+            "seedLocket": 1,
+            "rootIdol": 1,
+            "clayWhistle": 1,
+            "copperButton": 1,
+            "surveyToken": 1,
+            "fossil": 1,
+            "trilobiteComb": 1,
+            "pyriteRose": 1,
+            "tideBottle": 1,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "discoveries": [
+            "amber",
+            "seedLocket",
+            "rootIdol",
+            "clayWhistle",
+            "copperButton",
+            "surveyToken",
+            "fossil",
+            "trilobiteComb",
+            "pyriteRose",
+            "tideBottle"
+          ],
+          "equipped": [],
+          "sealedCaches": 2,
+          "boosts": {
+            "damage": 87.33333333333348,
+            "yield": 0,
+            "find": 87.33333333333348
+          },
+          "runStats": {
+            "blocksBroken": 0,
+            "itemsSold": 0,
+            "purchases": 0,
+            "cachesOpened": 1,
+            "layersCleared": 0,
+            "commandsUsed": 0
+          },
+          "claimedContracts": [],
+          "badges": [
+            "firstDig",
+            "toolRack",
+            "crewFormed",
+            "collector",
+            "cacheExpert",
+            "commander",
+            "deepDiver",
+            "coreWitness"
+          ],
+          "relicFragments": [],
+          "runModifier": "standard",
+          "activeEvent": null,
+          "eventSeconds": 0,
+          "coresReached": 0,
+          "lastSavedAt": 1788933140780
+        },
+        "finalFocus": {
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "",
+          "disabled": false
+        }
+      },
+      "screenshot": "full-bag-perfect-then-good-preserves-second-box-1280.png"
+    },
+    {
+      "name": "power-rejects-long-window-then-can-really-extend-390",
+      "status": "PASS",
+      "evidence": {
+        "initialText": "超载\n伤害 ×2\n现有超载 65 游戏秒，无需开箱",
+        "rejected": {
+          "version": 7,
+          "runRules": 2,
+          "dirt": 1000000000,
+          "coreData": 0,
+          "layerIndex": 0,
+          "blockIndex": 0,
+          "blockHealth": 12,
+          "awaitingDescent": false,
+          "combo": 0,
+          "terrain": [
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            }
+          ],
+          "terrainCursor": 0,
+          "tools": {
+            "striker": 0,
+            "resonator": 0,
+            "scanner": 0,
+            "breaker": 0,
+            "capacitor": 0,
+            "extractor": 0
+          },
+          "workers": {
+            "crawler": 0,
+            "sporeling": 0,
+            "golem": 0,
+            "rootkeeper": 0,
+            "badger": 0,
+            "hauler": 0,
+            "surveyor": 0,
+            "engineer": 0,
+            "archivist": 0
+          },
+          "skills": {
+            "force": 0,
+            "tempo": 0,
+            "combo": 0,
+            "critical": 0,
+            "faultBurst": 0,
+            "overdrive": 0,
+            "spoonBalance": 0,
+            "shovelArc": 0,
+            "steadyHands": 0,
+            "comboGuard": 0,
+            "earthbreaker": 0,
+            "manualMastery": 0,
+            "crew": 0,
+            "toolNetwork": 0,
+            "logistics": 0,
+            "coordination": 0,
+            "badgerBond": 0,
+            "maintenance": 0,
+            "sporeTraining": 0,
+            "golemAssembly": 0,
+            "rootChorus": 0,
+            "routePlanning": 0,
+            "nightShift": 0,
+            "autonomousSite": 0,
+            "fortune": 0,
+            "cacheHunting": 0,
+            "appraisal": 0,
+            "archaeology": 0,
+            "relicLore": 0,
+            "market": 0,
+            "rareMap": 0,
+            "cacheYield": 0,
+            "eventCompass": 0,
+            "bulkSale": 0,
+            "deepVault": 0,
+            "deepCatalogue": 0,
+            "commandReserve": 0,
+            "quake": 0,
+            "prospectorSpell": 0,
+            "timeDilation": 0,
+            "commandAmplifier": 0,
+            "magneticHarvest": 0,
+            "echoCast": 0,
+            "faultStorm": 0,
+            "planetPulse": 0,
+            "deepRitual": 0,
+            "earthSong": 0,
+            "coreMastery": 0
+          },
+          "research": {
+            "drive": 0,
+            "automation": 0,
+            "geology": 0
+          },
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "discoveries": [],
+          "equipped": [],
+          "sealedCaches": 2,
+          "boosts": {
+            "damage": 64.4486666666667,
+            "yield": 0,
+            "find": 0
+          },
+          "runStats": {
+            "blocksBroken": 0,
+            "itemsSold": 0,
+            "purchases": 0,
+            "cachesOpened": 0,
+            "layersCleared": 0,
+            "commandsUsed": 0
+          },
+          "claimedContracts": [],
+          "badges": [
+            "firstDig",
+            "toolRack",
+            "crewFormed",
+            "collector",
+            "cacheExpert",
+            "commander",
+            "deepDiver",
+            "coreWitness"
+          ],
+          "relicFragments": [],
+          "runModifier": "standard",
+          "activeEvent": null,
+          "eventSeconds": 0,
+          "coresReached": 0,
+          "lastSavedAt": 1788933141691
+        },
+        "eligible": {
+          "version": 7,
+          "runRules": 2,
+          "dirt": 1000000000,
+          "coreData": 0,
+          "layerIndex": 0,
+          "blockIndex": 0,
+          "blockHealth": 12,
+          "awaitingDescent": false,
+          "combo": 0,
+          "terrain": [
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            }
+          ],
+          "terrainCursor": 0,
+          "tools": {
+            "striker": 0,
+            "resonator": 0,
+            "scanner": 0,
+            "breaker": 0,
+            "capacitor": 0,
+            "extractor": 0
+          },
+          "workers": {
+            "crawler": 0,
+            "sporeling": 0,
+            "golem": 0,
+            "rootkeeper": 0,
+            "badger": 0,
+            "hauler": 0,
+            "surveyor": 0,
+            "engineer": 0,
+            "archivist": 0
+          },
+          "skills": {
+            "force": 0,
+            "tempo": 0,
+            "combo": 0,
+            "critical": 0,
+            "faultBurst": 0,
+            "overdrive": 0,
+            "spoonBalance": 0,
+            "shovelArc": 0,
+            "steadyHands": 0,
+            "comboGuard": 0,
+            "earthbreaker": 0,
+            "manualMastery": 0,
+            "crew": 0,
+            "toolNetwork": 0,
+            "logistics": 0,
+            "coordination": 0,
+            "badgerBond": 0,
+            "maintenance": 0,
+            "sporeTraining": 0,
+            "golemAssembly": 0,
+            "rootChorus": 0,
+            "routePlanning": 0,
+            "nightShift": 0,
+            "autonomousSite": 0,
+            "fortune": 0,
+            "cacheHunting": 0,
+            "appraisal": 0,
+            "archaeology": 0,
+            "relicLore": 0,
+            "market": 0,
+            "rareMap": 0,
+            "cacheYield": 0,
+            "eventCompass": 0,
+            "bulkSale": 0,
+            "deepVault": 0,
+            "deepCatalogue": 0,
+            "commandReserve": 0,
+            "quake": 0,
+            "prospectorSpell": 0,
+            "timeDilation": 0,
+            "commandAmplifier": 0,
+            "magneticHarvest": 0,
+            "echoCast": 0,
+            "faultStorm": 0,
+            "planetPulse": 0,
+            "deepRitual": 0,
+            "earthSong": 0,
+            "coreMastery": 0
+          },
+          "research": {
+            "drive": 0,
+            "automation": 0,
+            "geology": 0
+          },
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "discoveries": [],
+          "equipped": [],
+          "sealedCaches": 2,
+          "boosts": {
+            "damage": 59.86533333333362,
+            "yield": 0,
+            "find": 0
+          },
+          "runStats": {
+            "blocksBroken": 0,
+            "itemsSold": 0,
+            "purchases": 0,
+            "cachesOpened": 0,
+            "layersCleared": 0,
+            "commandsUsed": 0
+          },
+          "claimedContracts": [],
+          "badges": [
+            "firstDig",
+            "toolRack",
+            "crewFormed",
+            "collector",
+            "cacheExpert",
+            "commander",
+            "deepDiver",
+            "coreWitness"
+          ],
+          "relicFragments": [],
+          "runModifier": "standard",
+          "activeEvent": null,
+          "eventSeconds": 0,
+          "coresReached": 0,
+          "lastSavedAt": 1788933146274
+        },
+        "extended": {
+          "version": 7,
+          "runRules": 2,
+          "dirt": 1000000000,
+          "coreData": 0,
+          "layerIndex": 0,
+          "blockIndex": 0,
+          "blockHealth": 12,
+          "awaitingDescent": false,
+          "combo": 0,
+          "terrain": [
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            }
+          ],
+          "terrainCursor": 0,
+          "tools": {
+            "striker": 0,
+            "resonator": 0,
+            "scanner": 0,
+            "breaker": 0,
+            "capacitor": 0,
+            "extractor": 0
+          },
+          "workers": {
+            "crawler": 0,
+            "sporeling": 0,
+            "golem": 0,
+            "rootkeeper": 0,
+            "badger": 0,
+            "hauler": 0,
+            "surveyor": 0,
+            "engineer": 0,
+            "archivist": 0
+          },
+          "skills": {
+            "force": 0,
+            "tempo": 0,
+            "combo": 0,
+            "critical": 0,
+            "faultBurst": 0,
+            "overdrive": 0,
+            "spoonBalance": 0,
+            "shovelArc": 0,
+            "steadyHands": 0,
+            "comboGuard": 0,
+            "earthbreaker": 0,
+            "manualMastery": 0,
+            "crew": 0,
+            "toolNetwork": 0,
+            "logistics": 0,
+            "coordination": 0,
+            "badgerBond": 0,
+            "maintenance": 0,
+            "sporeTraining": 0,
+            "golemAssembly": 0,
+            "rootChorus": 0,
+            "routePlanning": 0,
+            "nightShift": 0,
+            "autonomousSite": 0,
+            "fortune": 0,
+            "cacheHunting": 0,
+            "appraisal": 0,
+            "archaeology": 0,
+            "relicLore": 0,
+            "market": 0,
+            "rareMap": 0,
+            "cacheYield": 0,
+            "eventCompass": 0,
+            "bulkSale": 0,
+            "deepVault": 0,
+            "deepCatalogue": 0,
+            "commandReserve": 0,
+            "quake": 0,
+            "prospectorSpell": 0,
+            "timeDilation": 0,
+            "commandAmplifier": 0,
+            "magneticHarvest": 0,
+            "echoCast": 0,
+            "faultStorm": 0,
+            "planetPulse": 0,
+            "deepRitual": 0,
+            "earthSong": 0,
+            "coreMastery": 0
+          },
+          "research": {
+            "drive": 0,
+            "automation": 0,
+            "geology": 0
+          },
+          "inventory": {
+            "amber": 0,
+            "seedLocket": 0,
+            "rootIdol": 0,
+            "clayWhistle": 0,
+            "copperButton": 0,
+            "surveyToken": 0,
+            "fossil": 0,
+            "trilobiteComb": 0,
+            "pyriteRose": 0,
+            "tideBottle": 0,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "discoveries": [],
+          "equipped": [],
+          "sealedCaches": 1,
+          "boosts": {
+            "damage": 60,
+            "yield": 0,
+            "find": 0
+          },
+          "runStats": {
+            "blocksBroken": 0,
+            "itemsSold": 0,
+            "purchases": 0,
+            "cachesOpened": 1,
+            "layersCleared": 0,
+            "commandsUsed": 0
+          },
+          "claimedContracts": [],
+          "badges": [
+            "firstDig",
+            "toolRack",
+            "crewFormed",
+            "collector",
+            "cacheExpert",
+            "commander",
+            "deepDiver",
+            "coreWitness"
+          ],
+          "relicFragments": [],
+          "runModifier": "standard",
+          "activeEvent": null,
+          "eventSeconds": 0,
+          "coresReached": 0,
+          "lastSavedAt": 1788933146414
+        },
+        "finalFocus": {
+          "tag": "BODY",
+          "id": "",
+          "classes": "",
+          "disabled": false
+        }
+      },
+      "screenshot": "power-rejects-long-window-then-can-really-extend-390.png"
+    },
+    {
+      "name": "perfect-covered-by-tide-and-damage-preserves-box-390",
+      "status": "PASS",
+      "evidence": {
+        "input": {
+          "grade": "perfect",
+          "input": {
+            "position": 47.3,
+            "trusted": true,
+            "pointerType": "touch"
+          },
+          "score": 0.946,
+          "receipt": "完美校准：背包已满，2 件宝物未收入；本次强化没有新增效果，宝箱已保留"
+        },
+        "before": {
+          "version": 7,
+          "runRules": 2,
+          "dirt": 1000000000,
+          "coreData": 0,
+          "layerIndex": 6,
+          "blockIndex": 0,
+          "blockHealth": 29700001,
+          "awaitingDescent": false,
+          "combo": 0,
+          "terrain": [
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            }
+          ],
+          "terrainCursor": 0,
+          "tools": {
+            "striker": 0,
+            "resonator": 0,
+            "scanner": 12,
+            "breaker": 0,
+            "capacitor": 0,
+            "extractor": 0
+          },
+          "workers": {
+            "crawler": 0,
+            "sporeling": 0,
+            "golem": 0,
+            "rootkeeper": 0,
+            "badger": 0,
+            "hauler": 0,
+            "surveyor": 16,
+            "engineer": 11,
+            "archivist": 0
+          },
+          "skills": {
+            "force": 0,
+            "tempo": 0,
+            "combo": 0,
+            "critical": 0,
+            "faultBurst": 0,
+            "overdrive": 0,
+            "spoonBalance": 0,
+            "shovelArc": 0,
+            "steadyHands": 0,
+            "comboGuard": 0,
+            "earthbreaker": 0,
+            "manualMastery": 0,
+            "crew": 0,
+            "toolNetwork": 0,
+            "logistics": 0,
+            "coordination": 0,
+            "badgerBond": 0,
+            "maintenance": 0,
+            "sporeTraining": 0,
+            "golemAssembly": 0,
+            "rootChorus": 0,
+            "routePlanning": 0,
+            "nightShift": 0,
+            "autonomousSite": 0,
+            "fortune": 0,
+            "cacheHunting": 0,
+            "appraisal": 0,
+            "archaeology": 0,
+            "relicLore": 0,
+            "market": 0,
+            "rareMap": 0,
+            "cacheYield": 0,
+            "eventCompass": 0,
+            "bulkSale": 0,
+            "deepVault": 0,
+            "deepCatalogue": 0,
+            "commandReserve": 0,
+            "quake": 0,
+            "prospectorSpell": 0,
+            "timeDilation": 2,
+            "commandAmplifier": 0,
+            "magneticHarvest": 0,
+            "echoCast": 2,
+            "faultStorm": 0,
+            "planetPulse": 0,
+            "deepRitual": 0,
+            "earthSong": 0,
+            "coreMastery": 0
+          },
+          "research": {
+            "drive": 0,
+            "automation": 0,
+            "geology": 0
+          },
+          "inventory": {
+            "amber": 1,
+            "seedLocket": 1,
+            "rootIdol": 1,
+            "clayWhistle": 1,
+            "copperButton": 1,
+            "surveyToken": 1,
+            "fossil": 1,
+            "trilobiteComb": 1,
+            "pyriteRose": 1,
+            "tideBottle": 1,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "discoveries": [
+            "amber",
+            "seedLocket",
+            "rootIdol",
+            "clayWhistle",
+            "copperButton",
+            "surveyToken",
+            "fossil",
+            "trilobiteComb",
+            "pyriteRose",
+            "tideBottle"
+          ],
+          "equipped": [],
+          "sealedCaches": 1,
+          "boosts": {
+            "damage": 119.961,
+            "yield": 0,
+            "find": 0
+          },
+          "runStats": {
+            "blocksBroken": 0,
+            "itemsSold": 0,
+            "purchases": 0,
+            "cachesOpened": 0,
+            "layersCleared": 0,
+            "commandsUsed": 0
+          },
+          "claimedContracts": [],
+          "badges": [
+            "firstDig",
+            "toolRack",
+            "crewFormed",
+            "collector",
+            "cacheExpert",
+            "commander",
+            "deepDiver",
+            "coreWitness"
+          ],
+          "relicFragments": [],
+          "runModifier": "standard",
+          "activeEvent": "重力潮汐",
+          "eventSeconds": 119.961,
+          "coresReached": 0,
+          "lastSavedAt": 1788933146908
+        },
+        "after": {
+          "version": 7,
+          "runRules": 2,
+          "dirt": 1000000000,
+          "coreData": 0,
+          "layerIndex": 6,
+          "blockIndex": 0,
+          "blockHealth": 29700001,
+          "awaitingDescent": false,
+          "combo": 0,
+          "terrain": [
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            }
+          ],
+          "terrainCursor": 0,
+          "tools": {
+            "striker": 0,
+            "resonator": 0,
+            "scanner": 12,
+            "breaker": 0,
+            "capacitor": 0,
+            "extractor": 0
+          },
+          "workers": {
+            "crawler": 0,
+            "sporeling": 0,
+            "golem": 0,
+            "rootkeeper": 0,
+            "badger": 0,
+            "hauler": 0,
+            "surveyor": 16,
+            "engineer": 11,
+            "archivist": 0
+          },
+          "skills": {
+            "force": 0,
+            "tempo": 0,
+            "combo": 0,
+            "critical": 0,
+            "faultBurst": 0,
+            "overdrive": 0,
+            "spoonBalance": 0,
+            "shovelArc": 0,
+            "steadyHands": 0,
+            "comboGuard": 0,
+            "earthbreaker": 0,
+            "manualMastery": 0,
+            "crew": 0,
+            "toolNetwork": 0,
+            "logistics": 0,
+            "coordination": 0,
+            "badgerBond": 0,
+            "maintenance": 0,
+            "sporeTraining": 0,
+            "golemAssembly": 0,
+            "rootChorus": 0,
+            "routePlanning": 0,
+            "nightShift": 0,
+            "autonomousSite": 0,
+            "fortune": 0,
+            "cacheHunting": 0,
+            "appraisal": 0,
+            "archaeology": 0,
+            "relicLore": 0,
+            "market": 0,
+            "rareMap": 0,
+            "cacheYield": 0,
+            "eventCompass": 0,
+            "bulkSale": 0,
+            "deepVault": 0,
+            "deepCatalogue": 0,
+            "commandReserve": 0,
+            "quake": 0,
+            "prospectorSpell": 0,
+            "timeDilation": 2,
+            "commandAmplifier": 0,
+            "magneticHarvest": 0,
+            "echoCast": 2,
+            "faultStorm": 0,
+            "planetPulse": 0,
+            "deepRitual": 0,
+            "earthSong": 0,
+            "coreMastery": 0
+          },
+          "research": {
+            "drive": 0,
+            "automation": 0,
+            "geology": 0
+          },
+          "inventory": {
+            "amber": 1,
+            "seedLocket": 1,
+            "rootIdol": 1,
+            "clayWhistle": 1,
+            "copperButton": 1,
+            "surveyToken": 1,
+            "fossil": 1,
+            "trilobiteComb": 1,
+            "pyriteRose": 1,
+            "tideBottle": 1,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "discoveries": [
+            "amber",
+            "seedLocket",
+            "rootIdol",
+            "clayWhistle",
+            "copperButton",
+            "surveyToken",
+            "fossil",
+            "trilobiteComb",
+            "pyriteRose",
+            "tideBottle"
+          ],
+          "equipped": [],
+          "sealedCaches": 1,
+          "boosts": {
+            "damage": 119.34433333333337,
+            "yield": 0,
+            "find": 0
+          },
+          "runStats": {
+            "blocksBroken": 0,
+            "itemsSold": 0,
+            "purchases": 0,
+            "cachesOpened": 0,
+            "layersCleared": 0,
+            "commandsUsed": 0
+          },
+          "claimedContracts": [],
+          "badges": [
+            "firstDig",
+            "toolRack",
+            "crewFormed",
+            "collector",
+            "cacheExpert",
+            "commander",
+            "deepDiver",
+            "coreWitness"
+          ],
+          "relicFragments": [],
+          "runModifier": "standard",
+          "activeEvent": "重力潮汐",
+          "eventSeconds": 119.34433333333337,
+          "coresReached": 0,
+          "lastSavedAt": 1788933147495
+        },
+        "finalFocus": {
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "",
+          "disabled": false
+        }
+      },
+      "screenshot": "perfect-covered-by-tide-and-damage-preserves-box-390.png"
+    },
+    {
+      "name": "offset-still-pays-dirt-despite-existing-long-bonuses-1280",
+      "status": "PASS",
+      "evidence": {
+        "input": {
+          "grade": "miss",
+          "input": {
+            "position": 8.85,
+            "trusted": true,
+            "pointerType": "keyboard"
+          },
+          "score": 0.17700000000000005,
+          "receipt": "校准偏移：回收 259,200 泥土"
+        },
+        "before": {
+          "version": 7,
+          "runRules": 2,
+          "dirt": 1000000000,
+          "coreData": 0,
+          "layerIndex": 6,
+          "blockIndex": 0,
+          "blockHealth": 29700001,
+          "awaitingDescent": false,
+          "combo": 0,
+          "terrain": [
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            }
+          ],
+          "terrainCursor": 0,
+          "tools": {
+            "striker": 0,
+            "resonator": 0,
+            "scanner": 0,
+            "breaker": 0,
+            "capacitor": 0,
+            "extractor": 0
+          },
+          "workers": {
+            "crawler": 0,
+            "sporeling": 0,
+            "golem": 0,
+            "rootkeeper": 0,
+            "badger": 0,
+            "hauler": 0,
+            "surveyor": 0,
+            "engineer": 0,
+            "archivist": 0
+          },
+          "skills": {
+            "force": 0,
+            "tempo": 0,
+            "combo": 0,
+            "critical": 0,
+            "faultBurst": 0,
+            "overdrive": 0,
+            "spoonBalance": 0,
+            "shovelArc": 0,
+            "steadyHands": 0,
+            "comboGuard": 0,
+            "earthbreaker": 0,
+            "manualMastery": 0,
+            "crew": 0,
+            "toolNetwork": 0,
+            "logistics": 0,
+            "coordination": 0,
+            "badgerBond": 0,
+            "maintenance": 0,
+            "sporeTraining": 0,
+            "golemAssembly": 0,
+            "rootChorus": 0,
+            "routePlanning": 0,
+            "nightShift": 0,
+            "autonomousSite": 0,
+            "fortune": 0,
+            "cacheHunting": 0,
+            "appraisal": 0,
+            "archaeology": 0,
+            "relicLore": 0,
+            "market": 0,
+            "rareMap": 0,
+            "cacheYield": 0,
+            "eventCompass": 0,
+            "bulkSale": 0,
+            "deepVault": 0,
+            "deepCatalogue": 0,
+            "commandReserve": 0,
+            "quake": 0,
+            "prospectorSpell": 0,
+            "timeDilation": 0,
+            "commandAmplifier": 0,
+            "magneticHarvest": 0,
+            "echoCast": 0,
+            "faultStorm": 0,
+            "planetPulse": 0,
+            "deepRitual": 0,
+            "earthSong": 0,
+            "coreMastery": 0
+          },
+          "research": {
+            "drive": 0,
+            "automation": 0,
+            "geology": 0
+          },
+          "inventory": {
+            "amber": 1,
+            "seedLocket": 1,
+            "rootIdol": 1,
+            "clayWhistle": 1,
+            "copperButton": 1,
+            "surveyToken": 1,
+            "fossil": 1,
+            "trilobiteComb": 1,
+            "pyriteRose": 1,
+            "tideBottle": 1,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "discoveries": [
+            "amber",
+            "seedLocket",
+            "rootIdol",
+            "clayWhistle",
+            "copperButton",
+            "surveyToken",
+            "fossil",
+            "trilobiteComb",
+            "pyriteRose",
+            "tideBottle"
+          ],
+          "equipped": [],
+          "sealedCaches": 3,
+          "boosts": {
+            "damage": 119.971,
+            "yield": 119.971,
+            "find": 119.971
+          },
+          "runStats": {
+            "blocksBroken": 0,
+            "itemsSold": 0,
+            "purchases": 0,
+            "cachesOpened": 0,
+            "layersCleared": 0,
+            "commandsUsed": 0
+          },
+          "claimedContracts": [],
+          "badges": [
+            "firstDig",
+            "toolRack",
+            "crewFormed",
+            "collector",
+            "cacheExpert",
+            "commander",
+            "deepDiver",
+            "coreWitness"
+          ],
+          "relicFragments": [],
+          "runModifier": "standard",
+          "activeEvent": null,
+          "eventSeconds": 0,
+          "coresReached": 0,
+          "lastSavedAt": 1788933147959
+        },
+        "after": {
+          "version": 7,
+          "runRules": 2,
+          "dirt": 1000259200,
+          "coreData": 0,
+          "layerIndex": 6,
+          "blockIndex": 0,
+          "blockHealth": 29700001,
+          "awaitingDescent": false,
+          "combo": 0,
+          "terrain": [
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            },
+            {
+              "stage": 0,
+              "health": 480
+            }
+          ],
+          "terrainCursor": 0,
+          "tools": {
+            "striker": 0,
+            "resonator": 0,
+            "scanner": 0,
+            "breaker": 0,
+            "capacitor": 0,
+            "extractor": 0
+          },
+          "workers": {
+            "crawler": 0,
+            "sporeling": 0,
+            "golem": 0,
+            "rootkeeper": 0,
+            "badger": 0,
+            "hauler": 0,
+            "surveyor": 0,
+            "engineer": 0,
+            "archivist": 0
+          },
+          "skills": {
+            "force": 0,
+            "tempo": 0,
+            "combo": 0,
+            "critical": 0,
+            "faultBurst": 0,
+            "overdrive": 0,
+            "spoonBalance": 0,
+            "shovelArc": 0,
+            "steadyHands": 0,
+            "comboGuard": 0,
+            "earthbreaker": 0,
+            "manualMastery": 0,
+            "crew": 0,
+            "toolNetwork": 0,
+            "logistics": 0,
+            "coordination": 0,
+            "badgerBond": 0,
+            "maintenance": 0,
+            "sporeTraining": 0,
+            "golemAssembly": 0,
+            "rootChorus": 0,
+            "routePlanning": 0,
+            "nightShift": 0,
+            "autonomousSite": 0,
+            "fortune": 0,
+            "cacheHunting": 0,
+            "appraisal": 0,
+            "archaeology": 0,
+            "relicLore": 0,
+            "market": 0,
+            "rareMap": 0,
+            "cacheYield": 0,
+            "eventCompass": 0,
+            "bulkSale": 0,
+            "deepVault": 0,
+            "deepCatalogue": 0,
+            "commandReserve": 0,
+            "quake": 0,
+            "prospectorSpell": 0,
+            "timeDilation": 0,
+            "commandAmplifier": 0,
+            "magneticHarvest": 0,
+            "echoCast": 0,
+            "faultStorm": 0,
+            "planetPulse": 0,
+            "deepRitual": 0,
+            "earthSong": 0,
+            "coreMastery": 0
+          },
+          "research": {
+            "drive": 0,
+            "automation": 0,
+            "geology": 0
+          },
+          "inventory": {
+            "amber": 1,
+            "seedLocket": 1,
+            "rootIdol": 1,
+            "clayWhistle": 1,
+            "copperButton": 1,
+            "surveyToken": 1,
+            "fossil": 1,
+            "trilobiteComb": 1,
+            "pyriteRose": 1,
+            "tideBottle": 1,
+            "shellPlate": 0,
+            "chalkMap": 0,
+            "quartz": 0,
+            "emberDie": 0,
+            "olivineEgg": 0,
+            "pyroxeneFeather": 0,
+            "basaltLens": 0,
+            "thermalCoil": 0,
+            "spinel": 0,
+            "crystalStud": 0,
+            "pressurePearl": 0,
+            "redNeedle": 0,
+            "garnetGear": 0,
+            "phaseSlate": 0,
+            "mantleGlass": 0,
+            "mantleSpindle": 0,
+            "magmaThread": 0,
+            "igneousKite": 0,
+            "deepCoral": 0,
+            "seismicBone": 0,
+            "ironPearl": 0,
+            "ironRaindrop": 0,
+            "magneticInk": 0,
+            "magneticKey": 0,
+            "nickelCrown": 0,
+            "voidCompass": 0,
+            "coreSeed": 0,
+            "morningFlake": 0,
+            "sunMetal": 0,
+            "coreBell": 0,
+            "gravityEye": 0,
+            "earthHeart": 0
+          },
+          "discoveries": [
+            "amber",
+            "seedLocket",
+            "rootIdol",
+            "clayWhistle",
+            "copperButton",
+            "surveyToken",
+            "fossil",
+            "trilobiteComb",
+            "pyriteRose",
+            "tideBottle"
+          ],
+          "equipped": [],
+          "sealedCaches": 2,
+          "boosts": {
+            "damage": 119.70433333333335,
+            "yield": 119.70433333333335,
+            "find": 119.70433333333335
+          },
+          "runStats": {
+            "blocksBroken": 0,
+            "itemsSold": 0,
+            "purchases": 0,
+            "cachesOpened": 1,
+            "layersCleared": 0,
+            "commandsUsed": 0
+          },
+          "claimedContracts": [],
+          "badges": [
+            "firstDig",
+            "toolRack",
+            "crewFormed",
+            "collector",
+            "cacheExpert",
+            "commander",
+            "deepDiver",
+            "coreWitness"
+          ],
+          "relicFragments": [],
+          "runModifier": "standard",
+          "activeEvent": null,
+          "eventSeconds": 0,
+          "coresReached": 0,
+          "lastSavedAt": 1788933148198
+        },
+        "finalFocus": {
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "",
+          "disabled": false
+        }
+      },
+      "screenshot": "offset-still-pays-dirt-despite-existing-long-bonuses-1280.png"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "blockedRequests": []
+}
