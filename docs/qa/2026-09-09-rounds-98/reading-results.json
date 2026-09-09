@@ -1,0 +1,453 @@
+{
+  "base": "http://127.0.0.1:4187/earthcore/",
+  "browser": "152.0.7977.83",
+  "builds": [
+    "/earthcore/assets/index-Cg8BLsw3.js"
+  ],
+  "boundary": "Isolated browser contexts with local fixtures, synthetic credentials and intercepted API/write requests. Native Playwright mouse/keyboard/tap input; CDP touch gestures assert trusted pointer input. Real wall-clock timers. No game callbacks, DOM clicks or timer mocks. Mobile emulation does not certify physical phone keyboards.",
+  "results": [
+    {
+      "name": "save form and migration 568x320",
+      "status": "PASS",
+      "seconds": 1.76,
+      "evidence": {
+        "phone": {
+          "x": 32,
+          "y": 166.78125,
+          "width": 504,
+          "height": 44,
+          "bottom": 210.78125,
+          "right": 536,
+          "hit": true,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          }
+        },
+        "password": {
+          "x": 32,
+          "y": 216.78125,
+          "width": 504,
+          "height": 44,
+          "bottom": 260.78125,
+          "right": 536,
+          "hit": true,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          }
+        },
+        "importButton": {
+          "x": 114,
+          "y": 252.96875,
+          "width": 78,
+          "height": 44,
+          "bottom": 296.96875,
+          "right": 192,
+          "hit": true,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          }
+        },
+        "exportedDirt": 12345,
+        "importedDirt": 67890,
+        "syntheticLoginIntercepted": true,
+        "focusReturned": true
+      },
+      "input": {
+        "trusted": 41,
+        "pointerTypes": [
+          "touch"
+        ]
+      }
+    },
+    {
+      "name": "save form and migration 667x375",
+      "status": "PASS",
+      "seconds": 1.311,
+      "evidence": {
+        "phone": {
+          "x": 155,
+          "y": 185.96875,
+          "width": 193.390625,
+          "height": 38,
+          "bottom": 223.96875,
+          "right": 348.390625,
+          "hit": true,
+          "viewport": {
+            "width": 667,
+            "height": 375
+          }
+        },
+        "password": {
+          "x": 354.390625,
+          "y": 185.96875,
+          "width": 193.40625,
+          "height": 38,
+          "bottom": 223.96875,
+          "right": 547.796875,
+          "hit": true,
+          "viewport": {
+            "width": 667,
+            "height": 375
+          }
+        },
+        "importButton": {
+          "x": 237,
+          "y": 309.15625,
+          "width": 78,
+          "height": 36,
+          "bottom": 345.15625,
+          "right": 315,
+          "hit": true,
+          "viewport": {
+            "width": 667,
+            "height": 375
+          }
+        },
+        "exportedDirt": 12345,
+        "importedDirt": 67890,
+        "syntheticLoginIntercepted": true,
+        "focusReturned": true
+      },
+      "input": {
+        "trusted": 41,
+        "pointerTypes": [
+          "touch"
+        ]
+      }
+    },
+    {
+      "name": "save form and migration 390x700",
+      "status": "PASS",
+      "seconds": 1.536,
+      "evidence": {
+        "phone": {
+          "x": 32,
+          "y": 279.96875,
+          "width": 326,
+          "height": 44,
+          "bottom": 323.96875,
+          "right": 358,
+          "hit": true,
+          "viewport": {
+            "width": 390,
+            "height": 700
+          }
+        },
+        "password": {
+          "x": 32,
+          "y": 329.96875,
+          "width": 326,
+          "height": 44,
+          "bottom": 373.96875,
+          "right": 358,
+          "hit": true,
+          "viewport": {
+            "width": 390,
+            "height": 700
+          }
+        },
+        "importButton": {
+          "x": 114,
+          "y": 480.15625,
+          "width": 78,
+          "height": 44,
+          "bottom": 524.15625,
+          "right": 192,
+          "hit": true,
+          "viewport": {
+            "width": 390,
+            "height": 700
+          }
+        },
+        "exportedDirt": 12345,
+        "importedDirt": 67890,
+        "syntheticLoginIntercepted": true,
+        "focusReturned": true
+      },
+      "input": {
+        "trusted": 41,
+        "pointerTypes": [
+          "touch"
+        ]
+      }
+    },
+    {
+      "name": "save form and migration 1280x844",
+      "status": "PASS",
+      "seconds": 2.186,
+      "evidence": {
+        "phone": {
+          "x": 430,
+          "y": 235.96875,
+          "width": 193.390625,
+          "height": 38,
+          "bottom": 273.96875,
+          "right": 623.390625,
+          "hit": true,
+          "viewport": {
+            "width": 1280,
+            "height": 844
+          }
+        },
+        "password": {
+          "x": 629.390625,
+          "y": 235.96875,
+          "width": 193.40625,
+          "height": 38,
+          "bottom": 273.96875,
+          "right": 822.796875,
+          "hit": true,
+          "viewport": {
+            "width": 1280,
+            "height": 844
+          }
+        },
+        "importButton": {
+          "x": 512,
+          "y": 466.15625,
+          "width": 78,
+          "height": 36,
+          "bottom": 502.15625,
+          "right": 590,
+          "hit": true,
+          "viewport": {
+            "width": 1280,
+            "height": 844
+          }
+        },
+        "exportedDirt": 12345,
+        "importedDirt": 67890,
+        "syntheticLoginIntercepted": true,
+        "focusReturned": true
+      },
+      "input": {
+        "trusted": 41,
+        "pointerTypes": [
+          "mouse"
+        ]
+      }
+    },
+    {
+      "name": "short landscape sticky heading and touch scroll 568x320",
+      "status": "PASS",
+      "seconds": 3.4,
+      "evidence": {
+        "initial": {
+          "x": 8,
+          "y": 8,
+          "width": 552,
+          "height": 72,
+          "bottom": 80,
+          "right": 560,
+          "hit": true,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          }
+        },
+        "scrolled": {
+          "x": 8,
+          "y": 8,
+          "width": 552,
+          "height": 72,
+          "bottom": 80,
+          "right": 560,
+          "hit": true,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          }
+        },
+        "scrollTop": {
+          "before": 163,
+          "after": 288
+        },
+        "exportTapped": true,
+        "closeTapped": true
+      },
+      "input": {
+        "trusted": 11,
+        "pointerTypes": [
+          "touch"
+        ]
+      }
+    },
+    {
+      "name": "short landscape sticky heading and touch scroll 667x375",
+      "status": "PASS",
+      "seconds": 2.99,
+      "evidence": {
+        "initial": {
+          "x": 131,
+          "y": 8,
+          "width": 520,
+          "height": 72,
+          "bottom": 80,
+          "right": 651,
+          "hit": true,
+          "viewport": {
+            "width": 667,
+            "height": 375
+          }
+        },
+        "scrolled": {
+          "x": 131,
+          "y": 8,
+          "width": 520,
+          "height": 72,
+          "bottom": 80,
+          "right": 651,
+          "hit": true,
+          "viewport": {
+            "width": 667,
+            "height": 375
+          }
+        },
+        "scrollTop": {
+          "before": 0,
+          "after": 107
+        },
+        "exportTapped": true,
+        "closeTapped": true
+      },
+      "input": {
+        "trusted": 11,
+        "pointerTypes": [
+          "touch"
+        ]
+      }
+    },
+    {
+      "name": "Escape cancels import before drawer 568x320",
+      "status": "PASS",
+      "seconds": 1.594,
+      "evidence": {
+        "firstEscape": "dialog only",
+        "secondEscape": "drawer",
+        "savedProgressUnchanged": true
+      },
+      "input": {
+        "trusted": 15,
+        "pointerTypes": [
+          "touch"
+        ]
+      }
+    },
+    {
+      "name": "Escape cancels import before drawer 667x375",
+      "status": "PASS",
+      "seconds": 1.242,
+      "evidence": {
+        "firstEscape": "dialog only",
+        "secondEscape": "drawer",
+        "savedProgressUnchanged": true
+      },
+      "input": {
+        "trusted": 15,
+        "pointerTypes": [
+          "touch"
+        ]
+      }
+    },
+    {
+      "name": "hover preserves replacement then grants four seconds",
+      "status": "PASS",
+      "seconds": 9.796,
+      "evidence": {
+        "first": "物资协议：获得 144 泥土；挖掘产土 ×1.75，强化剩余 45 游戏秒",
+        "replacement": "超载协议：伤害 ×2，强化剩余 60 游戏秒",
+        "hoverPreserved": true,
+        "renewedSeconds": 4
+      },
+      "input": {
+        "trusted": 5,
+        "pointerTypes": [
+          "mouse"
+        ]
+      }
+    },
+    {
+      "name": "focus preserves new treasure feedback then grants four seconds",
+      "status": "PASS",
+      "seconds": 10.473,
+      "evidence": {
+        "first": "物资协议：获得 144 泥土；挖掘产土 ×1.75，强化剩余 45 游戏秒",
+        "replacement": "发现宝物 · L2 根脉雕像、L3 旧站铜扣 · 背包 2/10",
+        "focusPreserved": true,
+        "renewedSeconds": 4
+      },
+      "input": {
+        "trusted": 5,
+        "pointerTypes": [
+          "mouse"
+        ]
+      }
+    },
+    {
+      "name": "old feedback timer cannot hide a newer message",
+      "status": "PASS",
+      "seconds": 8.275,
+      "evidence": {
+        "firstDelay": 4000,
+        "replacementDelay": 4000,
+        "survivedOldDeadline": true
+      },
+      "input": {
+        "trusted": 5,
+        "pointerTypes": [
+          "mouse"
+        ]
+      }
+    },
+    {
+      "name": "focus out of hover and internal Tab preserve reading and dismissal returns focus",
+      "status": "PASS",
+      "seconds": 6.433,
+      "evidence": {
+        "childFocusPreserved": true,
+        "keyboardDismissed": true,
+        "focusReturnedTo": "wealth cache choice"
+      },
+      "input": {
+        "trusted": 5,
+        "pointerTypes": [
+          "mouse"
+        ]
+      }
+    }
+  ],
+  "pageErrors": [],
+  "requests": [
+    {
+      "test": "save form and migration 568x320",
+      "method": "POST",
+      "path": "/app-api/member/auth/login",
+      "intercepted": true,
+      "syntheticCredentials": true
+    },
+    {
+      "test": "save form and migration 667x375",
+      "method": "POST",
+      "path": "/app-api/member/auth/login",
+      "intercepted": true,
+      "syntheticCredentials": true
+    },
+    {
+      "test": "save form and migration 390x700",
+      "method": "POST",
+      "path": "/app-api/member/auth/login",
+      "intercepted": true,
+      "syntheticCredentials": true
+    },
+    {
+      "test": "save form and migration 1280x844",
+      "method": "POST",
+      "path": "/app-api/member/auth/login",
+      "intercepted": true,
+      "syntheticCredentials": true
+    }
+  ]
+}

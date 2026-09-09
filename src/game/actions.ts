@@ -38,6 +38,7 @@ export function fieldCommandCost(state: GameState, id: FieldCommandId): number {
 }
 
 export function canActivateFieldCommand(state: GameState, id: FieldCommandId): boolean {
+  if (state.layerIndex >= LAYERS.length) return false;
   const command = FIELD_COMMANDS.find((entry) => entry.id === id); if (!command) return false;
   return state.workers[command.requires] > 0 && state.boosts[command.boost] <= 0 && state.dirt >= fieldCommandCost(state, id);
 }

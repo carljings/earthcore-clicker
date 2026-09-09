@@ -1,0 +1,37 @@
+{
+  "base": "http://127.0.0.1:4187/earthcore/",
+  "builds": [
+    "/earthcore/assets/index-Cg8BLsw3.js"
+  ],
+  "results": [
+    {
+      "name": "completed reward choices 1280",
+      "status": "PASS",
+      "wealthMessage": "物资协议：获得 1,195,560 泥土",
+      "surveyMessage": "勘探协议：获得 L4 行星心脏",
+      "calibrationMessage": "校准偏移：回收 259,200 泥土",
+      "caches": 0
+    },
+    {
+      "name": "active power control 1280",
+      "status": "PASS",
+      "damage": 60,
+      "caches": 2
+    },
+    {
+      "name": "completed reward choices 390",
+      "status": "PASS",
+      "wealthMessage": "物资协议：获得 1,195,560 泥土",
+      "surveyMessage": "勘探协议：获得 L1 地核种子",
+      "calibrationMessage": "校准偏移：回收 259,200 泥土",
+      "caches": 0
+    },
+    {
+      "name": "active power control 390",
+      "status": "PASS",
+      "damage": 60,
+      "caches": 2
+    }
+  ],
+  "errors": []
+}

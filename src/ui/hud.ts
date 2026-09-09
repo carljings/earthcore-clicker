@@ -47,9 +47,9 @@ export function createHud(onOpenBackpack: () => void, onOpenCache: (choice: Cach
   const spectrumPanel = query<HTMLElement>(".spectrum-panel"), decodeButton = query<HTMLButtonElement>("[data-event-decode]"), cancelDecode = query<HTMLButtonElement>("[data-decode-cancel]"), spectrumReadout = query<HTMLElement>(".spectrum-panel>b"), spectrumHint = query<HTMLElement>(".spectrum-panel>small"), toneButtons = [...element.querySelectorAll<HTMLButtonElement>("[data-tone]")];
   let calibrationActive = false, calibrationFrame = 0, calibrationStart = 0, calibrationPosition = 0;
   let spectrum: number[] = [], response: number[] = [], decoding = false, acceptingSpectrum = false, spectrumTimer = 0, decodePrepared = false;
-  let lastState: GameState | undefined, availableCaches = 0, eventKey = "", arrivalFrame = 0, arrivalTimer = 0;
+  let lastState: GameState | undefined, availableCaches = 0, atCore = false, eventKey = "", arrivalFrame = 0, arrivalTimer = 0;
   const updateControls = () => {
-    for (const button of [...cacheButtons, calibrationButton]) button.disabled = availableCaches === 0 || calibrationActive;
+    for (const button of [...cacheButtons, calibrationButton]) button.disabled = availableCaches === 0 || calibrationActive || (atCore && button.dataset.cache === "power");
     for (const button of [...eventButtons, decodeButton]) button.disabled = !eventKey || decoding;
     stopCalibration.disabled = !calibrationActive;
     for (const button of toneButtons) button.disabled = !acceptingSpectrum;
@@ -108,7 +108,7 @@ export function createHud(onOpenBackpack: () => void, onOpenCache: (choice: Cach
     const calibrationLost = calibrationActive && (replacedState || state.sealedCaches === 0), decodeLost = decoding && (replacedState || nextEventKey !== eventKey);
     const calibrationHadFocus = calibration.contains(document.activeElement), decodeHadFocus = spectrumPanel.contains(document.activeElement), eventHadFocus = eventLine.contains(document.activeElement);
     if (replacedState || nextEventKey !== eventKey) decodePrepared = false;
-    const previousCaches = availableCaches; availableCaches = state.sealedCaches; eventKey = nextEventKey;
+    const previousCaches = availableCaches; availableCaches = state.sealedCaches; atCore = state.layerIndex >= LAYERS.length; eventKey = nextEventKey;
     if (calibrationLost) endCalibration(); if (decodeLost) endDecode();
     cacheConsole.hidden = availableCaches === 0 && !calibrationActive; eventLine.hidden = !eventKey; updateControls();
     if (calibrationLost && calibrationHadFocus) focusCache(); if (decodeLost && decodeHadFocus || eventLine.hidden && eventHadFocus) focusEvent();
@@ -161,17 +161,17 @@ export function renderHud(refs: HudRefs, state: GameState, gameSpeed: GameSpeed 
     const reward = getCacheWealthReward(state), crewSize = state.workers.crawler + state.workers.sporeling + state.workers.golem + state.workers.badger;
     const guidance = state.layerIndex === 1 && crewSize <= 3 ? " · 可补强队伍" : "";
     wealth.querySelector("i")!.textContent = `+${reward.toLocaleString("zh-CN")} 泥土`;
-    wealth.querySelector("small")!.textContent = `产土 ×${yieldFactor} · 45 游戏秒${state.boosts.yield > 45 ? " · 保留已有更长强化" : " · 时长不叠加"}${guidance}`;
-    wealth.title = `立即获得 ${reward.toLocaleString("zh-CN")} 泥土，并获得45游戏秒产量强化，产土 ×${yieldFactor}；已有更长强化时保留原剩余时间`;
+    wealth.querySelector("small")!.textContent = stats.atCore ? "本轮已完成，领取上述泥土奖励" : `产土 ×${yieldFactor} · 45 游戏秒${state.boosts.yield > 45 ? " · 保留已有更长强化" : " · 时长不叠加"}${guidance}`;
+    wealth.title = stats.atCore ? `领取 ${reward.toLocaleString("zh-CN")} 泥土；本轮产量强化不再生效` : `立即获得 ${reward.toLocaleString("zh-CN")} 泥土，并获得45游戏秒产量强化，产土 ×${yieldFactor}；已有更长强化时保留原剩余时间`;
   }
   const power = refs.cacheButtons.find((button) => button.dataset.cache === "power");
-  if (power) { power.querySelector("i")!.textContent = `伤害 ×${damageFactor}`; power.querySelector("small")!.textContent = `60 游戏秒 · ${state.boosts.damage > 60 ? "保留已有更长强化" : "时长不叠加"}`; power.title = `破岩 ×${damageFactor}，提供60游戏秒强化；已有更长强化时保留原剩余时间`; }
+  if (power) { power.querySelector("i")!.textContent = stats.atCore ? "本轮已完成" : `伤害 ×${damageFactor}`; power.querySelector("small")!.textContent = stats.atCore ? "超载不再生效，请选择其他奖励" : `60 游戏秒 · ${state.boosts.damage > 60 ? "保留已有更长强化" : "时长不叠加"}`; power.title = stats.atCore ? "本轮已完成，宝箱可保留或选择物资、勘探、校准奖励" : `破岩 ×${damageFactor}，提供60游戏秒强化；已有更长强化时保留原剩余时间`; }
   const survey = refs.cacheButtons.find((button) => button.dataset.cache === "survey"), full = stats.inventorySlotsUsed >= stats.inventoryCapacity;
   if (survey) {
-    survey.querySelector("i")!.textContent = `1 件宝物 · 寻宝率 ${findPercent}%`;
-    survey.querySelector("small")!.textContent = `75 游戏秒 · ${full ? "背包无新格，仅可叠入已有宝物" : "宝物无法收入时不扣箱"}${state.boosts.find > 75 ? " · 保留更长强化" : ""}`;
-    survey.title = `获得1件宝物与75游戏秒寻宝强化；背包新格不足时仍可叠入已有宝物，无法收入时不消耗宝箱；强化时长不叠加`;
+    survey.querySelector("i")!.textContent = stats.atCore ? "领取 1 件宝物" : `1 件宝物 · 寻宝率 ${findPercent}%`;
+    survey.querySelector("small")!.textContent = `${stats.atCore ? "本轮已完成" : "75 游戏秒"} · ${full ? "背包无新格，仅可叠入已有宝物" : "宝物无法收入时不扣箱"}${!stats.atCore && state.boosts.find > 75 ? " · 保留更长强化" : ""}`;
+    survey.title = stats.atCore ? "领取1件宝物；无法收入时不扣箱，本轮寻宝强化不再生效" : "获得1件宝物与75游戏秒寻宝强化；背包新格不足时仍可叠入已有宝物，无法收入时不消耗宝箱；强化时长不叠加";
   }
-  refs.calibrationHelp.textContent = `中心绿区：完美，最多2件宝物与90游戏秒超载、勘探；黄色区：成功，最多1件宝物与60游戏秒勘探；偏移：回收 ${Math.round(getLayerDirt(state) * 8).toLocaleString("zh-CN")} 泥土。锁定消耗1箱，取消保留宝箱。${full ? "背包无新格，新宝物可能无法收入。" : ""}`;
+  refs.calibrationHelp.textContent = `中心绿区：完美，最多2件宝物${stats.atCore ? "" : "与90游戏秒超载、勘探"}；黄色区：成功，最多1件宝物${stats.atCore ? "" : "与60游戏秒勘探"}；偏移：回收 ${Math.round(getLayerDirt(state) * 8).toLocaleString("zh-CN")} 泥土。锁定消耗1箱，取消保留宝箱。${stats.atCore ? "本轮临时强化已结束，仍可领取宝物或泥土。" : ""}${full ? "背包无新格，新宝物可能无法收入。" : ""}`;
   refs.eventActions.hidden = !state.activeEvent || state.eventSeconds <= 0;
 }

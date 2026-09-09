@@ -748,6 +748,8 @@ button.treasure-slot:hover { border-color: var(--treasure); background: #28342f;
 }
 
 @media (max-width: 920px) and (max-height: 600px) {
+  .save-drawer { top: max(8px, env(safe-area-inset-top)); max-height: calc(100dvh - max(8px, env(safe-area-inset-top)) - max(8px, env(safe-area-inset-bottom))); z-index: 65; overscroll-behavior: contain; scroll-padding-block: 78px 14px; }
+  .save-drawer > .save-heading { position: sticky; top: -14px; z-index: 1; margin: -14px -14px 0; padding: 14px; background: var(--wood); }
   .store-panel.backpack-mode { height: auto; max-height: none; }
   .backpack-mode .store-scroll { max-height: none; overflow: visible; }
   .backpack-panel { height: auto; }

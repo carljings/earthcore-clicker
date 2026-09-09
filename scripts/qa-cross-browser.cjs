@@ -119,6 +119,18 @@ async function skillInteraction(page, touch = false, drag = false) {
       return { firstDigDirt: state.dirt, boughtStriker: true };
     });
     await check('keyboard selects backpack target before explicit sale', async () => { const page = await open(bagSeed()); await tab(page, 'backpack'); return explicitSale(page); });
+    await check('ready contract goal navigates before an explicit one-time claim', async () => {
+      const seed = bagSeed(); seed.inventory = Object.fromEntries(Object.keys(seed.inventory).map(id => [id, 0])); seed.discoveries = []; seed.runStats.itemsSold = 5;
+      const page = await open(seed), before = await saved(page), action = page.locator('.next-goal-action');
+      assert((await action.textContent()).includes('查看可领奖励')); await action.click();
+      const contract = page.locator('.contract-card').first(); assert(await page.locator('.contract-zone').evaluate(element => element.open));
+      assert(await contract.evaluate(element => element === document.activeElement)); assert(await contract.isEnabled());
+      const viewed = await saved(page); assert.equal(viewed.dirt, before.dirt); assert.deepEqual(viewed.claimedContracts, before.claimedContracts);
+      await contract.focus(); await contract.press('Enter'); const claimed = await saved(page);
+      assert.equal(claimed.dirt, before.dirt + 350); assert.deepEqual(claimed.claimedContracts, ['firstSale']); assert(await contract.isDisabled());
+      assert(await page.locator('.contract-zone summary').evaluate(element => element === document.activeElement));
+      return {navigatedWithoutClaiming:true,reward:350,claimedOnce:true};
+    });
     await check('desktop skill drag zoom upgrade and Escape return', async () => skillInteraction(await open(bagSeed()), false, true));
     await check('queued node reveal preserves a later explicit zoom', async () => {
       const seed = bagSeed(); seed.skills.force = 1; const page = await open(seed); await tab(page, 'skills');

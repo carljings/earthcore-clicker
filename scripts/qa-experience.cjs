@@ -105,8 +105,9 @@ async function check(name,fn){if(process.env.QA_FILTER&&!new RegExp(process.env.
   const fixture=structuredClone(fixtures.finish);fixture.sealedCaches=3;
   const {page,context}=await open(fixture,{viewport:{width:390,height:844},hasTouch:true});
   await page.locator('[data-completion-dismiss]').tap();assert(await page.locator('.core-completion').isHidden());
-  await openDiscoveries(page); await page.locator('[data-cache="wealth"]').tap();assert.equal((await save(page)).sealedCaches,2);
-  await openDiscoveries(page); await page.locator('[data-cache="power"]').tap();assert.equal((await save(page)).sealedCaches,1);
+  await openDiscoveries(page);assert(await page.locator('[data-cache="power"]').isDisabled());assert.equal((await save(page)).sealedCaches,3);
+  await page.locator('[data-cache="wealth"]').tap();const wealth=await save(page);assert.equal(wealth.sealedCaches,2);assert.equal(wealth.boosts.yield,0);
+  await openDiscoveries(page);await page.locator('[data-cache="survey"]').tap();const survey=await save(page);assert.equal(survey.sealedCaches,1);assert.equal(survey.boosts.find,0);assert.equal(Object.values(survey.inventory).reduce((sum,count)=>sum+count,0),1);
   await page.locator('.completion-toggle').tap();assert(await page.locator('.core-completion').isVisible());
   assert.equal((await save(page)).layerIndex,7);await context.close();return {pendingCachesReachable:true,canReopenCompletion:true};
  });
@@ -153,12 +154,24 @@ async function check(name,fn){if(process.env.QA_FILTER&&!new RegExp(process.env.
   const {page,context}=await open(seed,{viewport:{width,height:844},hasTouch:width<920});await tab(page,'archive');
   assert.equal(await page.locator('.collection-slot').count(),3);assert.equal(await page.locator('[data-collection-count]').textContent(),'3 / 3');assert((await page.locator('[data-collection-next]').textContent()).includes(items[0].name));
   await page.screenshot({path:`${output}/collection-${width}.png`});
-  const fourth=page.locator(`[data-collection-treasure="${items[3].id}"]`);assert((await fourth.innerText()).includes(items[0].name));assert((await fourth.locator('small').textContent()).length>0);
+  const fourth=page.locator(`[data-collection-treasure="${items[3].id}"]`);assert((await fourth.innerText()).includes(items[0].name));assert((await fourth.locator('.collection-effect').textContent()).includes('→'));
   await fourth.focus();await fourth.press('Enter');assert.deepEqual((await save(page)).equipped,items.slice(1).map(item=>item.id));assert((await page.locator('[data-collection-next]').textContent()).includes(items[1].name));assert(await fourth.evaluate(e=>e===document.activeElement));
   await fourth.click();assert.deepEqual((await save(page)).equipped,items.slice(1,3).map(item=>item.id));
   await tab(page,'backpack');await page.locator('.backpack-sell-all').click();assert.deepEqual((await save(page)).equipped,items.slice(1,3).map(item=>item.id));
   await page.reload({waitUntil:'networkidle'});const after=await save(page);assert.equal(after.discoveries.length,42);assert.deepEqual(after.equipped,items.slice(1,3).map(item=>item.id));
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);await context.close();return {slots:3,replacementNamed:true,keyboardFocusPreserved:true,salesKeepCollection:true,refreshKeepsLoadout:true};
+ });
+ await check('whole-backpack quote equals itemized integer-unit sales',async()=>{
+  const seed=structuredClone(fixtures.inventory),items=fixtures.catalog.treasures.slice(0,3);
+  for(const id of Object.keys(seed.inventory))seed.inventory[id]=0;
+  for(const [index,item] of items.entries())seed.inventory[item.id]=3-index;
+  const itemized=await open(seed);await tab(itemized.page,'backpack');const firstBalance=(await save(itemized.page)).dirt;
+  for(const item of items){const slot=itemized.page.locator(`[data-treasure-id="${item.id}"]`);await slot.focus();await slot.press('Enter');await itemized.page.locator('[data-sell-stack]').click();}
+  const itemizedState=await save(itemized.page),itemizedGain=itemizedState.dirt-firstBalance;assert(Object.values(itemizedState.inventory).every(count=>count===0));await itemized.context.close();
+  const whole=await open(seed);await tab(whole.page,'backpack');const balance=(await save(whole.page)).dirt,quote=Number((await whole.page.locator('.backpack-sell-all b').textContent()).replace(/[^\d.]/g,''));
+  await whole.page.locator('.backpack-sell-all').click();const sold=await save(whole.page),wholeGain=sold.dirt-balance;
+  assert.equal(wholeGain,quote);assert.equal(wholeGain,itemizedGain);assert(Number.isInteger(wholeGain));assert(Object.values(sold.inventory).every(count=>count===0));
+  await whole.context.close();return {quote,itemizedGain,wholeGain,items:6};
  });
  await check('six tool hit multipliers are visible beside global purchase gains',async()=>{
   const {page,context}=await open(fixtures.rich);await tab(page,'tools');const powers=[1,1.55,1.9,2.35,2.7,3.2];

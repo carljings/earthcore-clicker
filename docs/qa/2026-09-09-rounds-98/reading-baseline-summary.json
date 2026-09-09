@@ -1,0 +1,68 @@
+{
+  "builds": [
+    "/earthcore/assets/index-Cl6V3g0Z.js"
+  ],
+  "results": [
+    {
+      "name": "save form and migration 568x320",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "save form and migration 667x375",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "save form and migration 390x700",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "save form and migration 1280x844",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "short landscape sticky heading and touch scroll 568x320",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: .save-heading cannot receive input: {\"x\":22,\"y\":-12,\"width\":524,\"height\":44,\"bottom\":32,\"right\":546,\"hit\":false,\"viewport\":{\"width\":568,\"height\":320}}\n    at reachable (/Users/guchuan/.codex/worktrees/f91e/earthcore-clicker/scripts/qa-reading-recovery.cjs:49:3)\n    at async /Users/guchuan/.codex/worktrees/f91e/earthcore-clicker/scripts/qa-reading-recovery.cjs:135:21\n    at async check (/Users/guchuan/.codex/worktrees/f91e/earthcore-clicker/scripts/qa-reading-recovery.cjs:85:22)\n    at async /Users/guchuan/.codex/worktrees/f91e/earthcore-clicker/scripts/qa-reading-recovery.cjs:133:59"
+    },
+    {
+      "name": "short landscape sticky heading and touch scroll 667x375",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: .save-heading cannot receive input: {\"x\":145,\"y\":-22,\"width\":492,\"height\":44,\"bottom\":22,\"right\":637,\"hit\":false,\"viewport\":{\"width\":667,\"height\":375}}\n    at reachable (/Users/guchuan/.codex/worktrees/f91e/earthcore-clicker/scripts/qa-reading-recovery.cjs:49:3)\n    at async /Users/guchuan/.codex/worktrees/f91e/earthcore-clicker/scripts/qa-reading-recovery.cjs:135:21\n    at async check (/Users/guchuan/.codex/worktrees/f91e/earthcore-clicker/scripts/qa-reading-recovery.cjs:85:22)\n    at async /Users/guchuan/.codex/worktrees/f91e/earthcore-clicker/scripts/qa-reading-recovery.cjs:133:59"
+    },
+    {
+      "name": "Escape cancels import before drawer 568x320",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "Escape cancels import before drawer 667x375",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "hover preserves replacement then grants four seconds",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Replacement cannot auto-close while hovered\n    at /Users/guchuan/.codex/worktrees/f91e/earthcore-clicker/scripts/qa-reading-recovery.cjs:161:79\n    at async check (/Users/guchuan/.codex/worktrees/f91e/earthcore-clicker/scripts/qa-reading-recovery.cjs:85:22)\n    at async /Users/guchuan/.codex/worktrees/f91e/earthcore-clicker/scripts/qa-reading-recovery.cjs:157:3"
+    },
+    {
+      "name": "focus preserves new treasure feedback then grants four seconds",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Replacement cannot auto-close while focused\n    at /Users/guchuan/.codex/worktrees/f91e/earthcore-clicker/scripts/qa-reading-recovery.cjs:171:79\n    at async check (/Users/guchuan/.codex/worktrees/f91e/earthcore-clicker/scripts/qa-reading-recovery.cjs:85:22)\n    at async /Users/guchuan/.codex/worktrees/f91e/earthcore-clicker/scripts/qa-reading-recovery.cjs:165:3"
+    },
+    {
+      "name": "old feedback timer cannot hide a newer message",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "focus out of hover and internal Tab preserve reading and dismissal returns focus",
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "pageErrors": []
+}
