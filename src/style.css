@@ -510,6 +510,9 @@ button.treasure-slot:hover { border-color: var(--treasure); background: #28342f;
 .collection-choice small, .collection-action { color: inherit; font-size: 12px; line-height: 1.5; }
 .collection-action { color: var(--gold); }
 .collection-choice.equipped .collection-action { color: var(--ink); }
+.collection-choice .collection-effect-note { font-size: 11px; color: #d4c6a4; }
+.collection-choice.equipped .collection-effect-note { color: var(--ink); }
+.collection-choice .collection-effect-note[hidden] { display: none; }
 .prestige-button { width: 100%; min-height: 48px; margin-top: 13px; border: 1px solid rgba(238, 179, 112, .34); border-radius: 9px; color: #f3d6a2; background: #28342f; font-size: .8rem; font-weight: 800; }
 .prestige-button small { display: block; color: #b8c6ba; font-size: .8rem; }
 .prestige-button.ready { color: var(--ink); background: var(--clay); }

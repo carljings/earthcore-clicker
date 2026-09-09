@@ -16,6 +16,7 @@ import { acquireTabControl, type TabControl } from "./game/tab-control";
 import { DrillScene } from "./render/scene";
 import { createGameView } from "./ui/game-view";
 import { describeSkillUpgrade } from "./ui/skill-effects";
+import { describeCollectionEquip } from "./ui/collection-effects";
 import type { DrillPoint, GameState, SkillId } from "./game/types";
 
 const HOLD_INTERVAL_SECONDS = .24, MEMBER_SESSION_STORAGE = "earthcore-clicker-member-session-v1", GAME_SPEED_STORAGE = "earthcore-clicker-game-speed-v1", MUSIC_STORAGE = "earthcore-clicker-music-v1";
@@ -81,7 +82,7 @@ function startGame(root: HTMLElement, control: TabControl): void {
     onDecodeEvent: (success) => { const result = decodeEvent(state, success); if (result) { audio.calibration(success ? 1 : 0); view.toast(result); refresh(); } },
     onContract: (id) => { if (claimContract(state, id)) { audio.purchase(); view.toast("远征合同已结算 · 奖励入库"); refresh(); } },
     onCommand: (id) => { if (activateFieldCommand(state, id)) { audio.cache(); view.toast("现场指令已执行 · 作业队进入强化状态"); refresh(); } },
-    onEquip: (id) => { if (toggleEquippedTreasure(state, id)) { audio.purchase(); view.toast("地质陈列架已更新 · 装配藏品效果翻倍"); refresh(); } },
+    onEquip: (id) => { const effect = describeCollectionEquip(state, id), item = TREASURES.find((entry) => entry.id === id); if (toggleEquippedTreasure(state, id)) { audio.purchase(); view.toast(`${effect.action === "unequip" ? "已卸下" : "已装配"} ${item?.name ?? "藏品"} · ${effect.lines.join(" · ")}`); refresh(); } },
     onDescend: () => { if (descend(state)) { audio.descend(); refresh(); view.openDiscovery("event"); } },
     onPrestige: () => { const result = performPrestige(state); if (result) { audio.descend(); replaceState(result.state); view.toast(`地核数据上传完成 · +${result.earned} 数据`); refresh(); } },
     onReducedMotion: (enabled) => { savePresentationPreference(localStorage, "reducedMotion", enabled); reducedMotion = enabled; scene.setReducedMotion(enabled); },

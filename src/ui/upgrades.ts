@@ -12,6 +12,7 @@ import type { ToolId } from "../game/types";
 import { productionSignature, purchaseBenefit } from "./purchase-preview";
 import { workerLedger } from "./worker-ledger";
 import { describeSkillUpgrade } from "./skill-effects";
+import { describeCollectionEquip } from "./collection-effects";
 import { commandEffectDescription } from "./command-effects";
 import { getMiningIncomeProjection } from "../game/mining-income";
 import { progressGoal, PURCHASE_UNLOCKS } from "./guidance";
@@ -76,11 +77,11 @@ export function createStore(onPurchase: (id: PurchaseId) => void, onResearch: (i
   const researchCards = new Map<ResearchId, HTMLButtonElement>(), researchList = mustFind(element, "[data-research]");
   for (const item of RESEARCH) { const card = document.createElement("button"); card.className = "research-card"; card.type = "button"; card.innerHTML = `<b>${item.name}</b><small>${item.description}</small><em></em>`; card.addEventListener("click", () => onResearch(item.id)); researchCards.set(item.id, card); researchList.append(card); }
   const contractCards = new Map<ContractId, HTMLButtonElement>(), contractList = mustFind(element, "[data-contracts]");
-  for (const contract of CONTRACTS) { const card = document.createElement("button"); card.className = "contract-card"; card.type = "button"; card.innerHTML = `<b>${contract.name}</b><small>${contract.description}</small><em>${contract.reward}</em>`; card.addEventListener("click", () => onContract(contract.id)); contractCards.set(contract.id, card); contractList.append(card); }
+  for (const contract of CONTRACTS) { const card = document.createElement("button"); card.className = "contract-card"; card.type = "button"; card.innerHTML = `<b>${contract.name}</b><small>${contract.description}</small><em>${contract.reward}</em>`; card.addEventListener("click", () => { const hadFocus = card.contains(document.activeElement); onContract(contract.id); if (hadFocus && card.disabled) { const next = [...contractCards.values()].find((entry) => !entry.disabled) ?? mustFind<HTMLElement>(element, ".contract-zone summary"); next.scrollIntoView({ block: "nearest" }); next.focus({ preventScroll: true }); } }); contractCards.set(contract.id, card); contractList.append(card); }
   const prestige = mustFind<HTMLButtonElement>(element, ".prestige-button"); prestige.addEventListener("click", onPrestige); const sellAll = mustFind<HTMLButtonElement>(element, ".backpack-sell-all"); sellAll.addEventListener("click", onSellAll); const skillMap = createSkillMapController(element);
   const researchZone = mustFind(element, ".research-zone"), researchHeading = mustFind(researchZone, ".store-heading"); researchZone.append(prestige); researchHeading.tabIndex = -1; researchHeading.classList.add("goal-focus-target");
   const tabButtons = [...element.querySelectorAll<HTMLButtonElement>("[data-store-tab]")], skillClose = mustFind<HTMLButtonElement>(element, "[data-skill-close]"), storeScroll = mustFind<HTMLElement>(element, ".store-scroll"), panels: Record<string, HTMLElement> = { tools: mustFind(element, "[data-tools]"), workers: mustFind(element, "[data-workers]"), skills: mustFind(element, "[data-skills]"), backpack: mustFind(element, "[data-backpack]"), archive: mustFind(element, "[data-archive]") }; let lastNonSkillTab = "tools";
-  const selectTab = (name: string, resetScroll = true) => { if (name !== "skills") lastNonSkillTab = name; for (const [key, panel] of Object.entries(panels)) panel.hidden = key !== name; for (const button of tabButtons) { const selected = button.dataset.storeTab === name; button.classList.toggle("active", selected); button.setAttribute("aria-selected", String(selected)); } element.classList.toggle("skill-mode", name === "skills"); element.classList.toggle("backpack-mode", name === "backpack"); if (resetScroll) { storeScroll.scrollTop = 0; storeScroll.scrollLeft = 0; } if (name === "skills") skillMap.activate(); element.dispatchEvent(new CustomEvent("store-tab-change", { detail: name })); };
+  const selectTab = (name: string, resetScroll = true) => { if (name !== "skills") lastNonSkillTab = name; for (const [key, panel] of Object.entries(panels)) panel.hidden = key !== name; for (const button of tabButtons) { const selected = button.dataset.storeTab === name; button.classList.toggle("active", selected); button.setAttribute("aria-selected", String(selected)); } element.classList.toggle("skill-mode", name === "skills"); element.classList.toggle("backpack-mode", name === "backpack"); if (resetScroll) { storeScroll.scrollTop = 0; storeScroll.scrollLeft = 0; } if (name === "skills") skillMap.activate(); if (name === "archive" && refs.currentState) renderCollection(refs, refs.currentState); element.dispatchEvent(new CustomEvent("store-tab-change", { detail: name })); };
   const closeSkillMap = () => { if (!element.classList.contains("skill-mode")) return; selectTab(lastNonSkillTab, false); };
   const openResearch = () => { selectTab("archive"); researchZone.scrollIntoView({ block: "start" }); researchHeading.focus({ preventScroll: true }); };
   const returnToField = () => { if (!element.classList.contains("skill-mode")) return; closeSkillMap(); element.dispatchEvent(new CustomEvent("return-to-field")); };
@@ -95,6 +96,7 @@ export function createStore(onPurchase: (id: PurchaseId) => void, onResearch: (i
     const goal = progressGoal(refs.currentState);
     if (goal.target === "research") { openResearch(); return; }
     if (goal.target === "field" || goal.target === "cache") { element.dispatchEvent(new CustomEvent(`${goal.target}-goal`, { bubbles: true })); return; }
+    if (goal.target === "contracts") { selectTab("tools"); const zone = mustFind<HTMLDetailsElement>(element, ".contract-zone"); zone.open = true; const card = contractCards.get(goal.contractId!)!; card.scrollIntoView({ block: "center" }); card.focus({ preventScroll: true }); return; }
     selectTab(goal.target);
     if (goal.purchaseId) { const card = purchaseCards.get(goal.purchaseId)!; card.scrollIntoView({ block: "center" }); const target = card.disabled ? mustFind(card, ".card-copy") : card; if (card.disabled) target.tabIndex = -1; target.classList.add("goal-focus-target"); target.focus({ preventScroll: true }); }
     else { element.scrollIntoView({ block: "start" }); const target = mustFind<HTMLElement>(element, ".backpack-panel .store-heading"); target.tabIndex = -1; target.classList.add("goal-focus-target"); target.focus({ preventScroll: true }); }
@@ -260,6 +262,8 @@ export function renderStore(refs: StoreRefs, state: GameState): void {
   for (const command of FIELD_COMMANDS) { const card = refs.commandCards.get(command.id); if (!card) continue; mustFind(card, "small").textContent = `${commandEffectDescription(state, command.id)} · ${Math.round(command.duration * (1 + state.skills.timeDilation * .2 + state.skills.echoCast * .15))} 游戏秒`; const unlocked = state.workers[command.requires] > 0, activeSeconds = state.boosts[command.boost], cost = fieldCommandCost(state, command.id), ready = canActivateFieldCommand(state, command.id); card.disabled = !ready; card.classList.toggle("locked", !unlocked); card.classList.toggle("active", activeSeconds > 0); card.classList.toggle("affordable", ready); const label = card.querySelector("em"); if (label) label.textContent = activeSeconds > 0 ? `执行中 · ${Math.ceil(activeSeconds)}s` : !unlocked ? `需雇佣${WORKERS.find((worker) => worker.id === command.requires)?.name}` : `执行 · ${formatNumber(cost)}`; }
   for (const item of RESEARCH) { const card = refs.researchCards.get(item.id); if (!card) continue; const cost = researchCost(item.id, state.research[item.id]); card.disabled = state.coreData < cost; const label = card.querySelector("em"); if (label) label.textContent = `L${state.research[item.id]} · ${cost} 数据`; }
   for (const contract of CONTRACTS) { const card = refs.contractCards.get(contract.id); if (!card) continue; const claimed = state.claimedContracts.includes(contract.id), ready = isContractReady(state, contract.id), progress = contractProgress(state, contract.id); card.disabled = !ready; card.classList.toggle("claimed", claimed); card.classList.toggle("ready", ready); const detail = card.querySelector("small"); if (detail) detail.textContent = `${contract.description} · ${progress.current}/${progress.target}`; const reward = card.querySelector("em"); if (reward) reward.textContent = claimed ? "已领取" : ready ? `领取 · ${contract.reward}` : contract.reward; }
+  const readyContracts = CONTRACTS.filter((contract) => isContractReady(state, contract.id)).length;
+  mustFind(refs.element, ".contract-zone summary span").textContent = readyContracts ? `${readyContracts} 项奖励可领取` : state.claimedContracts.length === CONTRACTS.length ? "本轮目标已全部领取" : "完成后领取奖励";
   renderBackpack(refs, state);
   renderCollection(refs, state);
   const count = refs.element.querySelector(".discovery-head span"); if (count) count.textContent = `${state.discoveries.length} / 42`;
@@ -278,28 +282,40 @@ export function collectionEquipAction(state: Pick<GameState, "equipped">, id: Tr
 
 function renderCollection(refs: StoreRefs, state: GameState): void {
   const signature = `${state.discoveries.join("|")}::${state.equipped.join("|")}`;
-  if (refs.discoveries.dataset.signature === signature) return;
+  const effects = `${productionSignature(state)}::${Object.values(state.inventory).some((count) => count > 0)}`;
+  if (refs.discoveries.dataset.signature === signature && refs.discoveries.dataset.effects === effects) return;
+  if (mustFind<HTMLElement>(refs.element, "[data-archive]").hidden && refs.discoveries.dataset.signature === signature) return;
+  const changed = refs.discoveries.dataset.signature !== signature;
   refs.discoveries.dataset.signature = signature;
-  const focused = document.activeElement instanceof HTMLElement && refs.discoveries.contains(document.activeElement) ? document.activeElement.dataset.collectionTreasure : undefined;
-  const slots = mustFind(refs.collectionLoadout, ".collection-slots"); slots.replaceChildren();
+  refs.discoveries.dataset.effects = effects;
+  const slots = mustFind(refs.collectionLoadout, ".collection-slots");
   mustFind(refs.collectionLoadout, "[data-collection-count]").textContent = `${state.equipped.length} / 3`;
   const first = TREASURES.find((item) => item.id === state.equipped[0]);
   mustFind(refs.collectionLoadout, "[data-collection-next]").textContent = state.equipped.length >= 3 && first ? `下次装配将替换最早装配【${first.name}】` : `还可装配 ${3 - state.equipped.length} 件藏品`;
-  for (let index = 0; index < 3; index += 1) {
+  if (changed) { slots.replaceChildren(); for (let index = 0; index < 3; index += 1) {
     const item = TREASURES.find((entry) => entry.id === state.equipped[index]), slot = document.createElement("div"); slot.className = "collection-slot";
-    slot.innerHTML = item ? `<b>${item.name}</b><small>追加${item.effectText.replace(/^永久/u, "")}</small>` : `<b>空位 ${index + 1}</b><small>从下方已发现藏品中选择</small>`;
+    slot.innerHTML = item ? `<b>${item.name}</b><small>L${item.tier} · ${item.rarity} · 已装配</small>` : `<b>空位 ${index + 1}</b><small>从下方已发现藏品中选择</small>`;
     if (item) slot.prepend(createTreasureIcon(item.id, item.color)); slots.append(slot);
-  }
-  refs.discoveries.replaceChildren();
-  for (const id of state.discoveries) {
+  } }
+  for (const child of [...refs.discoveries.children]) if (!(child instanceof HTMLElement) || !state.discoveries.includes(child.dataset.collectionTreasure as TreasureId)) child.remove();
+  for (const [index, id] of state.discoveries.entries()) {
     const item = TREASURES.find((entry) => entry.id === id); if (!item) continue;
-    const equipped = state.equipped.includes(id), action = collectionEquipAction(state, id), badge = document.createElement("button"); badge.type = "button"; badge.className = `discovery-badge collection-choice${equipped ? " equipped" : ""}`; badge.dataset.collectionTreasure = id;
-    badge.innerHTML = `<span class="collection-copy"><b>${item.name}</b><small>${item.effectText.replace(/^永久/u, "")}</small><span class="collection-action">${action}</span></span>`;
-    badge.prepend(createTreasureIcon(id, item.color)); badge.setAttribute("aria-pressed", String(equipped)); badge.setAttribute("aria-label", `${item.name}，装配追加${item.effectText.replace(/^永久/u, "")}，${action}`);
-    badge.title = `${item.rarity} · ${item.effectText}；${action}`; badge.addEventListener("click", () => refs.onEquip(id)); refs.discoveries.append(badge);
+    const equipped = state.equipped.includes(id), action = collectionEquipAction(state, id), effect = describeCollectionEquip(state, id);
+    let badge = refs.discoveries.querySelector<HTMLButtonElement>(`[data-collection-treasure="${id}"]`);
+    if (!badge) {
+      badge = document.createElement("button"); badge.type = "button"; badge.className = "discovery-badge collection-choice"; badge.dataset.collectionTreasure = id;
+      badge.innerHTML = `<span class="collection-copy"><b>${item.name}</b><small class="collection-effect"></small><small class="collection-effect-note"></small><span class="collection-action"></span></span>`;
+      badge.prepend(createTreasureIcon(id, item.color)); badge.addEventListener("click", () => refs.onEquip(id));
+    }
+    if (refs.discoveries.children[index] !== badge) refs.discoveries.insertBefore(badge, refs.discoveries.children[index] ?? null);
+    badge.classList.toggle("equipped", equipped); badge.classList.toggle("caution", effect.caution);
+    mustFind(badge, ".collection-effect").textContent = `${equipped ? "卸下后" : "装配后"}：${effect.lines.join(" · ")}`;
+    const note = mustFind(badge, ".collection-effect-note"); note.textContent = effect.note; note.hidden = !effect.note;
+    mustFind(badge, ".collection-action").textContent = action;
+    badge.setAttribute("aria-pressed", String(equipped)); badge.setAttribute("aria-label", `${item.name}，${action}，${effect.lines.join("，")}，${effect.note}`);
+    badge.title = `${item.rarity} · 收藏基础：${item.effectText}；${action}；${effect.lines.join("；")}；${effect.note}`;
   }
   if (!state.discoveries.length) { const empty = document.createElement("small"); empty.textContent = "挖到第一件宝物后，即可在这里装配。"; refs.discoveries.append(empty); }
-  if (focused) refs.discoveries.querySelector<HTMLButtonElement>(`[data-collection-treasure="${focused}"]`)?.focus({ preventScroll: true });
 }
 
 function renderBackpack(refs: StoreRefs, state: GameState): void {

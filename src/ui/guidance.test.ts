@@ -65,4 +65,20 @@ describe("next-step guidance", () => {
     const state = createInitialState(); state.tools.striker = 2; state.workers.crawler = 1;
     expect(progressGoal(state)).toMatchObject({ summary: "表土层 · 工具 3 · 助手 1", target: "field", action: "返回挖土场" });
   });
+
+  it("points to an earned reward before asking the player to save up for a worker", () => {
+    const state = createInitialState(); state.tools.striker = 1; state.dirt = 23; state.runStats.itemsSold = 5;
+    const before = structuredClone(state), goal = progressGoal(state);
+    expect(goal).toMatchObject({ target: "contracts", contractId: "firstSale", action: "查看可领奖励" });
+    expect(goal.summary).toContain("350 泥土"); expect(state).toEqual(before);
+    state.claimedContracts.push("firstSale"); expect(progressGoal(state).target).toBe("workers");
+  });
+
+  it("keeps core, descent and full-bag navigation ahead of ready contracts", () => {
+    const state = createInitialState(); state.runStats.itemsSold = 5;
+    for (const item of TREASURES.slice(0, 10)) state.inventory[item.id] = 1;
+    expect(progressGoal(state).target).toBe("backpack");
+    state.awaitingDescent = true; expect(progressGoal(state).target).toBe("field");
+    state.layerIndex = 7; expect(progressGoal(state).target).toBe("research");
+  });
 });
