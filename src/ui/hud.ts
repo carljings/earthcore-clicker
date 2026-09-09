@@ -3,6 +3,7 @@ import { boostEffectValue, comboFeedbackTier, formatNumber, getLayerDirt, getSta
 import { getCacheWealthReward } from "../game/mining-income";
 import type { GameSpeed } from "../game/speed";
 import type { CacheChoice, EventChoice, GameState } from "../game/types";
+import { describeEvent } from "./event-effects";
 
 export interface HudRefs {
   depth: HTMLElement; layer: HTMLElement; dirt: HTMLElement; coreData: HTMLElement; click: HTMLElement; dps: HTMLElement;
@@ -140,10 +141,11 @@ export function renderHud(refs: HudRefs, state: GameState, gameSpeed: GameSpeed 
   const comboRate = 1 + Math.min(25, state.combo) * (.018 + state.tools.resonator * .005 + state.skills.combo * .004), comboTier = comboFeedbackTier(state.combo), comboMetric = refs.combo.parentElement, previousTier = Number(comboMetric?.dataset.comboTier ?? 0);
   refs.combo.textContent = `×${comboRate.toFixed(2)}`; refs.combo.title = comboTier ? `${Math.floor(state.combo)} 连击 · 反馈档位 ${comboTier}` : "连续使用工具可以提高伤害";
   if (comboMetric) { comboMetric.dataset.comboTier = String(comboTier); if (comboTier > previousTier) { comboMetric.classList.remove("combo-tier-up"); void comboMetric.offsetWidth; comboMetric.classList.add("combo-tier-up"); } }
-  const effect = state.activeEvent === "化石富集" ? "泥土 ×1.5" : state.activeEvent === "地下空洞" ? "全伤害 ×1.5" : state.activeEvent === "磁暴前兆" ? "手动伤害 ×2" : state.activeEvent === "热脉喷涌" ? "泥土 ×1.6" : state.activeEvent === "重力潮汐" ? "伤害 ×0.7，稀有率提高" : "";
+  const effect = describeEvent(state);
   refs.event.textContent = state.activeEvent || "地层事件"; refs.eventCountdown.textContent = state.activeEvent ? remainingTime(state.eventSeconds, gameSpeed) : "";
-  refs.eventSummaryEffect.textContent = effect;
-  refs.eventEffect.textContent = `${effect}。可选择一种处理方式，收起后事件继续计时。`;
+  refs.eventSummaryEffect.textContent = effect.summary;
+  refs.eventEffect.textContent = effect.detail;
+  for (const button of refs.eventButtons) { const choice = button.dataset.eventChoice; button.querySelector("small")!.textContent = choice === "secure" ? effect.secure : choice === "push" ? effect.push : effect.decode; }
   const damageFactor = boostEffectValue(state, "damage").toLocaleString("zh-CN", { maximumFractionDigits: 2 }), yieldFactor = boostEffectValue(state, "yield").toLocaleString("zh-CN", { maximumFractionDigits: 2 });
   const boostedFind = getStats({ ...state, boosts: { ...state.boosts, find: Math.max(1, state.boosts.find) } }).findChance;
   const findPercent = (boostedFind * 100).toLocaleString("zh-CN", { maximumFractionDigits: 1 });
@@ -172,6 +174,6 @@ export function renderHud(refs: HudRefs, state: GameState, gameSpeed: GameSpeed 
     survey.querySelector("small")!.textContent = `${stats.atCore ? "本轮已完成" : "75 游戏秒"} · ${full ? "背包无新格，仅可叠入已有宝物" : "宝物无法收入时不扣箱"}${!stats.atCore && state.boosts.find > 75 ? " · 保留更长强化" : ""}`;
     survey.title = stats.atCore ? "领取1件宝物；无法收入时不扣箱，本轮寻宝强化不再生效" : "获得1件宝物与75游戏秒寻宝强化；背包新格不足时仍可叠入已有宝物，无法收入时不消耗宝箱；强化时长不叠加";
   }
-  refs.calibrationHelp.textContent = `中心绿区：完美，最多2件宝物${stats.atCore ? "" : "与90游戏秒超载、勘探"}；黄色区：成功，最多1件宝物${stats.atCore ? "" : "与60游戏秒勘探"}；偏移：回收 ${Math.round(getLayerDirt(state) * 8).toLocaleString("zh-CN")} 泥土。锁定消耗1箱，取消保留宝箱。${stats.atCore ? "本轮临时强化已结束，仍可领取宝物或泥土。" : ""}${full ? "背包无新格，新宝物可能无法收入。" : ""}`;
+  refs.calibrationHelp.textContent = `中心绿区：完美，最多2件宝物${stats.atCore ? "" : "与90游戏秒超载、勘探"}；黄色区：成功，最多1件宝物${stats.atCore ? "" : "与60游戏秒勘探"}；偏移：回收 ${Math.round(getLayerDirt(state) * 8).toLocaleString("zh-CN")} 泥土。${stats.atCore ? "领取奖励消耗1箱，宝物全部无法收入时保留宝箱。" : "锁定消耗1箱。"}取消保留宝箱。${stats.atCore ? "本轮临时强化已结束，仍可领取宝物或泥土。" : ""}${full ? "背包无新格，新宝物可能无法收入。" : ""}`;
   refs.eventActions.hidden = !state.activeEvent || state.eventSeconds <= 0;
 }

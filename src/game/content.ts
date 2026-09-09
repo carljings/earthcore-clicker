@@ -152,6 +152,7 @@ export const CONTRACTS: ContractDefinition[] = [
 ];
 
 export const EVENTS = ["化石富集", "地下空洞", "磁暴前兆", "热脉喷涌", "重力潮汐"] as const;
+export const EVENT_PUSH_SUCCESS_CHANCE = .68;
 export const RUN_MODIFIERS = {
   standard: { name: "标准井况", description: "无额外修正" },
   abundant: { name: "富集井况", description: "土方与寻宝提高，岩层稍硬" },

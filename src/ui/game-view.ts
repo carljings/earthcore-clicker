@@ -56,6 +56,9 @@ export function createGameView(root: HTMLElement, actions: GameViewActions): Gam
   const mobileDock = document.createElement("nav"); mobileDock.className = "mobile-dock"; mobileDock.setAttribute("aria-label", "游戏快捷导航");
   const setDockTab = (name: string) => { for (const button of mobileDock.querySelectorAll<HTMLButtonElement>("button")) button.setAttribute("aria-pressed", String(button.dataset.mobileTab === name)); };
   const showField = () => { storeRefs.closeSkillMap(); setDockTab("field"); window.scrollTo({ top: 0, behavior: "auto" }); mustFind<HTMLCanvasElement>(shell, ".drill-canvas").focus({ preventScroll: true }); };
+  const continueEvent = document.createElement("button"); continueEvent.type = "button"; continueEvent.className = "event-continue"; continueEvent.dataset.eventContinue = ""; continueEvent.textContent = "返回现场 · 保留事件";
+  mustFind(hudRefs.eventLine, ".event-actions").before(continueEvent);
+  continueEvent.addEventListener("click", () => { hudRefs.eventLine.open = false; showField(); });
   const openDiscovery = (kind?: "cache" | "event") => {
     const panel = (kind === "cache" || (!kind && hudRefs.eventLine.hidden) ? hudRefs.cacheConsole : hudRefs.eventLine) as HTMLDetailsElement;
     if (panel.hidden) { showField(); return; }
