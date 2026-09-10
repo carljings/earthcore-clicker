@@ -1,0 +1,90 @@
+{
+  "status": "passed",
+  "url": "https://carljings.top/earthcore/",
+  "bundle": "index-DjVzVgV_.js",
+  "cases": 24,
+  "passed": 24,
+  "pageErrors": 0,
+  "consoleErrors": 0,
+  "scope": "Live production resources tested in isolated synthetic save contexts; API writes blocked. Not a real user account test or a from-zero playthrough.",
+  "suites": [
+    {
+      "engine": "chromium",
+      "browserVersion": "147.0.7727.15",
+      "cases": 8,
+      "passed": 8,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "reportPath": "/tmp/earthcore-continuation-live-chromium/report.json"
+    },
+    {
+      "engine": "webkit",
+      "browserVersion": "26.4",
+      "cases": 8,
+      "passed": 8,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "reportPath": "/tmp/earthcore-continuation-live-webkit/report.json"
+    },
+    {
+      "engine": "firefox",
+      "browserVersion": "148.0.2",
+      "cases": 8,
+      "passed": 8,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "reportPath": "/tmp/earthcore-continuation-live-firefox/report.json"
+    }
+  ],
+  "imports": [
+    {
+      "engine": "chromium",
+      "checks": [
+        {
+          "status": "passed",
+          "width": null,
+          "bundle": null
+        },
+        {
+          "status": "passed",
+          "width": null,
+          "bundle": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "checks": [
+        {
+          "status": "passed",
+          "width": null,
+          "bundle": null
+        },
+        {
+          "status": "passed",
+          "width": null,
+          "bundle": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "engine": "firefox",
+      "checks": [
+        {
+          "status": "passed",
+          "width": null,
+          "bundle": null
+        },
+        {
+          "status": "passed",
+          "width": null,
+          "bundle": null
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "totalIncludingImports": 30
+}

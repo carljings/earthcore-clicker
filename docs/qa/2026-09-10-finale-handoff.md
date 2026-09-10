@@ -32,3 +32,9 @@ QA_EXPECT_JS=index-DjVzVgV_.js QA_ENGINE=chromium node scripts/qa-finale-browser
 三个脚本分别以 `QA_ENGINE=webkit` 和 `QA_ENGINE=firefox` 重复，使用各自的 `QA_OUTPUT`。最终本地验收共 **72/72**：三浏览器新路径 24 项、原终局边界 33 项、完成档导入 6 项、存档完整性 9 项。全部使用上述最终 JS，页面错误为 0；收集控制台错误的两套界面套件也均为 0。见[完整汇总](./2026-09-10-finale-handoff/summary.json)、[手机通关落点](./2026-09-10-finale-handoff/mobile-completion.png)、[横屏新周目与奖励提示](./2026-09-10-finale-handoff/landscape-next-run.png)。
 
 游戏运行源码散列与上一轮 10B 验收完全一致，见[经济未改动证明](./2026-09-10-finale-handoff/economy-unchanged.json)。
+
+## 发布
+
+已原子发布为 `20260910_021910`，产品提交 `f42d2ba1161aee4b723aac423271a049357e3b81`。8 个静态文件和无参数首页的公网散列全部匹配，HTML no-cache、散列资源 immutable。当前及回滚版 `20260909_144002` 的8个文件均校验完好；未改变会员后台、其他站点或用户存档。见[发布记录](./2026-09-10-finale-handoff/release.json)、[公网核验](./2026-09-10-finale-handoff/http-verification.json)。
+
+正式 HTTPS 三浏览器体验回归24/24、完成档导入6/6，共 **30/30** 通过，无页面错误；体验套件控制台错误也为0。实际加载最终 JS，使用隔离存档且阻止 API 写入。见[线上汇总](./2026-09-10-finale-handoff/live-summary.json)。

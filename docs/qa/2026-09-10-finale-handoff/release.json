@@ -1,0 +1,9 @@
+{
+  "release": "20260910_021910",
+  "previousRelease": "20260909_144002",
+  "current": "/var/www/earthcore/releases/20260910_021910",
+  "sourceCommit": "f42d2ba1161aee4b723aac423271a049357e3b81",
+  "verifiedFiles": 8,
+  "deployedAt": "2026-09-10T02:19:12.977431Z",
+  "atomicSwitch": true
+}

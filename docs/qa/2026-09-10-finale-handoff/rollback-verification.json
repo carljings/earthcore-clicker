@@ -1,0 +1,13 @@
+{
+  "currentAndRollbackIntact": true,
+  "checks": [
+    {
+      "release": "20260910_021910",
+      "verifiedFiles": 8
+    },
+    {
+      "release": "20260909_144002",
+      "verifiedFiles": 8
+    }
+  ]
+}
