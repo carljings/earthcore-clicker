@@ -214,6 +214,8 @@ Reaching the inner core opens continued extraction. A compact panel below the fi
 
 Only actual completion opens the final card. Its action goes directly to permanent research. That area shows the core-data balance and the adjacent next-expedition action states which progress resets. Short landscape layouts show the three research options in columns.
 
+When the current run completes, the skill map closes and the completion action receives visible focus once. Dismissing the card keeps it dismissed during later renders. Importing a completed save keeps the save drawer and its focus intact. Starting the next expedition selects tools, returns to the field and then shows the earned core-data receipt. A positive price shortfall below one dirt is shown as `<1` everywhere; purchase eligibility still uses the exact balance.
+
 At completion, ineffective field commands and active boost chips are hidden, current work is zero, and the data panel states that work has stopped. Its opened panel sits above the completion shortcut; completion metrics use two columns to keep status words readable. Store guidance distinguishes retained digging capability from current work and names the run upgrades that reset. Wealth, survey, calibration and residual events still grant useful immediate rewards. A cache is retained if it would add neither an item nor an effective boost window; existing long power boosts are not charged again.
 
 ## Do's and Don'ts

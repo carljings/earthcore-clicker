@@ -18,6 +18,7 @@ import { describeCollectionEquip } from "./collection-effects";
 import { commandEffectDescription, commandUnavailableReason } from "./command-effects";
 import { getMiningIncomeProjection } from "../game/mining-income";
 import { progressGoal, PURCHASE_UNLOCKS } from "./guidance";
+import { formatShortfall } from "./shortfall";
 
 const TOOL_CLICK_POWERS = new Map(layoutYardTools(Object.fromEntries(TOOLS.map((tool) => [tool.id, 1])) as Record<ToolId, number>).map((tool) => [tool.kind, tool.power]));
 
@@ -209,7 +210,7 @@ function renderSkillInspector(inspector: HTMLElement, item: PurchaseDefinition, 
     unlock.hidden = !unlock.textContent;
   }
   const upgrade = mustFind<HTMLButtonElement>(inspector, "[data-skill-upgrade]"); upgrade.disabled = visualState !== "ready";
-  upgrade.textContent = visualState === "ready" ? `升级至 L${Number(card.dataset.level ?? 0) + 1} · ${card.dataset.cost ?? ""} 土` : states[visualState] ?? "尚未解锁";
+  upgrade.textContent = visualState === "ready" ? id === "coreMastery" && gameState && isFinaleExtraction(gameState) ? "花费 10B · 完成远征" : `升级至 L${Number(card.dataset.level ?? 0) + 1} · ${card.dataset.cost ?? ""} 土` : states[visualState] ?? "尚未解锁";
 }
 
 export function renderStore(refs: StoreRefs, state: GameState): void {
@@ -239,12 +240,12 @@ export function renderStore(refs: StoreRefs, state: GameState): void {
     const countLabel = item.id in state.tools ? `拥有 ${level + free}${stockLimit !== undefined ? `/${stockLimit + free}` : ""}${stockNote}` : item.id in state.workers ? `已雇 ${level}${stockLimit !== undefined ? `/${stockLimit}` : ""}${stockNote}` : `等级 ${level}/${item.maxLevel ?? "∞"}`;
     const shortfall = isSkill && !locked && !maxed && !purchasable ? Math.max(0, cost - state.dirt) : 0, label = card.querySelector("em");
     if (isSkill && label) {
-      card.dataset.shortfall = formatNumber(shortfall);
+      card.dataset.shortfall = formatShortfall(shortfall);
       const priceLabel = maxed ? "已满级" : coreLocked ? `需抵达地心 ${item.minCores} 次` : unmet.length ? `需 ${unmet.map((requirement) => `${SKILLS.find((skill) => skill.id === requirement.id)?.name} L${requirement.level}`).join(" + ")}` : `${formatNumber(cost)} 泥土`;
       if (label.textContent !== priceLabel) label.textContent = priceLabel;
       const levelMark = mustFind(card, "[data-skill-level]"); levelMark.textContent = `${level}/${item.maxLevel ?? "∞"}${maxed ? " MAX" : ""}`;
-      card.setAttribute("aria-label", `${item.name}，等级 ${level}/${item.maxLevel ?? "∞"}，${priceLabel}${shortfall > 0 ? `，还差 ${formatNumber(shortfall)} 泥土` : ""}`);
-      card.title = `${item.name} · 等级 ${level}/${item.maxLevel ?? "∞"}\n${item.description}\n${priceLabel}${shortfall > 0 ? ` · 还差 ${formatNumber(shortfall)} 泥土` : ""}`;
+      card.setAttribute("aria-label", `${item.name}，等级 ${level}/${item.maxLevel ?? "∞"}，${priceLabel}${shortfall > 0 ? `，还差 ${formatShortfall(shortfall)} 泥土` : ""}`);
+      card.title = `${item.name} · 等级 ${level}/${item.maxLevel ?? "∞"}\n${item.description}\n${priceLabel}${shortfall > 0 ? ` · 还差 ${formatShortfall(shortfall)} 泥土` : ""}`;
     }
     if (!isSkill && label) {
       if (!label.querySelector(".card-owned")) label.innerHTML = `<span class="card-owned"></span><strong class="card-price"></strong>`;

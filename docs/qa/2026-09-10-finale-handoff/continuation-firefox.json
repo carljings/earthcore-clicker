@@ -1,0 +1,3576 @@
+{
+  "url": "http://127.0.0.1:4187/earthcore/",
+  "engine": "firefox",
+  "browserVersion": "148.0.2",
+  "scope": "Synthetic isolated save fixtures; no real account or API writes, no clock patches.",
+  "builds": [
+    "/earthcore/assets/index-DjVzVgV_.js"
+  ],
+  "results": [
+    {
+      "name": "legacy-goal-1280x720",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "status": "passed",
+      "stages": {
+        "initialGoal": {
+          "rect": {
+            "x": 816.9166870117188,
+            "y": 481.6000061035156,
+            "width": 113.08332824707031,
+            "height": 44,
+            "top": 481.6000061035156,
+            "right": 930.0000152587891,
+            "bottom": 525.6000061035156,
+            "left": 816.9166870117188
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            }
+          ],
+          "clips": [
+            {
+              "node": "drill-bay",
+              "rect": {
+                "x": 0,
+                "y": 66,
+                "width": 946,
+                "height": 554,
+                "top": 66,
+                "right": 946,
+                "bottom": 620,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 554,
+              "scrollHeight": 554
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1280,
+                "height": 720,
+                "top": 0,
+                "right": 1280,
+                "bottom": 720,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 720,
+              "scrollHeight": 720
+            }
+          ],
+          "scrollY": 0,
+          "height": 720,
+          "focused": false,
+          "text": "查看冲击工程 →",
+          "documentWidth": 1280,
+          "width": 1280
+        },
+        "goalReachable": {
+          "rect": {
+            "x": 816.9166870117188,
+            "y": 481.6000061035156,
+            "width": 113.08332824707031,
+            "height": 44,
+            "top": 481.6000061035156,
+            "right": 930.0000152587891,
+            "bottom": 525.6000061035156,
+            "left": 816.9166870117188
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            }
+          ],
+          "clips": [
+            {
+              "node": "drill-bay",
+              "rect": {
+                "x": 0,
+                "y": 66,
+                "width": 946,
+                "height": 554,
+                "top": 66,
+                "right": 946,
+                "bottom": 620,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 554,
+              "scrollHeight": 554
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1280,
+                "height": 720,
+                "top": 0,
+                "right": 1280,
+                "bottom": 720,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 720,
+              "scrollHeight": 720
+            }
+          ],
+          "scrollY": 0,
+          "height": 720,
+          "focused": false,
+          "text": "查看冲击工程 →",
+          "documentWidth": 1280,
+          "width": 1280
+        },
+        "skillInitial": {
+          "rect": {
+            "x": 1007,
+            "y": 564.7833251953125,
+            "width": 216,
+            "height": 44,
+            "top": 564.7833251953125,
+            "right": 1223,
+            "bottom": 608.7833251953125,
+            "left": 1007
+          },
+          "hit": [
+            {
+              "hit": false,
+              "top": "BUTTON"
+            },
+            {
+              "hit": false,
+              "top": "BUTTON"
+            },
+            {
+              "hit": false,
+              "top": "skill-map-shell"
+            }
+          ],
+          "clips": [
+            {
+              "node": "skill-inspector",
+              "rect": {
+                "x": 992,
+                "y": 308.20001220703125,
+                "width": 246,
+                "height": 225.8000030517578,
+                "top": 308.20001220703125,
+                "right": 1238,
+                "bottom": 534.0000152587891,
+                "left": 992
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 224,
+              "scrollHeight": 314
+            },
+            {
+              "node": "skill-map-shell",
+              "rect": {
+                "x": 29,
+                "y": 295.20001220703125,
+                "width": 1222,
+                "height": 309.79998779296875,
+                "top": 295.20001220703125,
+                "right": 1251,
+                "bottom": 605,
+                "left": 29
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 308,
+              "scrollHeight": 308
+            },
+            {
+              "node": "store-scroll",
+              "rect": {
+                "x": 13,
+                "y": 186.1999969482422,
+                "width": 1254,
+                "height": 432.79998779296875,
+                "top": 186.1999969482422,
+                "right": 1267,
+                "bottom": 618.9999847412109,
+                "left": 13
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 433,
+              "scrollHeight": 490
+            },
+            {
+              "node": "store-panel panel skill-mode",
+              "rect": {
+                "x": 12,
+                "y": 72,
+                "width": 1256,
+                "height": 548,
+                "top": 72,
+                "right": 1268,
+                "bottom": 620,
+                "left": 12
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 546,
+              "scrollHeight": 546
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1280,
+                "height": 720,
+                "top": 0,
+                "right": 1280,
+                "bottom": 720,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 720,
+              "scrollHeight": 720
+            }
+          ],
+          "scrollY": 0,
+          "height": 720,
+          "focused": false,
+          "text": "升级至 L1 · 80 土",
+          "documentWidth": 1280,
+          "width": 1280
+        },
+        "skillReachable": {
+          "rect": {
+            "x": 1007,
+            "y": 474.7833251953125,
+            "width": 216,
+            "height": 44,
+            "top": 474.7833251953125,
+            "right": 1223,
+            "bottom": 518.7833251953125,
+            "left": 1007
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            }
+          ],
+          "clips": [
+            {
+              "node": "skill-inspector",
+              "rect": {
+                "x": 992,
+                "y": 308.20001220703125,
+                "width": 246,
+                "height": 225.8000030517578,
+                "top": 308.20001220703125,
+                "right": 1238,
+                "bottom": 534.0000152587891,
+                "left": 992
+              },
+              "overflow": "auto",
+              "scrollTop": 90,
+              "clientHeight": 224,
+              "scrollHeight": 314
+            },
+            {
+              "node": "skill-map-shell",
+              "rect": {
+                "x": 29,
+                "y": 295.20001220703125,
+                "width": 1222,
+                "height": 309.79998779296875,
+                "top": 295.20001220703125,
+                "right": 1251,
+                "bottom": 605,
+                "left": 29
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 308,
+              "scrollHeight": 308
+            },
+            {
+              "node": "store-scroll",
+              "rect": {
+                "x": 13,
+                "y": 186.1999969482422,
+                "width": 1254,
+                "height": 432.79998779296875,
+                "top": 186.1999969482422,
+                "right": 1267,
+                "bottom": 618.9999847412109,
+                "left": 13
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 433,
+              "scrollHeight": 490
+            },
+            {
+              "node": "store-panel panel skill-mode",
+              "rect": {
+                "x": 12,
+                "y": 72,
+                "width": 1256,
+                "height": 548,
+                "top": 72,
+                "right": 1268,
+                "bottom": 620,
+                "left": 12
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 546,
+              "scrollHeight": 546
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1280,
+                "height": 720,
+                "top": 0,
+                "right": 1280,
+                "bottom": 720,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 720,
+              "scrollHeight": 720
+            }
+          ],
+          "scrollY": 0,
+          "height": 720,
+          "focused": false,
+          "text": "升级至 L1 · 80 土",
+          "documentWidth": 1280,
+          "width": 1280
+        }
+      },
+      "inspected": "force",
+      "nextInspected": "force"
+    },
+    {
+      "name": "paid-finale-1280x720",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "status": "passed",
+      "stages": {
+        "initialGoal": {
+          "rect": {
+            "x": 816.9166870117188,
+            "y": 481.6000061035156,
+            "width": 113.08332824707031,
+            "height": 44,
+            "top": 481.6000061035156,
+            "right": 930.0000152587891,
+            "bottom": 525.6000061035156,
+            "left": 816.9166870117188
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            }
+          ],
+          "clips": [
+            {
+              "node": "drill-bay",
+              "rect": {
+                "x": 0,
+                "y": 66,
+                "width": 946,
+                "height": 554,
+                "top": 66,
+                "right": 946,
+                "bottom": 620,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 554,
+              "scrollHeight": 554
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1280,
+                "height": 720,
+                "top": 0,
+                "right": 1280,
+                "bottom": 720,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 720,
+              "scrollHeight": 720
+            }
+          ],
+          "scrollY": 0,
+          "height": 720,
+          "focused": false,
+          "text": "查看地心主宰 →",
+          "documentWidth": 1280,
+          "width": 1280
+        },
+        "goalReachable": {
+          "rect": {
+            "x": 816.9166870117188,
+            "y": 481.6000061035156,
+            "width": 113.08332824707031,
+            "height": 44,
+            "top": 481.6000061035156,
+            "right": 930.0000152587891,
+            "bottom": 525.6000061035156,
+            "left": 816.9166870117188
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            }
+          ],
+          "clips": [
+            {
+              "node": "drill-bay",
+              "rect": {
+                "x": 0,
+                "y": 66,
+                "width": 946,
+                "height": 554,
+                "top": 66,
+                "right": 946,
+                "bottom": 620,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 554,
+              "scrollHeight": 554
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1280,
+                "height": 720,
+                "top": 0,
+                "right": 1280,
+                "bottom": 720,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 720,
+              "scrollHeight": 720
+            }
+          ],
+          "scrollY": 0,
+          "height": 720,
+          "focused": false,
+          "text": "查看地心主宰 →",
+          "documentWidth": 1280,
+          "width": 1280
+        },
+        "skillInitial": {
+          "rect": {
+            "x": 1007,
+            "y": 539.86669921875,
+            "width": 216,
+            "height": 44,
+            "top": 539.86669921875,
+            "right": 1223,
+            "bottom": 583.86669921875,
+            "left": 1007
+          },
+          "hit": [
+            {
+              "hit": false,
+              "top": "BUTTON"
+            },
+            {
+              "hit": false,
+              "top": "skill-map-shell"
+            },
+            {
+              "hit": false,
+              "top": "BUTTON"
+            }
+          ],
+          "clips": [
+            {
+              "node": "skill-inspector",
+              "rect": {
+                "x": 992,
+                "y": 308.20001220703125,
+                "width": 246,
+                "height": 225.8000030517578,
+                "top": 308.20001220703125,
+                "right": 1238,
+                "bottom": 534.0000152587891,
+                "left": 992
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 224,
+              "scrollHeight": 289
+            },
+            {
+              "node": "skill-map-shell",
+              "rect": {
+                "x": 29,
+                "y": 295.20001220703125,
+                "width": 1222,
+                "height": 309.79998779296875,
+                "top": 295.20001220703125,
+                "right": 1251,
+                "bottom": 605,
+                "left": 29
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 308,
+              "scrollHeight": 308
+            },
+            {
+              "node": "store-scroll",
+              "rect": {
+                "x": 13,
+                "y": 186.1999969482422,
+                "width": 1254,
+                "height": 432.79998779296875,
+                "top": 186.1999969482422,
+                "right": 1267,
+                "bottom": 618.9999847412109,
+                "left": 13
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 433,
+              "scrollHeight": 490
+            },
+            {
+              "node": "store-panel panel skill-mode",
+              "rect": {
+                "x": 12,
+                "y": 72,
+                "width": 1256,
+                "height": 548,
+                "top": 72,
+                "right": 1268,
+                "bottom": 620,
+                "left": 12
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 546,
+              "scrollHeight": 546
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1280,
+                "height": 720,
+                "top": 0,
+                "right": 1280,
+                "bottom": 720,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 720,
+              "scrollHeight": 720
+            }
+          ],
+          "scrollY": 0,
+          "height": 720,
+          "focused": false,
+          "text": "花费 10B · 完成远征",
+          "documentWidth": 1280,
+          "width": 1280
+        },
+        "skillReachable": {
+          "rect": {
+            "x": 1007,
+            "y": 474.8666687011719,
+            "width": 216,
+            "height": 44,
+            "top": 474.8666687011719,
+            "right": 1223,
+            "bottom": 518.8666687011719,
+            "left": 1007
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            }
+          ],
+          "clips": [
+            {
+              "node": "skill-inspector",
+              "rect": {
+                "x": 992,
+                "y": 308.20001220703125,
+                "width": 246,
+                "height": 225.8000030517578,
+                "top": 308.20001220703125,
+                "right": 1238,
+                "bottom": 534.0000152587891,
+                "left": 992
+              },
+              "overflow": "auto",
+              "scrollTop": 65,
+              "clientHeight": 224,
+              "scrollHeight": 289
+            },
+            {
+              "node": "skill-map-shell",
+              "rect": {
+                "x": 29,
+                "y": 295.20001220703125,
+                "width": 1222,
+                "height": 309.79998779296875,
+                "top": 295.20001220703125,
+                "right": 1251,
+                "bottom": 605,
+                "left": 29
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 308,
+              "scrollHeight": 308
+            },
+            {
+              "node": "store-scroll",
+              "rect": {
+                "x": 13,
+                "y": 186.1999969482422,
+                "width": 1254,
+                "height": 432.79998779296875,
+                "top": 186.1999969482422,
+                "right": 1267,
+                "bottom": 618.9999847412109,
+                "left": 13
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 433,
+              "scrollHeight": 490
+            },
+            {
+              "node": "store-panel panel skill-mode",
+              "rect": {
+                "x": 12,
+                "y": 72,
+                "width": 1256,
+                "height": 548,
+                "top": 72,
+                "right": 1268,
+                "bottom": 620,
+                "left": 12
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 546,
+              "scrollHeight": 546
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1280,
+                "height": 720,
+                "top": 0,
+                "right": 1280,
+                "bottom": 720,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 720,
+              "scrollHeight": 720
+            }
+          ],
+          "scrollY": 0,
+          "height": 720,
+          "focused": false,
+          "text": "花费 10B · 完成远征",
+          "documentWidth": 1280,
+          "width": 1280
+        },
+        "afterPayment": {
+          "rect": {
+            "x": 380.76666259765625,
+            "y": 335.3500061035156,
+            "width": 184.4499969482422,
+            "height": 48,
+            "top": 335.3500061035156,
+            "right": 565.2166595458984,
+            "bottom": 383.3500061035156,
+            "left": 380.76666259765625
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            }
+          ],
+          "clips": [
+            {
+              "node": "field-surface",
+              "rect": {
+                "x": 0,
+                "y": 66,
+                "width": 946,
+                "height": 471.6000061035156,
+                "top": 66,
+                "right": 946,
+                "bottom": 537.6000061035156,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 472,
+              "scrollHeight": 472
+            },
+            {
+              "node": "drill-bay",
+              "rect": {
+                "x": 0,
+                "y": 66,
+                "width": 946,
+                "height": 554,
+                "top": 66,
+                "right": 946,
+                "bottom": 620,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 554,
+              "scrollHeight": 554
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1280,
+                "height": 720,
+                "top": 0,
+                "right": 1280,
+                "bottom": 720,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 720,
+              "scrollHeight": 720
+            }
+          ],
+          "scrollY": 0,
+          "height": 720,
+          "focused": true,
+          "text": "永久研究与下一轮 →",
+          "documentWidth": 1280,
+          "width": 1280
+        },
+        "dismissedCompletion": {
+          "rect": {
+            "x": 766.5166625976562,
+            "y": 136,
+            "width": 163.48333740234375,
+            "height": 44,
+            "top": 136,
+            "right": 930,
+            "bottom": 180,
+            "left": 766.5166625976562
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "completion-toggle"
+            },
+            {
+              "hit": true,
+              "top": "completion-toggle"
+            },
+            {
+              "hit": true,
+              "top": "completion-toggle"
+            }
+          ],
+          "clips": [
+            {
+              "node": "field-surface",
+              "rect": {
+                "x": 0,
+                "y": 66,
+                "width": 946,
+                "height": 471.6000061035156,
+                "top": 66,
+                "right": 946,
+                "bottom": 537.6000061035156,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 472,
+              "scrollHeight": 472
+            },
+            {
+              "node": "drill-bay",
+              "rect": {
+                "x": 0,
+                "y": 66,
+                "width": 946,
+                "height": 554,
+                "top": 66,
+                "right": 946,
+                "bottom": 620,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 554,
+              "scrollHeight": 554
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1280,
+                "height": 720,
+                "top": 0,
+                "right": 1280,
+                "bottom": 720,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 720,
+              "scrollHeight": 720
+            }
+          ],
+          "scrollY": 0,
+          "height": 720,
+          "focused": true,
+          "text": "终极突破完成 · 查看远征",
+          "documentWidth": 1280,
+          "width": 1280
+        },
+        "research": {
+          "rect": {
+            "x": 956,
+            "y": 288.1333312988281,
+            "width": 304,
+            "height": 312.8500061035156,
+            "top": 288.1333312988281,
+            "right": 1260,
+            "bottom": 600.9833374023438,
+            "left": 956
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "SMALL"
+            },
+            {
+              "hit": true,
+              "top": "B"
+            },
+            {
+              "hit": true,
+              "top": "SMALL"
+            }
+          ],
+          "clips": [
+            {
+              "node": "store-scroll",
+              "rect": {
+                "x": 946,
+                "y": 288,
+                "width": 324,
+                "height": 323,
+                "top": 288,
+                "right": 1270,
+                "bottom": 611,
+                "left": 946
+              },
+              "overflow": "auto",
+              "scrollTop": 1149,
+              "clientHeight": 323,
+              "scrollHeight": 1531
+            },
+            {
+              "node": "store-panel panel",
+              "rect": {
+                "x": 946,
+                "y": 76,
+                "width": 324,
+                "height": 535,
+                "top": 76,
+                "right": 1270,
+                "bottom": 611,
+                "left": 946
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 535,
+              "scrollHeight": 535
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1280,
+                "height": 720,
+                "top": 0,
+                "right": 1280,
+                "bottom": 720,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 720,
+              "scrollHeight": 720
+            }
+          ],
+          "scrollY": 0,
+          "height": 720,
+          "focused": false,
+          "text": "永久研究地核数据 7地核驱动永久手动伤害 +18%L2 · 4 数据自律井网永久自动破岩 +20%L0 · 1 数据深层图谱永久泥土与售价 +12%L0 · 1 数据开启下一轮远征保留研究与收藏；本轮工具、工人、技能、背包和泥土重置",
+          "documentWidth": 1280,
+          "width": 1280
+        },
+        "prestigeReachable": {
+          "rect": {
+            "x": 965,
+            "y": 530.9833374023438,
+            "width": 286,
+            "height": 61,
+            "top": 530.9833374023438,
+            "right": 1251,
+            "bottom": 591.9833374023438,
+            "left": 965
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "SMALL"
+            },
+            {
+              "hit": true,
+              "top": "prestige-button ready"
+            },
+            {
+              "hit": true,
+              "top": "SMALL"
+            }
+          ],
+          "clips": [
+            {
+              "node": "store-scroll",
+              "rect": {
+                "x": 946,
+                "y": 288,
+                "width": 324,
+                "height": 323,
+                "top": 288,
+                "right": 1270,
+                "bottom": 611,
+                "left": 946
+              },
+              "overflow": "auto",
+              "scrollTop": 1149,
+              "clientHeight": 323,
+              "scrollHeight": 1531
+            },
+            {
+              "node": "store-panel panel",
+              "rect": {
+                "x": 946,
+                "y": 76,
+                "width": 324,
+                "height": 535,
+                "top": 76,
+                "right": 1270,
+                "bottom": 611,
+                "left": 946
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 535,
+              "scrollHeight": 535
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1280,
+                "height": 720,
+                "top": 0,
+                "right": 1280,
+                "bottom": 720,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 720,
+              "scrollHeight": 720
+            }
+          ],
+          "scrollY": 0,
+          "height": 720,
+          "focused": false,
+          "text": "开启下一轮远征保留研究与收藏；本轮工具、工人、技能、背包和泥土重置",
+          "documentWidth": 1280,
+          "width": 1280
+        },
+        "nextRunField": {
+          "rect": {
+            "x": 0,
+            "y": 66,
+            "width": 946,
+            "height": 554,
+            "top": 66,
+            "right": 946,
+            "bottom": 620,
+            "left": 0
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "drill-canvas"
+            },
+            {
+              "hit": true,
+              "top": "drill-canvas"
+            },
+            {
+              "hit": true,
+              "top": "drill-canvas"
+            }
+          ],
+          "clips": [
+            {
+              "node": "field-surface",
+              "rect": {
+                "x": 0,
+                "y": 66,
+                "width": 946,
+                "height": 554,
+                "top": 66,
+                "right": 946,
+                "bottom": 620,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 554,
+              "scrollHeight": 554
+            },
+            {
+              "node": "drill-bay",
+              "rect": {
+                "x": 0,
+                "y": 66,
+                "width": 946,
+                "height": 554,
+                "top": 66,
+                "right": 946,
+                "bottom": 620,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 554,
+              "scrollHeight": 554
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 1280,
+                "height": 720,
+                "top": 0,
+                "right": 1280,
+                "bottom": 720,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 720,
+              "scrollHeight": 720
+            }
+          ],
+          "scrollY": 0,
+          "height": 720,
+          "focused": true,
+          "text": "",
+          "documentWidth": 1280,
+          "width": 1280
+        }
+      },
+      "inspected": "coreMastery",
+      "focusAfterPayment": {
+        "text": "永久研究与下一轮 →",
+        "hidden": null
+      },
+      "nextRunReceipt": "新一轮已开始 · +3 地核数据",
+      "nextRunLocation": {
+        "scrollY": 0,
+        "focus": "drill-canvas",
+        "selectedMobileTab": "field"
+      }
+    },
+    {
+      "name": "legacy-goal-320x568",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "status": "passed",
+      "stages": {
+        "initialGoal": {
+          "rect": {
+            "x": 16,
+            "y": 574,
+            "width": 113.08332824707031,
+            "height": 44,
+            "top": 574,
+            "right": 129.0833282470703,
+            "bottom": 618,
+            "left": 16
+          },
+          "hit": [
+            {
+              "hit": false
+            },
+            {
+              "hit": false
+            },
+            {
+              "hit": false
+            }
+          ],
+          "clips": [
+            {
+              "node": "drill-bay",
+              "rect": {
+                "x": 0,
+                "y": 113,
+                "width": 320,
+                "height": 595.4000244140625,
+                "top": 113,
+                "right": 320,
+                "bottom": 708.4000244140625,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 595,
+              "scrollHeight": 595
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 320,
+                "height": 1444.4000244140625,
+                "top": 0,
+                "right": 320,
+                "bottom": 1444.4000244140625,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 1444,
+              "scrollHeight": 1444
+            }
+          ],
+          "scrollY": 0,
+          "height": 568,
+          "focused": false,
+          "text": "查看冲击工程 →",
+          "documentWidth": 320,
+          "width": 320
+        },
+        "goalReachable": {
+          "rect": {
+            "x": 16,
+            "y": 182,
+            "width": 113.08332824707031,
+            "height": 44,
+            "top": 182,
+            "right": 129.0833282470703,
+            "bottom": 226,
+            "left": 16
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            }
+          ],
+          "clips": [
+            {
+              "node": "drill-bay",
+              "rect": {
+                "x": 0,
+                "y": -279,
+                "width": 320,
+                "height": 595.4000244140625,
+                "top": -279,
+                "right": 320,
+                "bottom": 316.4000244140625,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 595,
+              "scrollHeight": 595
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": -392,
+                "width": 320,
+                "height": 1444.4000244140625,
+                "top": -392,
+                "right": 320,
+                "bottom": 1052.4000244140625,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 1444,
+              "scrollHeight": 1444
+            }
+          ],
+          "scrollY": 392,
+          "height": 568,
+          "focused": false,
+          "text": "查看冲击工程 →",
+          "documentWidth": 320,
+          "width": 320
+        },
+        "skillInitial": {
+          "rect": {
+            "x": 184,
+            "y": 258,
+            "width": 108,
+            "height": 44,
+            "top": 258,
+            "right": 292,
+            "bottom": 302,
+            "left": 184
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            }
+          ],
+          "clips": [
+            {
+              "node": "skill-inspector",
+              "rect": {
+                "x": 19,
+                "y": 249,
+                "width": 282,
+                "height": 115,
+                "top": 249,
+                "right": 301,
+                "bottom": 364,
+                "left": 19
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 113,
+              "scrollHeight": 200
+            },
+            {
+              "node": "skill-map-shell",
+              "rect": {
+                "x": 18,
+                "y": 128,
+                "width": 284,
+                "height": 285,
+                "top": 128,
+                "right": 302,
+                "bottom": 413,
+                "left": 18
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 283,
+              "scrollHeight": 283
+            },
+            {
+              "node": "store-scroll",
+              "rect": {
+                "x": 6,
+                "y": 96,
+                "width": 308,
+                "height": 321,
+                "top": 96,
+                "right": 314,
+                "bottom": 417,
+                "left": 6
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 321,
+              "scrollHeight": 395
+            },
+            {
+              "node": "store-panel panel skill-mode",
+              "rect": {
+                "x": 5,
+                "y": 5,
+                "width": 310,
+                "height": 413,
+                "top": 5,
+                "right": 315,
+                "bottom": 418,
+                "left": 5
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 411,
+              "scrollHeight": 411
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": -332,
+                "width": 320,
+                "height": 900.4000244140625,
+                "top": -332,
+                "right": 320,
+                "bottom": 568.4000244140625,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 900,
+              "scrollHeight": 900
+            }
+          ],
+          "scrollY": 332,
+          "height": 568,
+          "focused": false,
+          "text": "升级至 L1 · 80 土",
+          "documentWidth": 320,
+          "width": 320
+        },
+        "skillReachable": {
+          "rect": {
+            "x": 184,
+            "y": 258,
+            "width": 108,
+            "height": 44,
+            "top": 258,
+            "right": 292,
+            "bottom": 302,
+            "left": 184
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            }
+          ],
+          "clips": [
+            {
+              "node": "skill-inspector",
+              "rect": {
+                "x": 19,
+                "y": 249,
+                "width": 282,
+                "height": 115,
+                "top": 249,
+                "right": 301,
+                "bottom": 364,
+                "left": 19
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 113,
+              "scrollHeight": 200
+            },
+            {
+              "node": "skill-map-shell",
+              "rect": {
+                "x": 18,
+                "y": 128,
+                "width": 284,
+                "height": 285,
+                "top": 128,
+                "right": 302,
+                "bottom": 413,
+                "left": 18
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 283,
+              "scrollHeight": 283
+            },
+            {
+              "node": "store-scroll",
+              "rect": {
+                "x": 6,
+                "y": 96,
+                "width": 308,
+                "height": 321,
+                "top": 96,
+                "right": 314,
+                "bottom": 417,
+                "left": 6
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 321,
+              "scrollHeight": 395
+            },
+            {
+              "node": "store-panel panel skill-mode",
+              "rect": {
+                "x": 5,
+                "y": 5,
+                "width": 310,
+                "height": 413,
+                "top": 5,
+                "right": 315,
+                "bottom": 418,
+                "left": 5
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 411,
+              "scrollHeight": 411
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": -332,
+                "width": 320,
+                "height": 900.4000244140625,
+                "top": -332,
+                "right": 320,
+                "bottom": 568.4000244140625,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 900,
+              "scrollHeight": 900
+            }
+          ],
+          "scrollY": 332,
+          "height": 568,
+          "focused": false,
+          "text": "升级至 L1 · 80 土",
+          "documentWidth": 320,
+          "width": 320
+        }
+      },
+      "inspected": "force",
+      "nextInspected": "force"
+    },
+    {
+      "name": "paid-finale-320x568",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "status": "passed",
+      "stages": {
+        "initialGoal": {
+          "rect": {
+            "x": 16,
+            "y": 574,
+            "width": 113.08332824707031,
+            "height": 44,
+            "top": 574,
+            "right": 129.0833282470703,
+            "bottom": 618,
+            "left": 16
+          },
+          "hit": [
+            {
+              "hit": false
+            },
+            {
+              "hit": false
+            },
+            {
+              "hit": false
+            }
+          ],
+          "clips": [
+            {
+              "node": "drill-bay",
+              "rect": {
+                "x": 0,
+                "y": 113,
+                "width": 320,
+                "height": 595.4000244140625,
+                "top": 113,
+                "right": 320,
+                "bottom": 708.4000244140625,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 595,
+              "scrollHeight": 595
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 320,
+                "height": 1444.4000244140625,
+                "top": 0,
+                "right": 320,
+                "bottom": 1444.4000244140625,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 1444,
+              "scrollHeight": 1444
+            }
+          ],
+          "scrollY": 0,
+          "height": 568,
+          "focused": false,
+          "text": "查看地心主宰 →",
+          "documentWidth": 320,
+          "width": 320
+        },
+        "goalReachable": {
+          "rect": {
+            "x": 16,
+            "y": 182,
+            "width": 113.08332824707031,
+            "height": 44,
+            "top": 182,
+            "right": 129.0833282470703,
+            "bottom": 226,
+            "left": 16
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            }
+          ],
+          "clips": [
+            {
+              "node": "drill-bay",
+              "rect": {
+                "x": 0,
+                "y": -279,
+                "width": 320,
+                "height": 595.4000244140625,
+                "top": -279,
+                "right": 320,
+                "bottom": 316.4000244140625,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 595,
+              "scrollHeight": 595
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": -392,
+                "width": 320,
+                "height": 1444.4000244140625,
+                "top": -392,
+                "right": 320,
+                "bottom": 1052.4000244140625,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 1444,
+              "scrollHeight": 1444
+            }
+          ],
+          "scrollY": 392,
+          "height": 568,
+          "focused": false,
+          "text": "查看地心主宰 →",
+          "documentWidth": 320,
+          "width": 320
+        },
+        "skillInitial": {
+          "rect": {
+            "x": 184,
+            "y": 255,
+            "width": 108,
+            "height": 50,
+            "top": 255,
+            "right": 292,
+            "bottom": 305,
+            "left": 184
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            }
+          ],
+          "clips": [
+            {
+              "node": "skill-inspector",
+              "rect": {
+                "x": 19,
+                "y": 249,
+                "width": 282,
+                "height": 115,
+                "top": 249,
+                "right": 301,
+                "bottom": 364,
+                "left": 19
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 113,
+              "scrollHeight": 175
+            },
+            {
+              "node": "skill-map-shell",
+              "rect": {
+                "x": 18,
+                "y": 128,
+                "width": 284,
+                "height": 285,
+                "top": 128,
+                "right": 302,
+                "bottom": 413,
+                "left": 18
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 283,
+              "scrollHeight": 283
+            },
+            {
+              "node": "store-scroll",
+              "rect": {
+                "x": 6,
+                "y": 96,
+                "width": 308,
+                "height": 321,
+                "top": 96,
+                "right": 314,
+                "bottom": 417,
+                "left": 6
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 321,
+              "scrollHeight": 395
+            },
+            {
+              "node": "store-panel panel skill-mode",
+              "rect": {
+                "x": 5,
+                "y": 5,
+                "width": 310,
+                "height": 413,
+                "top": 5,
+                "right": 315,
+                "bottom": 418,
+                "left": 5
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 411,
+              "scrollHeight": 411
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": -332,
+                "width": 320,
+                "height": 900.4000244140625,
+                "top": -332,
+                "right": 320,
+                "bottom": 568.4000244140625,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 900,
+              "scrollHeight": 900
+            }
+          ],
+          "scrollY": 332,
+          "height": 568,
+          "focused": false,
+          "text": "花费 10B · 完成远征",
+          "documentWidth": 320,
+          "width": 320
+        },
+        "skillReachable": {
+          "rect": {
+            "x": 184,
+            "y": 255,
+            "width": 108,
+            "height": 50,
+            "top": 255,
+            "right": 292,
+            "bottom": 305,
+            "left": 184
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            }
+          ],
+          "clips": [
+            {
+              "node": "skill-inspector",
+              "rect": {
+                "x": 19,
+                "y": 249,
+                "width": 282,
+                "height": 115,
+                "top": 249,
+                "right": 301,
+                "bottom": 364,
+                "left": 19
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 113,
+              "scrollHeight": 175
+            },
+            {
+              "node": "skill-map-shell",
+              "rect": {
+                "x": 18,
+                "y": 128,
+                "width": 284,
+                "height": 285,
+                "top": 128,
+                "right": 302,
+                "bottom": 413,
+                "left": 18
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 283,
+              "scrollHeight": 283
+            },
+            {
+              "node": "store-scroll",
+              "rect": {
+                "x": 6,
+                "y": 96,
+                "width": 308,
+                "height": 321,
+                "top": 96,
+                "right": 314,
+                "bottom": 417,
+                "left": 6
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 321,
+              "scrollHeight": 395
+            },
+            {
+              "node": "store-panel panel skill-mode",
+              "rect": {
+                "x": 5,
+                "y": 5,
+                "width": 310,
+                "height": 413,
+                "top": 5,
+                "right": 315,
+                "bottom": 418,
+                "left": 5
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 411,
+              "scrollHeight": 411
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": -332,
+                "width": 320,
+                "height": 900.4000244140625,
+                "top": -332,
+                "right": 320,
+                "bottom": 568.4000244140625,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 900,
+              "scrollHeight": 900
+            }
+          ],
+          "scrollY": 332,
+          "height": 568,
+          "focused": false,
+          "text": "花费 10B · 完成远征",
+          "documentWidth": 320,
+          "width": 320
+        },
+        "afterPayment": {
+          "rect": {
+            "x": 67.76666259765625,
+            "y": 180.23333740234375,
+            "width": 184.4499969482422,
+            "height": 48,
+            "top": 180.23333740234375,
+            "right": 252.21665954589844,
+            "bottom": 228.23333740234375,
+            "left": 67.76666259765625
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            }
+          ],
+          "clips": [
+            {
+              "node": "field-surface",
+              "rect": {
+                "x": 0,
+                "y": -35,
+                "width": 320,
+                "height": 380,
+                "top": -35,
+                "right": 320,
+                "bottom": 345,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 12,
+              "clientHeight": 380,
+              "scrollHeight": 392
+            },
+            {
+              "node": "drill-bay",
+              "rect": {
+                "x": 0,
+                "y": -35,
+                "width": 320,
+                "height": 458.3999938964844,
+                "top": -35,
+                "right": 320,
+                "bottom": 423.3999938964844,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 458,
+              "scrollHeight": 458
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": -148,
+                "width": 320,
+                "height": 1307.4000244140625,
+                "top": -148,
+                "right": 320,
+                "bottom": 1159.4000244140625,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 1307,
+              "scrollHeight": 1307
+            }
+          ],
+          "scrollY": 148,
+          "height": 568,
+          "focused": true,
+          "text": "永久研究与下一轮 →",
+          "documentWidth": 320,
+          "width": 320
+        },
+        "dismissedCompletion": {
+          "rect": {
+            "x": 140.51666259765625,
+            "y": 35,
+            "width": 163.48333740234375,
+            "height": 44,
+            "top": 35,
+            "right": 304,
+            "bottom": 79,
+            "left": 140.51666259765625
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "completion-toggle"
+            },
+            {
+              "hit": true,
+              "top": "completion-toggle"
+            },
+            {
+              "hit": true,
+              "top": "completion-toggle"
+            }
+          ],
+          "clips": [
+            {
+              "node": "field-surface",
+              "rect": {
+                "x": 0,
+                "y": -35,
+                "width": 320,
+                "height": 380,
+                "top": -35,
+                "right": 320,
+                "bottom": 345,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 380,
+              "scrollHeight": 380
+            },
+            {
+              "node": "drill-bay",
+              "rect": {
+                "x": 0,
+                "y": -35,
+                "width": 320,
+                "height": 458.3999938964844,
+                "top": -35,
+                "right": 320,
+                "bottom": 423.3999938964844,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 458,
+              "scrollHeight": 458
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": -148,
+                "width": 320,
+                "height": 1307.4000244140625,
+                "top": -148,
+                "right": 320,
+                "bottom": 1159.4000244140625,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 1307,
+              "scrollHeight": 1307
+            }
+          ],
+          "scrollY": 148,
+          "height": 568,
+          "focused": true,
+          "text": "终极突破完成 · 查看远征",
+          "documentWidth": 320,
+          "width": 320
+        },
+        "research": {
+          "rect": {
+            "x": 19,
+            "y": 54.100006103515625,
+            "width": 282,
+            "height": 312.8499755859375,
+            "top": 54.100006103515625,
+            "right": 301,
+            "bottom": 366.9499816894531,
+            "left": 19
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "research-card"
+            },
+            {
+              "hit": true,
+              "top": "B"
+            },
+            {
+              "hit": true,
+              "top": "SMALL"
+            }
+          ],
+          "clips": [
+            {
+              "node": "store-scroll",
+              "rect": {
+                "x": 9,
+                "y": 53.399993896484375,
+                "width": 302,
+                "height": 332,
+                "top": 53.399993896484375,
+                "right": 311,
+                "bottom": 385.3999938964844,
+                "left": 9
+              },
+              "overflow": "auto",
+              "scrollTop": 1185,
+              "clientHeight": 332,
+              "scrollHeight": 1585
+            },
+            {
+              "node": "store-panel panel",
+              "rect": {
+                "x": 9,
+                "y": -158.60000610351562,
+                "width": 302,
+                "height": 544,
+                "top": -158.60000610351562,
+                "right": 311,
+                "bottom": 385.3999938964844,
+                "left": 9
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 544,
+              "scrollHeight": 544
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": -739,
+                "width": 320,
+                "height": 1307.4000244140625,
+                "top": -739,
+                "right": 320,
+                "bottom": 568.4000244140625,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 1307,
+              "scrollHeight": 1307
+            }
+          ],
+          "scrollY": 739,
+          "height": 568,
+          "focused": false,
+          "text": "永久研究地核数据 7地核驱动永久手动伤害 +18%L2 · 4 数据自律井网永久自动破岩 +20%L0 · 1 数据深层图谱永久泥土与售价 +12%L0 · 1 数据开启下一轮远征保留研究与收藏；本轮工具、工人、技能、背包和泥土重置",
+          "documentWidth": 320,
+          "width": 320
+        },
+        "prestigeReachable": {
+          "rect": {
+            "x": 28,
+            "y": 296.95001220703125,
+            "width": 264,
+            "height": 61,
+            "top": 296.95001220703125,
+            "right": 292,
+            "bottom": 357.95001220703125,
+            "left": 28
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "SMALL"
+            },
+            {
+              "hit": true,
+              "top": "prestige-button ready"
+            },
+            {
+              "hit": true,
+              "top": "SMALL"
+            }
+          ],
+          "clips": [
+            {
+              "node": "store-scroll",
+              "rect": {
+                "x": 9,
+                "y": 53.399993896484375,
+                "width": 302,
+                "height": 332,
+                "top": 53.399993896484375,
+                "right": 311,
+                "bottom": 385.3999938964844,
+                "left": 9
+              },
+              "overflow": "auto",
+              "scrollTop": 1185,
+              "clientHeight": 332,
+              "scrollHeight": 1585
+            },
+            {
+              "node": "store-panel panel",
+              "rect": {
+                "x": 9,
+                "y": -158.60000610351562,
+                "width": 302,
+                "height": 544,
+                "top": -158.60000610351562,
+                "right": 311,
+                "bottom": 385.3999938964844,
+                "left": 9
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 544,
+              "scrollHeight": 544
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": -739,
+                "width": 320,
+                "height": 1307.4000244140625,
+                "top": -739,
+                "right": 320,
+                "bottom": 568.4000244140625,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 1307,
+              "scrollHeight": 1307
+            }
+          ],
+          "scrollY": 739,
+          "height": 568,
+          "focused": false,
+          "text": "开启下一轮远征保留研究与收藏；本轮工具、工人、技能、背包和泥土重置",
+          "documentWidth": 320,
+          "width": 320
+        },
+        "nextRunField": {
+          "rect": {
+            "x": 0,
+            "y": 113,
+            "width": 320,
+            "height": 380,
+            "top": 113,
+            "right": 320,
+            "bottom": 493,
+            "left": 0
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "drill-canvas"
+            },
+            {
+              "hit": true,
+              "top": "drill-canvas"
+            },
+            {
+              "hit": false,
+              "top": "BUTTON"
+            }
+          ],
+          "clips": [
+            {
+              "node": "field-surface",
+              "rect": {
+                "x": 0,
+                "y": 113,
+                "width": 320,
+                "height": 380,
+                "top": 113,
+                "right": 320,
+                "bottom": 493,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 380,
+              "scrollHeight": 380
+            },
+            {
+              "node": "drill-bay",
+              "rect": {
+                "x": 0,
+                "y": 113,
+                "width": 320,
+                "height": 380,
+                "top": 113,
+                "right": 320,
+                "bottom": 493,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 380,
+              "scrollHeight": 380
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 320,
+                "height": 1229,
+                "top": 0,
+                "right": 320,
+                "bottom": 1229,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 1229,
+              "scrollHeight": 1229
+            }
+          ],
+          "scrollY": 0,
+          "height": 568,
+          "focused": true,
+          "text": "",
+          "documentWidth": 320,
+          "width": 320
+        }
+      },
+      "inspected": "coreMastery",
+      "focusAfterPayment": {
+        "text": "永久研究与下一轮 →",
+        "hidden": null
+      },
+      "nextRunReceipt": "新一轮已开始 · +3 地核数据",
+      "nextRunLocation": {
+        "scrollY": 0,
+        "focus": "drill-canvas",
+        "selectedMobileTab": "field"
+      }
+    },
+    {
+      "name": "fractional-first-skill-320x568",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "status": "passed",
+      "stages": {},
+      "shortfallEvidence": {
+        "shortfall": "<1",
+        "aria": "冲击工程，等级 0/8，80 泥土，还差 <1 泥土",
+        "title": "冲击工程 · 等级 0/8\n手动伤害 +15%\n80 泥土 · 还差 <1 泥土",
+        "finale": null,
+        "inspector": "等级 0/8 · 80 泥土 · 还差 <1"
+      }
+    },
+    {
+      "name": "fractional-final-skill-320x568",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "status": "passed",
+      "stages": {},
+      "shortfallEvidence": {
+        "shortfall": "<1",
+        "aria": "地心主宰，等级 0/1，10.0B 泥土，还差 <1 泥土",
+        "title": "地心主宰 · 等级 0/1\n终极突破：全部产能再 ×5，内核挖通后完成远征\n10.0B 泥土 · 还差 <1 泥土",
+        "finale": "距离 10B 还差 <1",
+        "inspector": "等级 0/1 · 10.0B 泥土 · 还差 <1"
+      }
+    },
+    {
+      "name": "legacy-goal-844x390",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "status": "passed",
+      "stages": {
+        "initialGoal": {
+          "rect": {
+            "x": 714.9166870117188,
+            "y": 478.7166748046875,
+            "width": 113.08332824707031,
+            "height": 44,
+            "top": 478.7166748046875,
+            "right": 828.0000152587891,
+            "bottom": 522.7166748046875,
+            "left": 714.9166870117188
+          },
+          "hit": [
+            {
+              "hit": false
+            },
+            {
+              "hit": false
+            },
+            {
+              "hit": false
+            }
+          ],
+          "clips": [
+            {
+              "node": "drill-bay",
+              "rect": {
+                "x": 0,
+                "y": 83.71665954589844,
+                "width": 844,
+                "height": 533.4000244140625,
+                "top": 83.71665954589844,
+                "right": 844,
+                "bottom": 617.1166839599609,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 533,
+              "scrollHeight": 533
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 844,
+                "height": 1529.11669921875,
+                "top": 0,
+                "right": 844,
+                "bottom": 1529.11669921875,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 1529,
+              "scrollHeight": 1529
+            }
+          ],
+          "scrollY": 0,
+          "height": 390,
+          "focused": false,
+          "text": "查看冲击工程 →",
+          "documentWidth": 844,
+          "width": 844
+        },
+        "goalReachable": {
+          "rect": {
+            "x": 714.9166870117188,
+            "y": 92.71665954589844,
+            "width": 113.08332824707031,
+            "height": 44,
+            "top": 92.71665954589844,
+            "right": 828.0000152587891,
+            "bottom": 136.71665954589844,
+            "left": 714.9166870117188
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            }
+          ],
+          "clips": [
+            {
+              "node": "drill-bay",
+              "rect": {
+                "x": 0,
+                "y": -302.2833251953125,
+                "width": 844,
+                "height": 533.4000244140625,
+                "top": -302.2833251953125,
+                "right": 844,
+                "bottom": 231.11669921875,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 533,
+              "scrollHeight": 533
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": -386,
+                "width": 844,
+                "height": 1529.11669921875,
+                "top": -386,
+                "right": 844,
+                "bottom": 1143.11669921875,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 1529,
+              "scrollHeight": 1529
+            }
+          ],
+          "scrollY": 386,
+          "height": 390,
+          "focused": false,
+          "text": "查看冲击工程 →",
+          "documentWidth": 844,
+          "width": 844
+        },
+        "skillInitial": {
+          "rect": {
+            "x": 561,
+            "y": 421.58331298828125,
+            "width": 244,
+            "height": 44,
+            "top": 421.58331298828125,
+            "right": 805,
+            "bottom": 465.58331298828125,
+            "left": 561
+          },
+          "hit": [
+            {
+              "hit": false
+            },
+            {
+              "hit": false
+            },
+            {
+              "hit": false
+            }
+          ],
+          "clips": [
+            {
+              "node": "skill-inspector",
+              "rect": {
+                "x": 552,
+                "y": 171,
+                "width": 262,
+                "height": 256,
+                "top": 171,
+                "right": 814,
+                "bottom": 427,
+                "left": 552
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 254,
+              "scrollHeight": 302
+            },
+            {
+              "node": "skill-map-shell",
+              "rect": {
+                "x": 25,
+                "y": 166,
+                "width": 794,
+                "height": 320,
+                "top": 166,
+                "right": 819,
+                "bottom": 486,
+                "left": 25
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 318,
+              "scrollHeight": 318
+            },
+            {
+              "node": "store-panel panel skill-mode",
+              "rect": {
+                "x": 8,
+                "y": 8,
+                "width": 828,
+                "height": 232,
+                "top": 8,
+                "right": 836,
+                "bottom": 240,
+                "left": 8
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 230,
+              "scrollHeight": 548
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": -386,
+                "width": 844,
+                "height": 809.11669921875,
+                "top": -386,
+                "right": 844,
+                "bottom": 423.11669921875,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 809,
+              "scrollHeight": 809
+            }
+          ],
+          "scrollY": 386,
+          "height": 390,
+          "focused": false,
+          "text": "升级至 L1 · 80 土",
+          "documentWidth": 844,
+          "width": 844
+        },
+        "skillReachable": {
+          "rect": {
+            "x": 561,
+            "y": 101.58332824707031,
+            "width": 244,
+            "height": 44,
+            "top": 101.58332824707031,
+            "right": 805,
+            "bottom": 145.5833282470703,
+            "left": 561
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            }
+          ],
+          "clips": [
+            {
+              "node": "skill-inspector",
+              "rect": {
+                "x": 552,
+                "y": -101,
+                "width": 262,
+                "height": 256,
+                "top": -101,
+                "right": 814,
+                "bottom": 155,
+                "left": 552
+              },
+              "overflow": "auto",
+              "scrollTop": 48,
+              "clientHeight": 254,
+              "scrollHeight": 302
+            },
+            {
+              "node": "skill-map-shell",
+              "rect": {
+                "x": 25,
+                "y": -106,
+                "width": 794,
+                "height": 320,
+                "top": -106,
+                "right": 819,
+                "bottom": 214,
+                "left": 25
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 318,
+              "scrollHeight": 318
+            },
+            {
+              "node": "store-panel panel skill-mode",
+              "rect": {
+                "x": 8,
+                "y": 8,
+                "width": 828,
+                "height": 232,
+                "top": 8,
+                "right": 836,
+                "bottom": 240,
+                "left": 8
+              },
+              "overflow": "auto",
+              "scrollTop": 272,
+              "clientHeight": 230,
+              "scrollHeight": 548
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": -386,
+                "width": 844,
+                "height": 809.11669921875,
+                "top": -386,
+                "right": 844,
+                "bottom": 423.11669921875,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 809,
+              "scrollHeight": 809
+            }
+          ],
+          "scrollY": 386,
+          "height": 390,
+          "focused": false,
+          "text": "升级至 L1 · 80 土",
+          "documentWidth": 844,
+          "width": 844
+        }
+      },
+      "inspected": "force",
+      "nextInspected": "force"
+    },
+    {
+      "name": "paid-finale-844x390",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "status": "passed",
+      "stages": {
+        "initialGoal": {
+          "rect": {
+            "x": 714.9166870117188,
+            "y": 478.7166748046875,
+            "width": 113.08332824707031,
+            "height": 44,
+            "top": 478.7166748046875,
+            "right": 828.0000152587891,
+            "bottom": 522.7166748046875,
+            "left": 714.9166870117188
+          },
+          "hit": [
+            {
+              "hit": false
+            },
+            {
+              "hit": false
+            },
+            {
+              "hit": false
+            }
+          ],
+          "clips": [
+            {
+              "node": "drill-bay",
+              "rect": {
+                "x": 0,
+                "y": 83.71665954589844,
+                "width": 844,
+                "height": 533.4000244140625,
+                "top": 83.71665954589844,
+                "right": 844,
+                "bottom": 617.1166839599609,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 533,
+              "scrollHeight": 533
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 844,
+                "height": 1529.11669921875,
+                "top": 0,
+                "right": 844,
+                "bottom": 1529.11669921875,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 1529,
+              "scrollHeight": 1529
+            }
+          ],
+          "scrollY": 0,
+          "height": 390,
+          "focused": false,
+          "text": "查看地心主宰 →",
+          "documentWidth": 844,
+          "width": 844
+        },
+        "goalReachable": {
+          "rect": {
+            "x": 714.9166870117188,
+            "y": 92.71665954589844,
+            "width": 113.08332824707031,
+            "height": 44,
+            "top": 92.71665954589844,
+            "right": 828.0000152587891,
+            "bottom": 136.71665954589844,
+            "left": 714.9166870117188
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            }
+          ],
+          "clips": [
+            {
+              "node": "drill-bay",
+              "rect": {
+                "x": 0,
+                "y": -302.2833251953125,
+                "width": 844,
+                "height": 533.4000244140625,
+                "top": -302.2833251953125,
+                "right": 844,
+                "bottom": 231.11669921875,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 533,
+              "scrollHeight": 533
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": -386,
+                "width": 844,
+                "height": 1529.11669921875,
+                "top": -386,
+                "right": 844,
+                "bottom": 1143.11669921875,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 1529,
+              "scrollHeight": 1529
+            }
+          ],
+          "scrollY": 386,
+          "height": 390,
+          "focused": false,
+          "text": "查看地心主宰 →",
+          "documentWidth": 844,
+          "width": 844
+        },
+        "skillInitial": {
+          "rect": {
+            "x": 561,
+            "y": 396.66668701171875,
+            "width": 244,
+            "height": 44,
+            "top": 396.66668701171875,
+            "right": 805,
+            "bottom": 440.66668701171875,
+            "left": 561
+          },
+          "hit": [
+            {
+              "hit": false
+            },
+            {
+              "hit": false
+            },
+            {
+              "hit": false
+            }
+          ],
+          "clips": [
+            {
+              "node": "skill-inspector",
+              "rect": {
+                "x": 552,
+                "y": 171,
+                "width": 262,
+                "height": 256,
+                "top": 171,
+                "right": 814,
+                "bottom": 427,
+                "left": 552
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 254,
+              "scrollHeight": 277
+            },
+            {
+              "node": "skill-map-shell",
+              "rect": {
+                "x": 25,
+                "y": 166,
+                "width": 794,
+                "height": 320,
+                "top": 166,
+                "right": 819,
+                "bottom": 486,
+                "left": 25
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 318,
+              "scrollHeight": 318
+            },
+            {
+              "node": "store-panel panel skill-mode",
+              "rect": {
+                "x": 8,
+                "y": 8,
+                "width": 828,
+                "height": 232,
+                "top": 8,
+                "right": 836,
+                "bottom": 240,
+                "left": 8
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 230,
+              "scrollHeight": 548
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": -386,
+                "width": 844,
+                "height": 809.11669921875,
+                "top": -386,
+                "right": 844,
+                "bottom": 423.11669921875,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 809,
+              "scrollHeight": 809
+            }
+          ],
+          "scrollY": 386,
+          "height": 390,
+          "focused": false,
+          "text": "花费 10B · 完成远征",
+          "documentWidth": 844,
+          "width": 844
+        },
+        "skillReachable": {
+          "rect": {
+            "x": 561,
+            "y": 101.66667175292969,
+            "width": 244,
+            "height": 44,
+            "top": 101.66667175292969,
+            "right": 805,
+            "bottom": 145.6666717529297,
+            "left": 561
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            }
+          ],
+          "clips": [
+            {
+              "node": "skill-inspector",
+              "rect": {
+                "x": 552,
+                "y": -101,
+                "width": 262,
+                "height": 256,
+                "top": -101,
+                "right": 814,
+                "bottom": 155,
+                "left": 552
+              },
+              "overflow": "auto",
+              "scrollTop": 23,
+              "clientHeight": 254,
+              "scrollHeight": 277
+            },
+            {
+              "node": "skill-map-shell",
+              "rect": {
+                "x": 25,
+                "y": -106,
+                "width": 794,
+                "height": 320,
+                "top": -106,
+                "right": 819,
+                "bottom": 214,
+                "left": 25
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 318,
+              "scrollHeight": 318
+            },
+            {
+              "node": "store-panel panel skill-mode",
+              "rect": {
+                "x": 8,
+                "y": 8,
+                "width": 828,
+                "height": 232,
+                "top": 8,
+                "right": 836,
+                "bottom": 240,
+                "left": 8
+              },
+              "overflow": "auto",
+              "scrollTop": 272,
+              "clientHeight": 230,
+              "scrollHeight": 548
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": -386,
+                "width": 844,
+                "height": 809.11669921875,
+                "top": -386,
+                "right": 844,
+                "bottom": 423.11669921875,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 809,
+              "scrollHeight": 809
+            }
+          ],
+          "scrollY": 386,
+          "height": 390,
+          "focused": false,
+          "text": "花费 10B · 完成远征",
+          "documentWidth": 844,
+          "width": 844
+        },
+        "afterPayment": {
+          "rect": {
+            "x": 329.76666259765625,
+            "y": 90.76666259765625,
+            "width": 184.4499969482422,
+            "height": 48,
+            "top": 90.76666259765625,
+            "right": 514.2166595458984,
+            "bottom": 138.76666259765625,
+            "left": 329.76666259765625
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            },
+            {
+              "hit": true,
+              "top": "BUTTON"
+            }
+          ],
+          "clips": [
+            {
+              "node": "field-surface",
+              "rect": {
+                "x": 0,
+                "y": -124.28334045410156,
+                "width": 844,
+                "height": 380,
+                "top": -124.28334045410156,
+                "right": 844,
+                "bottom": 255.71665954589844,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 5,
+              "clientHeight": 380,
+              "scrollHeight": 385
+            },
+            {
+              "node": "drill-bay",
+              "rect": {
+                "x": 0,
+                "y": -124.28334045410156,
+                "width": 844,
+                "height": 462.4000244140625,
+                "top": -124.28334045410156,
+                "right": 844,
+                "bottom": 338.11668395996094,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 462,
+              "scrollHeight": 462
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": -208,
+                "width": 844,
+                "height": 1458.11669921875,
+                "top": -208,
+                "right": 844,
+                "bottom": 1250.11669921875,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 1458,
+              "scrollHeight": 1458
+            }
+          ],
+          "scrollY": 208,
+          "height": 390,
+          "focused": true,
+          "text": "永久研究与下一轮 →",
+          "documentWidth": 844,
+          "width": 844
+        },
+        "dismissedCompletion": {
+          "rect": {
+            "x": 664.5166625976562,
+            "y": 92.71665954589844,
+            "width": 163.48333740234375,
+            "height": 44,
+            "top": 92.71665954589844,
+            "right": 828,
+            "bottom": 136.71665954589844,
+            "left": 664.5166625976562
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "completion-toggle"
+            },
+            {
+              "hit": true,
+              "top": "completion-toggle"
+            },
+            {
+              "hit": true,
+              "top": "completion-toggle"
+            }
+          ],
+          "clips": [
+            {
+              "node": "field-surface",
+              "rect": {
+                "x": 0,
+                "y": 22.716659545898438,
+                "width": 844,
+                "height": 380,
+                "top": 22.716659545898438,
+                "right": 844,
+                "bottom": 402.71665954589844,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 380,
+              "scrollHeight": 380
+            },
+            {
+              "node": "drill-bay",
+              "rect": {
+                "x": 0,
+                "y": 22.716659545898438,
+                "width": 844,
+                "height": 462.4000244140625,
+                "top": 22.716659545898438,
+                "right": 844,
+                "bottom": 485.11668395996094,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 462,
+              "scrollHeight": 462
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": -61,
+                "width": 844,
+                "height": 1458.11669921875,
+                "top": -61,
+                "right": 844,
+                "bottom": 1397.11669921875,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 1458,
+              "scrollHeight": 1458
+            }
+          ],
+          "scrollY": 61,
+          "height": 390,
+          "focused": true,
+          "text": "终极突破完成 · 查看远征",
+          "documentWidth": 844,
+          "width": 844
+        },
+        "research": {
+          "rect": {
+            "x": 19,
+            "y": 0.383331298828125,
+            "width": 806,
+            "height": 171.28334045410156,
+            "top": 0.383331298828125,
+            "right": 825,
+            "bottom": 171.6666717529297,
+            "left": 19
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "SMALL"
+            },
+            {
+              "hit": true,
+              "top": "store-heading goal-focus-target"
+            },
+            {
+              "hit": true,
+              "top": "SMALL"
+            }
+          ],
+          "clips": [
+            {
+              "node": "store-scroll",
+              "rect": {
+                "x": 9,
+                "y": -299.683349609375,
+                "width": 826,
+                "height": 540.7999877929688,
+                "top": -299.683349609375,
+                "right": 835,
+                "bottom": 241.11663818359375,
+                "left": 9
+              },
+              "overflow": "auto",
+              "scrollTop": 741,
+              "clientHeight": 541,
+              "scrollHeight": 1282
+            },
+            {
+              "node": "store-panel panel",
+              "rect": {
+                "x": 9,
+                "y": -478.8833312988281,
+                "width": 826,
+                "height": 720,
+                "top": -478.8833312988281,
+                "right": 835,
+                "bottom": 241.11666870117188,
+                "left": 9
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 720,
+              "scrollHeight": 720
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": -1034,
+                "width": 844,
+                "height": 1458.11669921875,
+                "top": -1034,
+                "right": 844,
+                "bottom": 424.11669921875,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 1458,
+              "scrollHeight": 1458
+            }
+          ],
+          "scrollY": 1034,
+          "height": 390,
+          "focused": false,
+          "text": "永久研究地核数据 7地核驱动永久手动伤害 +18%L2 · 4 数据自律井网永久自动破岩 +20%L0 · 1 数据深层图谱永久泥土与售价 +12%L0 · 1 数据开启下一轮远征保留研究与收藏；本轮工具、工人、技能、背包和泥土重置",
+          "documentWidth": 844,
+          "width": 844
+        },
+        "prestigeReachable": {
+          "rect": {
+            "x": 28,
+            "y": 114.66667175292969,
+            "width": 788,
+            "height": 48,
+            "top": 114.66667175292969,
+            "right": 816,
+            "bottom": 162.6666717529297,
+            "left": 28
+          },
+          "hit": [
+            {
+              "hit": true,
+              "top": "SMALL"
+            },
+            {
+              "hit": true,
+              "top": "prestige-button ready"
+            },
+            {
+              "hit": true,
+              "top": "prestige-button ready"
+            }
+          ],
+          "clips": [
+            {
+              "node": "store-scroll",
+              "rect": {
+                "x": 9,
+                "y": -299.683349609375,
+                "width": 826,
+                "height": 540.7999877929688,
+                "top": -299.683349609375,
+                "right": 835,
+                "bottom": 241.11663818359375,
+                "left": 9
+              },
+              "overflow": "auto",
+              "scrollTop": 741,
+              "clientHeight": 541,
+              "scrollHeight": 1282
+            },
+            {
+              "node": "store-panel panel",
+              "rect": {
+                "x": 9,
+                "y": -478.8833312988281,
+                "width": 826,
+                "height": 720,
+                "top": -478.8833312988281,
+                "right": 835,
+                "bottom": 241.11666870117188,
+                "left": 9
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 720,
+              "scrollHeight": 720
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": -1034,
+                "width": 844,
+                "height": 1458.11669921875,
+                "top": -1034,
+                "right": 844,
+                "bottom": 424.11669921875,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 1458,
+              "scrollHeight": 1458
+            }
+          ],
+          "scrollY": 1034,
+          "height": 390,
+          "focused": false,
+          "text": "开启下一轮远征保留研究与收藏；本轮工具、工人、技能、背包和泥土重置",
+          "documentWidth": 844,
+          "width": 844
+        },
+        "nextRunField": {
+          "rect": {
+            "x": 0,
+            "y": 83.71665954589844,
+            "width": 844,
+            "height": 380,
+            "top": 83.71665954589844,
+            "right": 844,
+            "bottom": 463.71665954589844,
+            "left": 0
+          },
+          "hit": [
+            {
+              "hit": false,
+              "top": "toast"
+            },
+            {
+              "hit": false,
+              "top": "cargo-toggle"
+            },
+            {
+              "hit": false
+            }
+          ],
+          "clips": [
+            {
+              "node": "field-surface",
+              "rect": {
+                "x": 0,
+                "y": 83.71665954589844,
+                "width": 844,
+                "height": 380,
+                "top": 83.71665954589844,
+                "right": 844,
+                "bottom": 463.71665954589844,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 380,
+              "scrollHeight": 380
+            },
+            {
+              "node": "drill-bay",
+              "rect": {
+                "x": 0,
+                "y": 83.71665954589844,
+                "width": 844,
+                "height": 380,
+                "top": 83.71665954589844,
+                "right": 844,
+                "bottom": 463.71665954589844,
+                "left": 0
+              },
+              "overflow": "hidden",
+              "scrollTop": 0,
+              "clientHeight": 380,
+              "scrollHeight": 380
+            },
+            {
+              "node": "",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 844,
+                "height": 1375.7166748046875,
+                "top": 0,
+                "right": 844,
+                "bottom": 1375.7166748046875,
+                "left": 0
+              },
+              "overflow": "auto",
+              "scrollTop": 0,
+              "clientHeight": 1376,
+              "scrollHeight": 1376
+            }
+          ],
+          "scrollY": 0,
+          "height": 390,
+          "focused": true,
+          "text": "",
+          "documentWidth": 844,
+          "width": 844
+        }
+      },
+      "inspected": "coreMastery",
+      "focusAfterPayment": {
+        "text": "永久研究与下一轮 →",
+        "hidden": null
+      },
+      "nextRunReceipt": "新一轮已开始 · +3 地核数据",
+      "nextRunLocation": {
+        "scrollY": 0,
+        "focus": "drill-canvas",
+        "selectedMobileTab": "field"
+      }
+    }
+  ],
+  "errors": [],
+  "consoleErrors": []
+}

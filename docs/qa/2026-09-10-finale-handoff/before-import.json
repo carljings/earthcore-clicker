@@ -1,0 +1,51 @@
+{
+  "url": "http://127.0.0.1:4187/earthcore/",
+  "scope": "Synthetic isolated completed-save import; external requests and writes blocked.",
+  "results": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "status": "failed",
+      "runtime": "/earthcore/assets/index-BFBsp8Pl.js",
+      "scrollBefore": 0,
+      "after": {
+        "drawerOpen": true,
+        "focusWithinDrawer": false,
+        "focused": "<button type=\"button\" data-completion-archive=\"\">永久研究与下一轮 →</button>",
+        "focusUncovered": false,
+        "scrollY": 148,
+        "saved": {
+          "layerIndex": 7,
+          "mastery": 1
+        },
+        "status": "存档已导入，当前进度已经切换"
+      },
+      "error": "Importing a completed save must not focus the completion card behind the save drawer"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "status": "failed",
+      "runtime": "/earthcore/assets/index-BFBsp8Pl.js",
+      "scrollBefore": 0,
+      "after": {
+        "drawerOpen": true,
+        "focusWithinDrawer": false,
+        "focused": "<button type=\"button\" data-completion-archive=\"\">永久研究与下一轮 →</button>",
+        "focusUncovered": false,
+        "scrollY": 0,
+        "saved": {
+          "layerIndex": 7,
+          "mastery": 1
+        },
+        "status": "存档已导入，当前进度已经切换"
+      },
+      "error": "Importing a completed save must not focus the completion card behind the save drawer"
+    }
+  ],
+  "errors": []
+}

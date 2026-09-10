@@ -1,0 +1,202 @@
+[
+  {
+    "name": "fresh",
+    "frames": 301,
+    "mean": 16.667441860465107,
+    "p95": 17.5,
+    "over50ms": 0,
+    "errors": [],
+    "top": [
+      {
+        "function": "(idle)",
+        "url": "",
+        "line": -1,
+        "samples": 3471
+      },
+      {
+        "function": "(program)",
+        "url": "",
+        "line": -1,
+        "samples": 151
+      },
+      {
+        "function": "el",
+        "url": "http://127.0.0.1:4187/earthcore/assets/index-CO9XHJ0r.js",
+        "line": 17,
+        "samples": 67
+      },
+      {
+        "function": "W",
+        "url": "http://127.0.0.1:4187/earthcore/assets/index-CO9XHJ0r.js",
+        "line": 0,
+        "samples": 56
+      },
+      {
+        "function": "(garbage collector)",
+        "url": "",
+        "line": -1,
+        "samples": 18
+      },
+      {
+        "function": "render",
+        "url": "http://127.0.0.1:4187/earthcore/assets/index-CO9XHJ0r.js",
+        "line": 23,
+        "samples": 17
+      },
+      {
+        "function": "Ts",
+        "url": "http://127.0.0.1:4187/earthcore/assets/index-CO9XHJ0r.js",
+        "line": 17,
+        "samples": 15
+      },
+      {
+        "function": "Yr",
+        "url": "http://127.0.0.1:4187/earthcore/assets/index-CO9XHJ0r.js",
+        "line": 0,
+        "samples": 12
+      },
+      {
+        "function": "Oa",
+        "url": "http://127.0.0.1:4187/earthcore/assets/index-CO9XHJ0r.js",
+        "line": 0,
+        "samples": 11
+      },
+      {
+        "function": "hi",
+        "url": "http://127.0.0.1:4187/earthcore/assets/index-CO9XHJ0r.js",
+        "line": 0,
+        "samples": 9
+      },
+      {
+        "function": "re",
+        "url": "http://127.0.0.1:4187/earthcore/assets/index-CO9XHJ0r.js",
+        "line": 23,
+        "samples": 6
+      },
+      {
+        "function": "w",
+        "url": "http://127.0.0.1:4187/earthcore/assets/index-CO9XHJ0r.js",
+        "line": 17,
+        "samples": 6
+      },
+      {
+        "function": "querySelector",
+        "url": "",
+        "line": -1,
+        "samples": 6
+      },
+      {
+        "function": "draw",
+        "url": "http://127.0.0.1:4187/earthcore/assets/index-CO9XHJ0r.js",
+        "line": 0,
+        "samples": 6
+      },
+      {
+        "function": "fillRect",
+        "url": "",
+        "line": -1,
+        "samples": 6
+      }
+    ]
+  },
+  {
+    "name": "finale",
+    "frames": 300,
+    "mean": 16.667333333333307,
+    "p95": 17.40000000000009,
+    "over50ms": 0,
+    "errors": [],
+    "top": [
+      {
+        "function": "(idle)",
+        "url": "",
+        "line": -1,
+        "samples": 3211
+      },
+      {
+        "function": "(program)",
+        "url": "",
+        "line": -1,
+        "samples": 209
+      },
+      {
+        "function": "W",
+        "url": "http://127.0.0.1:4187/earthcore/assets/index-CO9XHJ0r.js",
+        "line": 0,
+        "samples": 27
+      },
+      {
+        "function": "Rr",
+        "url": "http://127.0.0.1:4187/earthcore/assets/index-CO9XHJ0r.js",
+        "line": 0,
+        "samples": 25
+      },
+      {
+        "function": "el",
+        "url": "http://127.0.0.1:4187/earthcore/assets/index-CO9XHJ0r.js",
+        "line": 17,
+        "samples": 22
+      },
+      {
+        "function": "(garbage collector)",
+        "url": "",
+        "line": -1,
+        "samples": 22
+      },
+      {
+        "function": "fillRect",
+        "url": "",
+        "line": -1,
+        "samples": 18
+      },
+      {
+        "function": "",
+        "url": "http://127.0.0.1:4187/earthcore/assets/index-CO9XHJ0r.js",
+        "line": 0,
+        "samples": 15
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": -1,
+        "samples": 13
+      },
+      {
+        "function": "",
+        "url": "http://127.0.0.1:4187/earthcore/assets/index-CO9XHJ0r.js",
+        "line": 0,
+        "samples": 12
+      },
+      {
+        "function": "Ct",
+        "url": "http://127.0.0.1:4187/earthcore/assets/index-CO9XHJ0r.js",
+        "line": 17,
+        "samples": 12
+      },
+      {
+        "function": "updateCrewAgents",
+        "url": "http://127.0.0.1:4187/earthcore/assets/index-CO9XHJ0r.js",
+        "line": 0,
+        "samples": 11
+      },
+      {
+        "function": "Ts",
+        "url": "http://127.0.0.1:4187/earthcore/assets/index-CO9XHJ0r.js",
+        "line": 17,
+        "samples": 11
+      },
+      {
+        "function": "",
+        "url": "http://127.0.0.1:4187/earthcore/assets/index-CO9XHJ0r.js",
+        "line": 0,
+        "samples": 10
+      },
+      {
+        "function": "k",
+        "url": "http://127.0.0.1:4187/earthcore/assets/index-CO9XHJ0r.js",
+        "line": 0,
+        "samples": 10
+      }
+    ]
+  }
+]

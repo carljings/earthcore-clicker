@@ -1,0 +1,293 @@
+{
+  "status": "passed",
+  "bundle": "index-DjVzVgV_.js",
+  "stylesheet": "index-Ct4xNEOQ.css",
+  "cases": 57,
+  "passed": 57,
+  "pageErrors": 0,
+  "consoleErrors": 0,
+  "scope": "Synthetic isolated browser save fixtures, not a from-zero playthrough or pacing measurement.",
+  "suites": [
+    {
+      "engine": "chromium",
+      "suite": "continuation",
+      "browserVersion": "147.0.7727.15",
+      "cases": 8,
+      "passed": 8,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "reportPath": "continuation-chromium.json"
+    },
+    {
+      "engine": "chromium",
+      "suite": "finale-regression",
+      "browserVersion": "147.0.7727.15",
+      "cases": 11,
+      "passed": 11,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "reportPath": "finale-regression-chromium.json"
+    },
+    {
+      "engine": "webkit",
+      "suite": "continuation",
+      "browserVersion": "26.4",
+      "cases": 8,
+      "passed": 8,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "reportPath": "continuation-webkit.json"
+    },
+    {
+      "engine": "webkit",
+      "suite": "finale-regression",
+      "browserVersion": "26.4",
+      "cases": 11,
+      "passed": 11,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "reportPath": "finale-regression-webkit.json"
+    },
+    {
+      "engine": "firefox",
+      "suite": "continuation",
+      "browserVersion": "148.0.2",
+      "cases": 8,
+      "passed": 8,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "reportPath": "continuation-firefox.json"
+    },
+    {
+      "engine": "firefox",
+      "suite": "finale-regression",
+      "browserVersion": "148.0.2",
+      "cases": 11,
+      "passed": 11,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "reportPath": "finale-regression-firefox.json"
+    }
+  ],
+  "imports": [
+    {
+      "engine": "chromium",
+      "reportPath": "import-chromium.json",
+      "results": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "status": "passed",
+          "runtime": "/earthcore/assets/index-DjVzVgV_.js",
+          "scrollBefore": 0,
+          "after": {
+            "drawerOpen": true,
+            "focusWithinDrawer": true,
+            "focused": {
+              "tag": "BUTTON",
+              "class": "",
+              "text": "导入迁移码"
+            },
+            "focusUncovered": true,
+            "scrollY": 0,
+            "saved": {
+              "layerIndex": 7,
+              "mastery": 1
+            },
+            "status": "存档已导入，当前进度已经切换"
+          }
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "status": "passed",
+          "runtime": "/earthcore/assets/index-DjVzVgV_.js",
+          "scrollBefore": 0,
+          "after": {
+            "drawerOpen": true,
+            "focusWithinDrawer": true,
+            "focused": {
+              "tag": "BUTTON",
+              "class": "",
+              "text": "导入迁移码"
+            },
+            "focusUncovered": true,
+            "scrollY": 0,
+            "saved": {
+              "layerIndex": 7,
+              "mastery": 1
+            },
+            "status": "存档已导入，当前进度已经切换"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "reportPath": "import-webkit.json",
+      "results": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "status": "passed",
+          "runtime": "/earthcore/assets/index-DjVzVgV_.js",
+          "scrollBefore": 0,
+          "after": {
+            "drawerOpen": true,
+            "focusWithinDrawer": true,
+            "focused": {
+              "tag": "BUTTON",
+              "class": "",
+              "text": "导入迁移码"
+            },
+            "focusUncovered": true,
+            "scrollY": 0,
+            "saved": {
+              "layerIndex": 7,
+              "mastery": 1
+            },
+            "status": "存档已导入，当前进度已经切换"
+          }
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "status": "passed",
+          "runtime": "/earthcore/assets/index-DjVzVgV_.js",
+          "scrollBefore": 0,
+          "after": {
+            "drawerOpen": true,
+            "focusWithinDrawer": true,
+            "focused": {
+              "tag": "BUTTON",
+              "class": "",
+              "text": "导入迁移码"
+            },
+            "focusUncovered": true,
+            "scrollY": 0,
+            "saved": {
+              "layerIndex": 7,
+              "mastery": 1
+            },
+            "status": "存档已导入，当前进度已经切换"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "engine": "firefox",
+      "reportPath": "import-firefox.json",
+      "results": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "status": "passed",
+          "runtime": "/earthcore/assets/index-DjVzVgV_.js",
+          "scrollBefore": 0,
+          "after": {
+            "drawerOpen": true,
+            "focusWithinDrawer": true,
+            "focused": {
+              "tag": "BUTTON",
+              "class": "",
+              "text": "导入迁移码"
+            },
+            "focusUncovered": true,
+            "scrollY": 0,
+            "saved": {
+              "layerIndex": 7,
+              "mastery": 1
+            },
+            "status": "存档已导入，当前进度已经切换"
+          }
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "status": "passed",
+          "runtime": "/earthcore/assets/index-DjVzVgV_.js",
+          "scrollBefore": 0,
+          "after": {
+            "drawerOpen": true,
+            "focusWithinDrawer": true,
+            "focused": {
+              "tag": "BUTTON",
+              "class": "",
+              "text": "导入迁移码"
+            },
+            "focusUncovered": true,
+            "scrollY": 0,
+            "saved": {
+              "layerIndex": 7,
+              "mastery": 1
+            },
+            "status": "存档已导入，当前进度已经切换"
+          }
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "saveChecks": [
+    {
+      "name": "quota failure exports live progress and recovers visibly",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-DjVzVgV_.js"
+    },
+    {
+      "name": "failed confirmed reset preserves current and legacy saves",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-DjVzVgV_.js"
+    },
+    {
+      "name": "delayed local response preserves keyboard gains",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-DjVzVgV_.js"
+    },
+    {
+      "name": "delayed equal response preserves keyboard gains",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-DjVzVgV_.js"
+    },
+    {
+      "name": "delayed upload response preserves keyboard gains",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-DjVzVgV_.js"
+    },
+    {
+      "name": "new remote smart sync conflicts with fresh local gains",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-DjVzVgV_.js"
+    },
+    {
+      "name": "confirmed import invalidates an older pending cloud response",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-DjVzVgV_.js"
+    },
+    {
+      "name": "confirmed reset invalidates an older pending cloud response",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-DjVzVgV_.js"
+    },
+    {
+      "name": "leaving a page prevents a pending response from replacing its final save",
+      "status": "PASS",
+      "build": "/earthcore/assets/index-DjVzVgV_.js"
+    }
+  ],
+  "totalWithImportsAndSave": 72
+}

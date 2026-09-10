@@ -84,7 +84,7 @@ function startGame(root: HTMLElement, control: TabControl): void {
     onCommand: (id) => { if (activateFieldCommand(state, id)) { audio.cache(); view.toast("现场指令已执行 · 作业队进入强化状态"); refresh(); } },
     onEquip: (id) => { const effect = describeCollectionEquip(state, id), item = TREASURES.find((entry) => entry.id === id); if (toggleEquippedTreasure(state, id)) { audio.purchase(); view.toast(`${effect.action === "unequip" ? "已卸下" : "已装配"} ${item?.name ?? "藏品"} · ${effect.lines.join(" · ")}`); refresh(); } },
     onDescend: () => { if (descend(state)) { audio.descend(); refresh(); view.openDiscovery("event"); } },
-    onPrestige: () => { const result = performPrestige(state); if (result) { audio.descend(); replaceState(result.state); view.toast(`地核数据上传完成 · +${result.earned} 数据`); refresh(); } },
+    onPrestige: () => { const result = performPrestige(state); if (result) { audio.descend(); replaceState(result.state); refresh(); view.startExpedition(); view.toast(`新一轮已开始 · +${result.earned} 地核数据`); } },
     onReducedMotion: (enabled) => { savePresentationPreference(localStorage, "reducedMotion", enabled); reducedMotion = enabled; scene.setReducedMotion(enabled); },
     onSound: (enabled) => { savePresentationPreference(localStorage, "soundEnabled", enabled); audio.setEnabled(enabled); if (enabled) audio.unlock(); },
     onMusic: (enabled) => { musicEnabled = enabled; localStorage.setItem(MUSIC_STORAGE, String(enabled)); audio.setMusicEnabled(enabled); },

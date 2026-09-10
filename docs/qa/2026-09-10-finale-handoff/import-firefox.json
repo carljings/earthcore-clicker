@@ -1,0 +1,58 @@
+{
+  "url": "http://127.0.0.1:4187/earthcore/",
+  "engine": "firefox",
+  "scope": "Synthetic isolated completed-save import; external requests and writes blocked.",
+  "results": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "status": "passed",
+      "runtime": "/earthcore/assets/index-DjVzVgV_.js",
+      "scrollBefore": 0,
+      "after": {
+        "drawerOpen": true,
+        "focusWithinDrawer": true,
+        "focused": {
+          "tag": "BUTTON",
+          "class": "",
+          "text": "导入迁移码"
+        },
+        "focusUncovered": true,
+        "scrollY": 0,
+        "saved": {
+          "layerIndex": 7,
+          "mastery": 1
+        },
+        "status": "存档已导入，当前进度已经切换"
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "status": "passed",
+      "runtime": "/earthcore/assets/index-DjVzVgV_.js",
+      "scrollBefore": 0,
+      "after": {
+        "drawerOpen": true,
+        "focusWithinDrawer": true,
+        "focused": {
+          "tag": "BUTTON",
+          "class": "",
+          "text": "导入迁移码"
+        },
+        "focusUncovered": true,
+        "scrollY": 0,
+        "saved": {
+          "layerIndex": 7,
+          "mastery": 1
+        },
+        "status": "存档已导入，当前进度已经切换"
+      }
+    }
+  ],
+  "errors": []
+}
